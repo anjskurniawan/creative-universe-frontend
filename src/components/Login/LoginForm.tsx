@@ -7,7 +7,6 @@ import { Button } from "@react-spectrum/s2/Button";
 import { Checkbox } from "@react-spectrum/s2/Checkbox";
 import { Divider } from "@react-spectrum/s2/Divider";
 import { TextField } from "@react-spectrum/s2/TextField";
-import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import LoginSupport from "./LoginSupport";
 
@@ -70,27 +69,31 @@ export default function LoginForm() {
 
   return (
     <div className="mx-auto flex w-full max-w-[400px] min-w-0 flex-col gap-5">
-      <section aria-labelledby="login-heading" className="w-full py-4 sm:px-6 sm:py-6">
-        <header className="relative flex flex-col items-center gap-3 text-center">
-          {isPassword && (
-            <div className="absolute left-0 top-0">
-              <ActionButton size="M" isQuiet aria-label="Kembali ke username" isDisabled={pending} onPress={() => changeStep("username")}>
-                <ChevronLeft />
-              </ActionButton>
-            </div>
-          )}
+      <section aria-labelledby="login-heading" className="w-full py-4 sm:py-6">
+        <header className="flex flex-col items-center gap-3 text-center">
           <Image src="/login/crea.svg" alt="Creative Universe" width={24} height={26} unoptimized />
           <h1 id="login-heading" className={`mt-3 ${style({ font: "title-lg", fontWeight: "bold", color: "gray-900" })}`}>
             {isPassword ? "Masukkan kata sandi" : "Masuk"}
           </h1>
-          <p className={style({ font: "ui-sm", color: "gray-700" })}>
-            {isPassword ? "Gunakan kata sandi akun PastiSukses Anda." : "Gunakan akun PastiSukses Anda."}
-          </p>
-          {isPassword && <p className={`max-w-full break-all ${style({ font: "ui-sm", color: "gray-900" })}`}>{username}</p>}
+          {!isPassword && (
+            <p className={style({ font: "ui-sm", color: "gray-700" })}>
+              Gunakan akun PastiSukses Anda.
+            </p>
+          )}
         </header>
         <form noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
           {isPassword ? (
             <>
+              <div className="flex min-w-0 items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className={style({ font: "detail-sm", color: "gray-700" })}>Username</span>
+                  <span className={`break-all ${style({ font: "ui", fontWeight: "medium", color: "gray-900" })}`}>{username}</span>
+                </div>
+                <div className="shrink-0">
+                  <ActionButton size="M" isQuiet aria-label="Ubah username" isDisabled={pending} onPress={() => changeStep("username")}>Ubah</ActionButton>
+                </div>
+              </div>
+              <Divider size="S" />
               <TextField key="password" label="Kata sandi" aria-label="Kata sandi (wajib)" name="password" type={visible ? "text" : "password"} autoComplete="current-password" autoFocus={hasMoved} size="M" isDisabled={pending} isInvalid={!!error} errorMessage={error} value={password} onChange={value => {setPassword(value); setError(""); setNotice("");}} styles={style({ width: "full" })} />
               <Checkbox size="M" isSelected={visible} onChange={setVisible} isDisabled={pending}>Tampilkan kata sandi</Checkbox>
             </>
