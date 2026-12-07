@@ -1,14 +1,33 @@
 import type { NextConfig } from "next";
+import macros from "unplugin-parcel-macros";
+
+const plugin = macros.webpack();
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+  webpack(config, { dev }) {
+    if (dev) config.cache = { type: "memory" };
+    config.plugins.push(plugin);
+
+    config.optimization.splitChunks ||= {};
+    config.optimization.splitChunks.cacheGroups ||= {};
+
+    config.optimization.splitChunks.cacheGroups.s2 = {
+      name: "s2-styles",
+      test(module: {
+        type: string;
+        identifier(): string;
+      }) {
+        return (
+          (module.type === "css/mini-extract" &&
+            module.identifier().includes("@react-spectrum/s2")) ||
+          /macro-(.*?)\.css/.test(module.identifier())
+        );
       },
-    },
+      chunks: "all",
+      enforce: true,
+    };
+
+    return config;
   },
 };
 
