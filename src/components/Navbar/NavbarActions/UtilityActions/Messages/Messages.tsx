@@ -8,7 +8,10 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageHeader from "./MessageHeader";
 import MessageList from "./MessageList";
 import MessageThread from "./MessageThread";
+import MessageFooter from "./MessageFooter";
 import { initialConversations } from "./messages.data";
+
+const PREVIEW_LIMIT = 5;
 
 export default function Messages({ onPress }: { onPress?: () => void }) {
   const [conversations, setConversations] = useState(initialConversations);
@@ -40,8 +43,9 @@ export default function Messages({ onPress }: { onPress?: () => void }) {
           {active ? (
             <MessageThread conversation={active} />
           ) : (
-            <MessageList items={conversations} onOpen={openConversation} />
+            <MessageList items={conversations.slice(0, PREVIEW_LIMIT)} onOpen={openConversation} isPreview />
           )}
+          <MessageFooter />
         </div>
       </Popover>
     </DialogTrigger>
