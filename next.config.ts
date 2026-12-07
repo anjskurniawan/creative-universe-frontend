@@ -4,8 +4,9 @@ import macros from "unplugin-parcel-macros";
 const plugin = macros.webpack();
 
 const nextConfig: NextConfig = {
-  webpack(config, { dev }) {
-    if (dev) config.cache = { type: "memory" };
+  webpack(config) {
+    // Generated macro CSS modules are virtual and must be recreated on each build.
+    config.cache = { type: "memory" };
     config.plugins.push(plugin);
 
     config.optimization.splitChunks ||= {};
