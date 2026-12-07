@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""
+    "prebuild": "node scripts/prepare-build.mjs"
   },
   "dependencies": {
     "@fluentui/react-components": "^9.75.3",
