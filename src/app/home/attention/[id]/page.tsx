@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <h1 className={style({ font: "heading-xl" })}>{item.title}</h1>
         <p className={style({ font: "ui", color: "gray-700" })}>{item.description}</p>
         <p className={style({ font: "body" })}>{item.detail}</p>
-        <p className={style({ font: "detail-sm" })}>Mock item for comparing the two Home layouts.</p>
+        <p className={style({ font: "detail-sm" })}>Mock item for previewing Home interactions.</p>
         <AttentionNavigation />
       </main>
     </>
