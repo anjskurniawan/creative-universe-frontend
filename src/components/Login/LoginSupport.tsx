@@ -38,22 +38,16 @@ function SupportForm({ close, submitted, onSubmit, formId }: { close: () => void
   );
 }
 
-export default function LoginSupport({ kind }: { kind: "recovery" | "support" }) {
+export default function LoginSupport() {
   const [submitted, setSubmitted] = useState(false);
   const formId = useId();
   return (
     <DialogTrigger onOpenChange={open => { if (open) setSubmitted(false); }}>
-      <AriaButton type="button" className={`min-h-8 cursor-pointer bg-transparent p-0 ${kind === "support" ? "w-full text-center" : "text-left"} ${style({ ...focusRing(), font: "ui-sm", color: "accent", textDecoration: { default: "none", ":hover": "underline" } })}`}>
-        {kind === "recovery" ? "Lupa nama pengguna Anda?" : "Laporkan Kendala Login"}
+      <AriaButton type="button" className={`inline cursor-pointer bg-transparent p-0 align-baseline ${style({ ...focusRing(), font: "ui-sm", color: "accent", textDecoration: { default: "none", ":hover": "underline" } })}`}>
+        Laporkan kendala login
       </AriaButton>
       <Dialog size="S">
-        {({ close }) => kind === "recovery" ? (
-          <>
-            <Heading slot="title">Lupa nama pengguna</Heading>
-            <Content><p>Hubungi tim IT untuk bantuan pemulihan akun PastiSukses. Untuk kendala lain, gunakan Laporkan Kendala Login.</p></Content>
-            <ButtonGroup><Button variant="primary" onPress={close}>Tutup</Button></ButtonGroup>
-          </>
-        ) : <SupportForm close={close} submitted={submitted} onSubmit={() => setSubmitted(true)} formId={formId} />}
+        {({ close }) => <SupportForm close={close} submitted={submitted} onSubmit={() => setSubmitted(true)} formId={formId} />}
       </Dialog>
     </DialogTrigger>
   );
