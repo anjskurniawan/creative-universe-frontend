@@ -10,18 +10,20 @@ export default function AttentionPanel() {
   return (
     <section aria-labelledby="attention-heading" className="flex min-w-0 flex-col gap-3">
       <h2 id="attention-heading" className={`flex items-center gap-2 ${style({ font: "title", fontWeight: "medium", color: "gray-900" })}`}>
-        <AlertTriangle size="M" />
+        <AlertTriangle />
         Need Attention
       </h2>
-      <ListView aria-labelledby="attention-heading" selectionMode="none" styles={style({ width: "full", height: 104 })}>
-        {attentionItems.map(item => (
-          <ListViewItem key={item.id} id={item.id} textValue={item.title} href={`/home/attention/${item.id}`}>
-            <File />
-            <Text>{item.title}</Text>
-            <Text slot="description">{item.description}</Text>
-          </ListViewItem>
-        ))}
-      </ListView>
+      <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: "gray-300", borderRadius: "default", backgroundColor: "gray-25" })}>
+        <ListView aria-labelledby="attention-heading" selectionMode="none" isQuiet styles={style({ width: "full", height: 102 })}>
+          {attentionItems.map(item => (
+            <ListViewItem key={item.id} id={item.id} textValue={item.title} href={`/home/attention/${item.id}`}>
+              <File />
+              <Text>{item.title}</Text>
+              <Text slot="description">{item.description}</Text>
+            </ListViewItem>
+          ))}
+        </ListView>
+      </div>
     </section>
   );
 }
