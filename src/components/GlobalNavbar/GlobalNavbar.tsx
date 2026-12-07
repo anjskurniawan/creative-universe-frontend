@@ -13,10 +13,10 @@ export default function GlobalNavbar({
   onAction,
 }: GlobalNavbarProps) {
   return (
-    <header className="sticky top-0 z-40 h-16 w-full border-b border-solid border-neutral-200 bg-white">
+    <header className="sticky top-0 z-40 m-0 h-14 w-full shrink-0 border-b border-solid border-neutral-200 bg-white">
       <nav
         aria-label="Global navigation"
-        className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6"
+        className="flex h-full w-full items-center justify-between px-3 sm:px-6"
       >
         <BrandLogo />
 
