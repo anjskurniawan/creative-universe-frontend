@@ -99,11 +99,9 @@ export default function LoginForm() {
               <TextField key="username" label="Username" aria-label="Username (wajib)" name="username" autoComplete="username" spellCheck="false" autoFocus={hasMoved} size="M" isInvalid={!!error} errorMessage={error} value={username} onChange={value => {setUsername(value); setError("");}} styles={style({ width: "full" })} />
             </>
           )}
-          <div className="mt-2 flex justify-end">
-            <Button type="submit" variant="primary" fillStyle="fill" size="M" isPending={pending}>
-              {isPassword ? "Masuk" : "Berikutnya"}
-            </Button>
-          </div>
+          <Button type="submit" variant="primary" fillStyle="fill" size="M" isPending={pending} styles={style({ width: "full", marginTop: 8 })}>
+            {isPassword ? "Masuk" : "Berikutnya"}
+          </Button>
           {notice && <p role="status" className={style({ font: "detail-sm", color: "gray-700" })}>{notice}</p>}
         </form>
         <div className="mt-6 flex flex-col gap-2">
