@@ -97,7 +97,7 @@ export default function LoginForm() {
             </>
           ) : (
             <>
-              <TextField key="username" label="Username" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} autoFocus={hasMoved} size="L" isRequired isInvalid={!!error} errorMessage={error} value={username} onChange={value => {setUsername(value); setError("");}} styles={style({ width: "full" })} />
+              <TextField key="username" label="Username" name="username" autoComplete="username" autoCapitalize="none" spellCheck="false" autoFocus={hasMoved} size="L" isRequired isInvalid={!!error} errorMessage={error} value={username} onChange={value => {setUsername(value); setError("");}} styles={style({ width: "full" })} />
               <div className="self-start"><LoginSupport kind="recovery" /></div>
             </>
           )}
