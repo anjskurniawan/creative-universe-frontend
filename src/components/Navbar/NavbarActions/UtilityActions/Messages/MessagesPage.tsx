@@ -1,23 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LinkButton } from "@react-spectrum/s2/LinkButton";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageHeader from "./MessageHeader";
 import MessageList from "./MessageList";
 import MessageThread from "./MessageThread";
-import { initialConversations } from "./messages.data";
+import { useMessages } from "./messages.state";
 
 export default function MessagesPage() {
-  const [conversations, setConversations] = useState(initialConversations);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const active = conversations.find(item => item.id === activeId);
+  const router = useRouter();
+  const params = useSearchParams();
+  const { conversations, markRead } = useMessages();
+  const active = conversations.find(item => item.id === params.get("conversation"));
 
   function openConversation(id: string) {
-    setConversations(current => current.map(item =>
-      item.id === id ? { ...item, isRead: true } : item
-    ));
-    setActiveId(id);
+    markRead(id);
+    router.push(`/messages?conversation=${encodeURIComponent(id)}`);
   }
 
   return (
@@ -25,10 +24,10 @@ export default function MessagesPage() {
       <div className={style({ paddingBottom: 16 })}>
         <LinkButton href="/navbar" variant="secondary" size="M">Back to Navbar</LinkButton>
       </div>
-      <section className="rounded-xl bg-white">
+      <section className={`rounded-xl ${style({ backgroundColor: "layer-1" })}`}>
         <MessageHeader
           title={active ? active.name : "Messages"}
-          onBack={active ? () => setActiveId(null) : undefined}
+          onBack={active ? () => router.push("/messages") : undefined}
         />
         {active ? (
           <MessageThread conversation={active} />

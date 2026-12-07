@@ -1,6 +1,6 @@
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { Badge } from "@react-spectrum/s2/Badge";
+import { NotificationBadge } from "@react-spectrum/s2/NotificationBadge";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
 
@@ -29,12 +29,12 @@ export default function MessageItem({ item, onOpen }: MessageItemProps) {
         <Avatar src={item.avatarSrc} size={40} alt="" />
       </div>
       <div className={style({ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 })}>
-        <span className={`${style({ font: "ui" })} truncate font-semibold`}>{item.name}</span>
-        <span className={`${style({ font: "detail" })} line-clamp-2`}>{item.preview}</span>
+        <span className={`${style({ font: "ui" })} truncate ${item.isRead ? "font-normal" : "font-semibold"}`}>{item.name}</span>
+        <span className={`${style({ font: "detail" })} truncate ${item.isRead ? "font-normal" : "font-medium"}`}>{item.preview}</span>
       </div>
       <div className={style({ display: "flex", flexDirection: "column", alignItems: "end", gap: 4, flexShrink: 0 })}>
         <span className={style({ font: "detail" })}>{item.time}</span>
-        {!item.isRead && <Badge variant="informative" size="S">New</Badge>}
+        <span className="flex h-3 w-3 items-center justify-center">{!item.isRead && <NotificationBadge />}</span>
       </div>
     </Button>
   );

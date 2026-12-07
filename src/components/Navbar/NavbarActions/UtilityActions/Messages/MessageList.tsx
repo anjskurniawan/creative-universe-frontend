@@ -13,7 +13,7 @@ export default function MessageList({ items, onOpen, isPreview = false }: Messag
   if (!items.length) return <MessageEmptyState />;
 
   return (
-    <ul aria-label="Conversations" className={`m-0 list-none p-0 ${isPreview ? style({ maxHeight: 400, overflowY: "auto" }) : ""}`}>
+    <ul aria-label="Conversations" className={`m-0 list-none p-0 ${isPreview ? style({ maxHeight: 400, overflowY: "auto" }) + " min-h-0 max-h-[min(400px,calc(100dvh-220px))]" : ""}`}>
       {items.map(item => (
         <li key={item.id}>
           <MessageItem item={item} onOpen={() => onOpen(item.id)} />

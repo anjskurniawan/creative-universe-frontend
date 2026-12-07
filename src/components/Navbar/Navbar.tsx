@@ -1,5 +1,6 @@
 "use client";
 
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import AppIcon from "./AppIcon";
 import NavbarActions, { type NavbarAction } from "./NavbarActions";
 
@@ -13,10 +14,10 @@ export default function Navbar({
   onAction,
 }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 m-0 h-14 w-full shrink-0 border-0 border-b border-solid border-neutral-200 bg-white">
+    <header className={`sticky top-0 z-40 m-0 h-14 w-full shrink-0 border-0 border-b border-solid ${style({ backgroundColor: "layer-1", borderColor: "gray-300" })}`}>
       <nav
         aria-label="Global navigation"
-        className="flex h-full w-full items-center justify-between px-3 sm:px-6"
+        className="flex h-full w-full items-center justify-between gap-2 px-3 sm:px-6"
       >
         <AppIcon />
 

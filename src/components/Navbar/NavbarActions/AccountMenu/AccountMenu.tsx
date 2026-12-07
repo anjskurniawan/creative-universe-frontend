@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "@/app/provider";
 import { Popover } from "@react-spectrum/s2/Popover";
 import { MenuTrigger } from "@react-spectrum/s2/Menu";
 
@@ -26,9 +27,10 @@ export default function AccountMenu({
   email = "user@example.com",
   avatarSrc = "https://i.imgur.com/xIe7Wlb.png",
   onPress,
-  isDarkMode = false,
+  isDarkMode,
   onDarkModeChange,
 }: AccountMenuProps) {
+  const theme = useTheme();
   return (
     <MenuTrigger
       align="end"
@@ -56,8 +58,8 @@ export default function AccountMenu({
         >
           <AccountIdentity name={name} email={email} avatarSrc={avatarSrc}>
             <AccountPreferences
-              isDarkMode={isDarkMode}
-              onDarkModeChange={onDarkModeChange}
+              isDarkMode={isDarkMode ?? theme.isDarkMode}
+              onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}
             />
           </AccountIdentity>
 

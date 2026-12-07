@@ -1,0 +1,16 @@
+import { Divider } from "@react-spectrum/s2/Divider";
+import { LinkButton } from "@react-spectrum/s2/LinkButton";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+
+export default function NotificationFooter() {
+  return (
+    <footer>
+      <Divider size="S" styles={style({ marginX: 16 })} />
+      <div className={style({ display: "flex", justifyContent: "center", padding: 12 })}>
+        <LinkButton href="/notifications" variant="secondary" size="M">
+          View all notifications
+        </LinkButton>
+      </div>
+    </footer>
+  );
+}
