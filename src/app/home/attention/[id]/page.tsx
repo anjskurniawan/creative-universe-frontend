@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import { LinkButton } from "@react-spectrum/s2/LinkButton";
+import AttentionNavigation from "@/components/Home/AttentionNavigation";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { attentionItems } from "@/components/Home/attention.data";
 
@@ -21,10 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <p className={style({ font: "ui", color: "gray-700" })}>{item.description}</p>
         <p className={style({ font: "body" })}>{item.detail}</p>
         <p className={style({ font: "detail-sm" })}>Mock item for comparing the two Home layouts.</p>
-        <div className="flex flex-wrap gap-2">
-          <LinkButton href="/home" variant="secondary">Back to ListView</LinkButton>
-          <LinkButton href="/home/card" variant="secondary">Back to Card</LinkButton>
-        </div>
+        <AttentionNavigation />
       </main>
     </>
   );
