@@ -30,12 +30,10 @@ function InformationDialog({ title, description }: (typeof information)[number])
 
 export default function LoginFooter() {
   return (
-    <footer className="flex flex-col items-center gap-1">
+    <footer className="w-full shrink-0 px-4 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]">
       <div className="flex flex-wrap justify-center gap-x-2">
-        {information.slice(0, 3).map(item => <InformationDialog key={item.title} {...item} />)}
+        {information.map(item => <InformationDialog key={item.title} {...item} />)}
       </div>
-      <p className={`text-center ${style({ font: "detail-sm", color: "gray-700" })}`}>Gunakan penjelajahan privat jika memakai perangkat bersama.</p>
-      <InformationDialog {...information[3]} />
     </footer>
   );
 }

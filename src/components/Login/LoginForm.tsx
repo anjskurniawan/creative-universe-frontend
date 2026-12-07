@@ -10,7 +10,6 @@ import { TextField } from "@react-spectrum/s2/TextField";
 import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import LoginSupport from "./LoginSupport";
-import LoginFooter from "./LoginFooter";
 
 type Step = "username" | "password";
 
@@ -112,7 +111,6 @@ export default function LoginForm() {
           </p>
         </div>
       </section>
-      <LoginFooter />
     </div>
   );
 }
