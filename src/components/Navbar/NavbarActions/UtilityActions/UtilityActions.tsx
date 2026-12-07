@@ -11,9 +11,9 @@ interface UtilityActionsProps {
 export default function UtilityActions({ onAction }: UtilityActionsProps) {
   return (
     <div className="flex items-center gap-0.5">
-      <AppLauncher onPress={() => onAction?.("apps")} />
-      <Inbox onPress={() => onAction?.("inbox")} />
       <NotificationCenter onPress={() => onAction?.("notifications")} />
+      <Inbox onPress={() => onAction?.("inbox")} />
+      <AppLauncher onPress={() => onAction?.("apps")} />
     </div>
   );
 }
