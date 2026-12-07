@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Greeting from "./Greeting";
 import AttentionPanel from "./AttentionPanel";
+import HomePrompt from "./HomePrompt";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
           <div className="col-span-4 flex min-w-0 flex-col gap-8 md:col-span-8 lg:gap-12 lg:col-span-4">
             <Greeting date="Monday, 07 December" name="Anjas Kurniawan" division="Divisi Creative" />
             <AttentionPanel />
+            <HomePrompt />
           </div>
           <div aria-hidden="true" className="hidden min-w-0 lg:col-span-8 lg:block" />
         </div>
