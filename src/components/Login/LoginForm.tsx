@@ -102,7 +102,7 @@ export default function LoginForm() {
           )}
           {notice && <p role="status" className={style({ font: "detail-sm", color: "gray-700" })}>{notice}</p>}
         </form>
-        <div className="mt-6 flex flex-col gap-2">
+        <div className="mt-6 flex flex-col gap-6">
           <Divider size="S" />
           <p className={`text-center ${style({ font: "ui-sm", color: "gray-700" })}`}>
             Mengalami kesulitan?{" "}<LoginSupport />
