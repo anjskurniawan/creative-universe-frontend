@@ -9,7 +9,7 @@ const artwork = "https://raw.githubusercontent.com/anjskurniawan/creative-univer
 export default function Login() {
   return (
     <div lang="id" className={`flex min-h-dvh flex-1 flex-col ${style({ backgroundColor: "base" })}`}>
-      <main className="flex flex-1 items-center justify-center px-4 py-8 md:px-6 xl:px-8">
+      <main className="flex flex-1 items-center justify-center px-[clamp(24px,12vw,48px)] py-8 md:px-6 xl:px-8">
         <div className="mx-auto grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[minmax(0,584px)_minmax(0,440px)] lg:justify-center lg:gap-16 xl:gap-24">
         <figure className="m-0 hidden min-w-0 lg:block">
           <Image src={artwork} alt="Kolase editorial Creative Universe" width={584} height={656} unoptimized className="h-auto w-full" />
