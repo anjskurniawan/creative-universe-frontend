@@ -8,7 +8,7 @@ interface AppsLauncherProps {
 
 export default function AppsLauncher({ onPress }: AppsLauncherProps) {
   return (
-    <TooltipTrigger>
+    <TooltipTrigger placement="bottom">
       <ActionButton
         size="L"
         isQuiet
@@ -18,7 +18,7 @@ export default function AppsLauncher({ onPress }: AppsLauncherProps) {
         <AppsAll />
       </ActionButton>
 
-      <Tooltip placement="bottom">Apps</Tooltip>
+      <Tooltip>Apps</Tooltip>
     </TooltipTrigger>
   );
 }

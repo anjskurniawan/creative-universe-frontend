@@ -8,12 +8,12 @@ interface InboxProps {
 
 export default function Inbox({ onPress }: InboxProps) {
   return (
-    <TooltipTrigger>
+    <TooltipTrigger placement="bottom">
       <ActionButton size="L" isQuiet aria-label="Inbox" onPress={onPress}>
         <Email />
       </ActionButton>
 
-      <Tooltip placement="bottom">Inbox</Tooltip>
+      <Tooltip>Inbox</Tooltip>
     </TooltipTrigger>
   );
 }
