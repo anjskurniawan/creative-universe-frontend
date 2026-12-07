@@ -70,9 +70,9 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[440px] min-w-0 flex-col gap-6">
-      <section aria-labelledby="login-heading" className="w-full p-6 sm:p-10">
-        <header className="relative flex flex-col items-center gap-3 text-center">
+    <div className="mx-auto flex w-full max-w-[400px] min-w-0 flex-col gap-5">
+      <section aria-labelledby="login-heading" className="w-full px-2 py-4 sm:px-6 sm:py-6">
+        <header className="relative flex flex-col items-center gap-2 text-center">
           {isPassword && (
             <div className="absolute left-0 top-0">
               <ActionButton size="M" isQuiet aria-label="Kembali ke username" isDisabled={pending} onPress={() => changeStep("username")}>
@@ -80,35 +80,35 @@ export default function LoginForm() {
               </ActionButton>
             </div>
           )}
-          <Image src="/login/crea.svg" alt="Creative Universe" width={32} height={35} unoptimized />
-          <h1 id="login-heading" className={`mt-3 text-2xl font-semibold ${style({ color: "gray-900" })}`}>
+          <Image src="/login/crea.svg" alt="Creative Universe" width={24} height={26} unoptimized />
+          <h1 id="login-heading" className={`mt-3 ${style({ font: "title-lg", color: "gray-900" })}`}>
             {isPassword ? "Masukkan kata sandi" : "Masuk"}
           </h1>
-          <p className={style({ font: "ui", color: "gray-700" })}>
+          <p className={style({ font: "ui-sm", color: "gray-700" })}>
             {isPassword ? "Gunakan kata sandi akun PastiSukses Anda." : "Gunakan akun PastiSukses Anda."}
           </p>
-          {isPassword && <p className={`max-w-full break-all ${style({ font: "ui", color: "gray-900" })}`}>{username}</p>}
+          {isPassword && <p className={`max-w-full break-all ${style({ font: "ui-sm", color: "gray-900" })}`}>{username}</p>}
         </header>
-        <form noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
+        <form noValidate onSubmit={submit} className="mt-6 flex flex-col gap-3">
           {isPassword ? (
             <>
-              <TextField key="password" label="Kata sandi" name="password" type={visible ? "text" : "password"} autoComplete="current-password" autoFocus={hasMoved} size="L" isRequired isDisabled={pending} isInvalid={!!error} errorMessage={error} value={password} onChange={value => {setPassword(value); setError(""); setNotice("");}} styles={style({ width: "full" })} />
-              <Checkbox isSelected={visible} onChange={setVisible} isDisabled={pending}>Tampilkan kata sandi</Checkbox>
+              <TextField key="password" label="Kata sandi" aria-label="Kata sandi (wajib)" name="password" type={visible ? "text" : "password"} autoComplete="current-password" autoFocus={hasMoved} size="M" isDisabled={pending} isInvalid={!!error} errorMessage={error} value={password} onChange={value => {setPassword(value); setError(""); setNotice("");}} styles={style({ width: "full" })} />
+              <Checkbox size="M" isSelected={visible} onChange={setVisible} isDisabled={pending}>Tampilkan kata sandi</Checkbox>
             </>
           ) : (
             <>
-              <TextField key="username" label="Username" name="username" autoComplete="username" spellCheck="false" autoFocus={hasMoved} size="L" isRequired isInvalid={!!error} errorMessage={error} value={username} onChange={value => {setUsername(value); setError("");}} styles={style({ width: "full" })} />
+              <TextField key="username" label="Username" aria-label="Username (wajib)" name="username" autoComplete="username" spellCheck="false" autoFocus={hasMoved} size="M" isInvalid={!!error} errorMessage={error} value={username} onChange={value => {setUsername(value); setError("");}} styles={style({ width: "full" })} />
               <div className="self-start"><LoginSupport kind="recovery" /></div>
             </>
           )}
-          <Button type="submit" variant="accent" size="L" isPending={pending} styles={style({ width: "full", marginTop: 8 })}>
+          <Button type="submit" variant="accent" size="M" isPending={pending} styles={style({ width: "full", marginTop: 8 })}>
             {isPassword ? "Masuk" : "Berikutnya"}
           </Button>
-          {notice && <p role="status" className={style({ font: "detail", color: "gray-700" })}>{notice}</p>}
+          {notice && <p role="status" className={style({ font: "detail-sm", color: "gray-700" })}>{notice}</p>}
         </form>
-        <div className="mt-8 flex flex-col gap-3">
+        <div className="mt-6 flex flex-col gap-2">
           <Divider size="S" />
-          <p className={`text-center ${style({ font: "detail", color: "gray-700" })}`}>Mengalami kesulitan?</p>
+          <p className={`text-center ${style({ font: "detail-sm", color: "gray-700" })}`}>Mengalami kesulitan?</p>
           <LoginSupport kind="support" />
         </div>
       </section>

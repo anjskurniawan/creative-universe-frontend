@@ -1,11 +1,11 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { Button as AriaButton } from "react-aria-components";
 import { Dialog, DialogTrigger, Button, ButtonGroup, Heading, Content } from "@react-spectrum/s2/Dialog";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { TextArea } from "@react-spectrum/s2/TextArea";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { style, focusRing } from "@react-spectrum/s2/style" with { type: "macro" };
 
 function SupportForm({ close, submitted, onSubmit, formId }: { close: () => void; submitted: boolean; onSubmit: () => void; formId: string }) {
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -43,9 +43,9 @@ export default function LoginSupport({ kind }: { kind: "recovery" | "support" })
   const formId = useId();
   return (
     <DialogTrigger onOpenChange={open => { if (open) setSubmitted(false); }}>
-      <ActionButton isQuiet size="M" styles={kind === "support" ? style({ width: "full" }) : undefined}>
+      <AriaButton type="button" className={`min-h-8 cursor-pointer bg-transparent p-0 ${kind === "support" ? "w-full text-center" : "text-left"} ${style({ ...focusRing(), font: "ui-sm", color: "accent", textDecoration: { default: "none", ":hover": "underline" } })}`}>
         {kind === "recovery" ? "Lupa nama pengguna Anda?" : "Laporkan Kendala Login"}
-      </ActionButton>
+      </AriaButton>
       <Dialog size="S">
         {({ close }) => kind === "recovery" ? (
           <>

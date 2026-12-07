@@ -1,8 +1,8 @@
 "use client";
 
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { Button as AriaButton } from "react-aria-components";
 import { Dialog, DialogTrigger, Button, ButtonGroup, Heading, Content } from "@react-spectrum/s2/Dialog";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { style, focusRing } from "@react-spectrum/s2/style" with { type: "macro" };
 
 const information = [
   { title: "Bantuan & umpan balik", description: "Gunakan Laporkan Kendala Login untuk melaporkan masalah akses portal." },
@@ -14,7 +14,7 @@ const information = [
 function InformationDialog({ title, description }: (typeof information)[number]) {
   return (
     <DialogTrigger>
-      <ActionButton isQuiet size="S">{title}</ActionButton>
+      <AriaButton type="button" className={`min-h-8 cursor-pointer bg-transparent px-1.5 ${style({ ...focusRing(), font: "ui-xs", color: "gray-700", textDecoration: { default: "none", ":hover": "underline" } })}`}>{title}</AriaButton>
       <Dialog size="S">
         {({ close }) => (
           <>
@@ -30,11 +30,11 @@ function InformationDialog({ title, description }: (typeof information)[number])
 
 export default function LoginFooter() {
   return (
-    <footer className="flex flex-col items-center gap-2">
-      <div className="flex flex-wrap justify-center">
+    <footer className="flex flex-col items-center gap-1">
+      <div className="flex flex-wrap justify-center gap-x-2">
         {information.slice(0, 3).map(item => <InformationDialog key={item.title} {...item} />)}
       </div>
-      <p className={`text-center ${style({ font: "detail", color: "gray-700" })}`}>Gunakan penjelajahan privat jika memakai perangkat bersama.</p>
+      <p className={`text-center ${style({ font: "detail-sm", color: "gray-700" })}`}>Gunakan penjelajahan privat jika memakai perangkat bersama.</p>
       <InformationDialog {...information[3]} />
     </footer>
   );
