@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Button } from "@react-spectrum/s2/Button";
 import { Checkbox } from "@react-spectrum/s2/Checkbox";
@@ -22,12 +22,47 @@ export default function LoginForm() {
   const [hasMoved, setHasMoved] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isPassword = step === "password";
+  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const previousHeight = useRef<number | null>(null);
+  const animations = useRef<Animation[]>([]);
+
+  useLayoutEffect(() => {
+    const fromHeight = previousHeight.current;
+    previousHeight.current = null;
+    const container = containerRef.current;
+    const section = sectionRef.current;
+    if (fromHeight === null || !container || !section ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof container.animate !== "function") return;
+
+    const toHeight = container.getBoundingClientRect().height;
+    const options = { duration: 220, easing: "cubic-bezier(0.2, 0, 0, 1)" };
+    animations.current = [
+      container.animate([
+        { height: `${fromHeight}px`, overflow: "clip" },
+        { height: `${toHeight}px`, overflow: "clip" },
+      ], options),
+      section.animate([
+        { opacity: 0.45, transform: `translateY(${step === "password" ? 6 : -6}px)` },
+        { opacity: 1, transform: "translateY(0)" },
+      ], options),
+    ];
+
+    return () => {
+      animations.current.forEach(animation => animation.cancel());
+      animations.current = [];
+    };
+  }, [step]);
 
   useEffect(() => () => {
     if (timer.current !== null) clearTimeout(timer.current);
   }, []);
 
   function changeStep(next: Step) {
+    if (next === step) return;
+    previousHeight.current = containerRef.current?.getBoundingClientRect().height ?? null;
+    animations.current.forEach(animation => animation.cancel());
     if (timer.current !== null) clearTimeout(timer.current);
     setPending(false);
     setHasMoved(true);
@@ -67,8 +102,8 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[400px] min-w-0 flex-col gap-5">
-      <section aria-labelledby="login-heading" className="w-full py-4 sm:py-6">
+    <div ref={containerRef} className="mx-auto flex w-full max-w-[400px] min-w-0 flex-col gap-5">
+      <section ref={sectionRef} aria-labelledby="login-heading" className="w-full shrink-0 py-4 sm:py-6">
         <header className="flex flex-col items-center gap-3 text-center">
           <Image src="/login/crea.svg" alt="Creative Universe" width={24} height={26} unoptimized />
           <h1 id="login-heading" className={`mt-3 ${style({ font: "title-lg", fontWeight: "bold", color: "gray-900" })}`}>
