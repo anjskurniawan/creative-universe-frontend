@@ -1,6 +1,6 @@
+import { NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { NotificationBadge } from "@react-spectrum/s2/NotificationBadge";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
 

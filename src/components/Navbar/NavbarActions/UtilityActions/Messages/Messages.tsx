@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
-import { NotificationBadge } from "@react-spectrum/s2/NotificationBadge";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import Email from "@react-spectrum/s2/icons/Email";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
