@@ -71,7 +71,7 @@ export default function LoginForm() {
 
   return (
     <div className="mx-auto flex w-full max-w-[440px] min-w-0 flex-col gap-6">
-      <section aria-labelledby="login-heading" className={`w-full rounded-xl p-6 sm:p-10 ${style({ backgroundColor: "layer-1" })}`}>
+      <section aria-labelledby="login-heading" className="w-full p-6 sm:p-10">
         <header className="relative flex flex-col items-center gap-3 text-center">
           {isPassword && (
             <div className="absolute left-0 top-0">
