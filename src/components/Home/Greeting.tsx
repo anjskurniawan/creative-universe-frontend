@@ -10,15 +10,11 @@ export default function Greeting({ date, name, division }: GreetingProps) {
   return (
     <section aria-labelledby="home-greeting" className="flex min-w-0 flex-col gap-4">
       <p className={style({ font: "detail", color: "gray-700" })}>{date}</p>
-      <div className="flex flex-col gap-1">
-        <p className={style({ font: "ui", color: "gray-700" })}>Welcome Back</p>
-        <h1 id="home-greeting" className={style({ font: "title-2xl", fontWeight: "bold", color: "gray-900" })}>
-          Good Evening
-        </h1>
-      </div>
-      <p className={style({ font: "ui-sm", color: "gray-700" })}>
-        {name} - {division}
-      </p>
+      <h1 id="home-greeting" className={style({ font: "heading-xl", fontWeight: "normal", color: "gray-900" })}>
+        <span className="block">Welcome Back</span>
+        <span className="block">Good Evening</span>
+      </h1>
+      <p className={style({ font: "body-sm", color: "gray-700" })}>{name} - {division}</p>
     </section>
   );
 }
