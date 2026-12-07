@@ -5,7 +5,6 @@ import { MenuTrigger } from "@react-spectrum/s2/Menu";
 
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { Divider } from "@react-spectrum/s2/Divider";
 
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
@@ -61,8 +60,6 @@ export default function AccountMenu({
               onDarkModeChange={onDarkModeChange}
             />
           </AccountIdentity>
-
-          <Divider styles={style({ marginX: 12 })} />
 
           <AccountActions />
         </div>
