@@ -14,7 +14,7 @@ const information = [
 function InformationDialog({ title, description }: (typeof information)[number]) {
   return (
     <DialogTrigger>
-      <AriaButton type="button" className={`min-h-8 cursor-pointer bg-transparent px-1.5 ${style({ ...focusRing(), font: "ui-xs", color: "gray-700", textDecoration: { default: "none", ":hover": "underline" } })}`}>{title}</AriaButton>
+      <AriaButton type="button" className={`min-h-6 cursor-pointer bg-transparent px-1.5 ${style({ ...focusRing(), font: "ui-xs", color: "gray-700", textDecoration: { default: "none", ":hover": "underline" } })}`}>{title}</AriaButton>
       <Dialog size="S">
         {({ close }) => (
           <>
@@ -31,7 +31,7 @@ function InformationDialog({ title, description }: (typeof information)[number])
 export default function LoginFooter() {
   return (
     <footer className="w-full shrink-0 px-4 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]">
-      <div className="flex flex-wrap justify-center gap-x-2">
+      <div className="flex flex-wrap justify-center gap-x-2 gap-y-0">
         {information.map(item => <InformationDialog key={item.title} {...item} />)}
       </div>
     </footer>
