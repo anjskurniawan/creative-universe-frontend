@@ -17,7 +17,7 @@ interface Props {
 
 const rowStyle = style({
   paddingX: 16, paddingY: 12,
-  backgroundColor: {default: "transparent", isUnread: "gray-100", ":hover": "gray-200"},
+  backgroundColor: {default: "transparent", isExpanded: "gray-100", ":hover": "gray-100"},
 });
 
 export default function NotificationItem({item, onToggleRead, onDismiss}: Props) {
@@ -25,7 +25,7 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Props)
   const previewId = useId();
 
   return (
-    <article className={rowStyle({isUnread: !item.isRead})}>
+    <article className={rowStyle({isExpanded})}>
       <div className={style({display: "flex", alignItems: "start", gap: 12})}>
         <div className={style({width: 40, flexShrink: 0})}>
           {item.imageType === "avatar" ? (
