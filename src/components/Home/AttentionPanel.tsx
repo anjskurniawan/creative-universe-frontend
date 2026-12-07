@@ -19,7 +19,7 @@ export default function AttentionPanel() {
             <ListViewItem key={item.id} id={item.id} textValue={item.title} href={`/home/attention/${item.id}`}>
               <File />
               <Text>{item.title}</Text>
-              <Text slot="description">{item.description}</Text>
+              <Text slot="description" styles={style({ fontSize: "ui-xs" })}>{item.description}</Text>
             </ListViewItem>
           ))}
         </ListView>
