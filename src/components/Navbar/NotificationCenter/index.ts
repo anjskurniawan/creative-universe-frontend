@@ -1,2 +1,2 @@
-export { default } from "./Notifications";
+export { default } from "./NotificationCenter";
 export type { Notification, ProjectPreview } from "./notifications.types";

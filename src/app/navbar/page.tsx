@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import GlobalNavbar from "@/components/GlobalNavbar";
-import type { NavbarAction } from "@/components/GlobalNavbar";
+import Navbar from "@/components/Navbar";
+import type { NavbarAction } from "@/components/Navbar";
 
 export default function NavbarPreview() {
   const [lastAction, setLastAction] = useState<NavbarAction | null>(null);
 
   return (
     <div className="min-h-screen bg-neutral-100">
-      <GlobalNavbar onAction={setLastAction} />
+      <Navbar onAction={setLastAction} />
 
       <main className="p-6">
         <p className="text-sm text-neutral-500">

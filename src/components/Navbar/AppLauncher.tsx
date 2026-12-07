@@ -2,11 +2,11 @@ import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
 
-interface AppsLauncherProps {
+interface AppLauncherProps {
   onPress?: () => void;
 }
 
-export default function AppsLauncher({ onPress }: AppsLauncherProps) {
+export default function AppLauncher({ onPress }: AppLauncherProps) {
   return (
     <TooltipTrigger placement="bottom">
       <ActionButton

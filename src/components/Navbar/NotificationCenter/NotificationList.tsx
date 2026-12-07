@@ -1,6 +1,6 @@
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import NotificationGroup from "./NotificationGroup";
-import NotificationEmpty from "./NotificationEmpty";
+import NotificationEmptyState from "./NotificationEmptyState";
 import type { Notification } from "./notifications.types";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function NotificationList({items, onToggleRead, onDismiss}: Props) {
-  if (!items.length) return <NotificationEmpty />;
+  if (!items.length) return <NotificationEmptyState />;
   return (
     <div className={style({maxHeight: 400, overflowY: "auto", paddingBottom: 8})}>
       {(["Today", "Earlier"] as const).map(group => (

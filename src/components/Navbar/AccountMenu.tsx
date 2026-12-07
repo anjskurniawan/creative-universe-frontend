@@ -19,7 +19,7 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import User from "@react-spectrum/s2/icons/User";
 import Settings from "@react-spectrum/s2/icons/Settings";
 
-interface UserProfileProps {
+interface AccountMenuProps {
   name?: string;
   email?: string;
   avatarSrc?: string;
@@ -28,14 +28,14 @@ interface UserProfileProps {
   onDarkModeChange?: (value: boolean) => void;
 }
 
-export default function UserProfile({
+export default function AccountMenu({
   name = "Anjas Kurniawan",
   email = "user@example.com",
   avatarSrc = "https://i.imgur.com/xIe7Wlb.png",
   onPress,
   isDarkMode = false,
   onDarkModeChange,
-}: UserProfileProps) {
+}: AccountMenuProps) {
   return (
     <MenuTrigger
       align="end"

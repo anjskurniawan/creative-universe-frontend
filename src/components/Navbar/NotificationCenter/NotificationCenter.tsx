@@ -9,11 +9,11 @@ import NotificationHeader from "./NotificationHeader";
 import NotificationList from "./NotificationList";
 import { initialNotifications } from "./notifications.data";
 
-interface NotificationsProps {
+interface NotificationCenterProps {
   onPress?: () => void;
 }
 
-export default function Notifications({onPress}: NotificationsProps) {
+export default function NotificationCenter({onPress}: NotificationCenterProps) {
   const [items, setItems] = useState(initialNotifications);
   const unreadCount = items.filter(item => !item.isRead).length;
 
