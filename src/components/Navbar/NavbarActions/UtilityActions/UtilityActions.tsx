@@ -1,8 +1,8 @@
 import AppLauncher from "./AppLauncher";
-import Inbox from "./Inbox";
+import Messages from "./Messages";
 import NotificationCenter from "./NotificationCenter";
 
-export type UtilityAction = "apps" | "inbox" | "notifications";
+export type UtilityAction = "apps" | "messages" | "notifications";
 
 interface UtilityActionsProps {
   onAction?: (action: UtilityAction) => void;
@@ -12,7 +12,7 @@ export default function UtilityActions({ onAction }: UtilityActionsProps) {
   return (
     <div className="flex items-center gap-0.5">
       <NotificationCenter onPress={() => onAction?.("notifications")} />
-      <Inbox onPress={() => onAction?.("inbox")} />
+      <Messages onPress={() => onAction?.("messages")} />
       <AppLauncher onPress={() => onAction?.("apps")} />
     </div>
   );
