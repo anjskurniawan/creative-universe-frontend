@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Button } from "@react-spectrum/s2/Button";
 import { Checkbox } from "@react-spectrum/s2/Checkbox";
 import { Divider } from "@react-spectrum/s2/Divider";
@@ -84,16 +83,7 @@ export default function LoginForm() {
         <form noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
           {isPassword ? (
             <>
-              <div className="flex min-w-0 items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-col gap-1">
-                  <span className={style({ font: "detail-sm", color: "gray-700" })}>Username</span>
-                  <span className={`break-all ${style({ font: "ui", fontWeight: "medium", color: "gray-900" })}`}>{username}</span>
-                </div>
-                <div className="shrink-0">
-                  <ActionButton size="M" isQuiet aria-label="Ubah username" isDisabled={pending} onPress={() => changeStep("username")}>Ubah</ActionButton>
-                </div>
-              </div>
-              <Divider size="S" />
+              <TextField key="selected-username" label="Username" name="username" autoComplete="username" size="M" value={username} isDisabled styles={style({ width: "full" })} />
               <TextField key="password" label="Kata sandi" aria-label="Kata sandi (wajib)" name="password" type={visible ? "text" : "password"} autoComplete="current-password" autoFocus={hasMoved} size="M" isDisabled={pending} isInvalid={!!error} errorMessage={error} value={password} onChange={value => {setPassword(value); setError(""); setNotice("");}} styles={style({ width: "full" })} />
               <Checkbox size="M" isSelected={visible} onChange={setVisible} isDisabled={pending}>Tampilkan kata sandi</Checkbox>
             </>
@@ -105,6 +95,11 @@ export default function LoginForm() {
           <Button type="submit" variant="primary" fillStyle="fill" size="M" isPending={pending} styles={style({ width: "full", marginTop: 8 })}>
             {isPassword ? "Masuk" : "Berikutnya"}
           </Button>
+          {isPassword && (
+            <Button type="button" variant="secondary" fillStyle="outline" size="M" isDisabled={pending} onPress={() => changeStep("username")} styles={style({ width: "full" })}>
+              Kembali
+            </Button>
+          )}
           {notice && <p role="status" className={style({ font: "detail-sm", color: "gray-700" })}>{notice}</p>}
         </form>
         <div className="mt-6 flex flex-col gap-2">
