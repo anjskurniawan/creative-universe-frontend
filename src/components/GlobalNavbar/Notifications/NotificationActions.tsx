@@ -9,7 +9,7 @@ interface Props {
 
 export default function NotificationActions({isRead, name, onToggleRead, onDismiss}: Props) {
   return (
-    <ActionMenu size="S" isQuiet align="end" aria-label={`Actions for ${name}`}>
+    <ActionMenu size="M" isQuiet align="end" aria-label={`Actions for ${name}`}>
       <MenuItem id="read" onAction={onToggleRead}>
         {isRead ? "Mark as unread" : "Mark as read"}
       </MenuItem>

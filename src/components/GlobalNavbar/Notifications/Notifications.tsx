@@ -27,7 +27,7 @@ export default function Notifications({onPress}: NotificationsProps) {
 
   return (
     <DialogTrigger onOpenChange={isOpen => {if (isOpen) onPress?.();}}>
-      <ActionButton size="L" isQuiet aria-label={`Notifications, ${unreadCount} unread`}>
+      <ActionButton size="M" isQuiet aria-label={`Notifications, ${unreadCount} unread`}>
         <Bell />
       </ActionButton>
       <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">

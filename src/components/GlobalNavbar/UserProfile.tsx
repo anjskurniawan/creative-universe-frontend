@@ -46,7 +46,7 @@ export default function UserProfile({
     >
       {/* Profile Trigger */}
 
-      <ActionButton size="L" isQuiet aria-label="Account">
+      <ActionButton size="M" isQuiet aria-label="Account">
         <Avatar src={avatarSrc} size={32} />
       </ActionButton>
 

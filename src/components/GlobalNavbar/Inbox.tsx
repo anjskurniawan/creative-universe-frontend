@@ -9,7 +9,7 @@ interface InboxProps {
 export default function Inbox({ onPress }: InboxProps) {
   return (
     <TooltipTrigger placement="bottom">
-      <ActionButton size="L" isQuiet aria-label="Inbox" onPress={onPress}>
+      <ActionButton size="M" isQuiet aria-label="Inbox" onPress={onPress}>
         <Email />
       </ActionButton>
 

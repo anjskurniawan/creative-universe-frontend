@@ -10,7 +10,7 @@ export default function AppsLauncher({ onPress }: AppsLauncherProps) {
   return (
     <TooltipTrigger placement="bottom">
       <ActionButton
-        size="L"
+        size="M"
         isQuiet
         aria-label="Apps launcher"
         onPress={onPress}

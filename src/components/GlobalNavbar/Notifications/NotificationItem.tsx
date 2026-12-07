@@ -45,7 +45,7 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Props)
           <NotificationActions name={item.name} isRead={item.isRead}
             onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
           {item.project && (
-            <ActionButton size="S" isQuiet aria-expanded={isExpanded} aria-controls={previewId}
+            <ActionButton size="M" isQuiet aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isExpanded ? <ChevronUp /> : <ChevronDown />}
