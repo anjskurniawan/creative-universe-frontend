@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type Key } from "react";
 import { Group, TextArea, TextField } from "react-aria-components";
 import { Button } from "@react-spectrum/s2/Button";
 import { CloseButton } from "@react-spectrum/s2/CloseButton";
@@ -6,6 +6,9 @@ import { Avatar } from "@react-spectrum/s2/Avatar";
 import Checkmark from "@react-spectrum/s2/icons/Checkmark";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { FileTrigger } from "@react-spectrum/s2/FileTrigger";
+import { MenuTrigger, Menu, MenuItem, Text } from "@react-spectrum/s2/Menu";
+import ImageIcon from "@react-spectrum/s2/icons/Image";
+import FileIcon from "@react-spectrum/s2/icons/File";
 import Add from "@react-spectrum/s2/icons/Add";
 import Send from "@react-spectrum/s2/icons/Send";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -78,6 +81,8 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
     : [];
   const selectedMention = suggestions.length ? activeMention % suggestions.length : 0;
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const mediaPicker = useRef<HTMLInputElement>(null);
+  const filePicker = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
     const input = inputRef.current;
@@ -153,6 +158,14 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
     setDismissedMention(null);
     setActiveMention(0);
     inputRef.current?.focus({ preventScroll: true });
+  }
+
+  function openAttachmentPicker(key: Key) {
+    const picker = key === "media" ? mediaPicker.current : key === "files" ? filePicker.current : null;
+    if (!picker) return;
+    picker.value = "";
+    // Invoke synchronously from the menu action to retain browser user activation.
+    picker.click();
   }
 
   function selectFiles(files: FileList | null) {
@@ -250,11 +263,25 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
             </ul>
           )}
           <div className="flex min-w-0 items-end gap-1">
-            {!editing && <div className="shrink-0">
-              <FileTrigger allowsMultiple onSelect={selectFiles}>
-                <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
-              </FileTrigger>
-            </div>}
+            {!editing && (
+              <div className="shrink-0">
+                <MenuTrigger direction="top" align="start">
+                  <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
+                  <Menu onAction={openAttachmentPicker}>
+                    <MenuItem id="media" textValue="Photos & videos">
+                      <ImageIcon />
+                      <Text slot="label">Photos &amp; videos</Text>
+                    </MenuItem>
+                    <MenuItem id="files" textValue="Files">
+                      <FileIcon />
+                      <Text slot="label">Files</Text>
+                    </MenuItem>
+                  </Menu>
+                </MenuTrigger>
+                <FileTrigger ref={mediaPicker} acceptedFileTypes={["image/*", "video/*"]} allowsMultiple onSelect={selectFiles} />
+                <FileTrigger ref={filePicker} allowsMultiple onSelect={selectFiles} />
+              </div>
+            )}
             <TextField
               aria-label={`Message ${name}`}
               value={value}
