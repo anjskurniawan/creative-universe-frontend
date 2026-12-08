@@ -70,7 +70,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
         onAction={onAction}
         isDraft={isDraft}
       />
-      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-4 py-4 md:overscroll-contain md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
+      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4 md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
           {messages.length === 0 ? (
             <p className={`m-0 py-6 text-center ${style({ font: "body-sm", color: "neutral-subdued" })}`}>

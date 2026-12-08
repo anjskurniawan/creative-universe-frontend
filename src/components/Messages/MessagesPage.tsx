@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell } from "@/components/Layout";
@@ -42,6 +42,50 @@ export default function MessagesPage() {
   const active = selected ?? conversations[0];
   const activeId = active?.id;
   const isDesktop = useSyncExternalStore(subscribeToDesktop, getDesktopSnapshot, getServerSnapshot);
+
+  const isMobileThread = Boolean(selected) && !isDesktop;
+  const mobileFrame = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const frame = mobileFrame.current;
+    if (!isMobileThread || !frame) return;
+
+    const viewport = window.visualViewport;
+    let animationFrame = 0;
+
+    function syncViewport() {
+      if (!frame) return;
+      // Leave pinch zoom under browser control.
+      if (viewport && Math.abs(viewport.scale - 1) > 0.01) {
+        frame.style.removeProperty("height");
+        frame.style.removeProperty("top");
+        return;
+      }
+      const height = viewport?.height ?? window.innerHeight;
+      if (height <= 0) return;
+      frame.style.height = `${height}px`;
+      frame.style.top = `${viewport?.offsetTop ?? 0}px`;
+    }
+
+    function scheduleSync() {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = requestAnimationFrame(syncViewport);
+    }
+
+    syncViewport();
+    viewport?.addEventListener("resize", scheduleSync);
+    viewport?.addEventListener("scroll", scheduleSync);
+    window.addEventListener("resize", scheduleSync);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      viewport?.removeEventListener("resize", scheduleSync);
+      viewport?.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      frame.style.removeProperty("height");
+      frame.style.removeProperty("top");
+    };
+  }, [isMobileThread]);
 
   const listPanel = useRef<HTMLDivElement>(null);
   const threadPanel = useRef<HTMLElement>(null);
@@ -150,19 +194,24 @@ export default function MessagesPage() {
   }
 
   return (
-    <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
-      <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
-        <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden md:border-r md:border-solid ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
-          <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />
-        </div>
-        <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2" })}`}>
-          {active ? (
-            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} />
-          ) : (
-            <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
-          )}
-        </section>
-      </main>
-    </AppShell>
+    <div
+      ref={mobileFrame}
+      className={isMobileThread ? "fixed inset-x-0 top-0 flex h-dvh flex-col overflow-hidden" : "contents"}
+    >
+      <AppShell hideNavbarOnMobile={Boolean(selected)} className={isMobileThread ? "h-full max-h-full min-h-0! overflow-hidden" : selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
+        <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
+          <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden md:border-r md:border-solid ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
+            <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />
+          </div>
+          <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2" })}`}>
+            {active ? (
+              <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} />
+            ) : (
+              <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
+            )}
+          </section>
+        </main>
+      </AppShell>
+    </div>
   );
 }
