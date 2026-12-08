@@ -1,3 +1,5 @@
+"use client";
+
 import { AppShell, Container, Grid } from "@/components/Layout";
 import OperationalAttention from "@/components/OperationalAttention";
 import Greeting from "./Greeting";
@@ -6,18 +8,21 @@ import AttentionPanel from "./AttentionPanel";
 import CreaAI from "./CreaAI";
 import { getHomeConfig } from "./home.config";
 import type { HomeRole } from "./home.types";
+import { useHomeExpansion } from "./useHomeExpansion";
 
 export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
   const config = getHomeConfig(role);
+  const hasOperational = config.operational.some(item => item.count > 0);
+  const { expandedSection, setSectionExpanded } = useHomeExpansion(role, config.attention.length > 0, hasOperational);
   return (
     <AppShell className="lg:h-dvh lg:overflow-hidden">
       <Container className="flex flex-1 flex-col lg:min-h-0 py-8 lg:py-10">
         <Grid className="flex-1 lg:min-h-0">
           <div className="col-span-4 flex min-w-0 flex-col gap-8 lg:overflow-y-auto md:col-span-8 lg:col-span-4">
             <Greeting {...config.greeting} />
-            <AttentionPanel items={config.attention} role={role} />
-            {config.operationalRole && <OperationalAttention role={config.operationalRole} items={config.operational} />}
-            <CreaAI role={role} />
+            <AttentionPanel items={config.attention} role={role} isExpanded={expandedSection === "need-attention"} onExpandedChange={next => setSectionExpanded("need-attention", next)} />
+            {config.operationalRole && <OperationalAttention role={config.operationalRole} items={config.operational} isExpanded={expandedSection === "operational-attention"} onExpandedChange={next => setSectionExpanded("operational-attention", next)} />}
+            <CreaAI role={role} isExpanded={expandedSection === "crea-ai"} onExpandedChange={next => setSectionExpanded("crea-ai", next)} />
           </div>
           <div className="hidden min-w-0 lg:-my-10 lg:-mr-6 lg:flex lg:items-center xl:-mr-8 lg:col-span-8">
             <AppShowcase role={role} defaultCard={config.defaultCard} />

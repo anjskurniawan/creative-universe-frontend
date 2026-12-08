@@ -10,6 +10,8 @@ interface AttentionDisclosureProps {
   count: number;
   countLabel: string;
   preferenceKey: string;
+  isExpanded?: boolean;
+  onExpandedChange?: (next: boolean) => void;
   children: ReactNode;
 }
 
@@ -28,7 +30,7 @@ function getServerSnapshot() {
   return true;
 }
 
-export default function AttentionDisclosure({ headingId, title, count, countLabel, preferenceKey, children }: AttentionDisclosureProps) {
+export default function AttentionDisclosure({ headingId, title, count, countLabel, preferenceKey, isExpanded, onExpandedChange: onControlledExpandedChange, children }: AttentionDisclosureProps) {
   const key = `creative-universe:home:attention:${preferenceKey}`;
   const [fallback, setFallback] = useState(true);
   const getSnapshot = useCallback(() => {
@@ -39,9 +41,14 @@ export default function AttentionDisclosure({ headingId, title, count, countLabe
       return fallback;
     }
   }, [key, fallback]);
-  const expanded = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const storedExpanded = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const expanded = isExpanded ?? storedExpanded;
 
   function onExpandedChange(next: boolean) {
+    if (isExpanded !== undefined) {
+      onControlledExpandedChange?.(next);
+      return;
+    }
     setFallback(next);
     try {
       window.localStorage.setItem(key, next ? "expanded" : "collapsed");

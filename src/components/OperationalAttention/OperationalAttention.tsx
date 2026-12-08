@@ -5,9 +5,11 @@ import type { OperationalItem, OperationalRole } from "./operational.types";
 interface OperationalAttentionProps {
   role: OperationalRole;
   items: readonly OperationalItem[];
+  isExpanded?: boolean;
+  onExpandedChange?: (next: boolean) => void;
 }
 
-export default function OperationalAttention({ role, items }: OperationalAttentionProps) {
+export default function OperationalAttention({ role, items, isExpanded, onExpandedChange }: OperationalAttentionProps) {
   const pendingItems = items.filter(item => item.role === role && item.count > 0);
   if (pendingItems.length === 0) return null;
 
@@ -18,6 +20,8 @@ export default function OperationalAttention({ role, items }: OperationalAttenti
       count={pendingItems.length}
       countLabel={pendingItems.length === 1 ? "category" : "categories"}
       preferenceKey={`operational:${role}`}
+      isExpanded={isExpanded}
+      onExpandedChange={onExpandedChange}
     >
       {/* Reserve room for the native tertiary Card outlines. */}
       <div className="flex min-w-0 flex-col gap-3 p-0.5">
