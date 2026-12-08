@@ -1,6 +1,7 @@
 import { NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
+import PinOn from "@react-spectrum/s2/icons/PinOn";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
 
@@ -8,6 +9,7 @@ interface MessageItemProps {
   item: Conversation;
   onOpen: () => void;
   isSelected?: boolean;
+  showPin?: boolean;
 }
 
 const rowStyle = style<{ isFocusVisible: boolean }>({
@@ -31,10 +33,12 @@ const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
   borderRadius: "default",
 });
 
-export default function MessageItem({ item, onOpen, isSelected = false }: MessageItemProps) {
+export default function MessageItem({ item, onOpen, isSelected = false, showPin = false }: MessageItemProps) {
+  const isPinned = showPin && item.isPinned;
+
   return (
     <Button
-      aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
+      aria-label={`${item.name}, ${isPinned ? "Pinned, " : ""}${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
       onPress={onOpen}
       data-conversation-id={item.id}
       aria-current={isSelected ? "true" : undefined}
@@ -52,7 +56,11 @@ export default function MessageItem({ item, onOpen, isSelected = false }: Messag
       </div>
       <div className={style({ display: "flex", flexDirection: "column", alignItems: "end", gap: 4, flexShrink: 0 })}>
         <span className={style({ font: "detail" })}>{item.time}</span>
-        <span className="flex h-3 w-3 items-center justify-center">{!item.isRead && <NotificationBadge />}</span>
+        <span className="flex min-h-3 items-center justify-end gap-1">
+          {isPinned && <PinOn aria-hidden="true" />}
+          {!item.isRead && <span className="flex h-3 w-3 items-center justify-center"><NotificationBadge /></span>}
+          {!item.isRead || isPinned ? null : <span className="h-3 w-3" />}
+        </span>
       </div>
     </Button>
   );
