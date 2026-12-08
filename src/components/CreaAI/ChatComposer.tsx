@@ -26,12 +26,11 @@ export default function ChatComposer({
       onChange={onChange}
       attachments={attachments}
       onAttachmentsChange={onAttachmentsChange}
-      acceptedAttachmentTypes={["*/*"]}
-      isGenerating={isGenerating}
-      isDisabled={isBusyElsewhere}
+      acceptedAttachmentTypes={["image/*", "application/pdf", "text/*", "application/zip", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]}
+      isGenerating={isGenerating || isBusyElsewhere}
       onSubmit={onSubmit}
       onStop={onStop}
-      aiDisclaimer={isBusyElsewhere ? "Another conversation is generating a demo response." : "Prototype only. No data is sent to an AI service."}
+      aiDisclaimer={isBusyElsewhere ? "Another conversation is generating a demo response. Stop it before sending a new prompt." : "Prototype only. No data is sent to an AI service."}
     >
       <PromptFieldAttachmentList>
         {attachment => (

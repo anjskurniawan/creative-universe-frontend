@@ -1,5 +1,5 @@
 import {
-  Alert, MessageFeedback, ResponseStatus, ResponseStatusTitle,
+  Alert, AttachmentGrid, AttachmentGridItem, AttachmentPreview, MessageFeedback, ResponseStatus, ResponseStatusTitle,
   Thread, ThreadItem, UserMessage,
 } from "@react-spectrum/ai";
 import { cc } from "@react-spectrum/ai/loader";
@@ -7,7 +7,6 @@ import { prose } from "@react-spectrum/ai/style" with { type: "macro" };
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import Copy from "@react-spectrum/s2/icons/Copy";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { ChatMessage } from "./creaAI.types";
 
 async function copyResponse(text: string) {
@@ -26,15 +25,19 @@ export default function ChatThread({ messages }: { messages: ChatMessage[] }) {
         <ThreadItem
           id={message.id}
           textValue={message.text || message.attachments?.map(file => file.name).join(", ")}
-          styles={message.role === "user" ? style({ display: "flex", justifyContent: "end" }) : undefined}
+          isStreaming={message.role === "streaming"}
         >
           {message.role === "user" ? (
             <UserMessage>
               <div className="flex min-w-0 flex-col gap-2">
                 {message.attachments?.length ? (
-                  <ul aria-label="Attached files" className="m-0 list-none p-0">
-                    {message.attachments.map(file => <li key={file.id} className="break-words">{file.name}</li>)}
-                  </ul>
+                  <AttachmentGrid aria-label="Attached files">
+                    {message.attachments.map(file => (
+                      <AttachmentGridItem key={file.id} id={file.id} textValue={file.name} aria-label={file.name}>
+                        <AttachmentPreview mimeType={file.mimeType} slot="thumbnail" />
+                      </AttachmentGridItem>
+                    ))}
+                  </AttachmentGrid>
                 ) : null}
                 {message.text && <div className="whitespace-pre-wrap break-words">{message.text}</div>}
               </div>
@@ -43,8 +46,13 @@ export default function ChatThread({ messages }: { messages: ChatMessage[] }) {
             <ResponseStatus status="pending">
               <ResponseStatusTitle pixelLoader={cc}>{message.text}</ResponseStatusTitle>
             </ResponseStatus>
+          ) : message.role === "streaming" ? (
+            <div className={prose()}><p>{message.text}</p></div>
           ) : message.role === "stopped" ? (
-            <Alert variant="neutral">{message.text}</Alert>
+            <>
+              {message.text && <div className={prose()}><p>{message.text}</p></div>}
+              <Alert variant="neutral">Response stopped.</Alert>
+            </>
           ) : (
             <>
               <div className={prose()}><p>{message.text}</p></div>

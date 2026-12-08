@@ -34,7 +34,7 @@ const composerStyle = style<{ isFocusWithin: boolean; isHovered: boolean }>({
   borderColor: {
     default: "gray-400",
     isHovered: "gray-600",
-    isFocusWithin: "focus-ring",
+    isFocusWithin: "accent-900",
   },
   outlineColor: "focus-ring",
   outlineWidth: 2,

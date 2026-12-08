@@ -45,7 +45,7 @@ export default function CreaAIPage() {
     <AppShell className="h-dvh overflow-hidden">
       <div className="flex min-h-0 flex-1">
         {desktopHistory && (
-          <aside className={`hidden w-[280px] shrink-0 flex-col gap-4 overflow-hidden p-4 md:flex ${style({ backgroundColor: "base", borderRightWidth: 1, borderColor: "gray-300" })}`}>
+          <aside className={`hidden w-[280px] shrink-0 flex-col gap-4 overflow-hidden p-4 md:flex ${style({ backgroundColor: "base", borderRightWidth: 1, borderStyle: "solid", borderColor: "gray-300" })}`}>
             <div className="flex items-center justify-between gap-2">
               <h1 className={style({ font: "title", margin: 0 })}>Crea AI</h1>
               <ActionButton isQuiet size="S" onPress={() => setDesktopHistory(false)}>Hide</ActionButton>
@@ -54,7 +54,7 @@ export default function CreaAIPage() {
           </aside>
         )}
         <section aria-label="Crea AI workspace" className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <header className={`flex h-14 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8 ${style({ borderBottomWidth: 1, borderColor: "gray-300" })}`}>
+          <header className={`flex h-14 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8 ${style({ borderBottomWidth: 1, borderStyle: "solid", borderColor: "gray-300" })}`}>
             <div className="md:hidden">
               <ActionButton isQuiet onPress={() => setMobileHistory(true)}>Chats</ActionButton>
             </div>
@@ -74,9 +74,9 @@ export default function CreaAIPage() {
               </Chat>
             </Container>
           ) : (
-            <Container variant="compact" className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto py-6">
-              <div className="flex flex-col gap-6">
-                <h2 className={`text-center ${style({ font: "heading", margin: 0 })}`}>How can I help you?</h2>
+            <Container variant="compact" className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6">
+              <div className="my-auto flex flex-col gap-6">
+                <h2 className={`text-center ${style({ font: "title", margin: 0 })}`}>How can I help you?</h2>
                 {composer}
                 <MessageSuggestionList title="Try asking">
                   {suggestions.map(suggestion => (

@@ -1,5 +1,5 @@
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
-import { ListView, ListViewItem, Text } from "@react-spectrum/s2/ListView";
+import { ActionButton, Text } from "@react-spectrum/s2/ActionButton";
+import { ListView, ListViewItem } from "@react-spectrum/s2/ListView";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Add from "@react-spectrum/s2/icons/Add";
@@ -36,12 +36,12 @@ export default function ChatHistory({ conversations, activeId, onSelect }: ChatH
             const id = [...keys][0];
             if (typeof id === "string") onSelect(id);
           }}
-          styles={style({ width: "full" })}
+          styles={style({ width: "full", flexGrow: 1 })}
         >
-          {chat => <ListViewItem id={chat.id} textValue={chat.title}><Text>{chat.title}</Text></ListViewItem>}
+          {chat => <ListViewItem id={chat.id} textValue={chat.title}>{chat.title}</ListViewItem>}
         </ListView>
       ) : (
-        <p className={style({ font: "body-sm", color: "gray-700", margin: 0 })}>
+        <p className={style({ font: "body", color: "gray-700", margin: 0 })}>
           {query ? "No matching conversations." : "Your conversations will appear here."}
         </p>
       )}

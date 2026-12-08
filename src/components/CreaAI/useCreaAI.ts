@@ -41,7 +41,7 @@ export function useCreaAI() {
             ...conversation,
             messages: conversation.messages.map(message =>
               message.id === request.messageId
-                ? { ...message, role: stopped ? "stopped" : "assistant", text: stopped ? "Response stopped." : demoResponse }
+                ? { ...message, role: stopped ? "stopped" : "assistant", text: stopped ? (message.role === "streaming" ? message.text : "") : demoResponse }
                 : message,
             ),
           }
@@ -80,7 +80,25 @@ export function useCreaAI() {
     resetComposer();
     pending.current = { conversationId, messageId };
     setPendingId(conversationId);
-    timer.current = setTimeout(() => completeResponse(), 1200);
+    let offset = 0;
+    function streamNext() {
+      if (pending.current?.messageId !== messageId) return;
+      offset = Math.min(demoResponse.length, offset + 12);
+      const chunk = demoResponse.slice(0, offset);
+      setConversations(current => current.map(conversation =>
+        conversation.id === conversationId
+          ? {
+              ...conversation,
+              messages: conversation.messages.map(message =>
+                message.id === messageId ? { ...message, role: "streaming", text: chunk } : message,
+              ),
+            }
+          : conversation,
+      ));
+      if (offset === demoResponse.length) completeResponse();
+      else timer.current = setTimeout(streamNext, 65);
+    }
+    timer.current = setTimeout(streamNext, 600);
   }
 
   return {
