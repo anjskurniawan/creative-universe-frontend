@@ -1,6 +1,6 @@
 # PROJECT CONTEXT
 
-Status: Draft v0.2 (belum disetujui secara keseluruhan)
+Status: Draft v0.3 (belum disetujui secara keseluruhan)
 Tanggal: 2026-12-08
 
 Dokumen ini menyimpan rancangan konteks project untuk pembahasan lanjutan. Bagian Repository Ecosystem memuat keputusan pengguna yang telah disepakati. Bagian lain merupakan usulan yang masih dapat direvisi dan belum menjadi standar final.
@@ -121,6 +121,16 @@ Tiga repository resmi yang digunakan sebagai acuan Creative Universe:
 - Baca referensi yang relevan dengan tugas berdasarkan versi terbaru repository.
 - Identifikasi dan laporkan konflik antardokumentasi atau implementasi; jangan menyelesaikannya berdasarkan asumsi AI.
 - creative-universe-guidebook dan creativeuniverse-platform tidak termasuk sumber referensi aktif project.
+
+### Official External References
+
+| Dokumentasi resmi | Fungsi |
+|---|---|
+| [Adobe Spectrum](https://spectrum.adobe.com/) | Pedoman visual, UX, design foundations, layout, dan pola interaksi. |
+| [React Spectrum 2](https://react-spectrum.adobe.com/getting-started) | Referensi implementasi komponen native Spectrum 2 (`@react-spectrum/s2`), API, styling, dan state. |
+| [React Aria](https://react-aria.adobe.com/) | Referensi custom accessible components, interaction behavior, keyboard navigation, dan focus management. |
+
+Gunakan dokumentasi resmi yang relevan sebelum merancang atau mengimplementasikan komponen. Cocokkan API dengan versi library yang terpasang. Aturan penggunaan dan batasan kustomisasi akan dijabarkan dalam DESIGN_SYSTEM.md setelah pembahasan dan persetujuan pengguna.
 
 ## 11. Source of Truth
 
