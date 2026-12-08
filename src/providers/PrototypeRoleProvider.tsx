@@ -92,14 +92,16 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
           <Dialog size="S" isKeyboardDismissDisabled={required}>
             <Heading slot="title">Select your role</Heading>
             <Content>
-              <p>Choose a role to explore the Creative Universe workspace.</p>
-              <RadioGroup aria-label="Prototype role" value={draft} onChange={value => { if (isRole(value)) setDraft(value); }}>
-                {roles.map(option => (
-                  <Radio key={option.value} value={option.value} description={option.description}>
-                    {option.label}
-                  </Radio>
-                ))}
-              </RadioGroup>
+              <div className="flex flex-col gap-4">
+                <p>Choose a role to explore the Creative Universe workspace.</p>
+                <RadioGroup aria-label="Prototype role" value={draft} onChange={value => { if (isRole(value)) setDraft(value); }}>
+                  {roles.map(option => (
+                    <Radio key={option.value} value={option.value} description={option.description}>
+                      {option.label}
+                    </Radio>
+                  ))}
+                </RadioGroup>
+              </div>
             </Content>
             <ButtonGroup>
               {!required && <Button variant="secondary" onPress={() => setSwitching(false)}>Cancel</Button>}
