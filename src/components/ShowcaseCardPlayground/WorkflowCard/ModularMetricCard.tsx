@@ -2,6 +2,7 @@
 
 import { Card, Text } from "@react-spectrum/s2/Card";
 import { Meter } from "@react-spectrum/s2/Meter";
+import { StatusLight } from "@react-spectrum/s2/StatusLight";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { workflow } from "../showcase.data";
 import { completion, metrics } from "./workflow.data";
@@ -12,24 +13,28 @@ export default function ModularMetricCard() {
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <div className={styles.modular}>
         <Text slot="title">Daily workflow</Text>
-        <div className={`${styles.summary} ${style({ backgroundColor: "gray-100", borderRadius: "lg" })}`}>
+        <div className={`${styles.summary} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
           <Text styles={style({ font: "body-sm", color: "gray-700" })}>Today's completion</Text>
           <div className={styles.metricHeadline}>
             <p className={style({ font: "heading-3xl", fontWeight: "bold", color: "gray-900" })}>{completion}%</p>
             <div className={styles.taskGrid} aria-hidden="true">
               {Array.from({ length: workflow.total }, (_, index) => {
                 const state = index < workflow.completed ? "completed" : index < workflow.completed + workflow.inProgress ? "active" : "pending";
-                return <span key={index} className={state === "completed" ? style({ backgroundColor: "blue-800", borderRadius: "sm" }) : state === "active" ? style({ backgroundColor: "blue-400", borderRadius: "sm" }) : style({ backgroundColor: "gray-300", borderRadius: "sm" })} />;
+                return <span key={index} className={state === "completed" ? style({ backgroundColor: "positive", borderRadius: "sm" }) : state === "active" ? style({ backgroundColor: "informative", borderRadius: "sm" }) : style({ backgroundColor: "gray-300", borderRadius: "sm" })} />;
               })}
             </div>
           </div>
           <Text styles={style({ font: "body-sm" })}>{workflow.completed} of {workflow.total} tasks completed</Text>
-          <Meter aria-label="Task completion" value={completion} size="M" styles={style({ width: "full" })} />
+          <Meter aria-label="Task completion" value={completion} size="L" variant="informative" styles={style({ width: "full" })} />
         </div>
         <dl className={styles.metricsGrid}>
           {metrics.map(metric => (
-            <div key={metric.label} className={`${styles.metricTile} ${style({ backgroundColor: "gray-100", borderRadius: "lg" })}`}>
-              <dt className={style({ font: "body-sm", color: "gray-700" })}>{metric.label}</dt>
+            <div key={metric.label} className={`${styles.metricTile} ${style({ borderWidth: 1, borderStyle: "solid", borderColor: "gray-200", borderRadius: "default" })}`}>
+              <dt>
+                {"status" in metric
+                  ? <StatusLight size="S" variant={metric.status}>{metric.label}</StatusLight>
+                  : <Text styles={style({ font: "body-sm", color: "gray-700" })}>{metric.label}</Text>}
+              </dt>
               <dd className={style({ font: "heading-xl", fontWeight: "bold", color: "gray-900" })}>{metric.value}</dd>
             </div>
           ))}

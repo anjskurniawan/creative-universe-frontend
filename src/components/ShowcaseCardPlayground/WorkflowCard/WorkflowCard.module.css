@@ -65,9 +65,14 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
-  padding: 12px;
+  padding: 16px;
+}
+
+.metricTile dt {
+  min-width: 0;
+  margin: 0;
 }
 
 .metricTile dd,
