@@ -54,3 +54,5 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Composer-to-suggestions spacing is 12px. Shared Home suggestions and native PromptField styling remain unchanged.
 
 - The welcome heading and Try asking suggestions share the same composer focus state. The heading is visible in the inactive welcome view and hidden as soon as the editable prompt receives focus, regardless of draft content. Suggestions replace the heading while the composer is active and generation is idle. The heading returns when focus leaves the composer. The editor remains mounted to preserve focus.
+
+- The welcome heading and suggestion layers share one intrinsic-height grid slot, preserving the prompt position when focus changes, including wrapped suggestions on narrow screens. Heading clearance remains 24px and suggestion clearance 12px. The active layer fades and settles by 4px after the outgoing layer fades, with hidden content inert. In an existing conversation, the suggestion region expands above the bottom-anchored prompt. Reduced-motion users receive immediate state changes. Runtime validation remains outstanding.

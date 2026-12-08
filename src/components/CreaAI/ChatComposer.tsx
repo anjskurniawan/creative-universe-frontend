@@ -15,6 +15,7 @@ import {
 } from "@/components/PromptContext";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import AttachmentLightbox from "./AttachmentLightbox";
+import motion from "./ChatComposer.module.css";
 
 interface ChatComposerProps {
   value: PromptFieldValue;
@@ -36,6 +37,7 @@ export default function ChatComposer({
 }: ChatComposerProps) {
   const [isPromptActive, setPromptActive] = useState(false);
   const showSuggestions = isPromptActive && !isGenerating && !isBusyElsewhere;
+  const showHeading = showWelcomeHeading && !isPromptActive;
 
   function selectSuggestion(suggestion: PromptSuggestion) {
     onChange(createSuggestionValue(suggestion));
@@ -44,7 +46,7 @@ export default function ChatComposer({
 
   return (
     <div
-      className={`flex min-w-0 shrink-0 flex-col ${showWelcomeHeading && !isPromptActive ? "gap-6" : "gap-3"}`}
+      className="flex min-w-0 shrink-0 flex-col"
       onFocusCapture={event => {
         if (event.target.isContentEditable) setPromptActive(true);
       }}
@@ -52,12 +54,31 @@ export default function ChatComposer({
         if (!event.currentTarget.contains(event.relatedTarget)) setPromptActive(false);
       }}
     >
-      {showWelcomeHeading && !isPromptActive && (
-        <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
-      )}
-      {showSuggestions && (
-        <PromptSuggestions suggestions={suggestions} onSelect={selectSuggestion} />
-      )}
+      <div
+        className={`grid ${showWelcomeHeading ? "" : motion.collapsible}`}
+        data-open={showSuggestions}
+      >
+        <div className={`grid min-h-0 ${showWelcomeHeading ? "" : motion.clip}`}>
+          {showWelcomeHeading && (
+            <div
+              className={`${motion.layer} self-end pb-6`}
+              data-visible={showHeading}
+              inert={!showHeading}
+              aria-hidden={!showHeading}
+            >
+              <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
+            </div>
+          )}
+          <div
+            className={`${motion.layer} min-w-0 self-end pb-3`}
+            data-visible={showSuggestions}
+            inert={!showSuggestions}
+            aria-hidden={!showSuggestions}
+          >
+            <PromptSuggestions suggestions={suggestions} onSelect={selectSuggestion} />
+          </div>
+        </div>
+      </div>
       <PromptField
         ref={promptRef}
         styles={style({ width: "full" })}

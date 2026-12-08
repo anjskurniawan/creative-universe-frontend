@@ -1,0 +1,53 @@
+/* Both welcome layers occupy the same grid cell. Hidden content keeps its
+   intrinsic height, including when native suggestion buttons wrap on mobile. */
+.layer {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 100ms ease-in,
+    transform 100ms ease-in,
+    visibility 0s linear 100ms;
+}
+
+.layer[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0, 0, 1) 100ms,
+    transform 180ms cubic-bezier(0.2, 0, 0, 1) 100ms,
+    visibility 0s linear 100ms;
+}
+
+/* In a conversation the prompt is bottom-anchored. Expand into the thread
+   space rather than reserving a permanently empty suggestion area. */
+.collapsible {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.collapsible[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.clip {
+  overflow: hidden;
+  /* Allow native focus outlines around the suggestion buttons. */
+  padding-inline: 4px;
+  margin-inline: -4px;
+  padding-block-start: 4px;
+  margin-block-start: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .layer[data-visible="true"],
+  .collapsible {
+    transform: none;
+    transition: none;
+  }
+}
