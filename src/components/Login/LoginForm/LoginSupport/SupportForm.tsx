@@ -1,13 +1,10 @@
-"use client";
-
-import { useId, useState, type FormEvent } from "react";
-import { Button as AriaButton } from "react-aria-components";
-import { Dialog, DialogTrigger, Button, ButtonGroup, Heading, Content } from "@react-spectrum/s2/Dialog";
+import type { FormEvent } from "react";
+import { Button, ButtonGroup, Heading, Content } from "@react-spectrum/s2/Dialog";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { TextArea } from "@react-spectrum/s2/TextArea";
-import { style, focusRing } from "@react-spectrum/s2/style" with { type: "macro" };
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
-function SupportForm({ close, submitted, onSubmit, formId }: { close: () => void; submitted: boolean; onSubmit: () => void; formId: string }) {
+export default function SupportForm({ close, submitted, onSubmit, formId }: { close: () => void; submitted: boolean; onSubmit: () => void; formId: string }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onSubmit();
@@ -38,17 +35,3 @@ function SupportForm({ close, submitted, onSubmit, formId }: { close: () => void
   );
 }
 
-export default function LoginSupport() {
-  const [submitted, setSubmitted] = useState(false);
-  const formId = useId();
-  return (
-    <DialogTrigger onOpenChange={open => { if (open) setSubmitted(false); }}>
-      <AriaButton type="button" className={`inline cursor-pointer bg-transparent p-0 align-baseline ${style({ ...focusRing(), font: "ui-sm", color: "accent", textDecoration: { default: "none", ":hover": "underline" } })}`}>
-        Laporkan kendala login
-      </AriaButton>
-      <Dialog size="S">
-        {({ close }) => <SupportForm close={close} submitted={submitted} onSubmit={() => setSubmitted(true)} formId={formId} />}
-      </Dialog>
-    </DialogTrigger>
-  );
-}
