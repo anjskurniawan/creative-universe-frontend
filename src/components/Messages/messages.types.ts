@@ -1,3 +1,8 @@
+export interface MessageAttachment {
+  id: string;
+  file: File;
+}
+
 export interface ThreadMessage {
   id: string;
   sender: string;
@@ -5,6 +10,7 @@ export interface ThreadMessage {
   time: string;
   sentAt: string;
   isOwn: boolean;
+  attachments?: MessageAttachment[];
 }
 
 export interface Conversation {

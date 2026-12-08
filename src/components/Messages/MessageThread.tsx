@@ -3,15 +3,16 @@ import { Avatar } from "@react-spectrum/s2/Avatar";
 import { UserMessage } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageComposer from "./MessageComposer";
+import MessageAttachmentCard from "./MessageAttachmentCard";
 import ConversationHeader from "./ConversationHeader";
-import type { Conversation, ConversationAction, ThreadMessage } from "./messages.types";
+import type { Conversation, ConversationAction, MessageAttachment, ThreadMessage } from "./messages.types";
 import { getThreadMessages } from "./messages.data";
 
 interface MessageThreadProps {
   conversation: Conversation;
   onBack: () => void;
   headingRef: Ref<HTMLHeadingElement>;
-  onSend: (text: string) => void;
+  onSend: (text: string, attachments?: MessageAttachment[]) => void;
   onAction: (action: ConversationAction, item: Conversation) => void;
   isDraft: boolean;
 }
@@ -85,11 +86,22 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                       {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}
                       <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
                         <div className={style({ font: "detail", color: "gray-700" })}>{message.isOwn ? "You" : message.sender} · {message.time}</div>
-                        <div className="min-w-0 max-w-full">
-                          <UserMessage styles={message.isOwn ? outgoingMessageStyle : incomingMessageStyle}>
-                            <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</span>
-                          </UserMessage>
-                        </div>
+                        {message.text && (
+                          <div className="min-w-0 max-w-full">
+                            <UserMessage styles={message.isOwn ? outgoingMessageStyle : incomingMessageStyle}>
+                              <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</span>
+                            </UserMessage>
+                          </div>
+                        )}
+                        {Boolean(message.attachments?.length) && (
+                          <ul aria-label="Message attachments" className="m-0 flex w-full max-w-[320px] min-w-0 flex-col gap-2 list-none p-0">
+                            {message.attachments?.map(attachment => (
+                              <li key={attachment.id} className="min-w-0">
+                                <MessageAttachmentCard attachment={attachment} />
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     </div>
                   );

@@ -28,6 +28,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-016 | [Messages Conversation Header](DD-016-messages-conversation-header.md) | Feature | Approved |
 | DD-017 | [Messages Timeline Spacing](DD-017-messages-timeline-spacing.md) | Feature | Approved |
 | DD-018 | [Messages Composer Foundation](DD-018-messages-composer-foundation.md) | Feature | Approved |
+| DD-019 | [Messages Attachment System](DD-019-messages-attachment-system.md) | Feature | Approved |
 
 ## Decision Status
 

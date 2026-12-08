@@ -1,12 +1,17 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Group, TextArea, TextField } from "react-aria-components";
 import { Button } from "@react-spectrum/s2/Button";
+import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { FileTrigger } from "@react-spectrum/s2/FileTrigger";
+import Add from "@react-spectrum/s2/icons/Add";
 import Send from "@react-spectrum/s2/icons/Send";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import MessageAttachmentCard from "./MessageAttachmentCard";
+import type { MessageAttachment } from "./messages.types";
 
 interface MessageComposerProps {
   name: string;
-  onSend: (text: string) => void;
+  onSend: (text: string, attachments?: MessageAttachment[]) => void;
 }
 
 const composerStyle = style<{ isFocusWithin: boolean; isHovered: boolean }>({
@@ -47,6 +52,8 @@ function resizeInput(input: HTMLTextAreaElement) {
 
 export default function MessageComposer({ name, onSend }: MessageComposerProps) {
   const [draft, setDraft] = useState("");
+  const [attachments, setAttachments] = useState<MessageAttachment[]>([]);
+  const canSend = Boolean(draft.trim() || attachments.length);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useLayoutEffect(() => {
@@ -71,9 +78,21 @@ export default function MessageComposer({ name, onSend }: MessageComposerProps) 
 
   function send() {
     const text = draft.trim();
-    if (!text) return;
-    onSend(text);
+    if (!canSend) return;
+    onSend(text, attachments);
     setDraft("");
+    setAttachments([]);
+    inputRef.current?.focus({ preventScroll: true });
+  }
+
+  function selectFiles(files: FileList | null) {
+    if (!files?.length) return;
+    const selected = Array.from(files, file => ({ id: crypto.randomUUID(), file }));
+    setAttachments(current => [...current, ...selected]);
+  }
+
+  function removeAttachment(id: string) {
+    setAttachments(current => current.filter(item => item.id !== id));
     inputRef.current?.focus({ preventScroll: true });
   }
 
@@ -98,26 +117,42 @@ export default function MessageComposer({ name, onSend }: MessageComposerProps) 
       >
         <Group
           aria-label="Message composer"
-          className={state => `flex min-h-12 items-end gap-1 p-2 ${composerStyle(state)}`}
+          className={state => `flex min-h-12 flex-col gap-2 p-2 ${composerStyle(state)}`}
         >
-          <TextField
-            aria-label={`Message ${name}`}
-            value={draft}
-            onChange={setDraft}
-            className="min-w-0 flex-1 self-center px-2"
-          >
-            <TextArea
-              ref={inputRef}
-              rows={1}
-              placeholder="Write a message..."
-              onKeyDown={handleKeyDown}
-              className={`block w-full resize-none ${inputStyle}`}
-            />
-          </TextField>
-          <div className="shrink-0">
-            <Button variant="accent" size="M" type="submit" aria-label="Send message" isDisabled={!draft.trim()}>
-              <Send />
-            </Button>
+          {attachments.length > 0 && (
+            <ul aria-label="Selected attachments" className="m-0 flex max-h-36 min-w-0 flex-col gap-2 overflow-y-auto list-none p-0">
+              {attachments.map(attachment => (
+                <li key={attachment.id} className="min-w-0">
+                  <MessageAttachmentCard attachment={attachment} onRemove={() => removeAttachment(attachment.id)} />
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="flex min-w-0 items-end gap-1">
+            <div className="shrink-0">
+              <FileTrigger allowsMultiple onSelect={selectFiles}>
+                <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
+              </FileTrigger>
+            </div>
+            <TextField
+              aria-label={`Message ${name}`}
+              value={draft}
+              onChange={setDraft}
+              className="min-w-0 flex-1 self-center px-1"
+            >
+              <TextArea
+                ref={inputRef}
+                rows={1}
+                placeholder="Write a message..."
+                onKeyDown={handleKeyDown}
+                className={`block w-full resize-none ${inputStyle}`}
+              />
+            </TextField>
+            <div className="shrink-0">
+              <Button variant="accent" size="M" type="submit" aria-label="Send message" isDisabled={!canSend}>
+                <Send />
+              </Button>
+            </div>
           </div>
         </Group>
       </form>

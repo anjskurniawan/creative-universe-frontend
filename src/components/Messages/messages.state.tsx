@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { initialConversations, getThreadMessages, createDirectDraft, defaultAvatarSrc, messagePeople } from "./messages.data";
-import type { Conversation, MessagePerson, ThreadMessage } from "./messages.types";
+import type { Conversation, MessageAttachment, MessagePerson, ThreadMessage } from "./messages.types";
 
 interface MessagesState {
   conversations: Conversation[];
@@ -10,13 +10,19 @@ interface MessagesState {
   togglePin: (id: string) => void;
   setArchived: (id: string, archived: boolean) => void;
   deleteConversation: (id: string) => void;
-  createDirectConversation: (person: MessagePerson, text: string) => void;
+  createDirectConversation: (person: MessagePerson, text: string, attachments?: MessageAttachment[]) => void;
   createGroupConversation: (name: string, memberIds: string[]) => string | null;
   markRead: (id: string) => void;
-  sendMessage: (id: string, text: string) => void;
+  sendMessage: (id: string, text: string, attachments?: MessageAttachment[]) => void;
 }
 
 const MessagesContext = createContext<MessagesState | null>(null);
+
+function getMessagePreview(text: string, attachments: MessageAttachment[]) {
+  if (text) return text;
+  if (attachments.length === 1) return attachments[0].file.name;
+  return `${attachments.length} attachments`;
+}
 
 export function MessagesProvider({ children }: { children: ReactNode }) {
   const [conversations, setConversations] = useState(initialConversations);
@@ -36,11 +42,12 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     setConversations(current => current.filter(item => item.id !== id));
   }
 
-  function createDirectConversation(person: MessagePerson, text: string) {
+  function createDirectConversation(person: MessagePerson, text: string, attachments: MessageAttachment[] = []) {
     const value = text.trim();
-    if (!value) return;
+    if (!value && attachments.length === 0) return;
     const message: ThreadMessage = {
       id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", sentAt: new Date().toISOString(), isOwn: true,
+      attachments: [...attachments],
     };
     setConversations(current => {
       const existing = current.find(item => item.id === person.id && !item.isGroup);
@@ -48,7 +55,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       const updated = {
         ...conversation,
         messages: [...getThreadMessages(conversation), message],
-        preview: value,
+        preview: getMessagePreview(value, attachments),
         time: "Now",
         isRead: true,
       };
@@ -82,14 +89,15 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       item.id === id && !item.isRead ? { ...item, isRead: true } : item
     ));
   }
-  function sendMessage(id: string, text: string) {
+  function sendMessage(id: string, text: string, attachments: MessageAttachment[] = []) {
     const value = text.trim();
-    if (!value) return;
+    if (!value && attachments.length === 0) return;
     const message: ThreadMessage = {
       id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", sentAt: new Date().toISOString(), isOwn: true,
+      attachments: [...attachments],
     };
     setConversations(current => current.map(item => item.id === id ? {
-      ...item, messages: [...getThreadMessages(item), message], preview: value, time: "Now", isRead: true,
+      ...item, messages: [...getThreadMessages(item), message], preview: getMessagePreview(value, attachments), time: "Now", isRead: true,
     } : item));
   }
   return (

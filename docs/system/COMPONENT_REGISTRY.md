@@ -52,7 +52,7 @@ Playground bukan komponen produk. Gunakan `/playground` untuk menemukan preview 
 
 | Module | Provider | Hook |
 |---|---|---|
-| Messages | MessagesProvider | useMessages (active and archived conversations, markRead, sendMessage, togglePin, setArchived, deleteConversation, createDirectConversation, createGroupConversation) |
+| Messages | MessagesProvider | useMessages (active and archived conversations, markRead, sendMessage (text and optional attachments), togglePin, setArchived, deleteConversation, createDirectConversation (text and optional attachments), createGroupConversation) |
 | Notifications | NotificationsProvider | useNotifications |
 | [PrototypeRoleProvider](../../src/providers/PrototypeRoleProvider.tsx) | PrototypeRoleProvider | usePrototypeRole |
 | [ThemeProvider](../../src/providers/ThemeProvider.tsx) | ThemeProvider | useTheme |

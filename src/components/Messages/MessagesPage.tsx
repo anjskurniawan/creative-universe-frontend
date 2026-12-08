@@ -7,7 +7,7 @@ import { AppShell } from "@/components/Layout";
 import ConversationPanel from "./ConversationPanel";
 import MessageThread from "./MessageThread";
 import { useMessages } from "./messages.state";
-import type { ConversationAction, Conversation, MessagePerson } from "./messages.types";
+import type { ConversationAction, Conversation, MessageAttachment, MessagePerson } from "./messages.types";
 import { createDirectDraft, messagePeople } from "./messages.data";
 
 const DESKTOP_QUERY = "(min-width: 48rem)";
@@ -128,12 +128,12 @@ export default function MessagesPage() {
     return Boolean(id);
   }
 
-  function sendActiveMessage(text: string) {
+  function sendActiveMessage(text: string, attachments: MessageAttachment[] = []) {
     if (isDirectDraft && recipient) {
-      createDirectConversation(recipient, text);
+      createDirectConversation(recipient, text, attachments);
       router.replace(`/messages?conversation=${encodeURIComponent(recipient.id)}`, { scroll: false });
     } else if (active) {
-      sendMessage(active.id, text);
+      sendMessage(active.id, text, attachments);
     }
   }
 
