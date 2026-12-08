@@ -103,12 +103,12 @@ export default function MessagesPage() {
   }
 
   return (
-    <AppShell className="h-dvh min-h-0 overflow-hidden">
-      <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:gap-2 md:p-2 ${style({ backgroundColor: "layer-1" })}`}>
-        <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
+    <AppShell className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
+      <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:gap-2 md:p-2 md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
+        <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
           <ConversationPanel items={conversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} headingRef={listHeading} />
         </div>
-        <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
+        <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
           {active ? (
             <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={text => sendMessage(active.id, text)} />
           ) : (

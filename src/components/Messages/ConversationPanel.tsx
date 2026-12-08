@@ -36,7 +36,7 @@ export default function ConversationPanel({ items, activeId, onOpen, headingRef 
         <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
         <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={setQuery} styles={style({ width: "full" })} />
       </header>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div className="min-h-0 flex-1 md:overflow-y-auto md:overscroll-contain">
         <Tabs aria-label="Conversation filters" defaultSelectedKey="all" styles={style({ width: "full" })}>
           <div className="px-4">
             <TabList>{filters.map(filter => <Tab key={filter.id} id={filter.id}>{filter.label}</Tab>)}</TabList>

@@ -25,7 +25,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
   }, [conversation.id, messages.length]);
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <div className="grid min-h-0 min-w-0 flex-1 grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden">
       <header className={`flex h-14 shrink-0 items-center gap-3 border-b border-solid px-3 md:px-6 ${style({ borderColor: "gray-200" })}`}>
         <div className="md:hidden">
           <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}><ChevronLeft /></ActionButton>
@@ -36,7 +36,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
           <p className={style({ font: "detail", color: "gray-700", margin: 0 })}>{conversation.isGroup ? "Group conversation" : "Direct message"}</p>
         </div>
       </header>
-      <div ref={timeline} tabIndex={0} className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
+      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-4 py-6 md:overscroll-contain md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className={`h-px flex-1 ${style({ backgroundColor: "gray-200" })}`} />
