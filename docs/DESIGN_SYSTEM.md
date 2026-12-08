@@ -1,98 +1,100 @@
 # DESIGN SYSTEM
 
-Status: Partial draft. Hanya bagian integrasi Tailwind CSS yang diisi berdasarkan hasil audit dan persetujuan pengguna pada 2026-12-08. Bagian design system lainnya belum dibahas.
+Status: Approved v1.0
+Approved: 2026-12-08
 
-## Tailwind CSS Integration
+## 1. Design System Authority
 
-### Position and Responsibility
+Adobe Spectrum 2 merupakan design system utama Creative Universe.
 
-Tailwind CSS v4 berfungsi sebagai utility-based styling pendukung Spectrum 2. Spectrum tetap menjadi sumber standar visual; Tailwind tidak menjadi design system kedua.
+Gunakan Spectrum sebagai acuan visual, design tokens, typography, color, iconography, illustration, component styling, dan interaction states.
 
-- Prioritaskan native Spectrum untuk komponen yang tersedia dan pertahankan styling internalnya.
-- Gunakan Spectrum Style Macros untuk semantic visual styling, design tokens, typography, dan state yang mengikuti Spectrum.
-- Gunakan Tailwind untuk layout, composition, responsive behavior, sizing, positioning, dan custom styling yang terkontrol.
-- Custom components berbasis React Aria dapat menggunakan Tailwind bersama Spectrum Style Macros; React Aria menangani accessible behavior.
-- Gunakan CSS Modules untuk kebutuhan styling khusus yang tidak praktis ditangani utilities, seperti animasi kompleks, transform, dan container queries.
-- Hindari mereplikasi seluruh design token Spectrum ke theme Tailwind atau menciptakan sumber token kedua yang redundan.
+Jangan mencampurkan design system lain.
 
-### Actual Configuration
+## 2. Visual Foundations
 
-Referensi audit: commit `85a739e`, file `src/app/globals.css`, `postcss.config.mjs`, `package.json`, dan `next.config.ts`.
+| Foundation | Standard |
+|---|---|
+| Color | Spectrum semantic colors dan color scheme. |
+| Typography | Spectrum typography system dan type hierarchy. |
+| Iconography | Native Spectrum 2 icons. |
+| Illustration | Spectrum 2 illustration guidelines. |
+| Shape | Spectrum sizing dan corner radius tokens. |
+| Elevation | Spectrum surface dan elevation guidelines. |
+| Attention Hierarchy | Spectrum attention hierarchy. |
+| Motion | Spectrum motion guidelines. |
 
-Konfigurasi CSS saat audit:
+Prioritaskan semantic tokens dibanding hardcoded visual values. Jangan membuat ulang token Spectrum tanpa kebutuhan yang jelas.
+
+## 3. Component Styling
+
+Prioritaskan native React Spectrum 2 components.
+
+- Gunakan variant, size, density, dan state yang tersedia.
+- Pertahankan native styling dan accessibility.
+- Gunakan API styling resmi Spectrum.
+- Gunakan Spectrum AI untuk komponen antarmuka AI yang sesuai.
+- Gunakan React Aria dan Spectrum Style Macros apabila native component tidak memenuhi kebutuhan.
+
+Custom components harus tetap konsisten dengan visual language Spectrum 2.
+
+## 4. Theme
+
+Gunakan Spectrum Provider sebagai sumber color scheme.
+
+Pastikan native dan custom components konsisten dalam light dan dark mode.
+
+Jangan membuat color system independen atau mengasumsikan Tailwind dark variant otomatis mengikuti Spectrum Provider.
+
+## 5. Styling Architecture
+
+| Technology | Responsibility |
+|---|---|
+| Spectrum 2 | Native component styling. |
+| Spectrum Style Macros | Semantic visual styling dan design tokens. |
+| React Aria | Accessible custom component behavior. |
+| Tailwind CSS | Layout, composition, dan responsive utilities. |
+| CSS Modules | Specialized local styling. |
+
+Hindari konflik styling antar-layer dan deklarasi properti yang bertabrakan pada elemen yang sama.
+
+## 6. Tailwind CSS Integration
+
+Pertahankan konfigurasi pada `src/app/globals.css`:
 
 ```css
 @layer theme, base, _, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-
-@layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-  }
-
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6, p {
-    margin: 0;
-  }
-
-  button {
-    border: 0;
-  }
-}
 ```
 
-- Tailwind theme dan utilities diimpor secara terpisah.
-- Tailwind Preflight tidak diimpor. Reset manual minimal berada di layer `base`.
-- Tidak ditemukan deklarasi `@theme` khusus atau custom breakpoint pada globals.css. Integrasi dan cascade dikustomisasi, bukan seluruh theme Tailwind.
-- PostCSS menggunakan plugin `@tailwindcss/postcss`.
-- Pipeline Webpack memproses Spectrum Style Macros melalui `unplugin-parcel-macros`; detailnya mengikuti `next.config.ts` dan scripts dalam `package.json`.
+- Jangan mengaktifkan Tailwind Preflight.
+- Pertahankan minimal reset pada layer `base`.
+- Pertahankan default Tailwind theme kecuali perubahan disetujui.
+- Jangan menggunakan Tailwind untuk menggantikan native Spectrum styling.
+- Hindari global overrides dan duplikasi design tokens.
+- Pertahankan konfigurasi PostCSS, Webpack, dan Parcel Macros yang mendukung integrasi Spectrum.
+- Validasi kompatibilitas sebelum mengubah konfigurasi styling.
 
-Konfigurasi di atas adalah snapshot hasil audit, bukan instruksi untuk menyalin atau mengganti source code.
+Konfigurasi aktual mengikuti source code.
 
-### CSS Cascade Layers
+## 7. Customization Boundaries
 
-Urutan layer untuk deklarasi normal dari prioritas rendah ke tinggi:
+Custom styling diperbolehkan untuk kebutuhan yang tidak dipenuhi oleh Spectrum.
 
-| Layer | Responsibility |
-|---|---|
-| `theme` | Theme variables Tailwind. |
-| `base` | Reset CSS minimal manual. |
-| `_` | Layer styling Spectrum 2. |
-| `components` | Layer komponen yang disediakan dalam urutan cascade. |
-| `utilities` | Utility classes Tailwind. |
+Gunakan styling lokal dan pertahankan visual language, accessibility, serta konsistensi theme.
 
-Tailwind utilities pada layer yang lebih tinggi dapat mengungguli deklarasi normal Spectrum pada properti yang sama. CSS Modules tanpa layer juga dapat mengungguli deklarasi normal berlayer. Urutan ini tidak berlaku dengan cara yang sama untuk deklarasi `!important`, inline styles, atau origin CSS lain.
+Jangan mengubah global styling atau internal styling native components untuk menyelesaikan kebutuhan lokal.
 
-### Styling Boundaries
+## 8. Official References
 
-- Pertahankan urutan cascade layers dan pemisahan import theme/utilities. Jangan mengaktifkan Preflight melalui penggantian dengan import Tailwind penuh tanpa validasi kompatibilitas.
-- Jangan override internal styling Spectrum dengan utilities, global selectors, atau CSS Modules tanpa kebutuhan yang jelas.
-- Hindari deklarasi properti yang saling bertentangan dari Tailwind, Spectrum Style Macros, dan CSS Modules pada elemen yang sama.
-- Gunakan wrapper atau elemen komposisi untuk layout apabila API native Spectrum lebih tepat dipertahankan.
-- Custom components harus mengikuti color scheme Spectrum. Jangan mengasumsikan dark variant Tailwind otomatis tersinkron dengan provider Spectrum; sinkronisasi perlu divalidasi apabila digunakan.
-- Pertahankan default Tailwind theme selama memenuhi kebutuhan layout. Jangan menambahkan custom tokens tanpa kebutuhan yang terbukti dan keputusan desain.
-- Jangan mengubah konfigurasi global CSS, PostCSS, atau pipeline macro untuk menyelesaikan masalah styling lokal.
-- Validasi perubahan integrasi terhadap native component states, focus, light/dark mode, responsive layout, dan production build yang relevan.
+- [Spectrum Foundations](https://spectrum.adobe.com/foundations)
+- [Design Tokens](https://spectrum.adobe.com/foundations/design-data/design-tokens)
+- [React Spectrum 2](https://react-spectrum.adobe.com/)
+- [Spectrum Styling](https://react-spectrum.adobe.com/styling)
+- [Spectrum Style Macro](https://react-spectrum.adobe.com/style-macro)
+- [React Aria](https://react-aria.adobe.com/)
+- [Tailwind CSS](https://tailwindcss.com/docs)
 
-### References and Audit Limitations
-
-- [Tailwind CSS documentation](https://tailwindcss.com/docs)
-- [Spectrum 2 documentation](https://react-spectrum.adobe.com/getting-started)
-- [React Aria documentation](https://react-aria.adobe.com/)
-- [Layout guidelines](LAYOUT_GUIDELINES.md#tailwind-css-layout-implementation)
-
-Audit menggunakan konfigurasi dan sampel source code aktual, bukan pengujian runtime atau compiled CSS. Typography global, tema lengkap, warna, dan design tokens lain belum ditetapkan dalam dokumen ini. Arial pada reset di atas merupakan kondisi source code saat audit, bukan keputusan final typography.
+Layout dan responsive standards mengikuti [LAYOUT_GUIDELINES.md](LAYOUT_GUIDELINES.md).
