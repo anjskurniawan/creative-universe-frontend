@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { Tabs, TabList, Tab, TabPanel } from "@react-spectrum/s2/Tabs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -9,6 +9,7 @@ interface ConversationPanelProps {
   items: Conversation[];
   activeId?: string;
   onOpen: (id: string) => void;
+  headingRef: Ref<HTMLHeadingElement>;
 }
 
 const filters = [
@@ -17,7 +18,7 @@ const filters = [
   { id: "groups", label: "Groups" },
 ] as const;
 
-export default function ConversationPanel({ items, activeId, onOpen }: ConversationPanelProps) {
+export default function ConversationPanel({ items, activeId, onOpen, headingRef }: ConversationPanelProps) {
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
 
@@ -32,7 +33,7 @@ export default function ConversationPanel({ items, activeId, onOpen }: Conversat
   return (
     <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col">
       <header className="flex shrink-0 flex-col gap-3 px-4 pb-2 pt-4">
-        <h1 className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
+        <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
         <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={setQuery} styles={style({ width: "full" })} />
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
