@@ -332,3 +332,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Showcase card sizing
+
+Showcase cards use container query height units. Render each card inside a sized 5:7 frame with `container-type: size`; see `AppShowcase` and the showcase playground for examples. Supply card content and metrics through props.
+
+The carousel owns its selection. `defaultSelectedId` sets the initial item; later navigation is internal, and `onActiveChange` observes the selected item. `renderCard` supplies presentation from the consuming feature. To reset the carousel for a different collection, remount it with a new React `key`.
+
+Run `npm run test:carousel` to check straight, fan, stack, and wrapped carousel positioning.

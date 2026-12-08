@@ -3,7 +3,7 @@
 import { ListView } from "@react-spectrum/s2/ListView";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { AttentionItemData } from "./attention.types";
-import { renderAttentionItem } from "./AttentionItem";
+import { renderAttentionItem } from "./renderAttentionItem";
 
 export default function AttentionList({ items }: { items: readonly AttentionItemData[] }) {
   return (

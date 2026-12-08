@@ -2,9 +2,11 @@ import { Menu, MenuItem, MenuSection, Text } from "@react-spectrum/s2/Menu";
 import User from "@react-spectrum/s2/icons/User";
 import Settings from "@react-spectrum/s2/icons/Settings";
 
-export default function AccountActions() {
+interface AccountActionsProps { onAction?: (key: string) => void }
+
+export default function AccountActions({ onAction }: AccountActionsProps) {
   return (
-    <Menu aria-label="Account" onAction={(key) => console.log(key)}>
+    <Menu aria-label="Account" onAction={(key) => onAction?.(String(key))}>
       <MenuSection aria-label="Account preferences">
         <MenuItem id="profile" textValue="My profile">
           <User />

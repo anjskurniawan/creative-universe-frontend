@@ -3,12 +3,19 @@
 import { Card, CardPreview, Text } from "@react-spectrum/s2/Card";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { StatusLight } from "@react-spectrum/s2/StatusLight";
+import type { ComponentProps } from "react";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import GearSetting from "@react-spectrum/s2/illustrations/gradient/generic1/GearSetting";
 import styles from "./ProfileCard.module.css";
-import { profile } from "./showcase.data";
+import type { ProfileData } from "./showcase.types";
 
-export default function ProfileCard({ data = profile }: { data?: typeof profile } = {}) {
+interface ProfileCardProps {
+  data: ProfileData;
+  status?: string;
+  statusVariant?: ComponentProps<typeof StatusLight>["variant"];
+}
+
+export default function ProfileCard({ data, status = "Available", statusVariant = "positive" }: ProfileCardProps) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
@@ -25,7 +32,7 @@ export default function ProfileCard({ data = profile }: { data?: typeof profile 
           <Text slot="description">{data.role} · {data.division}</Text>
         </div>
         <div className={styles.status}>
-          <StatusLight size="S" variant="positive">Available</StatusLight>
+          <StatusLight size="S" variant={statusVariant}>{status}</StatusLight>
         </div>
       </div>
     </Card>

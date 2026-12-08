@@ -5,15 +5,15 @@ import { useCarouselAutoplay } from "./useCarouselAutoplay";
 import { useCarouselWheel } from "./useCarouselWheel";
 import { useCarouselDrag } from "./useCarouselDrag";
 
-interface UseCarouselOptions extends Pick<AnimatedCardCarouselProps, "apps" | "onExplore" | "selectedId" | "onActiveChange"> {
+interface UseCarouselOptions extends Pick<AnimatedCardCarouselProps, "apps" | "onExplore" | "defaultSelectedId" | "onActiveChange"> {
   layout: NonNullable<AnimatedCardCarouselProps["layout"]>;
   autoRotate: boolean;
   wheelDrag: boolean;
   isPreviewOpen: boolean;
 }
 
-export function useCarousel({ apps, onExplore, selectedId, onActiveChange, layout, autoRotate, wheelDrag, isPreviewOpen }: UseCarouselOptions) {
-  const initialIndex = Math.max(0, apps.findIndex((item) => item.id === selectedId));
+export function useCarousel({ apps, onExplore, defaultSelectedId, onActiveChange, layout, autoRotate, wheelDrag, isPreviewOpen }: UseCarouselOptions) {
+  const initialIndex = Math.max(0, apps.findIndex((item) => item.id === defaultSelectedId));
   const [selected, setSelected] = useState(initialIndex);
   const [previousSelected, setPreviousSelected] = useState(initialIndex);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -26,7 +26,7 @@ export function useCarousel({ apps, onExplore, selectedId, onActiveChange, layou
   const drag = useRef<CarouselGesture | null>(null);
   const shown = hovered ?? selected;
   const app = apps[shown];
-  const activeId = apps[layout === "stack" ? selected : shown]?.id;
+  const activeId = apps[selected]?.id;
   useEffect(() => {
     if (activeId) onActiveChange?.(activeId);
   }, [activeId, onActiveChange]);

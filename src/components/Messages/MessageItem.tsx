@@ -16,6 +16,10 @@ const rowStyle = style({
   paddingX: 16,
   paddingY: 12,
   backgroundColor: { default: "transparent", ":hover": "gray-100" },
+  outlineColor: "accent-900",
+  outlineStyle: { default: "none", ":focus-visible": "solid" },
+  outlineWidth: 2,
+  outlineOffset: -2,
 });
 
 export default function MessageItem({ item, onOpen }: MessageItemProps) {
@@ -23,7 +27,7 @@ export default function MessageItem({ item, onOpen }: MessageItemProps) {
     <Button
       aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
       onPress={onOpen}
-      className={`${rowStyle} w-full cursor-pointer text-left text-inherit focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600`}
+      className={`${rowStyle} w-full cursor-pointer text-left text-inherit`}
     >
       <div className={style({ width: 40, flexShrink: 0 })}>
         <Avatar src={item.avatarSrc} size={40} alt="" />

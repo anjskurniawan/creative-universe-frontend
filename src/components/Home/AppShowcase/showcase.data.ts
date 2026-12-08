@@ -1,34 +1,35 @@
 import type { CarouselApp, ShowcaseKind } from "./showcase.types";
 import type { HomeRole } from "../home.types";
-import { announcement, profile } from "@/components/ShowcaseCards";
+import { announcement, profile, workflow, schedule } from "@/components/ShowcaseCards";
+
+const scheduleDate = { month: "December", day: "08", weekday: "Tuesday" } as const;
 
 const applicationDefinitions = [
-  ["studio", "Creative Studio", "#ef619c", "Your workspace for creative production."],
-  ["requests", "Work Requests", "#d7db4f", "Manage incoming creative requests."],
-  ["board", "Creative Board", "#b6cdaa", "Organize creative tasks and projects."],
-  ["library", "Asset Library", "#e99a50", "Discover and manage creative assets."],
-  ["review", "Creative Review", "#c8ace4", "Review work and share feedback."],
-  ["calendar", "Creative Calendar", "#729bdc", "Plan creative activities and deadlines."],
-  ["brand", "Brand Guidelines", "#e36755", "Access brand standards and resources."],
+  ["studio", "Creative Studio", "Your workspace for creative production."],
+  ["requests", "Work Requests", "Manage incoming creative requests."],
+  ["board", "Creative Board", "Organize creative tasks and projects."],
+  ["library", "Asset Library", "Discover and manage creative assets."],
+  ["review", "Creative Review", "Review work and share feedback."],
+  ["calendar", "Creative Calendar", "Plan creative activities and deadlines."],
+  ["brand", "Brand Guidelines", "Access brand standards and resources."],
 ] as const;
 
 const fullImageApps = new Set<string>(["studio", "board", "review"]);
 
-export const apps: CarouselApp[] = applicationDefinitions.map(([id, name, color, description]) => ({
-  id, name, color, description, kind: fullImageApps.has(id) ? "full-image" : "application",
+export const apps: CarouselApp[] = applicationDefinitions.map(([id, name, description]) => ({
+  id, name, description, kind: fullImageApps.has(id) ? "full-image" : "application",
   artwork: `/images/sub-apps/${id}-poster.png`,
-  audience: "", detail: "",
 }));
 
 function informationCard(kind: Exclude<ShowcaseKind, "application" | "full-image">, name: string, description: string): CarouselApp {
-  return { id: kind, kind, name, description, artwork: "", color: "", audience: "", detail: "" };
+  return { id: kind, kind, name, description, artwork: "" };
 }
 
 export const carouselApps: CarouselApp[] = [
   ...apps,
-  informationCard("profile", profile.name, profile.role),
-  informationCard("workflow", "Daily workflow", "Today's task completion"),
-  informationCard("schedule", "Today's schedule", "Meetings and internal events"),
+  { ...informationCard("profile", profile.name, profile.role), identity: profile },
+  { ...informationCard("workflow", "Daily workflow", "Today's task completion"), workflow, workflowDate: "Tuesday, 8 December" },
+  { ...informationCard("schedule", "Today's schedule", "Meetings and internal events"), events: schedule, scheduleDate },
   informationCard("announcement", announcement.title, announcement.description),
 ];
 
@@ -49,7 +50,7 @@ export function getShowcaseCards(role: HomeRole): readonly CarouselApp[] {
   const identity = roleProfiles[role];
   const shared = [
     { ...informationCard("profile", identity.name, identity.role), identity },
-    { ...informationCard("schedule", "Today's schedule", "Meetings and internal events"), events: roleSchedules[role] },
+    { ...informationCard("schedule", "Today's schedule", "Meetings and internal events"), events: roleSchedules[role], scheduleDate },
     informationCard("announcement", announcement.title, announcement.description),
   ];
   if (role === "user") return [

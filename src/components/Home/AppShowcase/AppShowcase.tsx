@@ -5,6 +5,7 @@ import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { Button } from "@react-spectrum/s2/Button";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AnimatedCardCarousel } from "./AnimatedCardCarousel";
+import ShowcaseItemCard from "./ShowcaseItemCard";
 import type { HomeRole } from "../home.types";
 import { getShowcaseCards } from "./showcase.data";
 import type { CarouselApp } from "./showcase.types";
@@ -12,21 +13,24 @@ import styles from "./AppShowcase.module.css";
 
 export default function AppShowcase({ role = "creative", defaultCard = "workflow" }: { role?: HomeRole; defaultCard?: string } = {}) {
   const carouselApps = getShowcaseCards(role);
-  const [selected, setSelected] = useState<string>(defaultCard);
   const [preview, setPreview] = useState<CarouselApp | null>(null);
 
   return (
     <section className={`w-full min-w-0 ${styles.container}`} aria-label="Creative Universe showcase">
       <AnimatedCardCarousel
+        key={role}
         apps={carouselApps}
         layout="straight"
         showBackdrop={false}
         showNavigation
         showActiveLabel
         autoRotate={false}
-        onExplore={setPreview}
-        selectedId={selected}
-        onActiveChange={setSelected}
+        onExplore={(entry) => setPreview(carouselApps.find((app) => app.id === entry.id) ?? null)}
+        renderCard={(entry, active, onExplore) => {
+          const item = carouselApps.find((app) => app.id === entry.id);
+          return item ? <ShowcaseItemCard item={item} active={active} onExplore={onExplore} /> : null;
+        }}
+        defaultSelectedId={defaultCard}
         isPreviewOpen={preview !== null}
       />
       <ModalOverlay isOpen={preview !== null} onOpenChange={open => { if (!open) setPreview(null); }} isDismissable className={styles.previewOverlay}>

@@ -10,11 +10,11 @@ import NotificationList from "./NotificationList";
 import { useNotifications } from "./notifications.state";
 import NotificationFooter from "./NotificationFooter";
 
-interface NotificationCenterProps {
+interface NotificationPopoverProps {
   onPress?: () => void;
 }
 
-export default function NotificationCenter({onPress}: NotificationCenterProps) {
+export default function NotificationPopover({onPress}: NotificationPopoverProps) {
   const { items, toggleRead, dismiss } = useNotifications();
   const unreadCount = items.filter(item => !item.isRead).length;
 

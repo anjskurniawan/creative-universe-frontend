@@ -1,13 +1,13 @@
 import { ActionMenu, MenuItem } from "@react-spectrum/s2/ActionMenu";
 
-interface Props {
+interface NotificationActionsProps {
   isRead: boolean;
   name: string;
   onToggleRead: () => void;
   onDismiss: () => void;
 }
 
-export default function NotificationActions({isRead, name, onToggleRead, onDismiss}: Props) {
+export default function NotificationActions({isRead, name, onToggleRead, onDismiss}: NotificationActionsProps) {
   return (
     <ActionMenu size="M" isQuiet align="end" aria-label={`Actions for ${name}`}>
       <MenuItem id="read" onAction={onToggleRead}>

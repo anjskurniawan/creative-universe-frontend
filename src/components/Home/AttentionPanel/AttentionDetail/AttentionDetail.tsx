@@ -1,6 +1,8 @@
+"use client";
+
 import Navbar from "@/components/Navbar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import AttentionNavigation from "./AttentionNavigation";
+import { LinkButton } from "@react-spectrum/s2/LinkButton";
 import type { AttentionItemData } from "../attention.types";
 
 export default function AttentionDetail({ item }: { item: AttentionItemData }) {
@@ -13,7 +15,7 @@ export default function AttentionDetail({ item }: { item: AttentionItemData }) {
         <p className={style({ font: "ui", color: "gray-700" })}>{item.description}</p>
         <p className={style({ font: "body" })}>{item.detail}</p>
         <p className={style({ font: "detail-sm" })}>Mock item for previewing Home interactions.</p>
-        <AttentionNavigation />
+        <LinkButton href="/home" variant="secondary">Back to Home</LinkButton>
       </main>
     </>
   );

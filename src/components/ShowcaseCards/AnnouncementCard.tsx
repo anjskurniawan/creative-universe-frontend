@@ -6,9 +6,11 @@ import { Button } from "@react-spectrum/s2/Button";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import ImageIllustration from "@react-spectrum/s2/illustrations/gradient/generic1/Image";
 import styles from "./AnnouncementCard.module.css";
-import { announcement } from "./showcase.data";
+import type { AnnouncementData } from "./showcase.types";
 
-export default function AnnouncementCard({ onRead }: { onRead: () => void }) {
+interface AnnouncementCardProps { announcement: AnnouncementData; onRead: () => void }
+
+export default function AnnouncementCard({ announcement, onRead }: AnnouncementCardProps) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>

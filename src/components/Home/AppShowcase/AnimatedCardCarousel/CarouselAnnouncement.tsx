@@ -1,16 +1,14 @@
-import type { CarouselApp } from "../showcase.types";
+import type { CarouselEntry } from "./carousel.types";
 import styles from "./AnimatedCardCarousel.module.css";
 
-export function CarouselAnnouncement({ app, running }: { app: CarouselApp; running: boolean }) {
+export function CarouselAnnouncement({ app, running }: { app: CarouselEntry; running: boolean }) {
   return (
     <span
       className={styles.srOnly}
       aria-live={running ? "off" : "polite"}
       aria-atomic="true"
     >
-      {app.profile
-        ? `${app.profile.label ?? "Profile showcase"}: ${app.profile.name}. ${app.profile.role}.`
-        : `${app.name}. ${app.description}`}
+      {`${app.name}. ${app.description}`}
     </span>
   );
 }

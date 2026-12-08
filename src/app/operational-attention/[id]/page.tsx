@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { operationalQueues } from "@/components/OperationalAttention";
-import OperationalQueuePreview from "@/components/OperationalAttention/OperationalQueuePreview";
+import { OperationalQueuePreview } from "@/components/OperationalAttention";
 
 export function generateStaticParams() {
   return operationalQueues.map(item => ({ id: item.id }));

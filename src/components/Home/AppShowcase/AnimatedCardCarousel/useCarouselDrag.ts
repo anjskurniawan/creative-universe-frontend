@@ -2,7 +2,7 @@ import { useEffect, useRef, type PointerEvent } from "react";
 import type { CarouselGestureOptions } from "./carousel.types";
 import { posterSpread } from "./carousel.utils";
 
-export function useCarouselDrag({ appsLength, selected, layout, drag, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected }: CarouselGestureOptions) {
+export function useCarouselDrag({ appsLength, selected, layout, drag: dragRef, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected }: CarouselGestureOptions) {
   const suppressPress = useRef(false);
   const suppressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
@@ -11,7 +11,7 @@ export function useCarouselDrag({ appsLength, selected, layout, drag, setHovered
   function pointerDown(event: PointerEvent<HTMLDivElement>) {
             if (event.button !== 0 || event.isPrimary === false) return;
             if (event.target instanceof Element && event.target.closest("[data-showcase-content] button:not([data-showcase-drag-surface]), [data-showcase-content] a")) return;
-            drag.current = {
+            dragRef.current = {
               x: event.clientX,
               y: event.clientY,
               dx: 0,
@@ -22,7 +22,7 @@ export function useCarouselDrag({ appsLength, selected, layout, drag, setHovered
             };
   }
   function pointerMove(event: PointerEvent<HTMLDivElement>) {
-    const gesture = drag.current;
+    const gesture = dragRef.current;
     if (!gesture) return;
     const dx = event.clientX - gesture.x;
     const dy = event.clientY - gesture.y;
@@ -47,8 +47,8 @@ export function useCarouselDrag({ appsLength, selected, layout, drag, setHovered
     }
   }
   function finishDrag(event: PointerEvent<HTMLDivElement>, cancelled = false) {
-    const gesture = drag.current;
-    drag.current = null;
+    const gesture = dragRef.current;
+    dragRef.current = null;
     setDragOffset(0);
     setDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId))

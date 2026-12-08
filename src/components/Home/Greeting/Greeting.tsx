@@ -4,12 +4,13 @@ import { useClock } from "./useClock";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 interface GreetingProps {
+  greeting: string;
   date: string;
   name: string;
   division: string;
 }
 
-export default function Greeting({ date, name, division }: GreetingProps) {
+export default function Greeting({ greeting, date, name, division }: GreetingProps) {
   const time = useClock();
 
   return (
@@ -41,7 +42,7 @@ export default function Greeting({ date, name, division }: GreetingProps) {
           color: "gray-900",
         })}
       >
-        Good Morning
+        {greeting}
       </h1>
       <p
         className={style({

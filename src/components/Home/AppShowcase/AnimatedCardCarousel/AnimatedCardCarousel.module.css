@@ -224,20 +224,13 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid #e1e6ef;
-  background: #fff;
-  color: #273247;
+  border: 1px solid;
   cursor: pointer;
   pointer-events: auto;
 }
-.navigationButton[data-hovered] {
-  background: #f0f3f9;
-}
-.navigationButton[data-pressed] {
-  background: #e5eaf4;
-}
 .navigationButton[data-focus-visible] {
-  outline: 2px solid #627ab7;
+  outline-style: solid;
+  outline-width: 2px;
   outline-offset: 3px;
 }
 

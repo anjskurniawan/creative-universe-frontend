@@ -9,7 +9,7 @@ import NotificationActions from "./NotificationActions";
 import NotificationPreview from "./NotificationPreview";
 import type { Notification } from "./notifications.types";
 
-interface Props {
+interface NotificationItemProps {
   item: Notification;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
@@ -20,7 +20,7 @@ const rowStyle = style({
   backgroundColor: {default: "transparent", ":hover": "gray-100"},
 });
 
-export default function NotificationItem({item, onToggleRead, onDismiss}: Props) {
+export default function NotificationItem({item, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
 

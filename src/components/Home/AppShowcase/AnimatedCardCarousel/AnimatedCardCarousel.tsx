@@ -3,7 +3,7 @@
 import type { AnimatedCardCarouselProps } from "./carousel.types";
 import { useCarousel } from "./useCarousel";
 import { CarouselStage } from "./CarouselStage";
-import { CarouselBackdrop } from "./CarouselBackdrop";
+import { CarouselItem } from "./CarouselItem";
 import { CarouselNavigation } from "./CarouselNavigation";
 import { CarouselAnnouncement } from "./CarouselAnnouncement";
 import styles from "./AnimatedCardCarousel.module.css";
@@ -11,6 +11,7 @@ import styles from "./AnimatedCardCarousel.module.css";
 export function AnimatedCardCarousel({
   apps,
   onExplore,
+  renderCard,
   isPreviewOpen = false,
   layout = "fan",
   centerHoverOnly = false,
@@ -20,10 +21,10 @@ export function AnimatedCardCarousel({
   autoRotate = true,
   showNavigation = false,
   showActiveLabel = false,
-  selectedId,
+  defaultSelectedId,
   onActiveChange,
 }: AnimatedCardCarouselProps) {
-  const carousel = useCarousel({ apps, onExplore, selectedId, onActiveChange, layout, autoRotate, wheelDrag, isPreviewOpen });
+  const carousel = useCarousel({ apps, onExplore, defaultSelectedId, onActiveChange, layout, autoRotate, wheelDrag, isPreviewOpen });
   const { app, running, selected, setPointerWithin, setFocusWithin, navigate } = carousel;
   if (!app) return null;
 
@@ -46,8 +47,12 @@ export function AnimatedCardCarousel({
       tabIndex={-1}
     >
       <div className={styles.stageWrap}>
-        {showBackdrop && <CarouselBackdrop />}
-        <CarouselStage apps={apps} onExplore={onExplore} selectedId={selectedId} layout={layout} centerHoverOnly={centerHoverOnly} isPreviewOpen={isPreviewOpen} galleryLabel={galleryLabel} carousel={carousel} />
+        {showBackdrop && <p className={styles.backdrop} aria-hidden="true">CREATIVE UNIVERSE</p>}
+        <CarouselStage galleryLabel={galleryLabel} carousel={carousel}>
+          {apps.map((item, index) => (
+            <CarouselItem key={item.id} item={item} index={index} count={apps.length} layout={layout} centerHoverOnly={centerHoverOnly} selectedId={apps[selected]?.id} isPreviewOpen={isPreviewOpen} onExplore={onExplore} renderCard={renderCard} carousel={carousel} />
+          ))}
+        </CarouselStage>
         {showNavigation && <CarouselNavigation apps={apps} layout={layout} selected={selected} navigate={navigate} />}
       </div>
       <CarouselAnnouncement app={app} running={running} />

@@ -1,4 +1,4 @@
-import { NotificationsPage } from "@/components/Navbar/NavbarActions/UtilityActions/NotificationCenter";
+import { NotificationsPage } from "@/components/Notifications";
 
 export default function Page() {
   return <NotificationsPage />;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "@/app/provider";
+import { useTheme } from "@/providers/ThemeProvider";
 import { Popover } from "@react-spectrum/s2/Popover";
 import { MenuTrigger } from "@react-spectrum/s2/Menu";
 
@@ -18,6 +18,7 @@ interface AccountMenuProps {
   email?: string;
   avatarSrc?: string;
   onPress?: () => void;
+  onAccountAction?: (key: string) => void;
   isDarkMode?: boolean;
   onDarkModeChange?: (value: boolean) => void;
 }
@@ -27,6 +28,7 @@ export default function AccountMenu({
   email = "user@example.com",
   avatarSrc = "https://i.imgur.com/xIe7Wlb.png",
   onPress,
+  onAccountAction,
   isDarkMode,
   onDarkModeChange,
 }: AccountMenuProps) {
@@ -63,7 +65,7 @@ export default function AccountMenu({
             />
           </AccountIdentity>
 
-          <AccountActions />
+          <AccountActions onAction={onAccountAction ?? ((key) => console.log(key))} />
         </div>
       </Popover>
     </MenuTrigger>

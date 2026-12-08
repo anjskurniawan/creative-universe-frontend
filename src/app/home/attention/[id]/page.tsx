@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import AttentionDetail from "@/components/Home/AttentionPanel/AttentionDetail";
+import { AttentionDetail } from "@/components/Home/AttentionPanel";
 import { allAttentionItems } from "@/components/Home/AttentionPanel";
 
 export function generateStaticParams() {

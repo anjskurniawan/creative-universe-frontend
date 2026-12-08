@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "@react-spectrum/s2/Link";
 import { Switch } from "@react-spectrum/s2/Switch";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { useTheme } from "@/app/provider";
+import { useTheme } from "@/providers/ThemeProvider";
 import OperationalAttention, { operationalItems } from "@/components/OperationalAttention";
 
 export default function OperationalAttentionPage() {

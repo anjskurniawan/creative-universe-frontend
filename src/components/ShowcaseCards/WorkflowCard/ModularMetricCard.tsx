@@ -4,16 +4,16 @@ import { Card, Text } from "@react-spectrum/s2/Card";
 import { Meter } from "@react-spectrum/s2/Meter";
 import { StatusLight } from "@react-spectrum/s2/StatusLight";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { workflow as defaultWorkflow } from "../showcase.data";
+import type { WorkflowData } from "../showcase.types";
 import styles from "./WorkflowCard.module.css";
 
 interface ModularMetricCardProps {
-  workflow?: typeof defaultWorkflow;
+  workflow: WorkflowData;
   title?: string;
   unit?: string;
 }
 
-export default function ModularMetricCard({ workflow = defaultWorkflow, title = "Daily workflow", unit = "tasks" }: ModularMetricCardProps = {}) {
+export default function ModularMetricCard({ workflow, title = "Daily workflow", unit = "tasks" }: ModularMetricCardProps) {
   const completion = workflow.total > 0 ? Math.round(workflow.completed / workflow.total * 100) : 0;
   const metrics = [
     { label: "Assigned", value: workflow.total },
@@ -27,7 +27,7 @@ export default function ModularMetricCard({ workflow = defaultWorkflow, title = 
       <div className={styles.modular}>
         <Text slot="title">{title}</Text>
         <div className={`${styles.summary} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
-          <Text styles={style({ font: "body-sm", color: "gray-700" })}>Today's completion</Text>
+          <Text styles={style({ font: "body-sm", color: "gray-700" })}>Today&apos;s completion</Text>
           <div className={styles.metricHeadline}>
             <p className={style({ font: "heading-3xl", fontWeight: "bold", color: "gray-900" })}>{completion}%</p>
             <div className={styles.taskGrid} aria-hidden="true">

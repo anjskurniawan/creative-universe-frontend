@@ -1,17 +1,14 @@
-import type { AnimatedCardCarouselProps, CarouselLayout } from "./carousel.types";
+import type { ReactNode } from "react";
 import type { useCarousel } from "./useCarousel";
-import { CarouselItem } from "./CarouselItem";
 import styles from "./AnimatedCardCarousel.module.css";
 
-interface CarouselStageProps extends Pick<AnimatedCardCarouselProps, "apps" | "onExplore" | "selectedId"> {
-  layout: CarouselLayout;
-  centerHoverOnly: boolean;
-  isPreviewOpen: boolean;
+interface CarouselStageProps {
+  children: ReactNode;
   galleryLabel: string;
-  carousel: ReturnType<typeof useCarousel>;
+  carousel: Pick<ReturnType<typeof useCarousel>, "stageRef" | "dragging" | "pointerDown" | "pointerMove" | "finishDrag">;
 }
 
-export function CarouselStage({ apps, onExplore, selectedId, layout, centerHoverOnly, isPreviewOpen, galleryLabel, carousel }: CarouselStageProps) {
+export function CarouselStage({ children, galleryLabel, carousel }: CarouselStageProps) {
   const { stageRef, dragging, pointerDown, pointerMove, finishDrag } = carousel;
   return (
     <div
@@ -25,9 +22,7 @@ export function CarouselStage({ apps, onExplore, selectedId, layout, centerHover
       onPointerUpCapture={(event) => finishDrag(event)}
       onPointerCancelCapture={(event) => finishDrag(event, true)}
     >
-      {apps.map((item, index) => (
-        <CarouselItem key={item.id} item={item} index={index} count={apps.length} layout={layout} centerHoverOnly={centerHoverOnly} selectedId={selectedId} isPreviewOpen={isPreviewOpen} onExplore={onExplore} carousel={carousel} />
-      ))}
+      {children}
     </div>
   );
 }

@@ -1,25 +1,25 @@
 import type { KeyboardEvent, PointerEvent } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import type { CarouselApp } from "../showcase.types";
-import ShowcaseItemCard from "../ShowcaseItemCard";
-import type { CarouselLayout } from "./carousel.types";
+import type { CarouselEntry } from "./carousel.types";
+import type { AnimatedCardCarouselProps, CarouselLayout } from "./carousel.types";
 import type { useCarousel } from "./useCarousel";
 import { getPosterLayout } from "./carousel.utils";
 import styles from "./AnimatedCardCarousel.module.css";
 
 interface CarouselItemProps {
-  item: CarouselApp;
+  item: CarouselEntry;
   index: number;
   count: number;
   layout: CarouselLayout;
   centerHoverOnly: boolean;
   selectedId?: string;
   isPreviewOpen: boolean;
-  onExplore: (app: CarouselApp) => void;
-  carousel: ReturnType<typeof useCarousel>;
+  onExplore: (app: CarouselEntry) => void;
+  renderCard: AnimatedCardCarouselProps["renderCard"];
+  carousel: Pick<ReturnType<typeof useCarousel>, "selected" | "previousSelected" | "hovered" | "dragging" | "dragOffset" | "reducedMotion" | "drag" | "suppressPress" | "setHovered" | "select" | "keyNavigate">;
 }
 
-export function CarouselItem({ item, index, count, layout, centerHoverOnly, selectedId, isPreviewOpen, onExplore, carousel }: CarouselItemProps) {
+export function CarouselItem({ item, index, count, layout, centerHoverOnly, selectedId, isPreviewOpen, onExplore, renderCard, carousel }: CarouselItemProps) {
   const { selected, previousSelected, hovered, dragging, dragOffset, reducedMotion, drag, suppressPress, setHovered, select, keyNavigate } = carousel;
   const { slot, previousSlot, distance, style } = getPosterLayout({ index, count, layout, selected, previousSelected, hovered, dragging, dragOffset });
   const active = index === selected;
@@ -75,9 +75,9 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       onKeyDown={handleKeyDown}
     >
       <div className={styles.poster} inert={!active} data-showcase-content>
-        <ShowcaseItemCard item={item} active={active && !isPreviewOpen && !reducedMotion} onExplore={(entry) => {
+        {renderCard(item, active && !isPreviewOpen && !reducedMotion, (entry) => {
           if (!suppressPress.current && active && !isPreviewOpen) onExplore(entry);
-        }} />
+        })}
       </div>
       {!active && (
         <AriaButton className={styles.slideSelector} aria-label={`Show ${item.name}`} excludeFromTabOrder preventFocusOnPress isDisabled={item.isDisabled} onPress={selectSlide} />

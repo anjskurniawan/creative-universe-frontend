@@ -3,21 +3,24 @@
 import { Card, CardPreview, Text, Footer } from "@react-spectrum/s2/Card";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import styles from "./ScheduleCard.module.css";
-import { schedule } from "./showcase.data";
+import type { ScheduleDate, ScheduleEvent } from "./showcase.types";
 
-export default function ScheduleCard({ events = schedule }: { events?: readonly { time: string; title: string }[] } = {}) {
+
+interface ScheduleCardProps extends ScheduleDate { events: readonly ScheduleEvent[] }
+
+export default function ScheduleCard({ events, month, day, weekday }: ScheduleCardProps) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={`${styles.date} ${style({ backgroundColor: "gray-100" })}`}>
-          <Text styles={style({ font: "ui", color: "gray-700" })}>December</Text>
-          <Text styles={style({ font: "heading-2xl", fontWeight: "bold" })}>08</Text>
-          <Text styles={style({ font: "title" })}>Tuesday</Text>
+          <Text styles={style({ font: "ui", color: "gray-700" })}>{month}</Text>
+          <Text styles={style({ font: "heading-2xl", fontWeight: "bold" })}>{day}</Text>
+          <Text styles={style({ font: "title" })}>{weekday}</Text>
         </div>
       </CardPreview>
       <div className={styles.information}>
         <div className={styles.header}>
-          <Text slot="title">Today's schedule</Text>
+          <Text slot="title">Today&apos;s schedule</Text>
           <Text slot="description">Meetings and internal events.</Text>
         </div>
         <ul className={`${styles.events} ${style({ font: "ui" })}`}>

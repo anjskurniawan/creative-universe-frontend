@@ -1,6 +1,6 @@
 import AppLauncher from "./AppLauncher";
-import Messages from "./Messages";
-import NotificationCenter from "./NotificationCenter";
+import Messages from "@/components/Messages";
+import NotificationCenter from "@/components/Notifications";
 
 export type UtilityAction = "apps" | "messages" | "notifications";
 

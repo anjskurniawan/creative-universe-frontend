@@ -1,10 +1,11 @@
-import type { RefObject } from "react";
-import type { CarouselApp } from "../showcase.types";
+import type { ReactNode, RefObject } from "react";
+export interface CarouselEntry { id: string; name: string; description: string; isDisabled?: boolean }
 
 export type CarouselLayout = "fan" | "straight" | "stack";
 export interface AnimatedCardCarouselProps {
-  apps: readonly CarouselApp[];
-  onExplore: (app: CarouselApp) => void;
+  apps: readonly CarouselEntry[];
+  onExplore: (app: CarouselEntry) => void;
+  renderCard: (app: CarouselEntry, active: boolean, onExplore: (app: CarouselEntry) => void) => ReactNode;
   isPreviewOpen?: boolean;
   layout?: CarouselLayout;
   centerHoverOnly?: boolean;
@@ -14,7 +15,7 @@ export interface AnimatedCardCarouselProps {
   autoRotate?: boolean;
   showNavigation?: boolean;
   showActiveLabel?: boolean;
-  selectedId?: string;
+  defaultSelectedId?: string;
   onActiveChange?: (id: string) => void;
 }
 

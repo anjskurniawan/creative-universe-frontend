@@ -14,11 +14,11 @@ import { useMessages } from "./messages.state";
 
 const PREVIEW_LIMIT = 5;
 
-interface MessagesProps {
+interface MessagesPopoverProps {
   onPress?: () => void;
 }
 
-export default function Messages({ onPress }: MessagesProps) {
+export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
   const router = useRouter();
   const { conversations, markRead } = useMessages();
   const [isOpen, setOpen] = useState(false);

@@ -2,14 +2,14 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import NotificationItem from "./NotificationItem";
 import type { Notification } from "./notifications.types";
 
-interface Props {
+interface NotificationGroupProps {
   title: string;
   items: Notification[];
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
 }
 
-export default function NotificationGroup({title, items, onToggleRead, onDismiss}: Props) {
+export default function NotificationGroup({title, items, onToggleRead, onDismiss}: NotificationGroupProps) {
   if (!items.length) return null;
   return (
     <section aria-label={title}>

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { MessagesPage } from "@/components/Navbar/NavbarActions/UtilityActions/Messages";
+import { MessagesPage } from "@/components/Messages";
 
 export default function Page() {
   return (

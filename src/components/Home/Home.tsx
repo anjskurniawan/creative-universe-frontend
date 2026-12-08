@@ -1,5 +1,4 @@
-import Navbar from "@/components/Navbar";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { AppShell, Container, Grid } from "@/components/Layout";
 import OperationalAttention from "@/components/OperationalAttention";
 import Greeting from "./Greeting";
 import AppShowcase from "./AppShowcase";
@@ -11,10 +10,9 @@ import type { HomeRole } from "./home.types";
 export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
   const config = getHomeConfig(role);
   return (
-    <div className={`flex min-h-dvh flex-1 flex-col lg:h-dvh lg:overflow-hidden ${style({ backgroundColor: "base" })}`}>
-      <Navbar />
-      <main className="flex w-full flex-1 flex-col px-4 lg:min-h-0 py-8 md:px-6 lg:py-10 xl:px-8">
-        <div className="grid flex-1 grid-cols-4 lg:min-h-0 gap-4 md:grid-cols-8 lg:grid-cols-12 lg:gap-6">
+    <AppShell className="lg:h-dvh lg:overflow-hidden">
+      <Container className="flex flex-1 flex-col lg:min-h-0 py-8 lg:py-10">
+        <Grid className="flex-1 lg:min-h-0">
           <div className="col-span-4 flex min-w-0 flex-col gap-8 lg:overflow-y-auto md:col-span-8 lg:col-span-4">
             <Greeting {...config.greeting} />
             <AttentionPanel items={config.attention} role={role} />
@@ -24,8 +22,8 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
           <div className="hidden min-w-0 lg:-my-10 lg:-mr-6 lg:flex lg:items-center xl:-mr-8 lg:col-span-8">
             <AppShowcase role={role} defaultCard={config.defaultCard} />
           </div>
-        </div>
-      </main>
-    </div>
+        </Grid>
+      </Container>
+    </AppShell>
   );
 }

@@ -12,19 +12,19 @@ export default function ShowcaseItemCard({ item, active, onExplore }: ShowcaseIt
     case "full-image":
       return <FullImageCard name={item.name} artwork={item.artwork} video={item.video} active={active} onOpen={() => onExplore(item)} />;
     case "profile":
-      return <ProfileCard data={item.identity} />;
+      return item.identity ? <ProfileCard data={item.identity} /> : null;
     case "workflow":
-      return <EditorialMetricCard />;
+      return item.workflow && item.workflowDate ? <EditorialMetricCard workflow={item.workflow} date={item.workflowDate} /> : null;
     case "schedule":
-      return <ScheduleCard events={item.events} />;
+      return item.events && item.scheduleDate ? <ScheduleCard events={item.events} {...item.scheduleDate} /> : null;
     case "team-workflow":
-      return <ModularMetricCard title="Team workflow" workflow={item.workflow} />;
+      return item.workflow ? <ModularMetricCard title="Team workflow" workflow={item.workflow} /> : null;
     case "admin-overview":
-      return <ModularMetricCard title="Administrative overview" workflow={item.workflow} unit="actions" />;
+      return item.workflow ? <ModularMetricCard title="Administrative overview" workflow={item.workflow} unit="actions" /> : null;
     case "dashboard":
       return <DashboardCard name={item.name} description={item.description} onOpen={() => onExplore(item)} />;
     case "announcement":
-      return <AnnouncementCard onRead={() => onExplore(item)} />;
+      return <AnnouncementCard announcement={{ title: item.name, description: item.description }} onRead={() => onExplore(item)} />;
     default:
       return <ApplicationCard application={{ name: item.name, description: item.description, artwork: item.artwork, thumbnail: "/brand/logo.svg" }} onOpen={() => onExplore(item)} />;
   }

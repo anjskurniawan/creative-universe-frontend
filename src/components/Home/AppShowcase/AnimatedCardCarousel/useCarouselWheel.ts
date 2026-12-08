@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import type { CarouselGestureOptions } from "./carousel.types";
 
-interface CarouselWheelOptions extends Omit<CarouselGestureOptions, "layout"> {
+interface CarouselWheelOptions extends CarouselGestureOptions {
   wheelDrag: boolean;
   isPreviewOpen: boolean;
 }
 
-export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, selected, appsLength, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected }: CarouselWheelOptions) {
+export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, selected, layout, appsLength, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected }: CarouselWheelOptions) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!wheelDrag || !stage) return;
@@ -41,9 +41,8 @@ export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, sel
       }
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const next =
-          (((selected + Math.round(offset)) % appsLength) + appsLength) %
-          appsLength;
+        const target = selected + Math.round(offset);
+        const next = layout === "stack" ? Math.max(0, Math.min(appsLength - 1, target)) : ((target % appsLength) + appsLength) % appsLength;
         setPreviousSelected(next);
         setSelected(next);
         offset = 0;
@@ -56,6 +55,6 @@ export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, sel
       stage.removeEventListener("wheel", wheel);
       clearTimeout(timer);
     };
-  }, [wheelDrag, selected, appsLength, isPreviewOpen, stageRef, drag, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected]);
+  }, [wheelDrag, selected, layout, appsLength, isPreviewOpen, stageRef, drag, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected]);
 
 }
