@@ -30,7 +30,7 @@ const composerRowStyle = style({
   backgroundColor: "layer-2",
   borderStyle: "solid",
   borderWidth: 1,
-  borderColor: "gray-500",
+  borderColor: "gray-400",
   borderRadius: "full",
 });
 
