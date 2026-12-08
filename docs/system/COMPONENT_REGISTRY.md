@@ -11,37 +11,37 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Layout](../src/components/Layout/) | Application shell dan responsive layout. | AppShell, Container, Grid |
+| [Layout](../../src/components/Layout/) | Application shell dan responsive layout. | AppShell, Container, Grid |
 
 ## 2. Shared Components
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [AttentionDisclosure](../src/components/AttentionDisclosure/) | Expand-collapse attention section. | AttentionDisclosure |
-| [ShowcaseCards](../src/components/ShowcaseCards/) | Reusable showcase cards. | FullImageCard, ApplicationCard, ProfileCard, ScheduleCard, AnnouncementCard, DashboardCard, ModularMetricCard, EditorialMetricCard |
+| [AttentionDisclosure](../../src/components/AttentionDisclosure/) | Expand-collapse attention section. | AttentionDisclosure |
+| [ShowcaseCards](../../src/components/ShowcaseCards/) | Reusable showcase cards. | FullImageCard, ApplicationCard, ProfileCard, ScheduleCard, AnnouncementCard, DashboardCard, ModularMetricCard, EditorialMetricCard |
 
 ## 3. Navigation
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Navbar](../src/components/Navbar/) | Global navigation dan utility actions. | Navbar |
-| [SideNav](../src/components/SideNav/) | Module navigation. | SideNav |
+| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions. | Navbar |
+| [SideNav](../../src/components/SideNav/) | Module navigation. | SideNav |
 
 ## 4. Feature Components
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Home](../src/components/Home/) | Role-based home composition. | Home |
-| [Login](../src/components/Login/) | Authentication interface prototype. | Login |
-| [Messages](../src/components/Messages/) | Messaging interface. | MessagesPopover, MessagesPage |
-| [Notifications](../src/components/Notifications/) | Notification interface. | NotificationPopover, NotificationsPage |
-| [OperationalAttention](../src/components/OperationalAttention/) | Operational attention dan queue preview. | OperationalAttention, OperationalQueuePreview |
+| [Home](../../src/components/Home/) | Role-based home composition. | Home |
+| [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
+| [Messages](../../src/components/Messages/) | Messaging interface. | MessagesPopover, MessagesPage |
+| [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationPopover, NotificationsPage |
+| [OperationalAttention](../../src/components/OperationalAttention/) | Operational attention dan queue preview. | OperationalAttention, OperationalQueuePreview |
 
 ## 5. Development & Preview
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [ShowcaseCardPlayground](../src/components/ShowcaseCardPlayground/) | Showcase card preview dan visual testing. | ShowcaseCardPlayground |
+| [ShowcaseCardPlayground](../../src/components/ShowcaseCardPlayground/) | Showcase card preview dan visual testing. | ShowcaseCardPlayground |
 
 Playground bukan komponen produk. Gunakan route dalam `src/app/` untuk menemukan preview yang tersedia.
 
@@ -51,7 +51,7 @@ Playground bukan komponen produk. Gunakan route dalam `src/app/` untuk menemukan
 |---|---|---|
 | Messages | MessagesProvider | useMessages |
 | Notifications | NotificationsProvider | useNotifications |
-| [ThemeProvider](../src/providers/ThemeProvider.tsx) | ThemeProvider | useTheme |
+| [ThemeProvider](../../src/providers/ThemeProvider.tsx) | ThemeProvider | useTheme |
 
 ## 7. Ownership & Reusability
 

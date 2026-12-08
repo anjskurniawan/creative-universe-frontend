@@ -4,20 +4,20 @@ Status: Approved v1.0
 Approved: 2026-12-08
 Type: Living Document
 
-Catat keputusan desain signifikan yang telah disetujui Project Owner. Gunakan indeks ini untuk menemukan dan membaca hanya keputusan yang relevan dengan tugas. Jangan memuat seluruh folder secara default.
+Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikasikan keputusan berdasarkan cakupan System atau Feature. Gunakan indeks ini untuk menemukan dan membaca hanya keputusan yang relevan dengan tugas. Jangan memuat seluruh folder secara default.
 
 ## Decision Index
 
-| ID | Decision | Status |
-|---|---|---|
-| DD-001 | [Spectrum-first Design System](DD-001-spectrum-first.md) | Approved |
-| DD-002 | [Hybrid Styling Architecture](DD-002-hybrid-styling.md) | Approved |
-| DD-003 | [Adaptive Layout System](DD-003-adaptive-layout.md) | Approved |
-| DD-004 | [Component Architecture](DD-004-component-architecture.md) | Approved |
-| DD-005 | [Role-based Home](DD-005-role-based-home.md) | Approved |
-| DD-006 | [Operational Attention](DD-006-operational-attention.md) | Approved |
-| DD-007 | [Home Section Expansion](DD-007-home-expansion.md) | Approved |
-| DD-008 | [AppShowcase Interaction](DD-008-app-showcase.md) | Approved |
+| ID | Decision | Level | Status |
+|---|---|---|---|
+| DD-001 | [Spectrum-first Design System](DD-001-spectrum-first.md) | System | Approved |
+| DD-002 | [Hybrid Styling Architecture](DD-002-hybrid-styling.md) | System | Approved |
+| DD-003 | [Adaptive Layout System](DD-003-adaptive-layout.md) | System | Approved |
+| DD-004 | [Component Architecture](DD-004-component-architecture.md) | System | Approved |
+| DD-005 | [Role-based Home](DD-005-role-based-home.md) | Feature | Approved |
+| DD-006 | [Operational Attention](DD-006-operational-attention.md) | Feature | Approved |
+| DD-007 | [Home Section Expansion](DD-007-home-expansion.md) | Feature | Approved |
+| DD-008 | [AppShowcase Interaction](DD-008-app-showcase.md) | Feature | Approved |
 
 ## Decision Status
 

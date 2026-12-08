@@ -37,13 +37,13 @@ SPV is scoped to their team; Manager may aggregate authorized teams. Admin acces
 | Admin Dashboard | No | No | No | Yes |
 | Administrative Overview | No | No | No | Yes |
 
-The Workflow variants are reusable, with role-appropriate metrics and data scope. Leadership Dashboard and Admin Dashboard are proposed shortcuts; Administrative Overview is a proposed use of the Modular Metric pattern, not an implemented feature.
+The Workflow variants are reusable, with role-appropriate metrics and data scope. Leadership Dashboard, Admin Dashboard, and Administrative Overview are implemented as prototype showcase entries; production destinations, live data, and authorization remain out of scope.
 
 ## New requirement: operational attention
 
 Retain the approved Need Attention ListView for personal/actionable items. The user requested a separate operational section for leaders and administrators, inspired by the previous native Spectrum Card variant of Need Attention (commit d04187e500). That variant used a vertical stack of compact S tertiary Cards with title, description, href and 8px spacing.
 
-Proposed working name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. Use native tertiary Cards, size S, compact density, and 8px spacing between cards as the initial design baseline. A standalone /operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description, count, and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
+Section name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. The initial size S baseline was refined to size M, compact density; see the refinement below. A standalone /operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description, count, and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
 
 Visibility rule: Operational Attention is an exception-driven attention feed, not a permanent operational navigation menu. Render a card only for a pending, actionable queue with count greater than zero within the selected role's scope. Hide the entire section when no items require action. The playground includes mixed pending/zero fixtures and an All resolved switch to demonstrate the hidden state. Do not reserve space for absent cards or impose a fixed number of visible cards. Ordering follows the supplied queue order; final urgency rules and real data remain pending.
 
@@ -60,4 +60,6 @@ Operational Attention refinement: native Card size M, compact density (12px nati
 
 ## Attention disclosure
 
-Need Attention and Operational Attention use the shared native Spectrum 2 quiet Disclosure (size M, compact density). Sections start expanded, toggle independently through their full heading, and persist their preference per section and role in browser local storage. Collapsed sections display the active item count (Need Attention) or active category count (Operational Attention). Zero actionable items hide the entire section, regardless of saved state. Native disclosure keyboard behavior, chevron, focus and animation are retained. Crea AI and AppShowcase are unchanged.
+Need Attention and Operational Attention use the shared native Spectrum 2 quiet Disclosure (size M, compact density). In Home, Need Attention, Operational Attention, and Crea AI use mutually exclusive expansion; Need Attention opens by default when available. If no personal attention exists, all sections initially remain collapsed. Crea AI uses Spectrum AIButton when collapsed and reveals the section heading and prompt when opened. Home expansion is controlled by `useHomeExpansion`, not persisted in local storage. Standalone uncontrolled AttentionDisclosure can still persist preferences. Collapsed attention sections display the active item or category count. Zero actionable items hide their attention section. Native disclosure keyboard behavior, chevron, focus, and animation are retained.
+
+Decision reference: [DD-007 Home Section Expansion](../decisions/DD-007-home-expansion.md).

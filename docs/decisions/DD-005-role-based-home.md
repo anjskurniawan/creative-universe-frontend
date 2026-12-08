@@ -13,4 +13,4 @@ Menghindari duplikasi implementasi dan mempertahankan konsistensi antarrole.
 
 ## References
 
-- [Home Role Personalization](../home-role-personalization.md)
+- [Home Role Personalization](../features/home-role-personalization.md)

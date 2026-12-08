@@ -13,7 +13,7 @@ Mengurangi kepadatan konten dan menjaga fokus pengguna.
 
 ## Supersedes
 
-Independent disclosure expansion pada [home-role-personalization.md](../home-role-personalization.md).
+Independent disclosure expansion pada [home-role-personalization.md](../features/home-role-personalization.md).
 
 ## References
 

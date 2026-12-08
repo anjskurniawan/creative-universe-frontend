@@ -13,4 +13,4 @@ Menjaga konsistensi tanpa memaksakan struktur layout yang sama pada seluruh apli
 
 ## References
 
-- [LAYOUT_GUIDELINES.md](../LAYOUT_GUIDELINES.md)
+- [LAYOUT_GUIDELINES.md](../system/LAYOUT_GUIDELINES.md)

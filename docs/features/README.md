@@ -1,0 +1,12 @@
+# Feature Documentation
+
+Baca hanya dokumentasi fitur yang relevan dengan tugas. Dokumen fitur melengkapi system standards dan decision records, bukan menggantikannya.
+
+| Feature | Documentation | Related modules |
+|---|---|---|
+| Home | [Role-based personalization](home-role-personalization.md) | [Home](../../src/components/Home/), [OperationalAttention](../../src/components/OperationalAttention/) |
+| AppShowcase | [Implementation notes](app-showcase.md) | [AppShowcase](../../src/components/Home/AppShowcase/), [ShowcaseCards](../../src/components/ShowcaseCards/) |
+
+Gunakan [Decision Index](../decisions/README.md) untuk keputusan yang berlaku. Periksa source code untuk implementasi aktual.
+
+Tambahkan dokumentasi fitur jika diperlukan; perbarui indeks ketika dokumen ditambah, dipindahkan, atau dihapus. Jangan menduplikasi source code maupun system standards.

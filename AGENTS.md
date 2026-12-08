@@ -6,8 +6,8 @@ Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creati
 
 Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.md](README.md). Gunakan versi terbaru pada branch yang sedang dikerjakan.
 
-- Gunakan documentation map untuk membaca guidelines yang relevan dengan tugas.
-- Baca [Component Registry](docs/COMPONENT_REGISTRY.md) sebelum membuat atau mengubah modul komponen.
+- Gunakan documentation map untuk memuat System standards yang relevan, lalu [Feature Index](docs/features/README.md) jika tugas menyangkut fitur tertentu. Jangan memuat seluruh folder dokumentasi secara default.
+- Baca [Component Registry](docs/system/COMPONENT_REGISTRY.md) sebelum membuat atau mengubah modul komponen.
 - Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
 - Periksa source code, public exports, dan konfigurasi aktual sebelum melakukan perubahan.
 - Akses repository pendukung hanya sesuai otoritas dan batasan yang ditetapkan dalam PROJECT_CONTEXT.md.
@@ -34,11 +34,12 @@ Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.
 - Perbarui Component Registry dalam perubahan yang sama ketika nama, lokasi, tanggung jawab, public components, atau public state API modul berubah, termasuk penambahan dan penghapusan modul.
 - Catat keputusan desain signifikan yang disetujui dalam satu decision record per keputusan. Perbarui indeks dalam commit yang sama.
 - Pertahankan riwayat keputusan. Tandai keputusan yang digantikan sebagai Superseded dan sinkronkan dokumentasi terkait.
+- Perbarui dokumentasi fitur dan indeksnya jika perubahan memengaruhi informasi yang dicatat. Pisahkan konteks Project, System, dan Feature.
 - Jangan mencatat draft sebagai keputusan final atau menduplikasi detail source code dan guidelines.
 
 ## 5. Validation & Handoff
 
-- Untuk perubahan kode, lakukan validasi sesuai README.md dan guidelines terkait.
+- Untuk perubahan kode, jalankan lint, TypeScript check, dan production build sesuai commands di README.md serta guidelines terkait.
 - Periksa desktop, mobile, accessibility, dan interaction states yang terdampak. Jalankan pengujian khusus fitur jika relevan.
 - Laporkan perubahan, hasil validasi, keterbatasan, konflik, dan pemeriksaan yang belum dilakukan secara ringkas.
 - Jangan menyatakan pengujian, build, deployment, commit, atau push berhasil tanpa verifikasi.

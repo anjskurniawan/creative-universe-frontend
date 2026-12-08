@@ -72,22 +72,30 @@ Detail konfigurasi dan aturan styling mengikuti dokumentasi terkait serta source
 - [Tailwind CSS](https://tailwindcss.com/docs)
 - [Next.js](https://nextjs.org/docs)
 
-## 5. Documentation Map
+## 5. Documentation Architecture
+
+Gunakan tiga level konteks:
+
+| Level | Location | Responsibility |
+|---|---|---|
+| Project | [README.md](../README.md), [AGENTS.md](../AGENTS.md), [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Orientasi, scope, ecosystem, dan instruksi kerja. |
+| System | [system/](system/) | Standar lintas fitur dan inventaris komponen. |
+| Feature | [features/README.md](features/README.md) | Dokumentasi fitur dan implementasi lokal. |
+
+### System Documentation
 
 | Document | Responsibility |
 |---|---|
-| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Konteks, scope, dan referensi project. |
-| [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) | Prinsip perancangan. |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Standar visual dan styling. |
-| [LAYOUT_GUIDELINES.md](LAYOUT_GUIDELINES.md) | Layout dan responsive system. |
-| [COMPONENT_GUIDELINES.md](COMPONENT_GUIDELINES.md) | Standar pengembangan komponen. |
-| [INTERACTION_GUIDELINES.md](INTERACTION_GUIDELINES.md) | Standar interaksi. |
-| [COMPONENT_REGISTRY.md](COMPONENT_REGISTRY.md) | Inventaris komponen. |
-| [decisions/README.md](decisions/README.md) | Indeks keputusan desain modular. |
-| [README.md](../README.md) | Dokumentasi teknis repository. |
-| [AGENTS.md](../AGENTS.md) | Instruksi AI Agent. |
+| [DESIGN_PRINCIPLES.md](system/DESIGN_PRINCIPLES.md) | Prinsip perancangan. |
+| [DESIGN_SYSTEM.md](system/DESIGN_SYSTEM.md) | Standar visual dan styling. |
+| [LAYOUT_GUIDELINES.md](system/LAYOUT_GUIDELINES.md) | Layout dan responsive system. |
+| [COMPONENT_GUIDELINES.md](system/COMPONENT_GUIDELINES.md) | Standar pengembangan komponen. |
+| [INTERACTION_GUIDELINES.md](system/INTERACTION_GUIDELINES.md) | Standar interaksi. |
+| [COMPONENT_REGISTRY.md](system/COMPONENT_REGISTRY.md) | Inventaris komponen. |
 
-Baca dokumentasi yang relevan dengan tugas. Gunakan indeks keputusan untuk membaca hanya decision records yang berkaitan dengan tugas.
+[Decision Index](decisions/README.md) mencakup keputusan level System dan Feature. Baca hanya records yang relevan dengan tugas.
+
+Muat konteks Project terlebih dahulu, lalu System dan Feature sesuai kebutuhan. Jangan membaca seluruh folder dokumentasi secara default.
 
 Dokumentasi yang telah disetujui merupakan standar pengembangan. Draft bukan keputusan final. Source code merepresentasikan kondisi implementasi aktual.
 

@@ -13,4 +13,4 @@ Mempermudah pengembangan, review, reusability, dan maintenance.
 
 ## References
 
-- [COMPONENT_GUIDELINES.md](../COMPONENT_GUIDELINES.md)
+- [COMPONENT_GUIDELINES.md](../system/COMPONENT_GUIDELINES.md)

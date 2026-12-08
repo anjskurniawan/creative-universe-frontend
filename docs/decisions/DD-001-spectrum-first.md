@@ -13,4 +13,4 @@ Menjaga konsistensi visual, interaction behavior, dan accessibility.
 
 ## References
 
-- [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md)
+- [DESIGN_SYSTEM.md](../system/DESIGN_SYSTEM.md)

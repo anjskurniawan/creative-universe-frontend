@@ -13,4 +13,4 @@ Mempertahankan karakter Spectrum tanpa membatasi fleksibilitas pengembangan.
 
 ## References
 
-- [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md)
+- [DESIGN_SYSTEM.md](../system/DESIGN_SYSTEM.md)
