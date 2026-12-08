@@ -6,10 +6,10 @@ Date: 2026-12-08.
 ## Principles
 
 - Maintain one Home implementation with shared Spectrum 2 components, responsive grid, typography, spacing, and interaction conventions.
-- Use role-specific configuration for layout, card visibility, card order, default active card, scoped data, and Crea AI context.
+- Use role-specific configuration for card visibility, card order, default active card, scoped data, and Crea AI context.
 - Distinguish presentation configuration from authorization. Actual data access and actions must be permission- and scope-checked independently.
 - Do not create separate duplicated Home implementations for each role.
-- The current Creative Agent Home is the baseline. The proposed User 6:6 desktop layout is exploratory; Creative Agent, SPV/Manager and Admin retain the existing 4:8 grid.
+- The current Creative Agent Home is the baseline. All roles use the same 4:8 desktop grid; the exploratory User 6:6 layout has been retired.
 
 ## Role direction
 
@@ -50,7 +50,7 @@ Visibility rule: Operational Attention is an exception-driven attention feed, no
 ## Role-specific preview routes
 
 - /home: approved Creative Agent baseline, existing composition and initial card preserved.
-- /home/user: User, 6:6 desktop layout, Work Requests first, no operational feed or workflow metric.
+- /home/user: User, 4:8 desktop layout, Work Requests first, no operational feed or workflow metric.
 - /home/leader: SPV/Manager, 4:8 desktop layout, Team Workflow (Modular) first, Leadership Dashboard, operational attention.
 - /home/admin: Admin, 4:8 desktop layout, Admin Dashboard first, Administrative Overview (Modular), operational attention.
 
