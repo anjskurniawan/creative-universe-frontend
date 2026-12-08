@@ -67,7 +67,7 @@ export default function ChatThread({ messages, isBusy, onEdit, onRegenerate, onF
                       <AttachmentLightbox attachments={message.attachments} />
                     </LightboxTrigger>
                   ) : null}
-                  {message.text && <div className="whitespace-pre-wrap break-words">{message.text}</div>}
+                  {message.text && <div className="cu-type-body-m whitespace-pre-wrap break-words">{message.text}</div>}
                 </div>
               </UserMessage>
             <div className="flex justify-end">
@@ -79,16 +79,16 @@ export default function ChatThread({ messages, isBusy, onEdit, onRegenerate, onF
               <ResponseStatusTitle pixelLoader={cc}>{message.text}</ResponseStatusTitle>
             </ResponseStatus>
           ) : message.role === "streaming" ? (
-            <div className={prose()}><p>{message.text}</p></div>
+            <div className={prose()}><p className="cu-type-body-m">{message.text}</p></div>
           ) : message.role === "stopped" ? (
             <>
-              {message.text && <div className={prose()}><p>{message.text}</p></div>}
+              {message.text && <div className={prose()}><p className="cu-type-body-m">{message.text}</p></div>}
               <Alert variant="neutral">Response stopped.</Alert>
               {message.id === lastId && <ActionButton isQuiet size="S" isDisabled={isBusy} onPress={() => onRegenerate(message.id)}>Regenerate</ActionButton>}
             </>
           ) : (
             <>
-              <div className={prose()}><p>{message.text}</p></div>
+              <div className={prose()}><p className="cu-type-body-m">{message.text}</p></div>
               <div className="flex items-center gap-2">
                 <ActionButton isQuiet size="S" aria-label="Copy response" onPress={() => void copyResponse(message.text)}>
                   <Copy />

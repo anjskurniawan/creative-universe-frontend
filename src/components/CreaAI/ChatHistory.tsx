@@ -148,10 +148,10 @@ export default function ChatHistory({
             </SideNav>
           ) : (
             <div className="flex flex-col gap-2 px-3">
-              <h2 className={style({ font: "ui-sm", fontWeight: "medium", color: "gray-700", margin: 0 })}>
+              <h2 className={`cu-type-ui-label ${style({ font: "ui-sm", fontWeight: "medium", color: "gray-700", margin: 0 })}`}>
                 {keyword ? "Search results" : "Chats"}
               </h2>
-              <p className={style({ font: "body-sm", color: "gray-700", margin: 0 })}>
+              <p className={`cu-type-body-m ${style({ font: "body-sm", color: "gray-700", margin: 0 })}`}>
                 {keyword ? "No matching chats." : "Your conversations will appear here."}
               </p>
             </div>
@@ -170,8 +170,8 @@ export default function ChatHistory({
           <div className="flex min-w-0 items-center gap-3 px-3 pb-1">
             <Avatar src={identity.avatarSrc} size={32} />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className={`truncate ${style({ font: "ui", fontWeight: "medium", color: "neutral" })}`}>{identity.name}</span>
-              <span className={`truncate ${style({ font: "detail-sm", color: "gray-700" })}`}>{identity.division}</span>
+              <span className={`cu-type-ui-label truncate ${style({ font: "ui", fontWeight: "medium", color: "neutral" })}`}>{identity.name}</span>
+              <span className={`cu-type-detail truncate ${style({ font: "detail-sm", color: "gray-700" })}`}>{identity.division}</span>
             </div>
           </div>
         </div>
