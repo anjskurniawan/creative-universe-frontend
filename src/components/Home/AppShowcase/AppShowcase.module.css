@@ -5,8 +5,6 @@
   --showcase-poster-spread: 0.36;
   --showcase-gallery-bottom: 48px;
   --landing-label-gap: 16px;
-  --landing-label-size: 12px;
-  --landing-label-line-height: 16px;
   --landing-hover-scale: 1.04;
   --landing-hover-lift: -16px;
   --landing-navigation-bottom: 48px;
@@ -19,7 +17,6 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgb(0 0 0 / 40%);
 }
 
 .previewModal {

@@ -5,7 +5,12 @@ import type { CarouselLayout } from "./carousel.types";
 import { getNavigationTarget } from "./carousel.utils";
 import styles from "./AnimatedCardCarousel.module.css";
 
-const navigationColors = style({ backgroundColor: { default: "base", ":hover": "gray-100", ":active": "gray-200" }, color: "gray-900", outlineColor: "accent-900" });
+const navigationVisuals = style<{ isHovered: boolean; isPressed: boolean; isDisabled: boolean }>({
+  backgroundColor: { default: "base", isHovered: "gray-100", isPressed: "gray-200", isDisabled: "gray-100" },
+  color: { default: "neutral", isDisabled: "disabled" },
+  outlineColor: { default: "focus-ring", forcedColors: "Highlight" },
+  borderRadius: "full",
+});
 
 interface CarouselNavigationProps {
   apps: readonly CarouselEntry[];
@@ -19,7 +24,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
   return (
     <div className={styles.navigation}>
       <AriaButton
-        className={`${styles.navigationButton} ${navigationColors}`}
+        className={(state) => `${styles.navigationButton} ${navigationVisuals(state)}`}
         aria-label="Previous card"
         isDisabled={getNavigationTarget(apps, selected, -1, layout) === undefined}
         onPress={() => navigate(-1)}
@@ -27,7 +32,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
         <span aria-hidden="true">‹</span>
       </AriaButton>
       <AriaButton
-        className={`${styles.navigationButton} ${navigationColors}`}
+        className={(state) => `${styles.navigationButton} ${navigationVisuals(state)}`}
         aria-label="Next card"
         isDisabled={getNavigationTarget(apps, selected, 1, layout) === undefined}
         onPress={() => navigate(1)}

@@ -28,14 +28,5 @@
   inset: 0;
   padding: 0;
   border: 0;
-  background: transparent;
   cursor: pointer;
-}
-
-.action[data-hovered] {
-  background: rgb(0 0 0 / 4%);
-}
-
-.action[data-pressed] {
-  background: rgb(0 0 0 / 8%);
 }
