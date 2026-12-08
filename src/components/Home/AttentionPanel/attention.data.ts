@@ -24,4 +24,21 @@ export const roleAttentionItems = {
   ],
 } as const satisfies Record<string, readonly AttentionItemData[]>;
 
-export const allAttentionItems = [...attentionItems, ...roleAttentionItems.user, ...roleAttentionItems.leader, ...roleAttentionItems.admin];
+const attentionHomeRoutes = [
+  { items: attentionItems, href: "/home" },
+  { items: roleAttentionItems.user, href: "/home/user" },
+  { items: roleAttentionItems.leader, href: "/home/leader" },
+  { items: roleAttentionItems.admin, href: "/home/admin" },
+] as const satisfies readonly { items: readonly AttentionItemData[]; href: string }[];
+
+type AttentionFixture = (typeof attentionHomeRoutes)[number]["items"][number];
+
+export const allAttentionItems = attentionHomeRoutes.flatMap<AttentionFixture>(
+  ({ items }) => items
+);
+
+export function getAttentionHomeHref(id: string) {
+  return attentionHomeRoutes.find(({ items }) =>
+    items.some(item => item.id === id)
+  )?.href ?? "/home";
+}

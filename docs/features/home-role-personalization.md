@@ -54,6 +54,8 @@ Visibility rule: Operational Attention is an exception-driven attention feed, no
 - /home/leader: SPV/Manager, 4:8 desktop layout, Team Workflow (Modular) first, Leadership Dashboard, operational attention.
 - /home/admin: Admin, 4:8 desktop layout, Admin Dashboard first, Administrative Overview (Modular), operational attention.
 
+AttentionDetail returns to the Home preview associated with its attention fixture group (Creative Agent, User, Leader, or Admin). The mapping uses unique prototype item IDs and also works for direct detail URLs; it is navigation context only, not authorization. If fixtures are shared across roles in the future, carry explicit originating role context instead.
+
 The three additional previews use shared Home, role-specific greeting, personal attention, prompt suggestions/context tokens, carousel visibility/order, profile and schedule fixtures. Leader/Admin operational cards appear only for pending actionable queues. All role fixtures, app allowlists and dashboard routes are illustrative UI data, not authorization policy or implemented backend features. The new dashboard artwork uses a native Spectrum illustration as a placeholder.
 
 Operational Attention refinement: native Card size M, compact density (12px native padding), count uses heading-lg, tabular numerals and a shared trailing alignment. Reserve 2px around the vertical stack for native tertiary Card outlines so they do not clip inside Home's scrollable column; use 12px layout gap to retain approximately 8px visible gap between the 2px outlines. Title and description use 2px micro-spacing.
