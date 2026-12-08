@@ -3,6 +3,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Popover } from "@react-spectrum/s2/Popover";
 import { MenuTrigger } from "@react-spectrum/s2/Menu";
+import { ToastQueue } from "@react-spectrum/s2/Toast";
 
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
@@ -12,6 +13,13 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
 import AccountActions from "./AccountActions";
+
+const prototypeFeedback: Record<string, string> = {
+  profile: "Profile editing is not available in this prototype.",
+  settings: "Account settings are not available in this prototype.",
+  help: "Help and support are not connected in this prototype.",
+  "sign-out": "Sign out is not available in this prototype. Your session is unchanged.",
+};
 
 interface AccountMenuProps {
   name?: string;
@@ -33,6 +41,15 @@ export default function AccountMenu({
   onDarkModeChange,
 }: AccountMenuProps) {
   const theme = useTheme();
+
+  function handleAccountAction(key: string) {
+    if (onAccountAction) {
+      onAccountAction(key);
+      return;
+    }
+    ToastQueue.info(prototypeFeedback[key] ?? "This action is not available in this prototype.", { timeout: 5000 });
+  }
+
   return (
     <MenuTrigger
       align="end"
@@ -65,7 +82,7 @@ export default function AccountMenu({
             />
           </AccountIdentity>
 
-          <AccountActions onAction={onAccountAction ?? ((key) => console.log(key))} />
+          <AccountActions onAction={handleAccountAction} />
         </div>
       </Popover>
     </MenuTrigger>

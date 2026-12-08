@@ -6,6 +6,7 @@ import { MessagesProvider } from "@/components/Messages";
 import { NotificationsProvider } from "@/components/Notifications";
 import { useRouter } from "next/navigation";
 import { Provider } from "@react-spectrum/s2/Provider";
+import { ToastContainer } from "@react-spectrum/s2/Toast";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 declare module "@react-spectrum/s2/Provider" {
@@ -35,6 +36,7 @@ function ProviderContent({
       <NotificationsProvider>
         <MessagesProvider>{children}</MessagesProvider>
       </NotificationsProvider>
+      <ToastContainer />
     </Provider>
   );
 }

@@ -1,7 +1,7 @@
 export interface ProjectPreview {
   title: string;
   images: string[];
-  href: string;
+  href?: string;
 }
 
 export interface Notification {
