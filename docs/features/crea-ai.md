@@ -23,3 +23,8 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Edit a previous user prompt to regenerate from that point. The dialog explicitly warns that subsequent messages are replaced; prior turns and attachment references are retained.
 - Regenerate the latest completed or stopped response only. Both editing and regeneration are disabled during generation. Feedback is controlled per response and stays with the conversation in memory.
 - All actions operate locally and do not call an AI service. Browser and build validation remain outstanding.
+
+## Workspace refinement
+
+- Contextual chat header uses a 48px minimum height, quiet native icon actions with tooltips, and no independent bottom border. The Global Navbar remains unchanged.
+- The native PromptField disclaimer uses 12px of external top spacing (Spectrum spacing-200) through its content slot. Native input styling is unchanged.

@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { Chat, MessageSuggestion, MessageSuggestionList, PromptFieldValue } from "@react-spectrum/ai";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
+import History from "@react-spectrum/s2/icons/History";
+import Add from "@react-spectrum/s2/icons/Add";
 import { Dialog, DialogContainer, Heading, Content, Button, ButtonGroup } from "@react-spectrum/s2/Dialog";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell, Container } from "@/components/Layout";
@@ -73,17 +76,34 @@ export default function CreaAIPage() {
           </aside>
         )}
         <section aria-label="Crea AI workspace" className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <header className={`flex h-14 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8 ${style({ borderBottomWidth: 1, borderStyle: "solid", borderColor: "gray-300" })}`}>
-            <div className="md:hidden">
-              <ActionButton isQuiet onPress={() => setMobileHistory(true)}>Chats</ActionButton>
+          <header className="flex min-h-12 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8">
+            <div className="shrink-0 md:hidden">
+              <TooltipTrigger placement="bottom">
+                <ActionButton isQuiet size="M" aria-label="Chat history" onPress={() => setMobileHistory(true)}>
+                  <History />
+                </ActionButton>
+                <Tooltip>Chat history</Tooltip>
+              </TooltipTrigger>
             </div>
             {!desktopHistory && (
-              <div className="hidden md:block">
-                <ActionButton isQuiet onPress={() => setDesktopHistory(true)}>Chats</ActionButton>
+              <div className="hidden shrink-0 md:block">
+                <TooltipTrigger placement="bottom">
+                  <ActionButton isQuiet size="M" aria-label="Show chat history" onPress={() => setDesktopHistory(true)}>
+                    <History />
+                  </ActionButton>
+                  <Tooltip>Chat history</Tooltip>
+                </TooltipTrigger>
               </div>
             )}
-            <h2 className={`min-w-0 flex-1 truncate ${style({ font: "title", margin: 0 })}`}>{chat.active?.title ?? "Crea AI"}</h2>
-            <ActionButton isQuiet onPress={() => selectChat(null)}>New chat</ActionButton>
+            <h2 className={`min-w-0 flex-1 truncate ${style({ font: "title-sm", margin: 0 })}`}>
+              {chat.active?.title ?? "Crea AI"}
+            </h2>
+            <TooltipTrigger placement="bottom">
+              <ActionButton isQuiet size="M" aria-label="New chat" onPress={() => selectChat(null)}>
+                <Add />
+              </ActionButton>
+              <Tooltip>New chat</Tooltip>
+            </TooltipTrigger>
             {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
           </header>
           {chat.active ? (

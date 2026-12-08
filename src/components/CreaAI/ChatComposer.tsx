@@ -30,7 +30,13 @@ export default function ChatComposer({
       isGenerating={isGenerating || isBusyElsewhere}
       onSubmit={onSubmit}
       onStop={onStop}
-      aiDisclaimer={isBusyElsewhere ? "Another conversation is generating a demo response. Stop it before sending a new prompt." : "Prototype only. No data is sent to an AI service."}
+      aiDisclaimer={
+        <span className="block pt-3">
+          {isBusyElsewhere
+            ? "Another conversation is generating a demo response. Stop it before sending a new prompt."
+            : "Prototype only. No data is sent to an AI service."}
+        </span>
+      }
     >
       <PromptFieldAttachmentList>
         {attachment => (
