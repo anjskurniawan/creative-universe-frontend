@@ -7,6 +7,7 @@ import { AppShell } from "@/components/Layout";
 import ConversationPanel from "./ConversationPanel";
 import MessageThread from "./MessageThread";
 import { useMessages } from "./messages.state";
+import type { ConversationAction, Conversation } from "./messages.types";
 
 const DESKTOP_QUERY = "(min-width: 48rem)";
 
@@ -27,8 +28,8 @@ function getServerSnapshot() {
 export default function MessagesPage() {
   const router = useRouter();
   const params = useSearchParams();
-  const { conversations, markRead, sendMessage } = useMessages();
-  const selected = conversations.find(item => item.id === params.get("conversation"));
+  const { conversations, archivedConversations, markRead, sendMessage, togglePin, setArchived, deleteConversation } = useMessages();
+  const selected = [...conversations, ...archivedConversations].find(item => item.id === params.get("conversation"));
   const selectedId = selected?.id;
   const active = selected ?? conversations[0];
   const activeId = active?.id;
@@ -104,11 +105,23 @@ export default function MessagesPage() {
     router.push(`/messages?conversation=${encodeURIComponent(id)}`, { scroll: false });
   }
 
+  function handleConversationAction(action: ConversationAction, item: Conversation) {
+    if (action === "pin") {
+      togglePin(item.id);
+      return;
+    }
+    if (action === "archive") setArchived(item.id, !item.isArchived);
+    else deleteConversation(item.id);
+
+    if (selectedId === item.id) router.replace("/messages", { scroll: false });
+    requestAnimationFrame(() => listHeading.current?.focus({ preventScroll: true }));
+  }
+
   return (
     <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
       <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:gap-2 md:p-2 md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
         <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
-          <ConversationPanel items={conversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} headingRef={listHeading} />
+          <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} headingRef={listHeading} />
         </div>
         <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
           {active ? (

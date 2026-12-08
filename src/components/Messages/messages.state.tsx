@@ -6,6 +6,10 @@ import type { Conversation, ThreadMessage } from "./messages.types";
 
 interface MessagesState {
   conversations: Conversation[];
+  archivedConversations: Conversation[];
+  togglePin: (id: string) => void;
+  setArchived: (id: string, archived: boolean) => void;
+  deleteConversation: (id: string) => void;
   markRead: (id: string) => void;
   sendMessage: (id: string, text: string) => void;
 }
@@ -14,6 +18,22 @@ const MessagesContext = createContext<MessagesState | null>(null);
 
 export function MessagesProvider({ children }: { children: ReactNode }) {
   const [conversations, setConversations] = useState(initialConversations);
+  function togglePin(id: string) {
+    setConversations(current => current.map(item =>
+      item.id === id && !item.isArchived ? { ...item, isPinned: !item.isPinned } : item
+    ));
+  }
+
+  function setArchived(id: string, archived: boolean) {
+    setConversations(current => current.map(item =>
+      item.id === id ? { ...item, isArchived: archived, isPinned: false } : item
+    ));
+  }
+
+  function deleteConversation(id: string) {
+    setConversations(current => current.filter(item => item.id !== id));
+  }
+
   function markRead(id: string) {
     setConversations(current => current.map(item =>
       item.id === id && !item.isRead ? { ...item, isRead: true } : item
@@ -30,7 +50,11 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     } : item));
   }
   return (
-    <MessagesContext.Provider value={{ conversations, markRead, sendMessage }}>
+    <MessagesContext.Provider value={{
+      conversations: conversations.filter(item => !item.isArchived),
+      archivedConversations: conversations.filter(item => item.isArchived),
+      markRead, sendMessage, togglePin, setArchived, deleteConversation,
+    }}>
       {children}
     </MessagesContext.Provider>
   );

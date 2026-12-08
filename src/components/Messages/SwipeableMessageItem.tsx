@@ -1,0 +1,118 @@
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import MessageItem from "./MessageItem";
+import { ACTION_WIDTH, MessageActionMenu, MessageActions } from "./MessageActions";
+import type { Conversation, ConversationAction } from "./messages.types";
+
+interface SwipeableMessageItemProps {
+  item: Conversation;
+  isSelected: boolean;
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  onOpen: () => void;
+  onAction: (action: ConversationAction) => void;
+}
+
+interface Gesture {
+  pointerId: number;
+  x: number;
+  y: number;
+  base: number;
+  intent: "pending" | "horizontal";
+}
+
+const INTENT_THRESHOLD = 8;
+const SNAP_THRESHOLD = 0.35;
+
+export default function SwipeableMessageItem({ item, isSelected, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
+  const width = ACTION_WIDTH * (item.isArchived ? 2 : 3);
+  const [dragOffset, setDragOffset] = useState<number | null>(null);
+  const gesture = useRef<Gesture | null>(null);
+  const suppressPress = useRef(false);
+  const offset = dragOffset ?? (isOpen ? -width : 0);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  function start(event: PointerEvent<HTMLDivElement>) {
+    suppressPress.current = false;
+    if (!event.isPrimary || event.pointerType === "mouse" || window.matchMedia("(min-width: 48rem)").matches) return;
+    if (event.target instanceof Element && event.target.closest("[data-action-menu]")) return;
+    gesture.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, base: isOpen ? -width : 0, intent: "pending" };
+  }
+
+  function move(event: PointerEvent<HTMLDivElement>) {
+    const current = gesture.current;
+    if (!current || event.pointerId !== current.pointerId) return;
+    const dx = event.clientX - current.x;
+    const dy = event.clientY - current.y;
+    if (current.intent === "pending") {
+      if (Math.abs(dx) < INTENT_THRESHOLD && Math.abs(dy) < INTENT_THRESHOLD) return;
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        gesture.current = null;
+        return;
+      }
+      current.intent = "horizontal";
+      suppressPress.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      // Parent owns the single revealed row.
+      onOpenChange(true);
+    }
+    setDragOffset(Math.max(-width, Math.min(0, current.base + dx)));
+  }
+
+  function finish(event: PointerEvent<HTMLDivElement>, canceled = false) {
+    const current = gesture.current;
+    if (!current || event.pointerId !== current.pointerId) return;
+    gesture.current = null;
+    if (current.intent === "horizontal") {
+      const finalOffset = Math.max(-width, Math.min(0, current.base + event.clientX - current.x));
+      const open = canceled ? current.base < 0
+        : current.base < 0 ? finalOffset < -width * (1 - SNAP_THRESHOLD)
+        : finalOffset < -width * SNAP_THRESHOLD;
+      onOpenChange(open);
+    }
+    setDragOffset(null);
+  }
+
+  function activate(action: ConversationAction) {
+    onOpenChange(false);
+    // Restore focus to the surviving row before the action controls are hidden.
+    rowRef.current?.querySelector<HTMLElement>("[data-conversation-id]")?.focus({ preventScroll: true });
+    onAction(action);
+  }
+
+  return (
+    <div ref={rowRef} data-swipe-id={item.id} className="group relative overflow-hidden">
+      <div className="absolute inset-y-0 right-0 flex md:hidden" inert={!isOpen} aria-hidden={!isOpen}>
+        <MessageActions item={item} onAction={activate} />
+      </div>
+      <div
+        className={`relative flex min-w-0 items-center max-md:touch-pan-y max-md:select-none max-md:translate-x-[var(--swipe-offset)] ${dragOffset === null ? "motion-safe:transition-transform motion-safe:duration-150" : ""} ${style({ backgroundColor: "layer-2" })}`}
+        style={{ "--swipe-offset": `${offset}px` } as CSSProperties}
+        onPointerDownCapture={start}
+        onPointerMoveCapture={move}
+        onPointerUpCapture={event => finish(event)}
+        onPointerCancel={event => finish(event, true)}
+        onLostPointerCapture={event => finish(event, true)}
+        onKeyDownCapture={() => { suppressPress.current = false; }}
+        onClickCapture={event => {
+          if (suppressPress.current) {
+            suppressPress.current = false;
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+      >
+        <div className="min-w-0 flex-1">
+          <MessageItem item={item} isSelected={isSelected} showPin density="compact" onOpen={() => {
+            if (suppressPress.current) return;
+            if (isOpen) onOpenChange(false);
+            else onOpen();
+          }} />
+        </div>
+        <div data-action-menu className="shrink-0 pr-2 md:pointer-fine:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+          <MessageActionMenu item={item} onAction={activate} />
+        </div>
+      </div>
+    </div>
+  );
+}

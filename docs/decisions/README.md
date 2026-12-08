@@ -23,6 +23,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-011 | [Messages Conversation List Density](DD-011-messages-conversation-list-density.md) | Feature | Superseded |
 | DD-012 | [Messages Mobile List Boundary](DD-012-messages-mobile-list-boundary.md) | Feature | Approved |
 | DD-013 | [Messages Conversation Avatar Proportion](DD-013-messages-conversation-avatar-proportion.md) | Feature | Approved |
+| DD-014 | [Messages Conversation Actions](DD-014-messages-conversation-actions.md) | Feature | Approved |
 
 ## Decision Status
 

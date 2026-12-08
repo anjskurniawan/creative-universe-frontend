@@ -16,5 +16,8 @@ export interface Conversation {
   isRead: boolean;
   isGroup?: boolean;
   isPinned?: boolean;
+  isArchived?: boolean;
   messages?: ThreadMessage[];
 }
+
+export type ConversationAction = "pin" | "archive" | "delete";
