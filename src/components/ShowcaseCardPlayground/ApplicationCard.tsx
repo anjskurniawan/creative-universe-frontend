@@ -8,7 +8,7 @@ import { application } from "./showcase.data";
 
 export default function ApplicationCard({ onOpen }: { onOpen: () => void }) {
   return (
-    <Card density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
+    <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={styles.artwork}>
           <Image
