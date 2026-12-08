@@ -10,17 +10,25 @@ interface MessageItemProps {
   isSelected?: boolean;
 }
 
-const rowStyle = style({
+const rowStyle = style<{ isFocusVisible: boolean }>({
   display: "flex",
   alignItems: "start",
   gap: 12,
   paddingX: 16,
   paddingY: 12,
-  backgroundColor: { default: "transparent", ":hover": "gray-100" },
-  outlineColor: "accent-900",
-  outlineStyle: { default: "none", ":focus-visible": "solid" },
+  outlineColor: "focus-ring",
+  outlineStyle: { default: "none", isFocusVisible: "solid" },
   outlineWidth: 2,
   outlineOffset: -2,
+});
+
+const idleStyle = style<{ isHovered: boolean; isPressed: boolean }>({
+  backgroundColor: { default: "transparent", isHovered: "gray-100", isPressed: "gray-200" },
+});
+
+const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
+  backgroundColor: { default: "accent-subtle", isHovered: "accent-subtle:hovered", isPressed: "accent-subtle:pressed" },
+  borderRadius: "default",
 });
 
 export default function MessageItem({ item, onOpen, isSelected = false }: MessageItemProps) {
@@ -28,9 +36,13 @@ export default function MessageItem({ item, onOpen, isSelected = false }: Messag
     <Button
       aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
       onPress={onOpen}
+      data-conversation-id={item.id}
       aria-current={isSelected ? "true" : undefined}
-      className={`${rowStyle} w-full cursor-pointer text-left text-inherit ${isSelected ? style({ backgroundColor: "gray-100", borderRadius: "default" }) : ""}`}
+      className={state => `${rowStyle(state)} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
     >
+      {isSelected && (
+        <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${style({ backgroundColor: "accent", borderRadius: "full" })}`} />
+      )}
       <div className={style({ width: 40, flexShrink: 0 })}>
         <Avatar src={item.avatarSrc} size={40} alt="" />
       </div>
