@@ -1,8 +1,8 @@
 # Creative Universe | UI/UX
 
-Repository prototipe frontend fungsional Creative Universe, portal internal PT Doran Sukses Indonesia. Digunakan untuk merancang, mengembangkan, dan memvalidasi UI/UX sebelum integrasi ke aplikasi produk.
+Repository prototipe frontend fungsional untuk perancangan, pengembangan, dan validasi UI/UX Creative Universe.
 
-Production backend, database, authorization, dan business logic berada di luar scope repository ini.
+Project Owner: Anjas Kurniawan.
 
 ## Getting Started
 
@@ -11,50 +11,46 @@ npm ci
 npm run dev
 ```
 
-Buka [localhost:3000](http://localhost:3000) untuk mengakses UI Playground dan halaman preview.
+Access: [localhost:3000](http://localhost:3000).
 
-## Technology
+## Technology Stack
 
-Next.js, React, TypeScript, Spectrum 2, Spectrum AI, React Aria, Tailwind CSS, CSS Modules, dan Vercel.
-
-Gunakan Spectrum-first Hybrid Styling Architecture sesuai [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md). Pertahankan Webpack dan Parcel Macros untuk pemrosesan Spectrum Style Macros serta konfigurasi Tailwind tanpa Preflight.
+Next.js, React, TypeScript, Spectrum 2, Spectrum AI, React Aria, Tailwind CSS, CSS Modules, Webpack, dan Vercel.
 
 ## Repository Structure
 
 ```text
 uiux/
-├── docs/           # Project context, guidelines, registry, decisions
-├── public/         # Static assets
-├── scripts/        # Build preparation
+├── docs/
+├── public/
+├── scripts/
 ├── src/
-│   ├── app/        # Next.js routes, root layout, global styles
-│   ├── components/ # Component modules berdasarkan ownership
-│   └── providers/  # Shared providers
-├── AGENTS.md       # AI Agent instructions
+│   ├── app/
+│   ├── components/
+│   └── providers/
+├── AGENTS.md
 └── README.md
 ```
 
 ## Documentation
 
-Mulai dari [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) untuk scope, repository ecosystem, technology architecture, dan documentation map.
-
-Gunakan [docs/](docs/) sebagai sumber standar desain dan pengembangan. Baca [AGENTS.md](AGENTS.md) untuk instruksi AI Agent. Gunakan [Component Registry](docs/COMPONENT_REGISTRY.md) untuk menemukan komponen dan [Design Decision Index](docs/decisions/README.md) untuk menelusuri keputusan yang relevan.
+- [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md): Project scope, architecture, dan documentation map.
+- [AGENTS.md](AGENTS.md): AI Agent instructions.
+- [docs/](docs/): System standards dan feature documentation.
 
 ## Development Commands
 
-| Command | Responsibility |
+| Command | Purpose |
 |---|---|
-| `npm ci` | Install dependencies dari lockfile. |
-| `npm run dev` | Development server dengan Webpack. |
-| `npm run lint` | ESLint validation. |
-| `npx tsc --noEmit` | TypeScript validation. |
-| `npm run build` | Production build dengan Webpack. |
-| `npm run start` | Menjalankan production build. |
+| `npm ci` | Install dependencies |
+| `npm run dev` | Development server |
+| `npm run lint` | ESLint validation |
+| `npx tsc --noEmit` | TypeScript validation |
+| `npm run build` | Production build |
+| `npm run start` | Production server |
 
-## Validation & Deployment
+## Deployment
 
-Jalankan lint, TypeScript check, dan production build sebelum menyelesaikan perubahan kode. Review desktop, mobile, dan interaction states yang terdampak.
+Prototype deployment menggunakan Vercel.
 
-Deployment prototype menggunakan Vercel dengan konfigurasi pada [vercel.json](vercel.json). Verifikasi deployment jika relevan dan laporkan pemeriksaan yang belum dilakukan.
-
-Project Owner: Anjas Kurniawan.
+Configuration: [vercel.json](vercel.json).
