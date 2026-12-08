@@ -58,7 +58,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       onPress={onOpen}
       data-conversation-id={item.id}
       aria-current={isSelected ? "true" : undefined}
-      className={state => `${rowStyle(state)} ${isCompact ? compactRowStyle : regularRowStyle} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
+      className={state => `${rowStyle(state)} ${isCompact ? `${compactRowStyle} max-md:rounded-none` : regularRowStyle} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
     >
       {isSelected && (
         <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${style({ backgroundColor: "accent", borderRadius: "full" })}`} />

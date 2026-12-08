@@ -50,7 +50,7 @@ export default function ConversationPanel({ items, activeId, onOpen, headingRef 
           ];
           return (
             <TabPanel key={filter.id} id={filter.id}>
-              <div className="px-2 pb-3 pt-1">
+              <div className="pb-3 pt-1 md:px-2">
                 {matches.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>No conversations found.</p>}
                 {ordered.length > 0 && (
                   <ul aria-label="Conversations" className="m-0 list-none p-0">
