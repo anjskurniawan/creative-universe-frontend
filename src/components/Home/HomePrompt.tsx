@@ -12,7 +12,7 @@ export default function HomePrompt() {
       <PromptField
         size="S"
         styles={style({ width: "full" })}
-        aiDisclaimer={<span role="status">{submitted ? "Prompt received locally. AI is not connected." : "AI preview. No data is sent."}</span>}
+        aiDisclaimer={submitted ? <span role="status">Prompt received locally. AI is not connected.</span> : false}
         onSubmit={prompt => {
           if (prompt.toString().trim()) setSubmitted(true);
         }}
