@@ -1,0 +1,13 @@
+.container {
+  container-type: inline-size;
+  /* Constrain the 5:7 poster by panel width, maximum size and available content height. */
+  --landing-poster-width: min(44cqw, 480px, max(0px, calc((100dvh - 56px) / 2)));
+  --showcase-poster-spread: 0.36;
+  --showcase-gallery-bottom: 48px;
+  --landing-label-gap: 16px;
+  --landing-label-size: 12px;
+  --landing-label-line-height: 16px;
+  --landing-hover-scale: 1.04;
+  --landing-hover-lift: -16px;
+  --landing-navigation-bottom: 48px;
+}

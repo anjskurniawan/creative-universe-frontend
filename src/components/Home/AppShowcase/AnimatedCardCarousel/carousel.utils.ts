@@ -61,9 +61,9 @@ export function getPosterLayout({ index, count, layout, selected, previousSelect
         ? "0deg"
         : `${slot * 7 + (hot ? (slot < 0 ? -3 : 3) : 0)}deg`,
     "--scale": hot
-      ? "1.06"
+      ? "var(--landing-hover-scale, 1.06)"
       : `max(0.35, calc(1 - ${distance} * var(--landing-side-scale-step, 0.1)))`,
-    "--lift": hot ? "-24px" : "0px",
+    "--lift": hot ? "var(--landing-hover-lift, -24px)" : "0px",
     zIndex:
       layout === "stack"
         ? 20 - Math.round(distance)

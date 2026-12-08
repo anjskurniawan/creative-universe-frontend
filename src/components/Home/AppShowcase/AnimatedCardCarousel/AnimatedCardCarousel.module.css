@@ -1,7 +1,7 @@
 .showcase {
-  --landing-poster-spread: 0.32;
+  --landing-poster-spread: var(--showcase-poster-spread, 0.32);
   --landing-gallery-top: 0px;
-  --landing-gallery-bottom: 0px;
+  --landing-gallery-bottom: var(--showcase-gallery-bottom, 0px);
   position: relative;
   width: 100%;
   min-width: 0;
@@ -113,14 +113,15 @@
 }
 .posterTag {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + var(--landing-label-gap, 12px));
   left: 50%;
   transform: translate(-50%, 5px);
   padding: 8px 12px;
   border-radius: 999px;
   background: #151513;
   color: #fff;
-  font-size: var(--text-caption);
+  font-size: var(--landing-label-size, var(--text-caption, 12px));
+  line-height: var(--landing-label-line-height, normal);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -193,7 +194,7 @@
 
 .navigation {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--landing-navigation-bottom, 0px);
   display: flex;
   align-items: center;
   justify-content: space-between;
