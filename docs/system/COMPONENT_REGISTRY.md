@@ -43,7 +43,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [TypographyPlayground](../../src/components/TypographyPlayground/) | Native Spectrum 2 and experimental custom responsive type-scale specimens, article comparisons, and computed typography metrics. | TypographyPlayground |
+| [TypographyPlayground](../../src/components/TypographyPlayground/) | Native Spectrum 2 and approved Creative Universe responsive type-scale specimens, article comparisons, and computed typography metrics. | TypographyPlayground |
 | [ActionMenuPlayground](../../src/components/ActionMenuPlayground/) | Perbandingan native Spectrum dan custom React Aria action menu. | ActionMenuPlayground |
 | [PickerPlayground](../../src/components/PickerPlayground/) | Perbandingan native Spectrum, raw React Aria, dan custom React Aria picker. | PickerPlayground |
 | [SideNavPlayground](../../src/components/SideNavPlayground/) | Preview module navigation, theme, dan collapse preference. | SideNavPlayground |

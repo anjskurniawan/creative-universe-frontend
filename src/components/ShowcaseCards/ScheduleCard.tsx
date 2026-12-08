@@ -23,10 +23,10 @@ export default function ScheduleCard({ events, month, day, weekday }: ScheduleCa
           <Text slot="title">Today&apos;s schedule</Text>
           <Text slot="description">Meetings and internal events.</Text>
         </div>
-        <ul className={`${styles.events} ${style({ font: "ui" })}`}>
+        <ul className={`cu-type-ui-label ${styles.events} ${style({ font: "ui" })}`}>
           {events.map(event => (
             <li key={event.id} className={styles.event}>
-              <time dateTime={event.time} className={style({ font: "ui-sm", color: "gray-700" })}>{event.time}</time>
+              <time dateTime={event.time} className={`cu-type-detail ${style({ font: "ui-sm", color: "gray-700" })}`}>{event.time}</time>
               <span>{event.title}</span>
             </li>
           ))}
