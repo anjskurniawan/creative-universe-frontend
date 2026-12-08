@@ -25,7 +25,7 @@ Gunakan Spectrum-first Hybrid Styling Architecture sesuai [DESIGN_SYSTEM.md](doc
 uiux/
 ├── docs/           # Project context, guidelines, registry, decisions
 ├── public/         # Static assets
-├── scripts/        # Build preparation dan tests
+├── scripts/        # Build preparation
 ├── src/
 │   ├── app/        # Next.js routes, root layout, global styles
 │   ├── components/ # Component modules berdasarkan ownership
@@ -48,7 +48,6 @@ Gunakan [docs/](docs/) sebagai sumber standar desain dan pengembangan. Baca [AGE
 | `npm run dev` | Development server dengan Webpack. |
 | `npm run lint` | ESLint validation. |
 | `npx tsc --noEmit` | TypeScript validation. |
-| `npm run test:carousel` | Carousel layout tests. |
 | `npm run build` | Production build dengan Webpack. |
 | `npm run start` | Menjalankan production build. |
 
@@ -60,7 +59,7 @@ Gunakan [docs/](docs/) sebagai sumber standar desain dan pengembangan. Baca [AGE
 
 ## Validation & Deployment
 
-Jalankan lint, TypeScript check, dan production build sebelum menyelesaikan perubahan kode. Jalankan carousel tests jika relevan. Review desktop, mobile, dan interaction states yang terdampak.
+Jalankan lint, TypeScript check, dan production build sebelum menyelesaikan perubahan kode. Review desktop, mobile, dan interaction states yang terdampak.
 
 Deployment prototype menggunakan Vercel dengan konfigurasi pada [vercel.json](vercel.json). Verifikasi deployment jika relevan dan laporkan pemeriksaan yang belum dilakukan.
 

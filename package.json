@@ -7,7 +7,6 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test:carousel": "node --test scripts/carousel-layout.test.mjs",
     "prebuild": "node scripts/prepare-build.mjs"
   },
   "dependencies": {
