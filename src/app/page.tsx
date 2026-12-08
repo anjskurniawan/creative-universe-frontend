@@ -11,6 +11,7 @@ const pages = [
   { label: "Notifications", href: "/notifications" },
   { label: "Action Menu", href: "/action-menu" },
   { label: "Picker", href: "/picker" },
+  { label: "Showcase Card", href: "/showcase-card" },
 ];
 
 export default function Home() {
