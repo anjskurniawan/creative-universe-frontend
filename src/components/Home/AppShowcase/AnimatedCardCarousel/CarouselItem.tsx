@@ -7,6 +7,21 @@ import type { useCarousel } from "./useCarousel";
 import { getPosterLayout } from "./carousel.utils";
 import styles from "./AnimatedCardCarousel.module.css";
 
+const posterVisuals = style({
+  "--carousel-radius": { type: "borderTopStartRadius", value: "xl" },
+  "--carousel-radius-compact": { type: "borderTopStartRadius", value: "lg" },
+  "--carousel-shadow": { type: "boxShadow", value: "elevated" },
+  "--carousel-shadow-emphasized": { type: "boxShadow", value: "emphasized" },
+  outlineColor: { default: "focus-ring", forcedColors: "Highlight" },
+});
+
+const posterLabel = style({
+  font: "ui-sm",
+  backgroundColor: "neutral",
+  color: "gray-25",
+  borderRadius: "full",
+});
+
 interface CarouselItemProps {
   item: CarouselEntry;
   index: number;
@@ -57,7 +72,7 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       data-hoverable={hoverable}
       data-hovered={hovered === index || undefined}
       data-wrapped={(layout !== "stack" && !dragging && Math.abs(slot - previousSlot) > Math.floor(count / 2)) || undefined}
-      className={`${styles.posterButton} ${style({ outlineColor: "accent-900" })}`}
+      className={`${styles.posterButton} ${posterVisuals}`}
       style={posterStyle}
       onPointerEnter={() => {
         if (!drag.current?.active && !reducedMotion && hoverable) setHovered(index);
@@ -84,7 +99,7 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       {!active && (
         <AriaButton className={styles.slideSelector} aria-label={`Show ${item.name}`} excludeFromTabOrder preventFocusOnPress isDisabled={item.isDisabled} onPress={selectSlide} />
       )}
-      <span className={`${styles.posterTag} ${style({ backgroundColor: "gray-900", color: "gray-50" })}`} aria-hidden="true">{item.name}</span>
+      <span className={`${styles.posterTag} ${posterLabel}`} aria-hidden="true">{item.name}</span>
     </div>
   );
 }

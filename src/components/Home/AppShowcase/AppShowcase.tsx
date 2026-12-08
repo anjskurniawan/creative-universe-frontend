@@ -34,7 +34,7 @@ export default function AppShowcase({ role = "creative", defaultCard = "workflow
         defaultSelectedId={defaultCard}
         isPreviewOpen={preview !== null}
       />
-      <ModalOverlay isOpen={preview !== null} onOpenChange={open => { if (!open) setPreview(null); }} isDismissable className={styles.previewOverlay}>
+      <ModalOverlay isOpen={preview !== null} onOpenChange={open => { if (!open) setPreview(null); }} isDismissable className={`${styles.previewOverlay} ${style({ backgroundColor: "transparent-black-500" })}`}>
         <Modal className={`${styles.previewModal} ${style({ backgroundColor: "base", borderRadius: "lg", boxShadow: "elevated" })}`}>
           <Dialog aria-label={preview?.name ?? "Showcase preview"} className="flex flex-col gap-4 outline-none">
             <h2 className={style({ font: "heading-xl", fontWeight: "bold" })}>{preview?.name}</h2>

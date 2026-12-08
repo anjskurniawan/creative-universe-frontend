@@ -5,7 +5,15 @@ import { Button as AriaButton } from "react-aria-components";
 import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import styles from "./FullImageCard.module.css";
 
-const actionFocus = style<{ isFocusVisible: boolean }>({ ...focusRing(), borderRadius: "lg" });
+const actionVisuals = style<{ isFocusVisible: boolean; isHovered: boolean; isPressed: boolean }>({
+  ...focusRing(),
+  borderRadius: "lg",
+  backgroundColor: {
+    default: "transparent",
+    isHovered: "transparent-black-50",
+    isPressed: "transparent-black-100",
+  },
+});
 
 interface FullImageCardProps {
   name: string;
@@ -32,7 +40,7 @@ export default function FullImageCard({ name, artwork, video, active = true, onO
       <AriaButton
         aria-label={`Open ${name}`}
         data-showcase-drag-surface
-        className={(state) => `${styles.action} ${actionFocus(state)}`}
+        className={(state) => `${styles.action} ${actionVisuals(state)}`}
         onPress={onOpen}
       />
     </div>

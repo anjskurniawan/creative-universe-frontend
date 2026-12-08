@@ -1,5 +1,6 @@
 "use client";
 
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { AnimatedCardCarouselProps } from "./carousel.types";
 import { useCarousel } from "./useCarousel";
 import { CarouselStage } from "./CarouselStage";
@@ -48,7 +49,7 @@ export function AnimatedCardCarousel({
       tabIndex={-1}
     >
       <div className={styles.stageWrap}>
-        {showBackdrop && <p className={styles.backdrop} aria-hidden="true">CREATIVE UNIVERSE</p>}
+        {showBackdrop && <p className={`${styles.backdrop} ${style({ "--carousel-backdrop-color": { type: "color", value: "gray-100" } })}`} aria-hidden="true">CREATIVE UNIVERSE</p>}
         <CarouselStage galleryLabel={galleryLabel} carousel={carousel}>
           {apps.map((item, index) => (
             <CarouselItem key={item.id} item={item} index={index} count={apps.length} layout={layout} centerHoverOnly={centerHoverOnly} selectedId={apps[selected]?.id} isPreviewOpen={isPreviewOpen} onExplore={onExplore} renderCard={renderCard} carousel={carousel} />

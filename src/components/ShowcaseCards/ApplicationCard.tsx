@@ -24,7 +24,7 @@ export default function ApplicationCard({ application, onOpen }: ApplicationCard
         </div>
       </CardPreview>
       <div className={styles.information}>
-        <div className={`${styles.logo} ${style({ backgroundColor: "base" })}`}>
+        <div className={`${styles.logo} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
           <Image
             src={application.thumbnail}
             alt=""
