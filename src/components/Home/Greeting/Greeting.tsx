@@ -1,26 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useClock } from "./useClock";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-
-const clockFormatter = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
-function subscribeClock(onChange: () => void) {
-  const timer = window.setInterval(onChange, 1000);
-  return () => window.clearInterval(timer);
-}
-
-function getClockSnapshot() {
-  return clockFormatter.format(new Date());
-}
-
-function getServerClockSnapshot() {
-  return "--:--";
-}
 
 interface GreetingProps {
   date: string;
@@ -29,7 +10,7 @@ interface GreetingProps {
 }
 
 export default function Greeting({ date, name, division }: GreetingProps) {
-  const time = useSyncExternalStore(subscribeClock, getClockSnapshot, getServerClockSnapshot);
+  const time = useClock();
 
   return (
     <section aria-labelledby="home-greeting" className="flex min-w-0 flex-col gap-0.5">
