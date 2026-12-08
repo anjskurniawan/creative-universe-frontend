@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { Link } from "@react-spectrum/s2/Link";
+import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Container } from "@/components/Layout";
 
@@ -160,21 +161,12 @@ export default function TypographyPlayground() {
 
       <section className={`mt-6 flex flex-col gap-3 p-4 ${panelStyle}`} aria-labelledby="preview-controls">
         <h2 id="preview-controls" className={style({ font: "title" })}>Preview text</h2>
-        <label htmlFor="typography-sample" className={style({ font: "ui" })}>Custom sample (optional)</label>
-        <input
-          id="typography-sample"
-          type="text"
+        <TextField
+          label="Custom sample (optional)"
           value={customText}
-          onChange={event => setCustomText(event.target.value)}
+          onChange={setCustomText}
           placeholder="Type to compare the same text"
-          className={`w-full min-w-0 px-3 py-2 ${style({
-            font: "ui",
-            backgroundColor: "base",
-            borderColor: "gray-500",
-            borderWidth: 1,
-            borderStyle: "solid",
-            borderRadius: "default",
-          })}`}
+          styles={style({ width: "full" })}
         />
         <div><Button variant="secondary" onPress={() => setCustomText("")}>Reset sample</Button></div>
       </section>
