@@ -31,8 +31,10 @@ const attentionHomeRoutes = [
   { items: roleAttentionItems.admin, href: "/home/admin" },
 ] as const satisfies readonly { items: readonly AttentionItemData[]; href: string }[];
 
-export const allAttentionItems = attentionHomeRoutes.flatMap(
-  ({ items }): readonly AttentionItemData[] => items
+type AttentionFixture = (typeof attentionHomeRoutes)[number]["items"][number];
+
+export const allAttentionItems = attentionHomeRoutes.flatMap<AttentionFixture>(
+  ({ items }) => items
 );
 
 export function getAttentionHomeHref(id: string) {
