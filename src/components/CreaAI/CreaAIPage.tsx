@@ -59,6 +59,7 @@ export default function CreaAIPage() {
       promptRef={promptRef}
       contexts={config.contexts}
       suggestions={config.suggestions}
+      showWelcomeHeading={!chat.active}
       value={chat.value}
       attachments={chat.attachments}
       onChange={chat.setValue}
@@ -125,10 +126,7 @@ export default function CreaAIPage() {
             </Container>
           ) : (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6">
-              <div className="my-auto flex flex-col gap-6">
-                {!chat.value.toString().trim() && (
-                  <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
-                )}
+              <div className="my-auto">
                 {composer}
               </div>
             </Container>

@@ -53,4 +53,4 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Native role-based Try asking suggestions appear above the composer in both welcome and conversation views when the editable prompt receives focus. They remain available while focus moves within the composer and suggestions, disappear when focus leaves or a response is generating, and return focus to the prompt on selection.
 - Composer-to-suggestions spacing is 12px. Shared Home suggestions and native PromptField styling remain unchanged.
 
-- The welcome heading is visible for an empty prompt and hidden when the draft contains non-whitespace text or a populated token. The composer remains mounted to preserve editing focus.
+- The welcome heading and Try asking suggestions share the same composer focus state. The heading is visible in the inactive welcome view and hidden as soon as the editable prompt receives focus, regardless of draft content. Suggestions replace the heading while the composer is active and generation is idle. The heading returns when focus leaves the composer. The editor remains mounted to preserve focus.

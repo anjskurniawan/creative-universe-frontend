@@ -20,6 +20,7 @@ interface ChatComposerProps {
   value: PromptFieldValue;
   contexts: readonly PromptContext[];
   suggestions: readonly PromptSuggestion[];
+  showWelcomeHeading: boolean;
   promptRef: RefObject<ComponentRef<typeof PromptField> | null>;
   attachments: PromptFieldAttachment[];
   onChange: (value: PromptFieldValue) => void;
@@ -31,7 +32,7 @@ interface ChatComposerProps {
 }
 
 export default function ChatComposer({
-  value, contexts, suggestions, promptRef, attachments, onChange, onAttachmentsChange, onSubmit, onStop, isGenerating, isBusyElsewhere,
+  value, contexts, suggestions, showWelcomeHeading, promptRef, attachments, onChange, onAttachmentsChange, onSubmit, onStop, isGenerating, isBusyElsewhere,
 }: ChatComposerProps) {
   const [isPromptActive, setPromptActive] = useState(false);
   const showSuggestions = isPromptActive && !isGenerating && !isBusyElsewhere;
@@ -43,7 +44,7 @@ export default function ChatComposer({
 
   return (
     <div
-      className="flex min-w-0 shrink-0 flex-col gap-3"
+      className={`flex min-w-0 shrink-0 flex-col ${showWelcomeHeading && !isPromptActive ? "gap-6" : "gap-3"}`}
       onFocusCapture={event => {
         if (event.target.isContentEditable) setPromptActive(true);
       }}
@@ -51,6 +52,9 @@ export default function ChatComposer({
         if (!event.currentTarget.contains(event.relatedTarget)) setPromptActive(false);
       }}
     >
+      {showWelcomeHeading && !isPromptActive && (
+        <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
+      )}
       {showSuggestions && (
         <PromptSuggestions suggestions={suggestions} onSelect={selectSuggestion} />
       )}
