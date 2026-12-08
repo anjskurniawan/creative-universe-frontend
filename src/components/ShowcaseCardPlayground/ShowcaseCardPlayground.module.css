@@ -38,17 +38,3 @@
   min-width: 0;
 }
 
-.previewMedia {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: min(34cqh, 220px);
-  min-height: 0;
-  overflow: hidden;
-}
-
-.previewMedia > svg {
-  max-width: 100%;
-  max-height: 100%;
-}
