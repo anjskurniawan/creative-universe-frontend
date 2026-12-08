@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import styles from "./profile-avatar.module.css";
+import styles from "./ProfileAvatar.module.css";
 export function ProfileAvatar({
   name,
   url,

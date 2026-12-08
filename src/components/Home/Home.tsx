@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Greeting from "./Greeting";
-import AppShowcase from "./AppShowcase/AppShowcase";
+import AppShowcase from "./AppShowcase";
 import AttentionPanel from "./AttentionPanel";
 import CreaAI from "./CreaAI";
 import { greetingData } from "./home.data";
