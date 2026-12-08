@@ -33,16 +33,20 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
         <Avatar src={conversation.avatarSrc} size={32} alt="" />
         <div className="min-w-0">
           <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>{conversation.name}</h2>
-          <p className={style({ font: "detail", color: "gray-700", margin: 0 })}>{conversation.isGroup ? "Group conversation" : "Direct message"}</p>
+          <p className={style({ font: "detail", color: "gray-700", margin: 0 })}>{conversation.isGroup ? (conversation.memberIds ? `${conversation.memberIds.length + 1} members` : "Group conversation") : "Direct message"}</p>
         </div>
       </header>
       <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-4 py-6 md:overscroll-contain md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
-          <div className="flex items-center gap-3">
+          {messages.length === 0 ? (
+            <p className={`m-0 py-6 text-center ${style({ font: "body-sm", color: "neutral-subdued" })}`}>
+              {conversation.isGroup ? "Group created. Send the first message." : `Start a conversation with ${conversation.name}.`}
+            </p>
+          ) : <div className="flex items-center gap-3">
             <span aria-hidden="true" className={`h-px flex-1 ${style({ backgroundColor: "gray-200" })}`} />
             <span className={style({ font: "detail", color: "gray-700" })}>Conversation history</span>
             <span aria-hidden="true" className={`h-px flex-1 ${style({ backgroundColor: "gray-200" })}`} />
-          </div>
+          </div>}
           {messages.map(message => (
             <div key={message.id} className={`flex items-start gap-2 ${message.isOwn ? "justify-end" : "justify-start"}`}>
               {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}

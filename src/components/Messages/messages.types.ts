@@ -15,9 +15,19 @@ export interface Conversation {
   time: string;
   isRead: boolean;
   isGroup?: boolean;
+  memberIds?: string[];
   isPinned?: boolean;
   isArchived?: boolean;
   messages?: ThreadMessage[];
 }
 
 export type ConversationAction = "pin" | "archive" | "delete";
+
+export interface MessagePerson {
+  id: string;
+  name: string;
+  role: string;
+  avatarSrc: string;
+}
+
+export type ComposeMode = "message" | "group";

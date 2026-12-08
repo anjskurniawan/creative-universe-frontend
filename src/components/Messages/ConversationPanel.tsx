@@ -1,10 +1,16 @@
 import { useEffect, useState, type Ref } from "react";
+import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { MenuTrigger, Menu, MenuItem, Text } from "@react-spectrum/s2/Menu";
+import Edit from "@react-spectrum/s2/icons/Edit";
+import Chat from "@react-spectrum/s2/icons/Chat";
+import UserGroup from "@react-spectrum/s2/icons/UserGroup";
 import { AlertDialog, DialogContainer } from "@react-spectrum/s2/AlertDialog";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { Tabs, TabList, Tab, TabPanel } from "@react-spectrum/s2/Tabs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import SwipeableMessageItem from "./SwipeableMessageItem";
-import type { Conversation, ConversationAction } from "./messages.types";
+import ComposeDialog from "./ComposeDialog";
+import type { ComposeMode, Conversation, ConversationAction, MessagePerson } from "./messages.types";
 
 interface ConversationPanelProps {
   items: Conversation[];
@@ -12,6 +18,9 @@ interface ConversationPanelProps {
   onAction: (action: ConversationAction, item: Conversation) => void;
   activeId?: string;
   onOpen: (id: string) => void;
+  onStartDirect: (person: MessagePerson) => void;
+  onCreateGroup: (name: string, memberIds: string[]) => boolean;
+  isDesktop: boolean;
   headingRef: Ref<HTMLHeadingElement>;
 }
 
@@ -22,8 +31,10 @@ const filters = [
   { id: "archived", label: "Archived" },
 ] as const;
 
-export default function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, headingRef }: ConversationPanelProps) {
+export default function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, onStartDirect, onCreateGroup, isDesktop, headingRef }: ConversationPanelProps) {
   const [query, setQuery] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState<string>("all");
+  const [compose, setCompose] = useState<{ mode: ComposeMode; key: string } | null>(null);
   const [openSwipeId, setOpenSwipeId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Conversation | null>(null);
   const [feedback, setFeedback] = useState("");
@@ -74,10 +85,23 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
 
   return (
     <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain">
-      <Tabs aria-label="Conversation filters" defaultSelectedKey="all" onSelectionChange={() => setOpenSwipeId(null)} styles={style({ width: "full" })}>
+      <Tabs aria-label="Conversation filters" selectedKey={selectedFilter} onSelectionChange={key => { setSelectedFilter(String(key)); setOpenSwipeId(null); }} styles={style({ width: "full" })}>
         <div className={`sticky top-14 z-10 shrink-0 pb-2 md:top-0 ${style({ backgroundColor: "layer-2" })}`}>
           <header className="flex flex-col gap-3 px-4 pt-3">
-            <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
+            <div className="flex items-center justify-between gap-2">
+              <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
+              <MenuTrigger>
+                <ActionButton isQuiet size="M" aria-label="Compose"><Edit /></ActionButton>
+                <Menu onAction={key => {
+                  if (key !== "message" && key !== "group") return;
+                  setOpenSwipeId(null);
+                  setCompose({ mode: key, key: crypto.randomUUID() });
+                }}>
+                  <MenuItem id="message" textValue="New message"><Chat /><Text slot="label">New message</Text></MenuItem>
+                  <MenuItem id="group" textValue="New group"><UserGroup /><Text slot="label">New group</Text></MenuItem>
+                </Menu>
+              </MenuTrigger>
+            </div>
             <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={value => { setQuery(value); setOpenSwipeId(null); }} styles={style({ width: "full" })} />
           </header>
           <div className="px-4">
@@ -116,6 +140,28 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
         })}
       </Tabs>
       <span className="sr-only" role="status">{feedback}</span>
+      <DialogContainer onDismiss={() => setCompose(null)}>
+        {compose && (
+          <ComposeDialog
+            key={compose.key}
+            mode={compose.mode}
+            isDesktop={isDesktop}
+            onDismiss={() => setCompose(null)}
+            onChoosePerson={person => {
+              setSelectedFilter(archivedItems.some(item => item.id === person.id) ? "archived" : "all");
+              setQuery("");
+              setCompose(null);
+              onStartDirect(person);
+            }}
+            onCreateGroup={(name, memberIds) => {
+              if (!onCreateGroup(name, memberIds)) return;
+              setSelectedFilter("groups");
+              setQuery("");
+              setCompose(null);
+            }}
+          />
+        )}
+      </DialogContainer>
       <DialogContainer onDismiss={() => setDeleteTarget(null)}>
         {deleteTarget && (
           <AlertDialog

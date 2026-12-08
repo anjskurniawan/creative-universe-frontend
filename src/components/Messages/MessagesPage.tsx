@@ -7,7 +7,8 @@ import { AppShell } from "@/components/Layout";
 import ConversationPanel from "./ConversationPanel";
 import MessageThread from "./MessageThread";
 import { useMessages } from "./messages.state";
-import type { ConversationAction, Conversation } from "./messages.types";
+import type { ConversationAction, Conversation, MessagePerson } from "./messages.types";
+import { createDirectDraft, messagePeople } from "./messages.data";
 
 const DESKTOP_QUERY = "(min-width: 48rem)";
 
@@ -28,8 +29,15 @@ function getServerSnapshot() {
 export default function MessagesPage() {
   const router = useRouter();
   const params = useSearchParams();
-  const { conversations, archivedConversations, markRead, sendMessage, togglePin, setArchived, deleteConversation } = useMessages();
-  const selected = [...conversations, ...archivedConversations].find(item => item.id === params.get("conversation"));
+  const {
+    conversations, archivedConversations, markRead, sendMessage, togglePin, setArchived,
+    deleteConversation, createDirectConversation, createGroupConversation,
+  } = useMessages();
+  const allConversations = [...conversations, ...archivedConversations];
+  const recipient = messagePeople.find(person => person.id === params.get("recipient"));
+  const selected = allConversations.find(item => item.id === params.get("conversation"))
+    ?? (recipient ? allConversations.find(item => item.id === recipient.id && !item.isGroup) ?? createDirectDraft(recipient) : undefined);
+  const isDirectDraft = Boolean(recipient && selected && !allConversations.some(item => item.id === selected.id));
   const selectedId = selected?.id;
   const active = selected ?? conversations[0];
   const activeId = active?.id;
@@ -105,6 +113,30 @@ export default function MessagesPage() {
     router.push(`/messages?conversation=${encodeURIComponent(id)}`, { scroll: false });
   }
 
+  function startDirectMessage(person: MessagePerson) {
+    const existing = allConversations.find(item => item.id === person.id && !item.isGroup);
+    if (existing) {
+      openConversation(existing.id);
+      return;
+    }
+    router.push(`/messages?recipient=${encodeURIComponent(person.id)}`, { scroll: false });
+  }
+
+  function startGroup(name: string, memberIds: string[]) {
+    const id = createGroupConversation(name, memberIds);
+    if (id) router.push(`/messages?conversation=${encodeURIComponent(id)}`, { scroll: false });
+    return Boolean(id);
+  }
+
+  function sendActiveMessage(text: string) {
+    if (isDirectDraft && recipient) {
+      createDirectConversation(recipient, text);
+      router.replace(`/messages?conversation=${encodeURIComponent(recipient.id)}`, { scroll: false });
+    } else if (active) {
+      sendMessage(active.id, text);
+    }
+  }
+
   function handleConversationAction(action: ConversationAction, item: Conversation) {
     if (action === "pin") {
       togglePin(item.id);
@@ -121,11 +153,11 @@ export default function MessagesPage() {
     <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
       <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:gap-2 md:p-2 md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
         <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
-          <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} headingRef={listHeading} />
+          <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />
         </div>
         <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
           {active ? (
-            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={text => sendMessage(active.id, text)} />
+            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} />
           ) : (
             <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
           )}

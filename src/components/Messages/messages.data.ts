@@ -1,7 +1,7 @@
-import type { Conversation, ThreadMessage } from "./messages.types";
+import type { Conversation, MessagePerson, ThreadMessage } from "./messages.types";
 
 // Default avatar image used in the official React Spectrum Avatar example.
-const defaultAvatarSrc = "https://i.imgur.com/kJOwAdv.png";
+export const defaultAvatarSrc = "https://i.imgur.com/kJOwAdv.png";
 
 export const initialConversations: Conversation[] = [
   {
@@ -155,6 +155,46 @@ export const initialConversations: Conversation[] = [
     isRead: true,
   },
 ];
+
+const personRoles: Record<string, string> = {
+  alex: "Creative Designer",
+  jordan: "Creative Leader",
+  sam: "Graphic Designer",
+  taylor: "Motion Designer",
+  morgan: "Creative Designer",
+  casey: "UI Designer",
+  riley: "Photographer",
+  avery: "Brand Designer",
+  jamie: "Creative Designer",
+  drew: "Art Director",
+  quinn: "Content Specialist",
+  robin: "Project Coordinator",
+};
+
+export const messagePeople: MessagePerson[] = [
+  ...initialConversations.filter(item => !item.isGroup).map(item => ({
+    id: item.id,
+    name: item.name,
+    avatarSrc: item.avatarSrc,
+    role: personRoles[item.id] ?? "Creative Team",
+  })),
+  { id: "cameron", name: "Cameron Reed", role: "Graphic Designer", avatarSrc: defaultAvatarSrc },
+  { id: "skyler", name: "Skyler Bennett", role: "Video Editor", avatarSrc: defaultAvatarSrc },
+  { id: "blake", name: "Blake Foster", role: "Creative Designer", avatarSrc: defaultAvatarSrc },
+];
+
+export function createDirectDraft(person: MessagePerson): Conversation {
+  return {
+    id: person.id,
+    name: person.name,
+    avatarSrc: person.avatarSrc,
+    preview: "",
+    body: "",
+    time: "",
+    isRead: true,
+    messages: [],
+  };
+}
 
 export function getThreadMessages(conversation: Conversation): ThreadMessage[] {
   if (conversation.messages) return conversation.messages;

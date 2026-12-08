@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { initialConversations, getThreadMessages } from "./messages.data";
-import type { Conversation, ThreadMessage } from "./messages.types";
+import { initialConversations, getThreadMessages, createDirectDraft, defaultAvatarSrc, messagePeople } from "./messages.data";
+import type { Conversation, MessagePerson, ThreadMessage } from "./messages.types";
 
 interface MessagesState {
   conversations: Conversation[];
@@ -10,6 +10,8 @@ interface MessagesState {
   togglePin: (id: string) => void;
   setArchived: (id: string, archived: boolean) => void;
   deleteConversation: (id: string) => void;
+  createDirectConversation: (person: MessagePerson, text: string) => void;
+  createGroupConversation: (name: string, memberIds: string[]) => string | null;
   markRead: (id: string) => void;
   sendMessage: (id: string, text: string) => void;
 }
@@ -34,6 +36,47 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     setConversations(current => current.filter(item => item.id !== id));
   }
 
+  function createDirectConversation(person: MessagePerson, text: string) {
+    const value = text.trim();
+    if (!value) return;
+    const message: ThreadMessage = {
+      id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", isOwn: true,
+    };
+    setConversations(current => {
+      const existing = current.find(item => item.id === person.id && !item.isGroup);
+      const conversation = existing ?? createDirectDraft(person);
+      const updated = {
+        ...conversation,
+        messages: [...getThreadMessages(conversation), message],
+        preview: value,
+        time: "Now",
+        isRead: true,
+      };
+      return [updated, ...current.filter(item => item.id !== person.id)];
+    });
+  }
+
+  function createGroupConversation(name: string, memberIds: string[]) {
+    const groupName = name.trim();
+    const validMembers = [...new Set(memberIds)].filter(id => messagePeople.some(person => person.id === id));
+    if (!groupName || validMembers.length < 2) return null;
+    const id = `group-${crypto.randomUUID()}`;
+    const conversation: Conversation = {
+      id,
+      name: groupName,
+      avatarSrc: defaultAvatarSrc,
+      isGroup: true,
+      memberIds: validMembers,
+      preview: "Group created",
+      body: "",
+      time: "Now",
+      isRead: true,
+      messages: [],
+    };
+    setConversations(current => [conversation, ...current]);
+    return id;
+  }
+
   function markRead(id: string) {
     setConversations(current => current.map(item =>
       item.id === id && !item.isRead ? { ...item, isRead: true } : item
@@ -54,6 +97,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       conversations: conversations.filter(item => !item.isArchived),
       archivedConversations: conversations.filter(item => item.isArchived),
       markRead, sendMessage, togglePin, setArchived, deleteConversation,
+      createDirectConversation, createGroupConversation,
     }}>
       {children}
     </MessagesContext.Provider>
