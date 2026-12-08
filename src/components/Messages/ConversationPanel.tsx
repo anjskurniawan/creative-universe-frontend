@@ -33,8 +33,8 @@ export default function ConversationPanel({ items, activeId, onOpen, headingRef 
   return (
     <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain">
       <Tabs aria-label="Conversation filters" defaultSelectedKey="all" styles={style({ width: "full" })}>
-        <div className={`sticky top-14 z-10 shrink-0 md:top-0 ${style({ backgroundColor: "layer-2" })}`}>
-          <header className="flex flex-col gap-3 px-4 pb-2 pt-4">
+        <div className={`sticky top-14 z-10 shrink-0 pb-2 md:top-0 ${style({ backgroundColor: "layer-2" })}`}>
+          <header className="flex flex-col gap-2 px-4 pt-4">
             <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
             <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={setQuery} styles={style({ width: "full" })} />
           </header>
@@ -50,7 +50,7 @@ export default function ConversationPanel({ items, activeId, onOpen, headingRef 
           ];
           return (
             <TabPanel key={filter.id} id={filter.id}>
-              <div className="px-2 pb-3 pt-2">
+              <div className="px-2 pb-3 pt-1">
                 {matches.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>No conversations found.</p>}
                 {ordered.length > 0 && (
                   <ul aria-label="Conversations" className="m-0 list-none p-0">
