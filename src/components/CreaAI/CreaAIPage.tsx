@@ -111,8 +111,8 @@ export default function CreaAIPage() {
   );
 
   return (
-    <div className={`flex h-dvh min-h-0 flex-col overflow-hidden ${style({ backgroundColor: "base" })}`}>
-      <header className="flex min-h-12 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8">
+    <div className={`relative isolate flex h-dvh min-h-0 overflow-hidden ${style({ backgroundColor: "base" })}`}>
+      <div className="absolute start-3 top-0 z-30 flex h-12 items-center">
         <TooltipTrigger placement="bottom">
           <ActionButton
             ref={sidebarToggleRef}
@@ -127,25 +127,7 @@ export default function CreaAIPage() {
           </ActionButton>
           <Tooltip>{sidebarOpen ? "Close sidebar" : "Open sidebar"}</Tooltip>
         </TooltipTrigger>
-        <div className="min-w-0 flex-1">
-          {view !== "chat" ? (
-            <h2 className={`capitalize ${style({ font: "title-sm", margin: 0 })}`}>{view}</h2>
-          ) : chat.active && (
-            <h2 className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>{chat.active.title}</h2>
-          )}
-        </div>
-        {canStartNewChat && (
-          <TooltipTrigger placement="bottom">
-            <ActionButton isQuiet size="M" aria-label="New chat" onPress={() => selectChat(null)}>
-              <Add />
-            </ActionButton>
-            <Tooltip>New chat</Tooltip>
-          </TooltipTrigger>
-        )}
-        {view !== "chat" && <ActionButton isQuiet onPress={() => navigate("chat")}>Back to chat</ActionButton>}
-        {view === "chat" && chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
-      </header>
-      <div className="relative isolate flex min-h-0 flex-1">
+      </div>
         {sidebarOpen && (
           <div
             aria-hidden="true"
@@ -163,11 +145,30 @@ export default function CreaAIPage() {
               closeSidebar();
             }
           }}
-          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid px-3 py-4 md:static md:z-auto md:max-w-none ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}
+          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid px-3 pb-4 pt-16 md:relative md:z-auto md:max-w-none ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}
         >
           <ChatHistory {...history} />
         </aside>
-        <section aria-label="Crea AI workspace" inert={sidebarOpen && isMobile} className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <section aria-label="Crea AI workspace" inert={sidebarOpen && isMobile} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className={`flex min-h-12 shrink-0 items-center gap-2 pe-4 md:pe-6 xl:pe-8 ${sidebarOpen ? "ps-14 md:ps-6 xl:ps-8" : "ps-14"}`}>
+        <div className="min-w-0 flex-1">
+          {view !== "chat" ? (
+            <h2 className={`capitalize ${style({ font: "title-sm", margin: 0 })}`}>{view}</h2>
+          ) : chat.active && (
+            <h2 className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>{chat.active.title}</h2>
+          )}
+        </div>
+        {canStartNewChat && (
+          <TooltipTrigger placement="bottom">
+            <ActionButton isQuiet size="M" aria-label="New chat" onPress={() => selectChat(null)}>
+              <Add />
+            </ActionButton>
+            <Tooltip>New chat</Tooltip>
+          </TooltipTrigger>
+        )}
+        {view !== "chat" && <ActionButton isQuiet onPress={() => navigate("chat")}>Back to chat</ActionButton>}
+        {view === "chat" && chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
+        </header>
           <CreaAISections
             view={view}
             conversations={chat.conversations}
@@ -204,8 +205,7 @@ export default function CreaAIPage() {
               </div>
             </Container>
           ))}
-        </section>
-      </div>
+      </section>
       <DialogContainer onDismiss={closeDialog}>
         {dialog?.kind === "rename" && (
           <RenameChatDialog key={dialog.conversation.id} conversation={dialog.conversation} onClose={closeDialog} onSave={title => {

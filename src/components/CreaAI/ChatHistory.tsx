@@ -95,26 +95,24 @@ export default function ChatHistory({
           onChange={setQuery}
           styles={style({ width: "full" })}
         />
-        <ListView
-          aria-label="AI workspace"
-          selectionMode="single"
-          selectionStyle="highlight"
-          selectedKeys={view === "projects" || view === "explore" ? [view] : []}
-          onSelectionChange={keys => {
-            if (keys === "all") return;
-            const key = [...keys][0];
-            if (key === "projects" || key === "explore") onNavigate(key);
-          }}
-          isQuiet
-          styles={style({ width: "full" })}
-        >
-          <ListViewItem id="projects" textValue="Projects">
-            <Project /><ListText slot="label">Projects</ListText>
-          </ListViewItem>
-          <ListViewItem id="explore" textValue="Explore">
-            <Discover /><ListText slot="label">Explore</ListText>
-          </ListViewItem>
-        </ListView>
+        <div className="flex flex-col gap-1" role="group" aria-label="AI workspace">
+          {([
+            { id: "projects", label: "Projects", Icon: Project },
+            { id: "explore", label: "Explore", Icon: Discover },
+          ] as const).map(({ id, label, Icon }) => (
+            <div key={id} className={view === id ? style({ backgroundColor: "gray-200", borderRadius: "default" }) : undefined}>
+              <ActionButton
+                isQuiet
+                aria-current={view === id ? "page" : undefined}
+                onPress={() => onNavigate(id)}
+                styles={style({ width: "full" })}
+                UNSAFE_style={{ justifyContent: "start" }}
+              >
+                <Icon /><Text>{label}</Text>
+              </ActionButton>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
         {filtered.length ? groups.map(group => (
@@ -157,23 +155,19 @@ export default function ChatHistory({
           </div>
         )}
       </div>
-      <div className={`shrink-0 pt-3 ${style({ borderTopWidth: 1, borderStyle: "solid", borderColor: "gray-200" })}`}>
-        <ListView
-          aria-label="AI preferences"
-          selectionMode="single"
-          selectionStyle="highlight"
-          selectedKeys={view === "settings" ? ["settings"] : []}
-          onSelectionChange={keys => {
-            if (keys !== "all" && keys.has("settings")) onNavigate("settings");
-          }}
-          isQuiet
-          styles={style({ width: "full" })}
-        >
-          <ListViewItem id="settings" textValue="Settings">
-            <Settings /><ListText slot="label">Settings</ListText>
-          </ListViewItem>
-        </ListView>
-        <div className="flex min-w-0 items-center gap-3 px-2 pt-3">
+      <div className="flex shrink-0 flex-col gap-3 pt-3">
+        <div className={view === "settings" ? style({ backgroundColor: "gray-200", borderRadius: "default" }) : undefined}>
+          <ActionButton
+            isQuiet
+            aria-current={view === "settings" ? "page" : undefined}
+            onPress={() => onNavigate("settings")}
+            styles={style({ width: "full" })}
+            UNSAFE_style={{ justifyContent: "start" }}
+          >
+            <Settings /><Text>Settings</Text>
+          </ActionButton>
+        </div>
+        <div className="flex min-w-0 items-center gap-3 px-2 pb-1">
           <Avatar src={identity.avatarSrc} size={32} />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className={`truncate ${style({ font: "ui", fontWeight: "medium", color: "neutral" })}`}>{identity.name}</span>

@@ -79,3 +79,5 @@ Crea AI does not render the Global Navbar at any viewport. Responsive layout and
 
 - Crea AI uses its own full-viewport app frame and contextual header. Global Navbar is not rendered. Root providers, role context, design system, route and other portal screens are preserved.
 - The fixed sidebar footer places a native 32px Avatar, name and role-specific division below Settings with 12px spacing. It is an informational profile row, not a new account menu. Home, existing Account Menu defaults, and Crea AI consume the same prototype identity fixture. No authentication, separate deployment or production integration is added.
+
+- Standalone app frame uses a full-height sidebar, with its toggle aligned to the panel top and a full-height mobile backdrop. The workspace owns its own contextual header. Module destinations use quiet native ActionButtons with left-aligned content and active state instead of ListView row separators. Settings and profile form a borderless footer.
