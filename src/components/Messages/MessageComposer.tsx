@@ -26,22 +26,6 @@ interface MessageComposerProps {
   onSaveEdit: (id: string, text: string) => void;
 }
 
-const composerStyle = style<{ isFocusWithin: boolean; isHovered: boolean }>({
-  backgroundColor: "layer-2",
-  borderRadius: "xl",
-  borderStyle: "solid",
-  borderWidth: 1,
-  borderColor: {
-    default: "gray-400",
-    isHovered: "gray-600",
-    isFocusWithin: "accent-900",
-  },
-  outlineColor: "focus-ring",
-  outlineWidth: 2,
-  outlineOffset: 0,
-  outlineStyle: { default: "none", isFocusWithin: "solid" },
-});
-
 const inputStyle = style({
   font: "body-sm",
   color: "neutral",
@@ -216,14 +200,14 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   }
 
   return (
-    <footer className={`shrink-0 border-t border-solid px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 md:px-6 ${style({ borderColor: "gray-200" })}`}>
+    <footer className="shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 md:px-6">
       <form
         className="mx-auto w-full max-w-4xl"
         onSubmit={event => { event.preventDefault(); send(); }}
       >
         <Group
           aria-label="Message composer"
-          className={state => `flex min-h-12 flex-col gap-2 p-2 ${composerStyle(state)}`}
+          className="flex min-h-12 flex-col justify-center gap-2"
         >
           {composition && (
             <div className="flex min-w-0 items-start gap-2">
