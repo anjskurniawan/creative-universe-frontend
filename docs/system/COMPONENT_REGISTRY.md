@@ -11,7 +11,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Layout](../../src/components/Layout/) | Application shell dan responsive layout. Container variants: `fluid`, `wide`, `compact`. | AppShell, Container, Grid |
+| [Layout](../../src/components/Layout/) | Application shell dan responsive layout. AppShell mendukung opsi `hideNavbarOnMobile` untuk focused context. Container variants: `fluid`, `wide`, `compact`. | AppShell, Container, Grid |
 
 ## 2. Shared Components
 

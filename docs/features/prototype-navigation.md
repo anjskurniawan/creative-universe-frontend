@@ -22,4 +22,6 @@ The role selection dialog uses Spectrum 2 Dialog and RadioGroup. The active role
 
 No authentication, permissions, role-specific data authorization, or production sessions are introduced. The product route tree specifies login at `/` for guests and Home at `/home` for active accounts; the prototype deliberately differs for UI validation. Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
 
-Decision: [DD-009](../decisions/DD-009-prototype-navigation.md).
+Pada mobile (di bawah `md`), global Navbar tetap tampil pada conversation list dan disembunyikan ketika conversation thread aktif. Back action mengembalikan pengguna ke conversation list dan memulihkan Navbar. Pada `md` dan di atasnya, Navbar tetap tampil.
+
+Decisions: [DD-009](../decisions/DD-009-prototype-navigation.md), [DD-010](../decisions/DD-010-messages-mobile-navigation.md).

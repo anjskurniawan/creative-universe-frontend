@@ -90,6 +90,8 @@ export default function MessagesPage() {
     } else if (threadPanel.current?.contains(focused)) {
       if (isDesktop || selectedId) focusThread();
       else restoreListFocus(activeId);
+    } else if (!isDesktop && selectedId && focused.closest('nav[aria-label="Global navigation"]')) {
+      focusThread();
     }
   }, [isDesktop, selectedId, activeId, focusThread, restoreListFocus]);
 
@@ -103,7 +105,7 @@ export default function MessagesPage() {
   }
 
   return (
-    <AppShell className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
+    <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
       <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:gap-2 md:p-2 md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
         <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
           <ConversationPanel items={conversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} headingRef={listHeading} />

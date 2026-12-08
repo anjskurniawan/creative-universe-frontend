@@ -19,6 +19,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-007 | [Home Section Expansion](DD-007-home-expansion.md) | Feature | Approved |
 | DD-008 | [AppShowcase Interaction](DD-008-app-showcase.md) | Feature | Approved |
 | DD-009 | [Prototype Application Navigation](DD-009-prototype-navigation.md) | System | Approved |
+| DD-010 | [Messages Mobile Navigation](DD-010-messages-mobile-navigation.md) | Feature | Approved |
 
 ## Decision Status
 
