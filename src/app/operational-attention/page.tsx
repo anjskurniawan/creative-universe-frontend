@@ -1,5 +1,6 @@
 "use client";
 
+import { Container } from "@/components/Layout";
 import { useState } from "react";
 import { Link } from "@react-spectrum/s2/Link";
 import { Switch } from "@react-spectrum/s2/Switch";
@@ -14,7 +15,7 @@ export default function OperationalAttentionPage() {
     ? operationalItems[role].map(item => ({ ...item, count: 0 }))
     : operationalItems[role];
   return (
-    <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-8 px-4 py-8 md:px-6 xl:px-8">
+    <Container variant="wide" className="flex flex-1 flex-col gap-8 py-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col items-start gap-2">
           <Link href="/">UI Playground</Link>
@@ -37,6 +38,6 @@ export default function OperationalAttentionPage() {
         </div>
       </div>
       <p className={style({ font: "ui-sm", color: "gray-700" })}>{allResolved ? "All items resolved. Operational Attention is hidden." : "Mock queue counts. Only categories with pending actions are displayed."}</p>
-    </main>
+    </Container>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Container } from "@/components/Layout";
 import { focusRing, setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/providers/ThemeProvider";
 
@@ -84,7 +85,7 @@ export default function PickerPlayground() {
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
   return (
-    <main className={`min-h-screen px-4 py-8 md:px-6 xl:px-8 ${pageStyle}`}>
+    <Container className={`min-h-screen py-8 ${pageStyle}`}>
 
       <h1 className={`mb-2 ${headingStyle}`}>
         Component Playground
@@ -211,6 +212,6 @@ export default function PickerPlayground() {
         </section>
 
       </div>
-    </main>
+    </Container>
   );
 }

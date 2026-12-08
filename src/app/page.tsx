@@ -1,5 +1,6 @@
 "use client";
 
+import { Container } from "@/components/Layout";
 import { Link } from "@react-spectrum/s2/Link";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
@@ -21,7 +22,7 @@ const pages = [
 
 export default function PlaygroundPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6">
+    <Container variant="compact" className="flex-1 py-8">
       <h1 className={style({ font: "title-xl" })}>UI Playground</h1>
       <p className={`mt-2 ${style({ font: "body", color: "gray-700" })}`}>
         Creative Universe · Component previews
@@ -35,6 +36,6 @@ export default function PlaygroundPage() {
           ))}
         </ul>
       </nav>
-    </main>
+    </Container>
   );
 }

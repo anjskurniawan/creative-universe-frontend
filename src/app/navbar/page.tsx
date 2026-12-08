@@ -1,5 +1,6 @@
 "use client";
 
+import { Container } from "@/components/Layout";
 import { useState } from "react";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Navbar from "@/components/Navbar";
@@ -12,11 +13,11 @@ export default function NavbarPreview() {
     <div className={`min-h-screen ${style({ backgroundColor: "base" })}`}>
       <Navbar onAction={setLastAction} />
 
-      <main className="p-6">
+      <Container className="py-6">
         <p className={style({ font: "detail", color: "gray-700" })}>
           Last action: {lastAction ?? "None"}
         </p>
-      </main>
+      </Container>
     </div>
   );
 }

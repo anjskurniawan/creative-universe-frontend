@@ -1,8 +1,26 @@
 import type { ReactNode } from "react";
 
-interface ContainerProps { children: ReactNode; className?: string }
+const containerWidths = {
+  fluid: "",
+  wide: "mx-auto max-w-[1440px]",
+  compact: "mx-auto max-w-[768px]",
+} as const;
 
-/** Full-width content region; the grid controls columns separately. */
-export function Container({ children, className = "" }: ContainerProps) {
-  return <main className={`w-full px-4 md:px-6 xl:px-8 ${className}`}>{children}</main>;
+interface ContainerProps {
+  children: ReactNode;
+  className?: string;
+  variant?: keyof typeof containerWidths;
+}
+
+/** Content width and responsive page margins; Grid owns columns separately. */
+export function Container({
+  children,
+  className = "",
+  variant = "fluid",
+}: ContainerProps) {
+  return (
+    <main className={`w-full px-4 md:px-6 xl:px-8 ${containerWidths[variant]} ${className}`}>
+      {children}
+    </main>
+  );
 }
