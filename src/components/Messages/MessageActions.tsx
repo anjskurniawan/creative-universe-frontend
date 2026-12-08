@@ -26,18 +26,12 @@ const railStyle = style({
   outlineWidth: 2,
   outlineOffset: -2,
 });
-const pinStyle = style<{ isPressed: boolean }>({
-  backgroundColor: { default: "gray-200", isPressed: "gray-300" },
-  color: "neutral",
+const actionStyle = style<{ isPressed: boolean; isDestructive: boolean }>({
+  backgroundColor: { default: "transparent", isPressed: "gray-200" },
+  color: { default: "neutral", isDestructive: "negative" },
 });
-const archiveStyle = style<{ isPressed: boolean }>({
-  backgroundColor: { default: "gray-300", isPressed: "gray-400" },
-  color: "neutral",
-});
-const deleteStyle = style<{ isPressed: boolean }>({
-  backgroundColor: { default: "negative", isPressed: "red-900" },
-  color: "white",
-});
+const neutralIcon = iconStyle({ size: "L", color: "neutral" });
+const destructiveIcon = iconStyle({ size: "L", color: "negative" });
 
 export const ACTION_WIDTH = 64;
 
@@ -63,9 +57,9 @@ export function MessageActions({ item, onAction }: MessageActionsProps) {
           aria-label={`${label} ${item.name}`}
           onPress={() => onAction(id)}
           style={{ width: ACTION_WIDTH }}
-          className={state => `flex shrink-0 flex-col items-center justify-center gap-1 ${railStyle} ${id === "delete" ? deleteStyle(state) : id === "pin" ? pinStyle(state) : archiveStyle(state)}`}
+          className={state => `flex shrink-0 flex-col items-center justify-center gap-1 ${railStyle} ${actionStyle({ ...state, isDestructive: id === "delete" })}`}
         >
-          <Icon styles={iconStyle({ size: "L" })} />
+          <Icon styles={id === "delete" ? destructiveIcon : neutralIcon} />
           <span>{label}</span>
         </Button>
       ))}

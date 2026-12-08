@@ -83,7 +83,7 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
 
   return (
     <div ref={rowRef} data-swipe-id={item.id} className="group relative overflow-hidden">
-      <div className="absolute inset-y-0 right-0 flex md:hidden" inert={!isOpen} aria-hidden={!isOpen}>
+      <div className={`absolute inset-y-0 right-0 flex md:hidden ${style({ backgroundColor: "layer-2" })}`} inert={!isOpen} aria-hidden={!isOpen}>
         <MessageActions item={item} onAction={activate} />
       </div>
       <div
