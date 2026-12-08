@@ -12,8 +12,8 @@ export default function AnnouncementCard({ onRead }: { onRead: () => void }) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
-        <div className={`${styles.artwork} ${style({ backgroundColor: "gray-100" })}`}>
-          <div className={styles.illustration} aria-hidden="true"><ImageIllustration /></div>
+        <div className={styles.artwork}>
+          <ImageIllustration />
           <Badge variant="yellow" styles={style({ position: "absolute", top: 16, insetEnd: 16 })}>New</Badge>
         </div>
       </CardPreview>

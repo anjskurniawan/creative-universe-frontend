@@ -2,23 +2,11 @@
   position: relative;
   display: grid;
   width: 100%;
-  height: min(70cqh, max(0px, calc(100cqh - 152px)));
+  height: 50cqh;
   place-items: center;
   overflow: hidden;
 }
 
-.illustration {
-  display: grid;
-  place-items: center;
-  width: 52%;
-  max-height: 80%;
-}
-
-.illustration > svg {
-  width: 100%;
-  height: auto;
-  max-height: 100%;
-}
 
 .information {
   display: flex;
@@ -38,7 +26,7 @@
 
 .copy > :last-child {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -51,7 +39,7 @@
 .actions {
   display: flex;
   width: 100%;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 @container (max-height: 480px) {
