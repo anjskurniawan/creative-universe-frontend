@@ -5,6 +5,10 @@ import {
   type PromptFieldAttachment, type PromptFieldValue,
 } from "@react-spectrum/ai";
 import type { ComponentRef, RefObject } from "react";
+import { Header, Heading, Menu, MenuItem, MenuSection, SubmenuTrigger, Text } from "@react-spectrum/s2/Menu";
+import Data from "@react-spectrum/s2/icons/Data";
+import Plugin from "@react-spectrum/s2/icons/Plugin";
+import Prompt from "@react-spectrum/s2/icons/Prompt";
 import { commands, contextToken, renderCompletions, type PromptContext } from "@/components/PromptContext";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import AttachmentLightbox from "./AttachmentLightbox";
@@ -71,17 +75,66 @@ export default function ChatComposer({
       </PromptTokenField>
       <PromptFieldToolbar>
         <InsertMenuButton>
-          <AttachFileMenuItem id="attach" />
-          {contexts.map(context => (
-            <InsertTokenMenuItem key={context.id} id={`context-${context.id}`} token={contextToken(context)}>
-              {context.label}
-            </InsertTokenMenuItem>
-          ))}
-          {commands.map(command => (
-            <InsertTextMenuItem key={command.id} id={`command-${command.id}`} text={command.text}>
-              {command.label}
-            </InsertTextMenuItem>
-          ))}
+          <AttachFileMenuItem />
+          <SubmenuTrigger>
+            <MenuItem>
+              <Prompt />
+              <Text>Commands</Text>
+            </MenuItem>
+            <Menu>
+              {commands.map(command => (
+                <InsertTextMenuItem key={command.id} id={command.id} text={command.text}>
+                  <Prompt />
+                  <Text slot="label">{command.label}</Text>
+                  <Text slot="description">{command.id === "summarize"
+                    ? "Summarize source material"
+                    : command.id === "review"
+                      ? "Review the selected context"
+                      : "Create a plan"}</Text>
+                </InsertTextMenuItem>
+              ))}
+            </Menu>
+          </SubmenuTrigger>
+          <SubmenuTrigger>
+            <MenuItem>
+              <Plugin />
+              <Text>Skills</Text>
+            </MenuItem>
+            <Menu>
+              <InsertTokenMenuItem
+                id="docx"
+                token={{ type: "token", text: "/docx", value: { type: "custom", anchor: "/", valueType: "skill", data: { id: "docx" } } }}
+              >
+                <Plugin />
+                <Text slot="label">/docx</Text>
+                <Text slot="description">Word document prompt (demo)</Text>
+              </InsertTokenMenuItem>
+              <InsertTokenMenuItem
+                id="pptx"
+                token={{ type: "token", text: "/pptx", value: { type: "custom", anchor: "/", valueType: "skill", data: { id: "pptx" } } }}
+              >
+                <Plugin />
+                <Text slot="label">/pptx</Text>
+                <Text slot="description">Slide deck prompt (demo)</Text>
+              </InsertTokenMenuItem>
+            </Menu>
+          </SubmenuTrigger>
+          <SubmenuTrigger>
+            <MenuItem>
+              <Data />
+              <Text>Reference an object</Text>
+            </MenuItem>
+            <Menu>
+              <MenuSection>
+                <Header><Heading>Workspace</Heading></Header>
+                {contexts.map(context => (
+                  <InsertTokenMenuItem key={context.id} id={context.id} token={contextToken(context)}>
+                    {context.label}
+                  </InsertTokenMenuItem>
+                ))}
+              </MenuSection>
+            </Menu>
+          </SubmenuTrigger>
         </InsertMenuButton>
         <PromptFieldSubmitButton />
       </PromptFieldToolbar>

@@ -42,3 +42,8 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Follow the official [Spectrum AI attachments and chat thread examples](https://react-spectrum.adobe.com/ai-components): PromptFieldAttachmentList and AttachmentGrid are wrapped in LightboxTrigger with LightboxCarousel, LightboxPicker, and LightboxItems.
 - Selected files support the native insert menu, removal, paste, and drag/drop. Images retain their local preview after submission; other files show a native placeholder with filename and MIME type in the lightbox. No files are uploaded or analyzed.
 - Local image object URLs are released when no draft or conversation references them, and on workspace unmount. Existing context and command actions are unchanged. Browser/build verification is outstanding.
+
+## Insert menu refinement
+
+- Match the official Spectrum AI overview example using the native InsertMenuButton with AttachFileMenuItem, Commands, Skills, and Reference an object submenus, native icons, item labels, and descriptions.
+- Commands retain the existing summarize/review/plan prompt insertion; object references retain the current role-scoped workspace contexts. The example's /docx and /pptx skills insert native prompt tokens only, labeled as demo; no document or slide generation service is connected. Existing slash autocomplete is unchanged.
