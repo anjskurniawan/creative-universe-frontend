@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Chat, MessageSuggestion, MessageSuggestionList, PromptFieldValue } from "@react-spectrum/ai";
+import { useRef, useState, type ComponentRef } from "react";
+import { Chat, PromptField } from "@react-spectrum/ai";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import History from "@react-spectrum/s2/icons/History";
@@ -14,16 +14,25 @@ import { ChatActions, DeleteChatDialog, EditPromptDialog, RenameChatDialog } fro
 import type { ChatMessage, Conversation, ConversationAction } from "./creaAI.types";
 import ChatHistory from "./ChatHistory";
 import ChatThread from "./ChatThread";
-import { suggestions } from "./creaAI.data";
+import { getPromptConfig, createSuggestionValue, PromptSuggestions, type PromptSuggestion } from "@/components/PromptContext";
+import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useCreaAI } from "./useCreaAI";
 
 type ChatDialog = { kind: "rename" | "delete"; conversation: Conversation } | { kind: "edit"; message: ChatMessage; conversationId: string };
 
 export default function CreaAIPage() {
   const chat = useCreaAI();
+  const { role } = usePrototypeRole();
+  const config = getPromptConfig(role ?? "creative");
+  const promptRef = useRef<ComponentRef<typeof PromptField>>(null);
   const [desktopHistory, setDesktopHistory] = useState(true);
   const [mobileHistory, setMobileHistory] = useState(false);
   const [dialog, setDialog] = useState<ChatDialog | null>(null);
+
+  function selectSuggestion(suggestion: PromptSuggestion) {
+    chat.setValue(createSuggestionValue(suggestion));
+    promptRef.current?.focus();
+  }
 
   function selectChat(id: string | null) {
     chat.selectConversation(id);
@@ -52,6 +61,8 @@ export default function CreaAIPage() {
 
   const composer = (
     <ChatComposer
+      promptRef={promptRef}
+      contexts={config.contexts}
       value={chat.value}
       attachments={chat.attachments}
       onChange={chat.setValue}
@@ -68,10 +79,7 @@ export default function CreaAIPage() {
       <div className="flex min-h-0 flex-1">
         {desktopHistory && (
           <aside className={`hidden w-[280px] shrink-0 flex-col gap-4 overflow-hidden p-4 md:flex ${style({ backgroundColor: "base", borderRightWidth: 1, borderStyle: "solid", borderColor: "gray-300" })}`}>
-            <div className="flex items-center justify-between gap-2">
-              <h1 className={style({ font: "title", margin: 0 })}>Crea AI</h1>
-              <ActionButton isQuiet size="S" onPress={() => setDesktopHistory(false)}>Hide</ActionButton>
-            </div>
+            <h1 className={style({ font: "title", margin: 0 })}>Crea AI</h1>
             <ChatHistory {...history} />
           </aside>
         )}
@@ -85,16 +93,14 @@ export default function CreaAIPage() {
                 <Tooltip>Chat history</Tooltip>
               </TooltipTrigger>
             </div>
-            {!desktopHistory && (
-              <div className="hidden shrink-0 md:block">
-                <TooltipTrigger placement="bottom">
-                  <ActionButton isQuiet size="M" aria-label="Show chat history" onPress={() => setDesktopHistory(true)}>
-                    <History />
-                  </ActionButton>
-                  <Tooltip>Chat history</Tooltip>
-                </TooltipTrigger>
-              </div>
-            )}
+            <div className="hidden shrink-0 md:block">
+              <TooltipTrigger placement="bottom">
+                <ActionButton isQuiet size="M" aria-label={desktopHistory ? "Hide chat history" : "Show chat history"} onPress={() => setDesktopHistory(current => !current)}>
+                  <History />
+                </ActionButton>
+                <Tooltip>{desktopHistory ? "Hide chat history" : "Show chat history"}</Tooltip>
+              </TooltipTrigger>
+            </div>
             <h2 className={`min-w-0 flex-1 truncate ${style({ font: "title-sm", margin: 0 })}`}>
               {chat.active?.title ?? "Crea AI"}
             </h2>
@@ -107,7 +113,7 @@ export default function CreaAIPage() {
             {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
           </header>
           {chat.active ? (
-            <Container variant="compact" className="flex min-h-0 flex-1 flex-col pb-4 pt-4">
+            <Container variant="compact" className="flex min-h-0 flex-1 flex-col pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
               <Chat key={chat.active.id} styles={style({ width: "full", height: "full" })}>
                 <ChatThread
                   messages={chat.active.messages}
@@ -124,18 +130,9 @@ export default function CreaAIPage() {
           ) : (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6">
               <div className="my-auto flex flex-col gap-6">
-                <h2 className={`text-center ${style({ font: "title", margin: 0 })}`}>How can I help you?</h2>
+                <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
                 {composer}
-                <MessageSuggestionList title="Try asking">
-                  {suggestions.map(suggestion => (
-                    <MessageSuggestion
-                      key={suggestion}
-                      onPress={() => chat.setValue(new PromptFieldValue([{ type: "text", text: suggestion }]))}
-                    >
-                      {suggestion}
-                    </MessageSuggestion>
-                  ))}
-                </MessageSuggestionList>
+                <PromptSuggestions suggestions={config.suggestions} onSelect={selectSuggestion} />
               </div>
             </Container>
           )}

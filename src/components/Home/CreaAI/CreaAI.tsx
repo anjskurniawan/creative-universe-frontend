@@ -6,10 +6,9 @@ import { AIButton } from "@react-spectrum/ai";
 import { Disclosure, DisclosureTitle, DisclosurePanel } from "@react-spectrum/s2/Disclosure";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import CreaPrompt from "./CreaPrompt";
-import PromptSuggestions from "./PromptSuggestions";
+import { PromptSuggestions, getPromptConfig } from "@/components/PromptContext";
 import { useCreaPrompt } from "./useCreaPrompt";
 import type { HomeRole } from "../home.types";
-import { getPromptConfig } from "./prompt.data";
 
 interface CreaAIProps {
   role?: HomeRole;

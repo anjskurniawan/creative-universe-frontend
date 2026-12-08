@@ -9,6 +9,7 @@ export interface ChatMessage {
   role: "user" | "assistant" | "pending" | "streaming" | "stopped";
   text: string;
   attachments?: ChatAttachment[];
+  contexts?: string[];
   feedback?: "up" | "down" | null;
 }
 

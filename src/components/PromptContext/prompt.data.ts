@@ -1,3 +1,4 @@
+import type { HomeRole } from "@/components/Home";
 import type { PromptContext, PromptCommand, PromptSuggestion } from "./prompt.types";
 
 export const contexts = [
@@ -18,8 +19,6 @@ export const suggestions = [
   { label: "Summarize ODCS tasks", prefix: "Summarize ", context: contexts[0] },
 ] as const satisfies readonly PromptSuggestion[];
 
-
-import type { HomeRole } from "../home.types";
 
 const roleContexts = {
   user: [{ id: "requests", label: "My requests" }, { id: "brief", label: "Creative brief" }, contexts[1]],

@@ -1,7 +1,6 @@
 import { useRef, useState, type ComponentRef, type FocusEvent } from "react";
 import { PromptField, PromptFieldValue } from "@react-spectrum/ai";
-import type { PromptSuggestion } from "./prompt.types";
-import { createSuggestionValue } from "./prompt.utils";
+import { createSuggestionValue, type PromptSuggestion } from "@/components/PromptContext";
 
 export function useCreaPrompt() {
   const [submitted, setSubmitted] = useState(false);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PromptFieldValue, type PromptFieldAttachment } from "@react-spectrum/ai";
-import { demoResponse } from "./creaAI.data";
+import { createDemoResponse } from "./creaAI.data";
 import type { ChatMessage, Conversation } from "./creaAI.types";
 
 function pendingMessage(): ChatMessage {
@@ -14,7 +14,7 @@ export function useCreaAI() {
   const [attachments, setAttachments] = useState<PromptFieldAttachment[]>([]);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pending = useRef<{ conversationId: string; messageId: string } | null>(null);
+  const pending = useRef<{ conversationId: string; messageId: string; responseText: string } | null>(null);
   const active = conversations.find(conversation => conversation.id === activeId);
 
   useEffect(() => () => {
@@ -54,15 +54,16 @@ export function useCreaAI() {
           ? {
               ...message,
               role: stopped ? "stopped" : "assistant",
-              text: stopped ? (message.role === "streaming" ? message.text : "") : demoResponse,
+              text: stopped ? (message.role === "streaming" ? message.text : "") : request.responseText,
             }
           : message,
       ),
     }));
   }
 
-  function startResponse(conversationId: string, messageId: string) {
-    pending.current = { conversationId, messageId };
+  function startResponse(conversationId: string, messageId: string, prompt: ChatMessage) {
+    const demoResponse = createDemoResponse(prompt);
+    pending.current = { conversationId, messageId, responseText: demoResponse };
     setPendingId(conversationId);
     let offset = 0;
 
@@ -93,6 +94,11 @@ export function useCreaAI() {
       id: crypto.randomUUID(),
       role: "user",
       text,
+      contexts: prompt.segments.flatMap(segment =>
+        segment.type === "token" && segment.value?.type === "custom" && segment.value.valueType === "context"
+          ? [segment.text]
+          : [],
+      ),
       attachments: files.map(file => ({
         id: String(file.id),
         name: file.file.name,
@@ -111,7 +117,7 @@ export function useCreaAI() {
     });
     setActiveId(conversationId);
     resetComposer();
-    startResponse(conversationId, response.id);
+    startResponse(conversationId, response.id, userMessage);
   }
 
   function renameConversation(id: string, title: string) {
@@ -137,12 +143,14 @@ export function useCreaAI() {
     const last = active.messages.at(-1);
     if (last?.id !== messageId || (last.role !== "assistant" && last.role !== "stopped")) return;
 
+    const prompt = active.messages.at(-2);
+    if (!prompt || prompt.role !== "user") return;
     const response = pendingMessage();
     updateConversation(active.id, conversation => ({
       ...conversation,
       messages: [...conversation.messages.slice(0, -1), response],
     }));
-    startResponse(active.id, response.id);
+    startResponse(active.id, response.id, prompt);
   }
 
   function editPrompt(messageId: string, text: string) {
@@ -153,16 +161,17 @@ export function useCreaAI() {
     const next = text.trim();
     if ((!next && !original.attachments?.length) || next === original.text) return;
 
+    const edited: ChatMessage = { ...original, text: next, contexts: [] };
     const response = pendingMessage();
     updateConversation(active.id, conversation => ({
       ...conversation,
       messages: [
         ...conversation.messages.slice(0, index),
-        { ...original, text: next },
+        edited,
         response,
       ],
     }));
-    startResponse(active.id, response.id);
+    startResponse(active.id, response.id, edited);
   }
 
   function setFeedback(messageId: string, feedback: ChatMessage["feedback"]) {

@@ -29,28 +29,31 @@ export default function ChatHistory({ conversations, activeId, onSelect, onActio
       <SearchField aria-label="Search chats" placeholder="Search chats" value={query} onChange={setQuery} styles={style({ width: "full" })} />
       <h2 className={style({ font: "title", margin: 0 })}>Recent chats</h2>
       {filtered.length ? (
-        <ListView
-          aria-label="Recent chats"
-          items={filtered}
-          selectionMode="single"
-          selectionStyle="highlight"
-          isQuiet
-          selectedKeys={activeId ? [activeId] : []}
-          onSelectionChange={keys => {
-            if (keys === "all") return;
-            const id = [...keys][0];
-            if (typeof id === "string") onSelect(id);
-          }}
-          styles={style({ width: "full", flexGrow: 1 })}
-        >
-          {chat => (
-            <ListViewItem id={chat.id} textValue={chat.title}>
-              {chat.isPinned && <PinOn />}
-              <ListText slot="label">{chat.title}</ListText>
-              <ChatActions conversation={chat} onAction={onAction} />
-            </ListViewItem>
-          )}
-        </ListView>
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <ListView
+            aria-label="Recent chats"
+            items={filtered}
+            selectionMode="single"
+            selectionStyle="highlight"
+            isQuiet
+            selectedKeys={activeId && filtered.some(chat => chat.id === activeId) ? [activeId] : []}
+            onSelectionChange={keys => {
+              if (keys === "all") return;
+              const id = [...keys][0];
+              if (typeof id === "string") onSelect(id);
+            }}
+            disallowEmptySelection={Boolean(activeId && filtered.some(chat => chat.id === activeId))}
+            styles={style({ width: "full", height: "full" })}
+          >
+            {chat => (
+              <ListViewItem id={chat.id} textValue={chat.title}>
+                {chat.isPinned && <PinOn />}
+                <ListText slot="label">{chat.title}</ListText>
+                <ChatActions conversation={chat} onAction={onAction} />
+              </ListViewItem>
+            )}
+          </ListView>
+        </div>
       ) : (
         <p className={style({ font: "body", color: "gray-700", margin: 0 })}>
           {query ? "No matching conversations." : "Your conversations will appear here."}

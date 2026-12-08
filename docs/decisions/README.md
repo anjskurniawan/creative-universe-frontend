@@ -33,6 +33,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-021 | [Messages Attachment Contextual Menu](DD-021-messages-attachment-menu.md) | Feature | Approved |
 | DD-022 | [Crea AI Native Chat Foundation](DD-022-crea-ai-foundation.md) | Feature | Approved |
 | DD-023 | [Crea AI Conversation Management](DD-023-crea-ai-conversation-management.md) | Feature | Approved |
+| DD-024 | [Shared Crea AI Prompt Context](DD-024-shared-crea-ai-prompt-context.md) | Feature | Approved |
 
 ## Decision Status
 

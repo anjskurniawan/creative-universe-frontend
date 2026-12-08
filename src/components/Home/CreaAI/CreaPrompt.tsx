@@ -1,8 +1,7 @@
 import type { ComponentRef, RefObject } from "react";
 import { PromptField, PromptFieldValue, PromptToken, PromptTokenField, PromptFieldToolbar, PromptFieldSubmitButton } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import type { PromptContext } from "./prompt.types";
-import { renderCompletions } from "./renderPromptCompletions";
+import { renderCompletions, type PromptContext } from "@/components/PromptContext";
 
 interface CreaPromptProps {
   contexts: readonly PromptContext[];

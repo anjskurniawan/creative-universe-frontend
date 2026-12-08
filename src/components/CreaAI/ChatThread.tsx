@@ -33,7 +33,7 @@ export default function ChatThread({ messages, isBusy, onEdit, onRegenerate, onF
       {message => (
         <ThreadItem
           id={message.id}
-          textValue={message.text || message.attachments?.map(file => file.name).join(", ")}
+          textValue={message.text || message.attachments?.map(file => file.name).join(", ") || "Response stopped."}
           isStreaming={message.role === "pending" || message.role === "streaming" ? true : message.role === "user" ? undefined : false}
         >
           {message.role === "user" ? (
@@ -44,12 +44,17 @@ export default function ChatThread({ messages, isBusy, onEdit, onRegenerate, onF
                   <AttachmentGrid aria-label="Attached files">
                     {message.attachments.map(file => (
                       <AttachmentGridItem key={file.id} id={file.id} textValue={file.name} aria-label={file.name}>
-                        <AttachmentPreview mimeType={file.mimeType} slot="thumbnail" />
+                        <AttachmentPreview mimeType={file.mimeType} />
                       </AttachmentGridItem>
                     ))}
                   </AttachmentGrid>
                 ) : null}
                 {message.text && <div className="whitespace-pre-wrap break-words">{message.text}</div>}
+                {message.attachments?.length ? (
+                  <ul className="m-0 list-none p-0 text-xs" aria-label="File names">
+                    {message.attachments.map(file => <li key={file.id} className="break-words">{file.name}</li>)}
+                  </ul>
+                ) : null}
               </div>
             </UserMessage>
             <div className="flex justify-end">

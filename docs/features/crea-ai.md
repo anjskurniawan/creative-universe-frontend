@@ -12,7 +12,7 @@ Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt
 - Local in-memory conversation creation, selection, search, simulated streaming response, stop (preserving partial output), and copy.
 - Attachments are selected locally; sent messages use native AttachmentGrid with file-type previews and accessible filenames, not uploaded content. No AI request or workspace data access occurs.
 - Conversation state is not persisted and resets on reload. The current conversation is view state on the single route.
-- Model selection, tool integration, and shared role context are deferred.
+- Real model selection and production tools are outside this prototype.
 
 This baseline keeps existing global navigation on mobile. Responsive layout and accessibility require browser validation.
 
@@ -28,3 +28,11 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 
 - Contextual chat header uses a 48px minimum height, quiet native icon actions with tooltips, and no independent bottom border. The Global Navbar remains unchanged.
 - The native PromptField disclaimer uses 12px of external top spacing (Spectrum spacing-200) through its content slot. Native input styling is unchanged.
+
+## Context and workspace refinements
+
+- Home and Crea AI reuse the public PromptContext module; existing Home prompt behavior remains unchanged.
+- Role-based suggestions insert native tokens. Typing @ opens context completions; / opens the existing summarize, review, and plan commands. The native insert menu provides attachments, context references, and command shortcuts.
+- Mock response text reflects the chosen command, context labels, and attachment count without accessing workspace records or analyzing files. Regeneration repeats the same simulation; editing a submitted prompt converts its context references to plain text.
+- Desktop history toggle remains mounted for keyboard focus; mobile history remains a native dialog. Filtered history selection, scroll containment, bottom safe-area spacing, and streamed message announcements are addressed in source.
+- No real model picker, web search, image generation, microphone service, or production context retrieval is simulated as a working integration. Runtime validation is still outstanding.
