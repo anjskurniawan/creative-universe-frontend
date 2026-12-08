@@ -21,6 +21,7 @@ export default function AppShowcase({ role = "creative", defaultCard = "workflow
         key={role}
         apps={carouselApps}
         layout="straight"
+        centerHoverOnly
         showBackdrop={false}
         showNavigation
         showActiveLabel
