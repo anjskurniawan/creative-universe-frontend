@@ -104,7 +104,7 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
         }}
       >
         <div className="min-w-0 flex-1">
-          <MessageItem item={item} isSelected={isSelected} allowHover={isDesktop} showPin density="compact" onOpen={() => {
+          <MessageItem item={item} isSelected={isSelected} showInteractionFeedback={isDesktop} showPin density="compact" onOpen={() => {
             if (suppressPress.current) return;
             if (isOpen) onOpenChange(false);
             else onOpen();

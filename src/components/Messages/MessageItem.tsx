@@ -10,7 +10,7 @@ interface MessageItemProps {
   onOpen: () => void;
   isSelected?: boolean;
   showPin?: boolean;
-  allowHover?: boolean;
+  showInteractionFeedback?: boolean;
   density?: "regular" | "compact";
 }
 
@@ -43,12 +43,14 @@ const idleStyle = style<{ isHovered: boolean; isPressed: boolean }>({
   backgroundColor: { default: "transparent", isHovered: "gray-100", isPressed: "gray-200" },
 });
 
+const noTapHighlight = style({ disableTapHighlight: true });
+
 const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
   backgroundColor: { default: "accent-subtle", isHovered: "accent-200", isPressed: "accent-300" },
   borderRadius: "default",
 });
 
-export default function MessageItem({ item, onOpen, isSelected = false, showPin = false, allowHover = true, density = "regular" }: MessageItemProps) {
+export default function MessageItem({ item, onOpen, isSelected = false, showPin = false, showInteractionFeedback = true, density = "regular" }: MessageItemProps) {
   const isPinned = showPin && item.isPinned;
   const isCompact = density === "compact";
 
@@ -58,7 +60,13 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       onPress={onOpen}
       data-conversation-id={item.id}
       aria-current={isSelected ? "true" : undefined}
-      className={state => `${rowStyle(state)} ${isCompact ? `${compactRowStyle} gap-2 max-md:rounded-none` : regularRowStyle} ${isSelected ? selectedStyle({ ...state, isHovered: allowHover && state.isHovered }) : idleStyle({ ...state, isHovered: allowHover && state.isHovered })} relative w-full cursor-pointer text-left text-inherit`}
+      className={state => {
+        const interaction = {
+          isHovered: showInteractionFeedback && state.isHovered,
+          isPressed: showInteractionFeedback && state.isPressed,
+        };
+        return `${rowStyle(state)} ${isCompact ? `${compactRowStyle} gap-2 max-md:rounded-none` : regularRowStyle} ${isSelected ? selectedStyle(interaction) : idleStyle(interaction)} ${showInteractionFeedback ? "" : noTapHighlight} relative w-full cursor-pointer text-left text-inherit`;
+      }}
     >
       {isSelected && (
         <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${style({ backgroundColor: "accent", borderRadius: "full" })}`} />
