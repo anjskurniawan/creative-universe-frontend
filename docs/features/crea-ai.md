@@ -61,14 +61,14 @@ Crea AI does not render the Global Navbar at any viewport. Responsive layout and
 
 - Remove the default Crea AI title from the contextual header and the sidebar. Retain the active conversation title when applicable.
 - The initially closed sidebar uses a dedicated sidebar icon and open/close labels. It remains a 280px inline panel on desktop and opens from the left over the still-visible workspace on mobile (maximum 85% viewport width), rather than replacing the entire view. Mobile backdrop and Escape dismiss the sidebar, the workspace is inert while it is open, and selecting a conversation closes it. The header toggle remains accessible.
-- New chat actions in the header and history appear only when the current draft contains text/tokens, attachments, or a submitted conversation exists. New chat resets the draft even when the current conversation is not yet submitted; existing conversation history is preserved.
+- New chat in the header appears only when the current draft contains text/tokens, attachments, or a submitted conversation exists. New chat in the sidebar is always available as the primary create action. New chat resets the draft even when the current conversation is not yet submitted; existing conversation history is preserved.
 
 ## Chat sidebar content
 
-- Sidebar uses a subtle native layer-2 surface, fixed search and contextual New chat controls, and a separately scrollable conversation list.
-- Native quiet ListView groups show Pinned, Today, Yesterday, Previous 7 days, and Older when populated. Activity timestamps are recorded locally at submission or regeneration/edit; grouping uses local calendar dates. Chat titles remain single-line and row action menus use native small sizing.
+- Sidebar uses a subtle native layer-2 surface, fixed search and always-available New chat controls, and a separately scrollable conversation list.
+- Native SideNav sections show Pinned, Today, Yesterday, Previous 7 days, and Older when populated. Activity timestamps are recorded locally at submission or regeneration/edit; grouping uses local calendar dates. Chat titles remain single-line and row action menus use native small sizing.
 - Search matches title, message text, and attachment names within existing in-memory conversations and shows a flat Search results list. Empty states distinguish new workspace and no results. No synthetic history, duplicate account controls, or placeholder navigation is added.
-- The existing New chat visibility rule and desktop/mobile sidebar behavior are preserved. Runtime validation remains outstanding.
+- The contextual header New chat visibility rule and desktop/mobile sidebar behavior are preserved. Runtime validation remains outstanding.
 
 ## Crea AI module navigation
 
@@ -80,4 +80,11 @@ Crea AI does not render the Global Navbar at any viewport. Responsive layout and
 - Crea AI uses its own full-viewport app frame and contextual header. Global Navbar is not rendered. Root providers, role context, design system, route and other portal screens are preserved.
 - The fixed sidebar footer places a native 32px Avatar, name and role-specific division below Settings with 12px spacing. It is an informational profile row, not a new account menu. Home, existing Account Menu defaults, and Crea AI consume the same prototype identity fixture. No authentication, separate deployment or production integration is added.
 
-- Standalone app frame uses a full-height sidebar, with its toggle aligned to the panel top and a full-height mobile backdrop. The workspace owns its own contextual header. Module destinations use quiet native ActionButtons with left-aligned content and active state instead of ListView row separators. Settings and profile form a borderless footer.
+- Standalone app frame uses a full-height sidebar, with its toggle aligned to the panel top and a full-height mobile backdrop. The workspace owns its own contextual header. Module destinations and chat history use native SideNav items and sections. Settings and profile form the end section.
+
+## Spectrum browsing-context sidebar
+
+- Reference: [App frame side navigation (browsing context)](https://spectrum.adobe.com/foundations/app-frame/side-navigation-browsing-context), [React Spectrum SideNav](https://react-spectrum.adobe.com/SideNav), and [App frame overview](https://spectrum.adobe.com/foundations/app-frame/overview).
+- Native accent Button is the always-visible New chat create action. Search remains native. Projects, Explore, chat history groups and Settings use native SideNav items, links, section headers, current-route indicators and focus behavior, without list-row separators. A locally scoped RouterProvider retains prototype view state, following the existing SideNav playground pattern.
+- Main history scrolls independently; short viewport heights allow the outer sidebar to scroll so the end section stays reachable. A single top divider distinguishes Settings/profile. Native Avatar remains below Settings. Mobile uses a hamburger to show the existing full-height overlay at below 768px; the existing top-positioned sidebar panel toggle is retained on desktop as the chat-specific adaptation. No global navbar or dependency is added.
+- The sidebar remains initially closed as previously implemented. Runtime and responsive verification remain outstanding.

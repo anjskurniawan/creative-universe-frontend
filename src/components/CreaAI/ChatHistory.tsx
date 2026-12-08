@@ -1,10 +1,13 @@
-import { ActionButton, Text } from "@react-spectrum/s2/ActionButton";
-import { ListView, ListViewItem, Text as ListText } from "@react-spectrum/s2/ListView";
+import { Button, Text as ButtonText } from "@react-spectrum/s2/Button";
+import {
+  SideNav, SideNavItem, SideNavItemContent, SideNavItemLink,
+  SideNavSection, SideNavHeader, Text,
+} from "@react-spectrum/s2/SideNavPanel";
+import { RouterProvider } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Add from "@react-spectrum/s2/icons/Add";
-import Chat from "@react-spectrum/s2/icons/Chat";
 import Project from "@react-spectrum/s2/icons/Project";
 import Discover from "@react-spectrum/s2/icons/Discover";
 import Settings from "@react-spectrum/s2/icons/Settings";
@@ -16,7 +19,6 @@ interface ChatHistoryProps {
   identity: { name: string; division: string; avatarSrc: string };
   conversations: Conversation[];
   activeId: string | null;
-  canStartNewChat: boolean;
   view: CreaAIView;
   onNavigate: (view: CreaAIView) => void;
   onSelect: (id: string | null) => void;
@@ -57,7 +59,7 @@ function groupChats(conversations: Conversation[], today: number) {
 }
 
 export default function ChatHistory({
-  identity, conversations, activeId, canStartNewChat, view, onNavigate, onSelect, onAction,
+  identity, conversations, activeId, view, onNavigate, onSelect, onAction,
 }: ChatHistoryProps) {
   const [query, setQuery] = useState("");
   const [today, setToday] = useState(() => dayStart(Date.now()));
@@ -79,102 +81,101 @@ export default function ChatHistory({
     ? [{ label: "Search results", items: [...filtered].sort((a, b) => b.updatedAt - a.updatedAt) }]
     : groupChats(filtered, today);
 
+  const viewHref = (destination: Exclude<CreaAIView, "chat">) => `/crea-ai?view=${destination}`;
+  const chatHref = (id: string) => `/crea-ai?conversation=${encodeURIComponent(id)}`;
+  const selectedRoute = view === "chat"
+    ? (activeId ? chatHref(activeId) : "/crea-ai")
+    : viewHref(view);
+
+  function navigateLocal(href: string) {
+    const url = new URL(href, window.location.origin);
+    if (url.pathname !== "/crea-ai") return;
+    const destination = url.searchParams.get("view");
+    if (destination === "projects" || destination === "explore" || destination === "settings") {
+      onNavigate(destination);
+      return;
+    }
+    const id = url.searchParams.get("conversation");
+    if (id && conversations.some(chat => chat.id === id)) onSelect(id);
+  }
+
   return (
-    <nav aria-label="Crea AI navigation" className="flex min-h-0 flex-1 flex-col gap-4">
-      <div className="flex shrink-0 flex-col gap-3">
-        {canStartNewChat && (
-          <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
+    <RouterProvider navigate={navigateLocal}>
+      <nav aria-label="Crea AI navigation" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        <div className="flex shrink-0 flex-col gap-3">
+          <Button variant="accent" size="M" onPress={() => onSelect(null)} styles={style({ width: "full" })}>
             <Add />
-            <Text>New chat</Text>
-          </ActionButton>
-        )}
-        <SearchField
-          aria-label="Search chats"
-          placeholder="Search chats"
-          value={query}
-          onChange={setQuery}
-          styles={style({ width: "full" })}
-        />
-        <div className="flex flex-col gap-1" role="group" aria-label="AI workspace">
-          {([
-            { id: "projects", label: "Projects", Icon: Project },
-            { id: "explore", label: "Explore", Icon: Discover },
-          ] as const).map(({ id, label, Icon }) => (
-            <div key={id} className={view === id ? style({ backgroundColor: "gray-200", borderRadius: "default" }) : undefined}>
-              <ActionButton
-                isQuiet
-                aria-current={view === id ? "page" : undefined}
-                onPress={() => onNavigate(id)}
-                styles={style({ width: "full" })}
-                UNSAFE_style={{ justifyContent: "start" }}
-              >
-                <Icon /><Text>{label}</Text>
-              </ActionButton>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
-        {filtered.length ? groups.map(group => (
-          <section key={group.label} aria-label={group.label} className="flex flex-col gap-2">
-            <h2 className={`px-2 ${style({ font: "title-sm", color: "neutral-subdued", margin: 0 })}`}>
-              {group.label}
-            </h2>
-            <ListView
-              aria-label={group.label}
-              items={group.items}
-              selectionMode="single"
-              selectionStyle="highlight"
-              isQuiet
-              selectedKeys={view === "chat" && activeId && group.items.some(chat => chat.id === activeId) ? [activeId] : []}
-              disallowEmptySelection={Boolean(view === "chat" && activeId && group.items.some(chat => chat.id === activeId))}
-              onSelectionChange={keys => {
-                if (keys === "all") return;
-                const id = [...keys][0];
-                if (typeof id === "string") onSelect(id);
-              }}
-              styles={style({ width: "full" })}
-            >
-              {chat => (
-                <ListViewItem id={chat.id} textValue={chat.title}>
-                  <ListText slot="label">{chat.title}</ListText>
-                  <ChatActions conversation={chat} onAction={onAction} size="S" />
-                </ListViewItem>
-              )}
-            </ListView>
-          </section>
-        )) : (
-          <div className="flex flex-col items-start gap-2 px-2 py-3">
-            {!keyword && <Chat />}
-            <p className={style({ font: "title-sm", margin: 0 })}>
-              {keyword ? "No matching chats" : "No conversations yet"}
-            </p>
-            <p className={style({ font: "body-sm", color: "neutral-subdued", margin: 0 })}>
-              {keyword ? "Try a different keyword." : "Start a conversation and find it here."}
-            </p>
-          </div>
-        )}
-      </div>
-      <div className="flex shrink-0 flex-col gap-3 pt-3">
-        <div className={view === "settings" ? style({ backgroundColor: "gray-200", borderRadius: "default" }) : undefined}>
-          <ActionButton
-            isQuiet
-            aria-current={view === "settings" ? "page" : undefined}
-            onPress={() => onNavigate("settings")}
+            <ButtonText>New chat</ButtonText>
+          </Button>
+          <SearchField
+            aria-label="Search chats"
+            placeholder="Search chats"
+            value={query}
+            onChange={setQuery}
             styles={style({ width: "full" })}
-            UNSAFE_style={{ justifyContent: "start" }}
-          >
-            <Settings /><Text>Settings</Text>
-          </ActionButton>
-        </div>
-        <div className="flex min-w-0 items-center gap-3 px-2 pb-1">
-          <Avatar src={identity.avatarSrc} size={32} />
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className={`truncate ${style({ font: "ui", fontWeight: "medium", color: "neutral" })}`}>{identity.name}</span>
-            <span className={`truncate ${style({ font: "detail-sm", color: "gray-700" })}`}>{identity.division}</span>
+          />
+          <div className="h-[76px] shrink-0">
+            <SideNav aria-label="AI workspace" selectedRoute={selectedRoute}>
+              <SideNavItem id="projects" href={viewHref("projects")} textValue="Projects">
+                <SideNavItemContent>
+                  <SideNavItemLink><Project /><Text>Projects</Text></SideNavItemLink>
+                </SideNavItemContent>
+              </SideNavItem>
+              <SideNavItem id="explore" href={viewHref("explore")} textValue="Explore">
+                <SideNavItemContent>
+                  <SideNavItemLink><Discover /><Text>Explore</Text></SideNavItemLink>
+                </SideNavItemContent>
+              </SideNavItem>
+            </SideNav>
           </div>
         </div>
-      </div>
-    </nav>
+        <div className="min-h-24 flex-1">
+          {filtered.length ? (
+            <SideNav aria-label="Chat history" selectedRoute={selectedRoute}>
+              {groups.map(group => (
+                <SideNavSection key={group.label} id={group.label}>
+                  <SideNavHeader>{group.label}</SideNavHeader>
+                  {group.items.map(chat => (
+                    <SideNavItem key={chat.id} id={chat.id} href={chatHref(chat.id)} textValue={chat.title}>
+                      <SideNavItemContent>
+                        <SideNavItemLink><Text>{chat.title}</Text></SideNavItemLink>
+                        <ChatActions conversation={chat} onAction={onAction} size="S" />
+                      </SideNavItemContent>
+                    </SideNavItem>
+                  ))}
+                </SideNavSection>
+              ))}
+            </SideNav>
+          ) : (
+            <div className="flex flex-col gap-2 px-3">
+              <h2 className={style({ font: "ui-sm", fontWeight: "medium", color: "gray-700", margin: 0 })}>
+                {keyword ? "Search results" : "Chats"}
+              </h2>
+              <p className={style({ font: "body-sm", color: "gray-700", margin: 0 })}>
+                {keyword ? "No matching chats." : "Your conversations will appear here."}
+              </p>
+            </div>
+          )}
+        </div>
+        <div className={`flex shrink-0 flex-col gap-3 border-0 border-t border-solid pt-3 ${style({ borderColor: "gray-200" })}`}>
+          <div className="h-9 shrink-0">
+            <SideNav aria-label="AI preferences" selectedRoute={selectedRoute}>
+              <SideNavItem id="settings" href={viewHref("settings")} textValue="Settings">
+                <SideNavItemContent>
+                  <SideNavItemLink><Settings /><Text>Settings</Text></SideNavItemLink>
+                </SideNavItemContent>
+              </SideNavItem>
+            </SideNav>
+          </div>
+          <div className="flex min-w-0 items-center gap-3 px-3 pb-1">
+            <Avatar src={identity.avatarSrc} size={32} />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className={`truncate ${style({ font: "ui", fontWeight: "medium", color: "neutral" })}`}>{identity.name}</span>
+              <span className={`truncate ${style({ font: "detail-sm", color: "gray-700" })}`}>{identity.division}</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </RouterProvider>
   );
 }

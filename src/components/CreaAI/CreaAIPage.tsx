@@ -6,6 +6,7 @@ import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import { createIcon } from "@react-spectrum/s2/Icon";
 import Add from "@react-spectrum/s2/icons/Add";
+import MenuHamburger from "@react-spectrum/s2/icons/MenuHamburger";
 import { DialogContainer } from "@react-spectrum/s2/Dialog";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Container } from "@/components/Layout";
@@ -85,7 +86,6 @@ export default function CreaAIPage() {
     identity: getPrototypeIdentity(role ?? "creative"),
     conversations: chat.conversations,
     activeId: chat.activeId,
-    canStartNewChat,
     view,
     onNavigate: navigate,
     onSelect: selectChat,
@@ -118,14 +118,14 @@ export default function CreaAIPage() {
             ref={sidebarToggleRef}
             isQuiet
             size="M"
-            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            aria-label={sidebarOpen ? "Hide navigation" : "Show navigation"}
             aria-expanded={sidebarOpen}
             aria-controls="crea-ai-sidebar"
             onPress={() => setSidebarOpen(current => !current)}
           >
-            <SidebarIcon />
+            {isMobile && !sidebarOpen ? <MenuHamburger /> : <SidebarIcon />}
           </ActionButton>
-          <Tooltip>{sidebarOpen ? "Close sidebar" : "Open sidebar"}</Tooltip>
+          <Tooltip>{sidebarOpen ? "Hide navigation" : "Show navigation"}</Tooltip>
         </TooltipTrigger>
       </div>
         {sidebarOpen && (
@@ -145,7 +145,7 @@ export default function CreaAIPage() {
               closeSidebar();
             }
           }}
-          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid px-3 pb-4 pt-16 md:relative md:z-auto md:max-w-none ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}
+          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid px-3 pb-[max(16px,env(safe-area-inset-bottom))] pt-14 md:relative md:z-auto md:max-w-none ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}
         >
           <ChatHistory {...history} />
         </aside>
