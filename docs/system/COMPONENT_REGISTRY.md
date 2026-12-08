@@ -31,7 +31,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Home](../../src/components/Home/) | Role-based home composition. | Home |
+| [Home](../../src/components/Home/) | Role-based home composition dan attention detail. Public attention data: `allAttentionItems`. | Home, AttentionDetail |
 | [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessagesPopover, MessagesPage |
 | [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationPopover, NotificationsPage |

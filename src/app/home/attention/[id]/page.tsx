@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
-import { AttentionDetail } from "@/components/Home/AttentionPanel";
-import { allAttentionItems } from "@/components/Home/AttentionPanel";
+import { AttentionDetail, allAttentionItems } from "@/components/Home";
 
 export function generateStaticParams() {
   return allAttentionItems.map(item => ({ id: item.id }));
