@@ -7,7 +7,9 @@ import { greetingData } from "./home.data";
 
 export default function Home() {
   return (
-    <div className={`flex min-h-dvh flex-1 flex-col ${style({ backgroundColor: "base" })}`}>
+    <div
+      className={`flex min-h-dvh flex-1 flex-col ${style({ backgroundColor: "base" })}`}
+    >
       <Navbar />
       <main className="flex w-full flex-1 flex-col px-4 py-8 md:px-6 lg:py-10 xl:px-8">
         <div className="grid flex-1 grid-cols-4 gap-4 md:grid-cols-8 lg:grid-cols-12 lg:gap-6">
@@ -16,7 +18,10 @@ export default function Home() {
             <AttentionPanel />
             <CreaAI />
           </div>
-          <div aria-hidden="true" className={`hidden min-w-0 lg:col-span-8 lg:-my-10 lg:-mr-6 lg:block xl:-mr-8 ${style({ backgroundColor: "gray-50" })}`} />
+          <div
+            aria-hidden="true"
+            className={`hidden min-w-0 lg:col-span-8 lg:-my-10 lg:-mr-6 lg:block xl:-mr-8 ${style({ backgroundColor: "gray-50" })}`}
+          />
         </div>
       </main>
     </div>
