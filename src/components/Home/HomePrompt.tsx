@@ -8,7 +8,8 @@ export default function HomePrompt() {
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <section aria-label="AI prompt" className="min-w-0">
+    <section aria-labelledby="crea-ai-heading" className="flex min-w-0 flex-col gap-3">
+      <h2 id="crea-ai-heading" className={style({ font: "title", fontWeight: "medium", color: "gray-900" })}>Crea AI</h2>
       <PromptField
         size="S"
         styles={style({ width: "full" })}
