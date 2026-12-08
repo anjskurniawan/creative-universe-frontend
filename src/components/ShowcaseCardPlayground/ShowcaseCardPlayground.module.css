@@ -28,6 +28,10 @@
 }
 
 .cardFrame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
   container-type: size;
   width: 100%;
   aspect-ratio: 5 / 7;

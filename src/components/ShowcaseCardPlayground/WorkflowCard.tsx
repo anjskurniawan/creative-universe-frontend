@@ -10,7 +10,7 @@ import { workflow } from "./showcase.data";
 export default function WorkflowCard() {
   const progress = Math.round(workflow.completed / workflow.total * 100);
   return (
-    <Card styles={style({ width: "full", height: "full" })}>
+    <Card styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={styles.previewMedia}><Checkmark /></div>
       </CardPreview>

@@ -10,7 +10,7 @@ import { announcement } from "./showcase.data";
 
 export default function AnnouncementCard({ onRead }: { onRead: () => void }) {
   return (
-    <Card styles={style({ width: "full", height: "full" })}>
+    <Card styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={styles.previewMedia}><ImageIllustration /></div>
         <Badge variant="yellow" styles={style({ position: "absolute", top: 16, insetEnd: 16 })}>New</Badge>

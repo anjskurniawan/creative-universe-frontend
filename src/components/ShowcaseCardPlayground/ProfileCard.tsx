@@ -10,7 +10,7 @@ import { profile } from "./showcase.data";
 
 export default function ProfileCard() {
   return (
-    <UserCard styles={style({ width: "full", height: "full" })}>
+    <UserCard styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={styles.previewMedia}><GearSetting /></div>
       </CardPreview>

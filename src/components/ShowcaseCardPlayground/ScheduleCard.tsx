@@ -7,7 +7,7 @@ import { schedule } from "./showcase.data";
 
 export default function ScheduleCard() {
   return (
-    <Card styles={style({ width: "full", height: "full" })}>
+    <Card styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={`${styles.previewMedia} flex w-full flex-col items-center justify-center gap-1 ${style({ backgroundColor: "gray-100" })}`}>
           <Text styles={style({ font: "ui", color: "gray-700" })}>December</Text>
