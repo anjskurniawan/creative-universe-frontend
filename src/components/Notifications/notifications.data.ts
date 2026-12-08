@@ -23,7 +23,6 @@ export const initialNotifications: Notification[] = [
     project: {
       title: "Product Design",
       images: [1, 2, 3, 4].map(n => `/notifications/project-${n}.svg`),
-      href: "/navbar",
     },
   },
   {

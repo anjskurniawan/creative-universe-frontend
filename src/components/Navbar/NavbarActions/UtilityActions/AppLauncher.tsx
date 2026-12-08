@@ -1,4 +1,5 @@
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
 
@@ -13,7 +14,10 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
         size="M"
         isQuiet
         aria-label="Apps launcher"
-        onPress={onPress}
+        onPress={() => {
+          onPress?.();
+          ToastQueue.info("Apps launcher is not available in this prototype.", { timeout: 5000 });
+        }}
       >
         <AppsAll />
       </ActionButton>
