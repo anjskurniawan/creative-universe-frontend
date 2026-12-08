@@ -70,9 +70,9 @@ export default function AttentionDisclosure({ headingId, title, count, countLabe
       >
         <DisclosureTitle id={headingId} level={2} styles={style({ font: "title", fontWeight: "medium" })}>
           <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
-            <span>{title}</span>
+            <span className="cu-type-title">{title}</span>
             {!expanded && (
-              <span className={style({ font: "ui-sm", fontWeight: "normal", color: "gray-700" })}>
+              <span className={`cu-type-ui-label ${style({ font: "ui-sm", fontWeight: "normal", color: "gray-700" })}`}>
                 {count} {countLabel}
               </span>
             )}

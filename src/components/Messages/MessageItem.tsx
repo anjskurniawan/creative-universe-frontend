@@ -79,11 +79,11 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
         </div>
       )}
       <div className={isCompact ? compactTextStyle : regularTextStyle}>
-        <span className={`truncate ${isCompact ? (item.isRead ? style({ font: "ui-sm", fontWeight: "medium" }) : style({ font: "ui-sm", fontWeight: "bold" })) : `${style({ font: "ui" })} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
-        <span className={`truncate ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : `${style({ font: "detail" })} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
+        <span className={`cu-type-ui-label truncate ${isCompact ? (item.isRead ? style({ font: "ui-sm", fontWeight: "medium" }) : style({ font: "ui-sm", fontWeight: "bold" })) : `${style({ font: "ui" })} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
+        <span className={`cu-type-body-s truncate ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : `${style({ font: "detail" })} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
       </div>
       <div className={isCompact ? compactMetaStyle : regularMetaStyle}>
-        <span className={isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : style({ font: "detail" })}>{item.time}</span>
+        <span className={`cu-type-detail ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : style({ font: "detail" })}`}>{item.time}</span>
         <span className={`flex items-center justify-end gap-1 ${isCompact ? "min-h-4" : "min-h-3"}`}>
           {isPinned && <PinOn aria-hidden="true" styles={isCompact ? iconStyle({ size: "S", color: "neutral" }) : undefined} />}
           {!item.isRead && <span className="flex h-3 w-3 items-center justify-center"><NotificationBadge /></span>}

@@ -27,9 +27,9 @@ export default function AccountIdentity({
       <Avatar src={avatarSrc} size={56} />
   
       <div>
-        <div className={style({ font: "title" })}>{name}</div>
+        <div className={`cu-type-title ${style({ font: "title" })}`}>{name}</div>
   
-        <div className={style({ font: "ui" })}>{email}</div>
+        <div className={`cu-type-ui-label ${style({ font: "ui" })}`}>{email}</div>
   
         {children}
       </div>

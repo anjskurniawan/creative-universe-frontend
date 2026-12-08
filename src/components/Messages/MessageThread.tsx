@@ -73,12 +73,12 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
       <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4 md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
           {messages.length === 0 ? (
-            <p className={`m-0 py-6 text-center ${style({ font: "body-sm", color: "neutral-subdued" })}`}>
+            <p className={`cu-type-body-m m-0 py-6 text-center ${style({ font: "body-sm", color: "neutral-subdued" })}`}>
               {conversation.isGroup ? "Group created. Send the first message." : `Start a conversation with ${conversation.name}.`}
             </p>
           ) : dateGroups.map(group => (
             <div key={group.messages[0].id} className="flex flex-col gap-3">
-              <p className={`m-0 text-center ${style({ font: "ui-xs", color: "neutral-subdued" })}`}>
+              <p className={`cu-type-detail m-0 text-center ${style({ font: "ui-xs", color: "neutral-subdued" })}`}>
                 {group.date}
               </p>
               <div className="flex flex-col">
@@ -95,7 +95,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                       {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}
                       <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
                         <div className="flex min-w-0 max-w-full items-center gap-1">
-                          <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>
+                          <span className={`cu-type-detail ${style({ font: "ui-xs", color: "neutral-subdued" })}`}>
                             {message.isOwn ? "You" : message.sender} · {message.time}{message.editedAt ? " · Edited" : ""}
                           </span>
                           <div className="shrink-0">
@@ -115,7 +115,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                         {message.text && (
                           <div className="min-w-0 max-w-full">
                             <UserMessage styles={message.isOwn ? outgoingMessageStyle : incomingMessageStyle}>
-                              <span className="whitespace-pre-wrap [overflow-wrap:anywhere]"><MentionText text={message.text} people={mentionPeople} /></span>
+                              <span className="cu-type-body-m whitespace-pre-wrap [overflow-wrap:anywhere]"><MentionText text={message.text} people={mentionPeople} /></span>
                             </UserMessage>
                           </div>
                         )}

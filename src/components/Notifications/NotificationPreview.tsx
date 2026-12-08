@@ -16,13 +16,13 @@ export default function NotificationPreview({project}: {project: ProjectPreview}
         ))}
       </div>
       <div className={style({display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8})}>
-        <span className={style({font: "title-sm"})}>{project.title}</span>
+        <span className={`cu-type-title ${style({ font: "title-sm"})}`}>{project.title}</span>
         {project.href ? (
           <LinkButton size="S" variant="secondary" href={project.href} aria-label={`Open ${project.title}`}>
             <OpenIn />
           </LinkButton>
         ) : (
-          <span className={style({ font: "detail", color: "gray-700" })}>Preview only</span>
+          <span className={`cu-type-detail ${style({ font: "detail", color: "gray-700" })}`}>Preview only</span>
         )}
       </div>
     </div>
