@@ -125,6 +125,7 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
                         <SwipeableMessageItem
                           item={item}
                           isSelected={item.id === activeId}
+                          isDesktop={isDesktop}
                           isOpen={openSwipeId === item.id}
                           onOpenChange={open => setOpenSwipeId(current => open ? item.id : current === item.id ? null : current)}
                           onOpen={() => { setOpenSwipeId(null); onOpen(item.id); }}

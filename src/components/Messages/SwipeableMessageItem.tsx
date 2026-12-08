@@ -7,6 +7,7 @@ import type { Conversation, ConversationAction } from "./messages.types";
 interface SwipeableMessageItemProps {
   item: Conversation;
   isSelected: boolean;
+  isDesktop: boolean;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   onOpen: () => void;
@@ -24,7 +25,7 @@ interface Gesture {
 const INTENT_THRESHOLD = 8;
 const SNAP_THRESHOLD = 0.35;
 
-export default function SwipeableMessageItem({ item, isSelected, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
+export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
   const width = ACTION_WIDTH * (item.isArchived ? 2 : 3);
   const [dragOffset, setDragOffset] = useState<number | null>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -103,7 +104,7 @@ export default function SwipeableMessageItem({ item, isSelected, isOpen, onOpenC
         }}
       >
         <div className="min-w-0 flex-1">
-          <MessageItem item={item} isSelected={isSelected} showPin density="compact" onOpen={() => {
+          <MessageItem item={item} isSelected={isSelected} allowHover={isDesktop} showPin density="compact" onOpen={() => {
             if (suppressPress.current) return;
             if (isOpen) onOpenChange(false);
             else onOpen();
