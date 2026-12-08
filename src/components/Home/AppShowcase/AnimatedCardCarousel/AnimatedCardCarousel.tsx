@@ -35,6 +35,7 @@ export function AnimatedCardCarousel({
       data-autoplay={running || undefined}
       data-active-label={showActiveLabel || undefined}
       data-layout={layout}
+      onDragStart={(event) => event.preventDefault()}
       onPointerEnter={() => setPointerWithin(true)}
       onPointerLeave={() => setPointerWithin(false)}
       onFocusCapture={() => setFocusWithin(true)}

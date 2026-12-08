@@ -7,6 +7,12 @@
   min-width: 0;
   outline: none;
   scroll-margin-top: 20px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.showcase img,
+.showcase a {
+  -webkit-user-drag: none;
 }
 .stageWrap {
   position: relative;
