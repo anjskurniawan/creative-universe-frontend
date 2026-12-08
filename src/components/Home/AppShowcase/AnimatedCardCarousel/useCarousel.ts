@@ -13,13 +13,7 @@ interface UseCarouselOptions extends Pick<AnimatedCardCarouselProps, "apps" | "o
 }
 
 export function useCarousel({ apps, onExplore, selectedId, onActiveChange, layout, autoRotate, wheelDrag, isPreviewOpen }: UseCarouselOptions) {
-  const initialIndex =
-    layout === "stack"
-      ? Math.max(
-          0,
-          apps.findIndex((item) => item.id === selectedId),
-        )
-      : 0;
+  const initialIndex = Math.max(0, apps.findIndex((item) => item.id === selectedId));
   const [selected, setSelected] = useState(initialIndex);
   const [previousSelected, setPreviousSelected] = useState(initialIndex);
   const [hovered, setHovered] = useState<number | null>(null);

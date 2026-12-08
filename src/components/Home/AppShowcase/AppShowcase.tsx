@@ -10,9 +10,9 @@ import { getShowcaseCards } from "./showcase.data";
 import type { CarouselApp } from "./showcase.types";
 import styles from "./AppShowcase.module.css";
 
-export default function AppShowcase({ role = "creative" }: { role?: HomeRole } = {}) {
+export default function AppShowcase({ role = "creative", defaultCard = "workflow" }: { role?: HomeRole; defaultCard?: string } = {}) {
   const carouselApps = getShowcaseCards(role);
-  const [selected, setSelected] = useState<string>();
+  const [selected, setSelected] = useState<string>(defaultCard);
   const [preview, setPreview] = useState<CarouselApp | null>(null);
 
   return (

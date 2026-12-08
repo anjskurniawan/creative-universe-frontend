@@ -65,6 +65,7 @@ export function getShowcaseCards(role: HomeRole): readonly CarouselApp[] {
   return [
     { ...informationCard("dashboard", "Admin Dashboard", "Manage accounts and access."), id: "admin-dashboard" },
     { ...informationCard("admin-overview", "Administrative overview", "Today's administrative queue progress"), workflow: { total: 16, completed: 10, inProgress: 4, pending: 2 } },
+    ...apps.filter(app => ["studio", "requests"].includes(app.id)),
     ...shared,
   ];
 }

@@ -23,7 +23,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
             <CreaAI role={role} />
           </div>
           <div className={`hidden min-w-0 lg:-my-10 lg:-mr-6 lg:flex lg:items-center xl:-mr-8 ${equalLayout ? "lg:col-span-6" : "lg:col-span-8"}`}>
-            <AppShowcase role={role} />
+            <AppShowcase role={role} defaultCard={config.defaultCard} />
           </div>
         </div>
       </main>
