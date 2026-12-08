@@ -1,4 +1,6 @@
 import { Button as AriaButton } from "react-aria-components";
+import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
+import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { CarouselEntry } from "./carousel.types";
 import type { CarouselLayout } from "./carousel.types";
@@ -29,7 +31,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
         isDisabled={getNavigationTarget(apps, selected, -1, layout) === undefined}
         onPress={() => navigate(-1)}
       >
-        <span aria-hidden="true">‹</span>
+        <ChevronLeft aria-hidden="true" />
       </AriaButton>
       <AriaButton
         className={(state) => `${styles.navigationButton} ${navigationVisuals(state)}`}
@@ -37,7 +39,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
         isDisabled={getNavigationTarget(apps, selected, 1, layout) === undefined}
         onPress={() => navigate(1)}
       >
-        <span aria-hidden="true">›</span>
+        <ChevronRight aria-hidden="true" />
       </AriaButton>
     </div>
   );
