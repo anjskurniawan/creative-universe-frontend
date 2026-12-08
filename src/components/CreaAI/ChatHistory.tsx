@@ -3,8 +3,8 @@ import { ListView, ListViewItem, Text as ListText } from "@react-spectrum/s2/Lis
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Add from "@react-spectrum/s2/icons/Add";
-import { useState } from "react";
-import PinOn from "@react-spectrum/s2/icons/PinOn";
+import Chat from "@react-spectrum/s2/icons/Chat";
+import { useEffect, useState } from "react";
 import { ChatActions } from "./ChatActions";
 import type { Conversation, ConversationAction } from "./creaAI.types";
 
@@ -16,52 +16,120 @@ interface ChatHistoryProps {
   onAction: (action: ConversationAction, conversation: Conversation) => void;
 }
 
-export default function ChatHistory({ conversations, activeId, canStartNewChat, onSelect, onAction }: ChatHistoryProps) {
+function dayStart(timestamp: number) {
+  const date = new Date(timestamp);
+  date.setHours(0, 0, 0, 0);
+  return date.getTime();
+}
+
+function daysBefore(today: number, days: number) {
+  const date = new Date(today);
+  date.setDate(date.getDate() - days);
+  return date.getTime();
+}
+
+function groupChats(conversations: Conversation[], today: number) {
+  const groups = [
+    { label: "Pinned", items: [] as Conversation[] },
+    { label: "Today", items: [] as Conversation[] },
+    { label: "Yesterday", items: [] as Conversation[] },
+    { label: "Previous 7 days", items: [] as Conversation[] },
+    { label: "Older", items: [] as Conversation[] },
+  ];
+  const yesterday = daysBefore(today, 1);
+  const weekAgo = daysBefore(today, 7);
+
+  for (const chat of [...conversations].sort((a, b) => b.updatedAt - a.updatedAt)) {
+    const index = chat.isPinned ? 0
+      : chat.updatedAt >= today ? 1
+        : chat.updatedAt >= yesterday ? 2
+          : chat.updatedAt >= weekAgo ? 3 : 4;
+    groups[index].items.push(chat);
+  }
+  return groups.filter(group => group.items.length > 0);
+}
+
+export default function ChatHistory({
+  conversations, activeId, canStartNewChat, onSelect, onAction,
+}: ChatHistoryProps) {
   const [query, setQuery] = useState("");
-  const filtered = conversations
-    .filter(chat => chat.title.toLowerCase().includes(query.trim().toLowerCase()))
-    .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
+  const [today, setToday] = useState(() => dayStart(Date.now()));
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setToday(dayStart(Date.now())), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const keyword = query.trim().toLocaleLowerCase();
+  const filtered = conversations.filter(chat =>
+    chat.title.toLocaleLowerCase().includes(keyword) ||
+    chat.messages.some(message =>
+      message.text.toLocaleLowerCase().includes(keyword) ||
+      message.attachments?.some(file => file.name.toLocaleLowerCase().includes(keyword)),
+    ),
+  );
+  const groups = keyword
+    ? [{ label: "Search results", items: [...filtered].sort((a, b) => b.updatedAt - a.updatedAt) }]
+    : groupChats(filtered, today);
 
   return (
-    <nav aria-label="Chat history" className="flex min-h-0 flex-1 flex-col gap-4">
-      {canStartNewChat && (
-        <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
-          <Add /><Text>New chat</Text>
-        </ActionButton>
-      )}
-      <SearchField aria-label="Search chats" placeholder="Search chats" value={query} onChange={setQuery} styles={style({ width: "full" })} />
-      <h2 className={style({ font: "title", margin: 0 })}>Recent chats</h2>
-      {filtered.length ? (
-        <div className="min-h-0 flex-1 overflow-hidden">
-          <ListView
-            aria-label="Recent chats"
-            items={filtered}
-            selectionMode="single"
-            selectionStyle="highlight"
-            isQuiet
-            selectedKeys={activeId && filtered.some(chat => chat.id === activeId) ? [activeId] : []}
-            onSelectionChange={keys => {
-              if (keys === "all") return;
-              const id = [...keys][0];
-              if (typeof id === "string") onSelect(id);
-            }}
-            disallowEmptySelection={Boolean(activeId && filtered.some(chat => chat.id === activeId))}
-            styles={style({ width: "full", height: "full" })}
-          >
-            {chat => (
-              <ListViewItem id={chat.id} textValue={chat.title}>
-                {chat.isPinned && <PinOn />}
-                <ListText slot="label">{chat.title}</ListText>
-                <ChatActions conversation={chat} onAction={onAction} />
-              </ListViewItem>
-            )}
-          </ListView>
-        </div>
-      ) : (
-        <p className={style({ font: "body", color: "gray-700", margin: 0 })}>
-          {query ? "No matching conversations." : "Your conversations will appear here."}
-        </p>
-      )}
+    <nav aria-label="Conversations" className="flex min-h-0 flex-1 flex-col gap-4">
+      <div className="flex shrink-0 flex-col gap-3">
+        {canStartNewChat && (
+          <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
+            <Add />
+            <Text>New chat</Text>
+          </ActionButton>
+        )}
+        <SearchField
+          aria-label="Search chats"
+          placeholder="Search chats"
+          value={query}
+          onChange={setQuery}
+          styles={style({ width: "full" })}
+        />
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        {filtered.length ? groups.map(group => (
+          <section key={group.label} aria-label={group.label} className="flex flex-col gap-2">
+            <h2 className={`px-2 ${style({ font: "title-sm", color: "neutral-subdued", margin: 0 })}`}>
+              {group.label}
+            </h2>
+            <ListView
+              aria-label={group.label}
+              items={group.items}
+              selectionMode="single"
+              selectionStyle="highlight"
+              isQuiet
+              selectedKeys={activeId && group.items.some(chat => chat.id === activeId) ? [activeId] : []}
+              disallowEmptySelection={Boolean(activeId && group.items.some(chat => chat.id === activeId))}
+              onSelectionChange={keys => {
+                if (keys === "all") return;
+                const id = [...keys][0];
+                if (typeof id === "string") onSelect(id);
+              }}
+              styles={style({ width: "full" })}
+            >
+              {chat => (
+                <ListViewItem id={chat.id} textValue={chat.title}>
+                  <ListText slot="label">{chat.title}</ListText>
+                  <ChatActions conversation={chat} onAction={onAction} size="S" />
+                </ListViewItem>
+              )}
+            </ListView>
+          </section>
+        )) : (
+          <div className="flex flex-col items-start gap-2 px-2 py-3">
+            {!keyword && <Chat />}
+            <p className={style({ font: "title-sm", margin: 0 })}>
+              {keyword ? "No matching chats" : "No conversations yet"}
+            </p>
+            <p className={style({ font: "body-sm", color: "neutral-subdued", margin: 0 })}>
+              {keyword ? "Try a different keyword." : "Start a conversation and find it here."}
+            </p>
+          </div>
+        )}
+      </div>
     </nav>
   );
 }

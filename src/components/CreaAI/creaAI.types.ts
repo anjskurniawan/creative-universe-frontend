@@ -18,6 +18,7 @@ export interface Conversation {
   id: string;
   title: string;
   isPinned?: boolean;
+  updatedAt: number;
   messages: ChatMessage[];
 }
 

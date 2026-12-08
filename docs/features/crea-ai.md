@@ -18,7 +18,7 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 
 ## Conversation management
 
-- Native ActionMenu in chat history and conversation header supports rename, pin/unpin, and delete. Pinned items appear first; other items retain activity order.
+- Native ActionMenu in chat history and conversation header supports rename, pin/unpin, and delete. Pinned items are grouped separately; other items are grouped by latest conversation activity.
 - Native Dialog and AlertDialog handle rename, destructive deletion, and prompt editing.
 - Edit a previous user prompt to regenerate from that point. The dialog explicitly warns that subsequent messages are replaced; prior turns and attachment references are retained.
 - Regenerate the latest completed or stopped response only. Both editing and regeneration are disabled during generation. Feedback is controlled per response and stays with the conversation in memory.
@@ -62,3 +62,10 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Remove the default Crea AI title from the contextual header and the sidebar. Retain the active conversation title when applicable.
 - The initially closed sidebar uses a dedicated sidebar icon and open/close labels. It remains a 280px inline panel on desktop and opens from the left over the still-visible workspace on mobile (maximum 85% viewport width), rather than replacing the entire view. Mobile backdrop and Escape dismiss the sidebar, the workspace is inert while it is open, and selecting a conversation closes it. The header toggle remains accessible.
 - New chat actions in the header and history appear only when the current draft contains text/tokens, attachments, or a submitted conversation exists. New chat resets the draft even when the current conversation is not yet submitted; existing conversation history is preserved.
+
+## Chat sidebar content
+
+- Sidebar uses a subtle native layer-2 surface, fixed search and contextual New chat controls, and a separately scrollable conversation list.
+- Native quiet ListView groups show Pinned, Today, Yesterday, Previous 7 days, and Older when populated. Activity timestamps are recorded locally at submission or regeneration/edit; grouping uses local calendar dates. Chat titles remain single-line and row action menus use native small sizing.
+- Search matches title, message text, and attachment names within existing in-memory conversations and shows a flat Search results list. Empty states distinguish new workspace and no results. No synthetic history, duplicate account controls, or placeholder navigation is added.
+- The existing New chat visibility rule, global navigation, and desktop/mobile sidebar behavior are preserved. Runtime validation remains outstanding.

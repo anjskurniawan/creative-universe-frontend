@@ -10,15 +10,16 @@ import Delete from "@react-spectrum/s2/icons/Delete";
 import type { ChatMessage, Conversation, ConversationAction } from "./creaAI.types";
 
 interface ChatActionsProps {
+  size?: "S" | "M";
   conversation: Conversation;
   onAction: (action: ConversationAction, conversation: Conversation) => void;
 }
 
-export function ChatActions({ conversation, onAction }: ChatActionsProps) {
+export function ChatActions({ conversation, onAction, size = "M" }: ChatActionsProps) {
   const PinIcon = conversation.isPinned ? PinOff : PinOn;
 
   return (
-    <ActionMenu isQuiet size="M" aria-label={`Actions for ${conversation.title}`}>
+    <ActionMenu isQuiet size={size} aria-label={`Actions for ${conversation.title}`}>
       <MenuItem id="rename" onAction={() => onAction("rename", conversation)}>Rename</MenuItem>
       <MenuItem id="pin" onAction={() => onAction("pin", conversation)}>
         <PinIcon />

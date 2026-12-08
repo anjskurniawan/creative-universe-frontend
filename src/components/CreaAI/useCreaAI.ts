@@ -89,6 +89,8 @@ export function useCreaAI() {
 
   function startResponse(conversationId: string, messageId: string, prompt: ChatMessage) {
     const demoResponse = createDemoResponse(prompt);
+    const updatedAt = Date.now();
+    updateConversation(conversationId, conversation => ({ ...conversation, updatedAt }));
     pending.current = { conversationId, messageId, responseText: demoResponse };
     setPendingId(conversationId);
     let offset = 0;
@@ -133,13 +135,14 @@ export function useCreaAI() {
       })),
     };
     const response = pendingMessage();
+    const updatedAt = Date.now();
     const title = text.replace(/\s+/g, " ").slice(0, 70) || files[0]?.file.name || "New chat";
 
     setConversations(current => {
       const existing = current.find(conversation => conversation.id === conversationId);
       const updated = existing
-        ? { ...existing, messages: [...existing.messages, userMessage, response] }
-        : { id: conversationId, title, messages: [userMessage, response] };
+        ? { ...existing, updatedAt, messages: [...existing.messages, userMessage, response] }
+        : { id: conversationId, title, updatedAt, messages: [userMessage, response] };
       return [updated, ...current.filter(conversation => conversation.id !== conversationId)];
     });
     setActiveId(conversationId);

@@ -146,7 +146,7 @@ export default function CreaAIPage() {
               closeSidebar();
             }
           }}
-          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid p-4 md:static md:z-auto md:max-w-none ${style({ backgroundColor: "base", borderColor: "gray-300" })}`}
+          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid px-3 py-4 md:static md:z-auto md:max-w-none ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}
         >
           <ChatHistory {...history} />
         </aside>
