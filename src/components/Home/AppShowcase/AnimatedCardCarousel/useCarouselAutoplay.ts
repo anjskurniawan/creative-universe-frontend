@@ -4,20 +4,20 @@ import type { CarouselGesture } from "./carousel.types";
 interface CarouselAutoplayOptions {
   running: boolean;
   selected: number;
-  count: number;
+  nextIndex: number | undefined;
   drag: RefObject<CarouselGesture | null>;
   setPreviousSelected: (value: number) => void;
   setSelected: (value: number) => void;
 }
 
-export function useCarouselAutoplay({ running, selected, count, drag, setPreviousSelected, setSelected }: CarouselAutoplayOptions) {
+export function useCarouselAutoplay({ running, selected, nextIndex, drag, setPreviousSelected, setSelected }: CarouselAutoplayOptions) {
   useEffect(() => {
-    if (!running || count < 2) return;
+    if (!running || nextIndex === undefined) return;
     const timer = setInterval(() => {
       if (document.hidden || drag.current) return;
       setPreviousSelected(selected);
-      setSelected((selected + 1) % count);
+      setSelected(nextIndex);
     }, 7000);
     return () => clearInterval(timer);
-  }, [running, selected, count, drag, setPreviousSelected, setSelected]);
+  }, [running, selected, nextIndex, drag, setPreviousSelected, setSelected]);
 }

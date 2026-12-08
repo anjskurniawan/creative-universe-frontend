@@ -25,7 +25,7 @@ export default function ScheduleCard({ events, month, day, weekday }: ScheduleCa
         </div>
         <ul className={`${styles.events} ${style({ font: "ui" })}`}>
           {events.map(event => (
-            <li key={event.time} className={styles.event}>
+            <li key={event.id} className={styles.event}>
               <time dateTime={event.time} className={style({ font: "ui-sm", color: "gray-700" })}>{event.time}</time>
               <span>{event.title}</span>
             </li>

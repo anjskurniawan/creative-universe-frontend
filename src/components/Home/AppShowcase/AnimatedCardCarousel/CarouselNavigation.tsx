@@ -2,6 +2,7 @@ import { Button as AriaButton } from "react-aria-components";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { CarouselEntry } from "./carousel.types";
 import type { CarouselLayout } from "./carousel.types";
+import { getNavigationTarget } from "./carousel.utils";
 import styles from "./AnimatedCardCarousel.module.css";
 
 const navigationColors = style({ backgroundColor: { default: "base", ":hover": "gray-100", ":active": "gray-200" }, color: "gray-900", borderColor: "gray-300", outlineColor: "accent-900" });
@@ -20,10 +21,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
       <AriaButton
         className={`${styles.navigationButton} ${navigationColors}`}
         aria-label="Previous card"
-        isDisabled={
-          layout === "stack" &&
-          !apps.slice(0, selected).some((item) => !item.isDisabled)
-        }
+        isDisabled={getNavigationTarget(apps, selected, -1, layout) === undefined}
         onPress={() => navigate(-1)}
       >
         <span aria-hidden="true">‹</span>
@@ -31,10 +29,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
       <AriaButton
         className={`${styles.navigationButton} ${navigationColors}`}
         aria-label="Next card"
-        isDisabled={
-          layout === "stack" &&
-          !apps.slice(selected + 1).some((item) => !item.isDisabled)
-        }
+        isDisabled={getNavigationTarget(apps, selected, 1, layout) === undefined}
         onPress={() => navigate(1)}
       >
         <span aria-hidden="true">›</span>

@@ -2,7 +2,7 @@ import { useEffect, useRef, type PointerEvent } from "react";
 import type { CarouselGestureOptions } from "./carousel.types";
 import { posterSpread } from "./carousel.utils";
 
-export function useCarouselDrag({ appsLength, selected, layout, drag: dragRef, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected }: CarouselGestureOptions) {
+export function useCarouselDrag({ drag: dragRef, setHovered, setDragging, setDragOffset, commitOffset }: CarouselGestureOptions) {
   const suppressPress = useRef(false);
   const suppressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
@@ -58,12 +58,7 @@ export function useCarouselDrag({ appsLength, selected, layout, drag: dragRef, s
         const offset = -gesture.dx / gesture.step;
         const steps =
           Math.sign(offset) * Math.max(1, Math.round(Math.abs(offset)));
-        const next =
-          layout === "stack"
-            ? Math.max(0, Math.min(appsLength - 1, selected + steps))
-            : (((selected + steps) % appsLength) + appsLength) % appsLength;
-        setPreviousSelected(next);
-        setSelected(next);
+        commitOffset(steps);
       }
       clearTimeout(suppressTimer.current);
       suppressTimer.current = setTimeout(() => {
