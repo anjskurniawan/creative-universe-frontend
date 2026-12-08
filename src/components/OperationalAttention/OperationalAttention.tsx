@@ -15,7 +15,8 @@ export default function OperationalAttention({ role, items }: OperationalAttenti
   return (
     <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-3">
       <h2 id={headingId} className={style({ font: "title", fontWeight: "medium", color: "gray-900" })}>Operational Attention</h2>
-      <div className="flex min-w-0 flex-col gap-2">
+      {/* Tertiary Card paints a 2px outer shadow; reserve room inside scroll containers. */}
+      <div className="flex min-w-0 flex-col gap-3 p-0.5">
         {pendingItems.map(item => <OperationalAttentionCard key={item.id} item={item} />)}
       </div>
     </section>
