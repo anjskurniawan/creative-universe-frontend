@@ -13,3 +13,80 @@
   font-size: 0.75rem;
   line-height: 1.5;
 }
+
+/* Experimental semantic sizes, not global design tokens. */
+.customScale {
+  --preview-display: 1.75rem;
+  --preview-headingXL: 1.5rem;
+  --preview-headingL: 1.25rem;
+  --preview-headingM: 1.125rem;
+  --preview-title: 1rem;
+  --preview-bodyL: 1rem;
+  --preview-bodyM: 0.875rem;
+  --preview-bodyS: 0.75rem;
+  --preview-uiLabel: 0.875rem;
+  --preview-detail: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .customScale {
+    --preview-display: 2.5rem;
+    --preview-headingXL: 2rem;
+    --preview-headingL: 1.5rem;
+    --preview-headingM: 1.25rem;
+    --preview-title: 1.125rem;
+    --preview-bodyL: 1.125rem;
+    --preview-bodyM: 1rem;
+    --preview-bodyS: 0.875rem;
+  }
+}
+
+.display {
+  font-size: var(--preview-display);
+  line-height: 1.2;
+}
+
+.headingXL {
+  font-size: var(--preview-headingXL);
+  line-height: 1.25;
+}
+
+.headingL {
+  font-size: var(--preview-headingL);
+  line-height: 1.25;
+}
+
+.headingM {
+  font-size: var(--preview-headingM);
+  line-height: 1.3;
+}
+
+.title {
+  font-size: var(--preview-title);
+  line-height: 1.375;
+}
+
+.bodyL {
+  font-size: var(--preview-bodyL);
+  line-height: 1.5;
+}
+
+.bodyM {
+  font-size: var(--preview-bodyM);
+  line-height: 1.5;
+}
+
+.bodyS {
+  font-size: var(--preview-bodyS);
+  line-height: 1.5;
+}
+
+.uiLabel {
+  font-size: var(--preview-uiLabel);
+  line-height: 1.5;
+}
+
+.detail {
+  font-size: var(--preview-detail);
+  line-height: 1.5;
+}

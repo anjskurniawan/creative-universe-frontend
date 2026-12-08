@@ -95,6 +95,20 @@ const metadataStyle = style({ font: "ui-sm", color: "neutral-subdued" });
 const dividerStyle = style({ borderBottomWidth: 1, borderStyle: "solid", borderColor: "gray-300" });
 const panelStyle = style({ backgroundColor: "layer-1", borderRadius: "lg" });
 
+// Experimental scale, scoped to this playground until approved.
+const customScale = [
+  { name: "Display", key: "display", mobile: 28, desktop: 40, sample: "Creative workspace", className: `${style({ font: "heading-2xl" })} ${styles.display}` },
+  { name: "Heading XL", key: "headingXL", mobile: 24, desktop: 32, sample: "Your creative workspace", className: `${style({ font: "heading-xl" })} ${styles.headingXL}` },
+  { name: "Heading L", key: "headingL", mobile: 20, desktop: 24, sample: "Designing a better creative workflow", className: `${style({ font: "heading-lg" })} ${styles.headingL}` },
+  { name: "Heading M", key: "headingM", mobile: 18, desktop: 20, sample: "Project overview", className: `${style({ font: "heading" })} ${styles.headingM}` },
+  { name: "Title", key: "title", mobile: 16, desktop: 18, sample: "Project progress", className: `${style({ font: "title" })} ${styles.title}` },
+  { name: "Body L", key: "bodyL", mobile: 16, desktop: 18, sample: "Keep your creative projects moving forward.", className: `${style({ font: "body-lg" })} ${styles.bodyL}` },
+  { name: "Body M", key: "bodyM", mobile: 14, desktop: 16, sample: "Keep your creative projects moving forward.", className: `${style({ font: "body" })} ${styles.bodyM}` },
+  { name: "Body S", key: "bodyS", mobile: 12, desktop: 14, sample: "Keep your creative projects moving forward.", className: `${style({ font: "body-sm" })} ${styles.bodyS}` },
+  { name: "UI Label", key: "uiLabel", mobile: 14, desktop: 14, sample: "Create new project", className: `${style({ font: "ui" })} ${styles.uiLabel}` },
+  { name: "Detail", key: "detail", mobile: 12, desktop: 12, sample: "Updated 5 minutes ago", className: `${style({ font: "detail" })} ${styles.detail}` },
+];
+
 const articleVariants = [
   {
     id: "native",
@@ -111,6 +125,14 @@ const articleVariants = [
     heading: style({ font: { default: "heading-sm", md: "heading-lg" } }),
     body: style({ font: "body-sm" }),
     metadata: style({ font: "detail-sm" }),
+  },
+  {
+    id: "custom",
+    name: "Custom responsive scale",
+    description: "Viewport-controlled font sizes. Body is 14px on mobile and 16px from md, independent of Spectrum's touch scale at the default root font size.",
+    heading: `${style({ font: "heading-lg" })} ${styles.headingL}`,
+    body: `${style({ font: "body" })} ${styles.bodyM}`,
+    metadata: `${style({ font: "detail" })} ${styles.detail}`,
   },
   {
     id: "fixed",
@@ -179,7 +201,7 @@ export default function TypographyPlayground() {
         <Link href="/playground">Back to Playground</Link>
         <h1 className={style({ font: "title-xl" })}>Typography Playground</h1>
         <p className={style({ font: "body", color: "neutral-subdued" })}>
-          Compare native Spectrum 2 type scales at your actual viewport.
+          Compare native Spectrum 2 and experimental custom typography at your actual viewport.
         </p>
         <p className={metadataStyle}>
           Viewport: {viewport === null ? "Measuring..." : `${viewport}px`}
@@ -199,7 +221,7 @@ export default function TypographyPlayground() {
         <div><Button variant="secondary" onPress={() => setCustomText("")}>Reset sample</Button></div>
       </section>
 
-      <div ref={containerRef} className="mt-8 flex min-w-0 flex-col gap-8">
+      <div ref={containerRef} className={`mt-8 flex min-w-0 flex-col gap-8 ${styles.customScale}`}>
         <section className="flex flex-col gap-3" aria-labelledby="article-preview">
           <header className="flex flex-col gap-1">
             <h2 id="article-preview" className={style({ font: "title-lg" })}>Article comparison</h2>
@@ -242,6 +264,33 @@ export default function TypographyPlayground() {
               </dl>
             </section>
           ))}
+        </section>
+
+        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="custom-scale">
+          <header className="flex flex-col gap-1">
+            <h2 id="custom-scale" className={style({ font: "title-lg" })}>Custom responsive specimens</h2>
+            <p className={metadataStyle}>
+              Experimental semantic scale. Mobile below md; desktop from md (768px at the default browser font size).
+              Target sizes assume a 16px root. Actual computed sizes are shown below.
+            </p>
+          </header>
+          <div className={`px-4 ${panelStyle}`}>
+            {customScale.map(role => {
+              const token = `custom-${role.key}`;
+              const measured = metrics[token];
+              return (
+                <div key={role.key} className={`flex min-w-0 flex-col gap-2 py-4 ${dividerStyle}`}>
+                  <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 ${metadataStyle}`}>
+                    <span>{role.name} · {role.mobile}px / {role.desktop}px</span>
+                    <span>{measured ? `${measured.size} / ${measured.lineHeight} / ${measured.weight}` : "Measuring..."}</span>
+                  </div>
+                  <p data-font-token={token} className={`min-w-0 wrap-anywhere ${role.className}`}>
+                    {customText || role.sample}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         {groups.map(group => (
