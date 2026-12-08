@@ -1,12 +1,15 @@
 import type { Conversation, ThreadMessage } from "./messages.types";
 
+// Default avatar image used in the official React Spectrum Avatar example.
+const defaultAvatarSrc = "https://i.imgur.com/kJOwAdv.png";
+
 export const initialConversations: Conversation[] = [
   {
     id: "creative-team",
     isGroup: true,
     isPinned: true,
     name: "Creative Team",
-    avatarSrc: "/messages/avatar-team.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Can you share the updated design files?",
     body: "Hi! Can you share the updated design files? We would like to review the latest version before the next team meeting.",
     time: "5m",
@@ -16,7 +19,7 @@ export const initialConversations: Conversation[] = [
     id: "alex",
     isPinned: true,
     name: "Alex Morgan",
-    avatarSrc: "/messages/avatar-alex.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "The latest feedback is ready for review.",
     body: "The latest feedback is ready for review. Let me know what you think about the new direction.",
     time: "1h",
@@ -25,7 +28,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "jordan",
     name: "Jordan Lee",
-    avatarSrc: "/messages/avatar-jordan.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Thanks for the update!",
     body: "Thanks for the update! Everything looks good on my end.",
     time: "1d",
@@ -34,7 +37,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "sam",
     name: "Sam Rivera",
-    avatarSrc: "/messages/avatar-sam.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "I have uploaded the final assets.",
     body: "I have uploaded the final assets to the shared project folder.",
     time: "2d",
@@ -43,7 +46,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "taylor",
     name: "Taylor Kim",
-    avatarSrc: "/messages/avatar-taylor.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "See you at the next review.",
     body: "See you at the next review. I will bring the updated concepts.",
     time: "3d",
@@ -52,7 +55,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "morgan",
     name: "Morgan Ellis",
-    avatarSrc: "/messages/avatar-morgan.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "The project brief is ready.",
     body: "The project brief is ready for your review.",
     time: "4d",
@@ -61,7 +64,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "casey",
     name: "Casey Brooks",
-    avatarSrc: "/messages/avatar-casey.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Could you check the revised layout?",
     body: "Could you check the revised layout before we share it with the team?",
     time: "5d",
@@ -70,7 +73,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "brand-team",
     name: "Brand Team",
-    avatarSrc: "/messages/avatar-brand-team.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "The brand guidelines have been updated.",
     body: "The brand guidelines have been updated. Please use the latest version for the campaign.",
     time: "5d",
@@ -80,7 +83,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "riley",
     name: "Riley Chen",
-    avatarSrc: "/messages/avatar-riley.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "I'll send the source files shortly.",
     body: "I'll send the source files shortly. The final export is already in the project folder.",
     time: "6d",
@@ -89,7 +92,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "avery",
     name: "Avery Patel",
-    avatarSrc: "/messages/avatar-avery.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Ready for the next round of feedback.",
     body: "Ready for the next round of feedback. Please let me know which concept you prefer.",
     time: "6d",
@@ -98,7 +101,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "production-team",
     name: "Production Team",
-    avatarSrc: "/messages/avatar-production-team.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "The production schedule is confirmed.",
     body: "The production schedule is confirmed. Please review your assigned deliverables.",
     time: "1w",
@@ -108,7 +111,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "jamie",
     name: "Jamie Park",
-    avatarSrc: "/messages/avatar-jamie.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Please review the new references.",
     body: "Please review the new references in the moodboard when you have a moment.",
     time: "1w",
@@ -117,7 +120,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "drew",
     name: "Drew Wilson",
-    avatarSrc: "/messages/avatar-drew.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "The presentation is ready.",
     body: "The presentation is ready for tomorrow's internal review.",
     time: "1w",
@@ -126,7 +129,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "content-team",
     name: "Content Team",
-    avatarSrc: "/messages/avatar-content-team.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Copy revisions are complete.",
     body: "Copy revisions are complete. The updated copy is ready for design.",
     time: "2w",
@@ -136,7 +139,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "quinn",
     name: "Quinn Adams",
-    avatarSrc: "/messages/avatar-quinn.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Thanks for sharing the concept.",
     body: "Thanks for sharing the concept. I'll review it with the stakeholders.",
     time: "2w",
@@ -145,7 +148,7 @@ export const initialConversations: Conversation[] = [
   {
     id: "robin",
     name: "Robin Miller",
-    avatarSrc: "/messages/avatar-robin.svg",
+    avatarSrc: defaultAvatarSrc,
     preview: "Let me know if you need anything else.",
     body: "Let me know if you need anything else for the final delivery.",
     time: "2w",
