@@ -30,8 +30,12 @@ const fieldStyle = style({
   backgroundColor: "layer-2",
   borderStyle: "solid",
   borderWidth: 1,
-  borderColor: { default: "gray-500", ":focus-within": "accent-900" },
-  borderRadius: "lg",
+  borderColor: { default: "gray-500", ":focus-within": "gray-800" },
+  borderRadius: "xl",
+  outlineColor: "gray-800",
+  outlineWidth: 1,
+  outlineOffset: 0,
+  outlineStyle: { default: "none", ":focus-within": "solid" },
 });
 
 const inputStyle = style({
@@ -217,14 +221,14 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   }
 
   return (
-    <footer className="shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 md:px-6">
+    <footer className="shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 md:px-6">
       <form
         className="mx-auto w-full max-w-4xl"
         onSubmit={event => { event.preventDefault(); send(); }}
       >
         <Group
           aria-label="Message composer"
-          className="flex min-h-12 flex-col justify-center gap-2"
+          className="flex min-h-10 flex-col justify-center gap-2"
         >
           {composition && (
             <div className="flex min-w-0 items-start gap-2">
@@ -263,9 +267,9 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               ))}
             </ul>
           )}
-          <div className="flex min-w-0 items-end gap-1">
+          <div className="flex min-w-0 items-end gap-2">
             {!editing && (
-              <div className="flex min-h-10 shrink-0 items-center">
+              <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
                 <MenuTrigger direction="top" align="start">
                   <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
                   <Menu onAction={openAttachmentPicker}>
@@ -298,8 +302,8 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                 className={`block min-h-[1lh] w-full resize-none ${inputStyle}`}
               />
             </TextField>
-            <div className="flex min-h-10 shrink-0 items-center">
-              <Button variant="accent" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend}>
+            <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
+              <Button variant="primary" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend}>
                 {editing ? <Checkmark /> : <Send />}
               </Button>
             </div>
