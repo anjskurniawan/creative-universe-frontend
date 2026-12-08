@@ -267,7 +267,14 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
             {!editing && (
               <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
                 <MenuTrigger direction="top" align="start">
-                  <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
+                  <ActionButton
+                    isQuiet
+                    size="M"
+                    aria-label="Add attachments"
+                    UNSAFE_style={{ borderRadius: "9999px" }}
+                  >
+                    <Add />
+                  </ActionButton>
                   <Menu onAction={openAttachmentPicker}>
                     <MenuItem id="media" textValue="Photos & videos">
                       <ImageIcon />
