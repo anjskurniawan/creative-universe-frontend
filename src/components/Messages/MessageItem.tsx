@@ -7,6 +7,7 @@ import type { Conversation } from "./messages.types";
 interface MessageItemProps {
   item: Conversation;
   onOpen: () => void;
+  isSelected?: boolean;
 }
 
 const rowStyle = style({
@@ -22,12 +23,13 @@ const rowStyle = style({
   outlineOffset: -2,
 });
 
-export default function MessageItem({ item, onOpen }: MessageItemProps) {
+export default function MessageItem({ item, onOpen, isSelected = false }: MessageItemProps) {
   return (
     <Button
       aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
       onPress={onOpen}
-      className={`${rowStyle} w-full cursor-pointer text-left text-inherit`}
+      aria-current={isSelected ? "true" : undefined}
+      className={`${rowStyle} w-full cursor-pointer text-left text-inherit ${isSelected ? style({ backgroundColor: "gray-100", borderRadius: "default" }) : ""}`}
     >
       <div className={style({ width: 40, flexShrink: 0 })}>
         <Avatar src={item.avatarSrc} size={40} alt="" />

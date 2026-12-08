@@ -1,8 +1,10 @@
-import type { Conversation } from "./messages.types";
+import type { Conversation, ThreadMessage } from "./messages.types";
 
 export const initialConversations: Conversation[] = [
   {
     id: "creative-team",
+    isGroup: true,
+    isPinned: true,
     name: "Creative Team",
     avatarSrc: "/messages/avatar-team.svg",
     preview: "Can you share the updated design files?",
@@ -12,6 +14,7 @@ export const initialConversations: Conversation[] = [
   },
   {
     id: "alex",
+    isPinned: true,
     name: "Alex Morgan",
     avatarSrc: "/messages/avatar-alex.svg",
     preview: "The latest feedback is ready for review.",
@@ -56,3 +59,17 @@ export const initialConversations: Conversation[] = [
     isRead: true,
   },
 ];
+
+export function getThreadMessages(conversation: Conversation): ThreadMessage[] {
+  if (conversation.messages) return conversation.messages;
+  const initial: ThreadMessage = {
+    id: `${conversation.id}-initial`,
+    sender: conversation.isGroup ? "Alex Morgan" : conversation.name,
+    text: conversation.body, time: conversation.time, isOwn: false,
+  };
+  return conversation.id === "creative-team" ? [
+    { id: "team-1", sender: "Alex Morgan", text: "Morning! The campaign review is scheduled for tomorrow.", time: "10:15", isOwn: false },
+    { id: "team-2", sender: "You", text: "Sounds good. I'm finishing the visual direction and preparing the assets.", time: "10:18", isOwn: true },
+    initial,
+  ] : [initial];
+}

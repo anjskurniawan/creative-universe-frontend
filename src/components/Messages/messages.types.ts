@@ -1,3 +1,11 @@
+export interface ThreadMessage {
+  id: string;
+  sender: string;
+  text: string;
+  time: string;
+  isOwn: boolean;
+}
+
 export interface Conversation {
   id: string;
   name: string;
@@ -6,4 +14,7 @@ export interface Conversation {
   body: string;
   time: string;
   isRead: boolean;
+  isGroup?: boolean;
+  isPinned?: boolean;
+  messages?: ThreadMessage[];
 }
