@@ -26,6 +26,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-014 | [Messages Conversation Actions](DD-014-messages-conversation-actions.md) | Feature | Approved |
 | DD-015 | [Messages Conversation Creation](DD-015-messages-conversation-creation.md) | Feature | Approved |
 | DD-016 | [Messages Conversation Header](DD-016-messages-conversation-header.md) | Feature | Approved |
+| DD-017 | [Messages Timeline Spacing](DD-017-messages-timeline-spacing.md) | Feature | Approved |
 
 ## Decision Status
 
