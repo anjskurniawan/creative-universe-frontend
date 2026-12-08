@@ -31,7 +31,7 @@ const composerRowStyle = style({
   borderStyle: "solid",
   borderWidth: 1,
   borderColor: "gray-500",
-  borderRadius: "xl",
+  borderRadius: "full",
 });
 
 const inputStyle = style({
@@ -263,7 +263,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               ))}
             </ul>
           )}
-          <div className={`flex min-w-0 items-end gap-1 p-1 ${composerRowStyle}`}>
+          <div className={`flex min-w-0 items-end gap-1.5 p-1.5 ${composerRowStyle}`}>
             {!editing && (
               <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
                 <MenuTrigger direction="top" align="start">
@@ -287,7 +287,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               aria-label={`Message ${name}`}
               value={value}
               onChange={updateValue}
-              className="flex min-h-10 min-w-0 flex-1 items-center px-1 py-1.5"
+              className={`flex min-h-10 min-w-0 flex-1 items-center py-1.5 ${editing ? "pl-3" : ""}`}
             >
               <TextArea
                 ref={inputRef}
