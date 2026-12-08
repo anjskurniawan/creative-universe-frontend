@@ -6,6 +6,7 @@ Status: Approved, 2026-12-08. Prototype only.
 |---|---|
 | `/` | Shared role-based Home and initial role selection |
 | `/login` | Login interface simulation |
+| `/crea-ai` | Dedicated AI chat workspace (local prototype state) |
 | `/messages` | Messages workspace and conversation selection |
 | `/notifications` | Notifications |
 | `/attention/[id]` | Temporary personal attention detail |

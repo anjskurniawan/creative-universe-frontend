@@ -1,0 +1,50 @@
+import { ActionButton, Text } from "@react-spectrum/s2/ActionButton";
+import { ListView, ListViewItem } from "@react-spectrum/s2/ListView";
+import { SearchField } from "@react-spectrum/s2/SearchField";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import Add from "@react-spectrum/s2/icons/Add";
+import { useState } from "react";
+import type { Conversation } from "./creaAI.types";
+
+interface ChatHistoryProps {
+  conversations: Conversation[];
+  activeId: string | null;
+  onSelect: (id: string | null) => void;
+}
+
+export default function ChatHistory({ conversations, activeId, onSelect }: ChatHistoryProps) {
+  const [query, setQuery] = useState("");
+  const filtered = conversations.filter(chat => chat.title.toLowerCase().includes(query.trim().toLowerCase()));
+
+  return (
+    <nav aria-label="Chat history" className="flex min-h-0 flex-1 flex-col gap-4">
+      <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
+        <Add /><Text>New chat</Text>
+      </ActionButton>
+      <SearchField aria-label="Search chats" placeholder="Search chats" value={query} onChange={setQuery} styles={style({ width: "full" })} />
+      <h2 className={style({ font: "title", margin: 0 })}>Recent chats</h2>
+      {filtered.length ? (
+        <ListView
+          aria-label="Recent chats"
+          items={filtered}
+          selectionMode="single"
+          selectionStyle="highlight"
+          isQuiet
+          selectedKeys={activeId ? [activeId] : []}
+          onSelectionChange={keys => {
+            if (keys === "all") return;
+            const id = [...keys][0];
+            if (typeof id === "string") onSelect(id);
+          }}
+          styles={style({ width: "full", flexGrow: 1 })}
+        >
+          {chat => <ListViewItem id={chat.id} textValue={chat.title}>{chat.title}</ListViewItem>}
+        </ListView>
+      ) : (
+        <p className={style({ font: "body", color: "gray-700", margin: 0 })}>
+          {query ? "No matching conversations." : "Your conversations will appear here."}
+        </p>
+      )}
+    </nav>
+  );
+}
