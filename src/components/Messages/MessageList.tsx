@@ -1,4 +1,3 @@
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageItem from "./MessageItem";
 import MessageEmptyState from "./MessageEmptyState";
 import type { Conversation } from "./messages.types";
@@ -13,7 +12,7 @@ export default function MessageList({ items, onOpen, isPreview = false }: Messag
   if (!items.length) return <MessageEmptyState />;
 
   return (
-    <ul aria-label="Conversations" className={`m-0 list-none p-0 ${isPreview ? style({ maxHeight: 400, overflowY: "auto" }) + " min-h-0 max-h-[min(400px,calc(100dvh-220px))]" : ""}`}>
+    <ul aria-label="Conversations" className={`m-0 list-none p-0 ${isPreview ? "min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto" : ""}`}>
       {items.map(item => (
         <li key={item.id}>
           <MessageItem item={item} onOpen={() => onOpen(item.id)} />
