@@ -6,6 +6,7 @@ import { Link } from "@react-spectrum/s2/Link";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Container } from "@/components/Layout";
+import styles from "./TypographyPlayground.module.css";
 
 const groups = [
   {
@@ -94,6 +95,33 @@ const metadataStyle = style({ font: "ui-sm", color: "neutral-subdued" });
 const dividerStyle = style({ borderBottomWidth: 1, borderStyle: "solid", borderColor: "gray-300" });
 const panelStyle = style({ backgroundColor: "layer-1", borderRadius: "lg" });
 
+const articleVariants = [
+  {
+    id: "native",
+    name: "Native Spectrum",
+    description: "Original Spectrum tokens and device-dependent scaling.",
+    heading: style({ font: "heading-lg" }),
+    body: style({ font: "body" }),
+    metadata: style({ font: "detail" }),
+  },
+  {
+    id: "adaptive",
+    name: "Adaptive scale",
+    description: "Compact mobile tokens, with a larger heading from md (768px).",
+    heading: style({ font: { default: "heading-sm", md: "heading-lg" } }),
+    body: style({ font: "body-sm" }),
+    metadata: style({ font: "detail-sm" }),
+  },
+  {
+    id: "fixed",
+    name: "Fixed scale",
+    description: "Same rem-based sizes across breakpoints and pointer types; still respects browser text scaling.",
+    heading: `${style({ font: "heading-lg" })} ${styles.fixedHeading}`,
+    body: `${style({ font: "body" })} ${styles.fixedBody}`,
+    metadata: `${style({ font: "detail" })} ${styles.fixedMetadata}`,
+  },
+];
+
 interface FontMetrics {
   size: string;
   lineHeight: string;
@@ -171,28 +199,51 @@ export default function TypographyPlayground() {
         <div><Button variant="secondary" onPress={() => setCustomText("")}>Reset sample</Button></div>
       </section>
 
-      <section className="mt-8 flex flex-col gap-3" aria-labelledby="article-preview">
-        <header className="flex flex-col gap-1">
-          <h2 id="article-preview" className={style({ font: "title-lg" })}>Article preview</h2>
-          <p className={metadataStyle}>Test typography hierarchy and reading comfort in context.</p>
-        </header>
-        <article className={`flex min-w-0 flex-col gap-4 p-4 md:p-6 ${panelStyle}`}>
-          <header className="flex flex-col gap-2">
-            <p className={style({ font: "detail-sm" })}>Creative Universe · December 9, 2026</p>
-            <h3 className={style({ font: "heading-lg" })}>Designing a better creative workflow</h3>
-            <p className={style({ font: "detail" })}>Creative Team · 1 min read</p>
-          </header>
-          <p className={style({ font: "body" })}>
-            A shared creative workspace helps teams stay aligned from the first idea to the final delivery.
-            By bringing project updates, design feedback, and daily tasks into one place, everyone can
-            focus on the work that matters. A clear information hierarchy and consistent visual language
-            make it easier to find information, understand priorities, and collaborate across different devices.
-          </p>
-        </article>
-        <p className={metadataStyle}>Heading: heading-lg · Body: body · Metadata: detail / detail-sm</p>
-      </section>
-
       <div ref={containerRef} className="mt-8 flex min-w-0 flex-col gap-8">
+        <section className="flex flex-col gap-3" aria-labelledby="article-preview">
+          <header className="flex flex-col gap-1">
+            <h2 id="article-preview" className={style({ font: "title-lg" })}>Article comparison</h2>
+            <p className={metadataStyle}>
+              Identical content and layout. Compare the rendered sizes and reading comfort on this device.
+            </p>
+          </header>
+
+          {articleVariants.map(variant => (
+            <section key={variant.id} className="flex min-w-0 flex-col gap-2" aria-labelledby={`article-${variant.id}`}>
+              <h3 id={`article-${variant.id}`} className={style({ font: "title" })}>{variant.name}</h3>
+              <p className={metadataStyle}>{variant.description}</p>
+              <article className={`flex min-w-0 flex-col gap-4 p-4 md:p-6 ${panelStyle}`}>
+                <header className="flex flex-col gap-2">
+                  <p data-font-token={`article-${variant.id}-metadata`} className={variant.metadata}>
+                    Creative Universe · December 9, 2026
+                  </p>
+                  <h4 data-font-token={`article-${variant.id}-heading`} className={variant.heading}>
+                    Designing a better creative workflow
+                  </h4>
+                  <p className={variant.metadata}>Creative Team · 1 min read</p>
+                </header>
+                <p data-font-token={`article-${variant.id}-body`} className={variant.body}>
+                  A shared creative workspace helps teams stay aligned from the first idea to the final delivery.
+                  By bringing project updates, design feedback, and daily tasks into one place, everyone can
+                  focus on the work that matters. A clear information hierarchy and consistent visual language
+                  make it easier to find information, understand priorities, and collaborate across different devices.
+                </p>
+              </article>
+              <dl className={`grid grid-cols-1 gap-1 sm:grid-cols-3 ${metadataStyle}`}>
+                {["heading", "body", "metadata"].map(role => {
+                  const measured = metrics[`article-${variant.id}-${role}`];
+                  return (
+                    <div key={role}>
+                      <dt className="capitalize">{role}</dt>
+                      <dd className="m-0">{measured ? `${measured.size} / ${measured.lineHeight} / ${measured.weight}` : "Measuring..."}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </section>
+          ))}
+        </section>
+
         {groups.map(group => (
           <section key={group.name} aria-labelledby={`scale-${group.name}`} className="flex min-w-0 flex-col gap-3">
             <header className="flex flex-col gap-1">
