@@ -17,17 +17,19 @@ interface NotificationItemProps {
 
 const rowStyle = style({
   paddingX: 16, paddingY: 12,
-  backgroundColor: {default: "transparent", ":hover": "gray-100"},
 });
 
 export default function NotificationItem({item, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
   const readStatus = item.isRead ? "Read" : "Unread";
+  const stateStyle = item.isRead
+    ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
+    : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-subtle:hovered" } });
   const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
 
   return (
-    <article className={rowStyle}>
+    <article className={`${rowStyle} ${stateStyle}`}>
       <div className={style({display: "flex", alignItems: "start", gap: 12})}>
         <div className={style({width: 40, flexShrink: 0})}>
           {item.imageType === "avatar" ? (
@@ -41,10 +43,8 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Notifi
           <p className={style({font: "ui", margin: 0})}>
             <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
           </p>
-          <p className={style({font: "detail", margin: 0})}>
-            {item.time}{" "}<span aria-hidden="true">·</span>{" "}
-            <span role="status" className={unreadEmphasis}>{readStatus}</span>
-          </p>
+          <p className={style({font: "detail", margin: 0})}>{item.time}</p>
+          <span role="status" className="sr-only">{item.name}: {readStatus}</span>
         </div>
         <div className={style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           <NotificationActions name={item.name} isRead={item.isRead}
