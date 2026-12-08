@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type Key } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type Key } from "react";
 import { Group, TextArea, TextField } from "react-aria-components";
 import { Button } from "@react-spectrum/s2/Button";
 import { CloseButton } from "@react-spectrum/s2/CloseButton";
@@ -34,6 +34,16 @@ const composerRowStyle = style({
   borderRadius: "full",
 });
 
+const attachmentPanelStyle = style({
+  backgroundColor: "layer-2",
+  borderRadius: "lg",
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: "gray-200",
+  boxShadow: "elevated",
+});
+const attachmentOptionStyle = style({ width: "full" });
+
 const inputStyle = style({
   font: "body-sm",
   color: "neutral",
@@ -57,6 +67,9 @@ function resizeInput(input: HTMLTextAreaElement) {
 
 export default function MessageComposer({ name, onSend, composition, mentionPeople, onCancelComposition, onEditText, onSaveEdit }: MessageComposerProps) {
   const [draft, setDraft] = useState("");
+  const [mobileAttachmentOpen, setMobileAttachmentOpen] = useState(false);
+  const attachmentPanelId = useId();
+  const mobileAttachmentRef = useRef<HTMLDivElement>(null);
   const [attachments, setAttachments] = useState<MessageAttachment[]>([]);
   const editing = composition?.kind === "edit";
   const value = composition?.kind === "edit" ? composition.text : draft;
@@ -76,6 +89,38 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const mediaPicker = useRef<HTMLInputElement>(null);
   const filePicker = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!mobileAttachmentOpen) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    function close() { setMobileAttachmentOpen(false); }
+    function outside(event: Event) {
+      const target = event.target;
+      if (target instanceof Node && !mobileAttachmentRef.current?.contains(target)) {
+        close();
+      }
+    }
+    function escape(event: WindowEventMap["keydown"]) {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const region = mobileAttachmentRef.current;
+      if (region?.contains(document.activeElement)) {
+        region.querySelector<HTMLButtonElement>("[data-attachment-trigger-wrapper] button")?.focus({ preventScroll: true });
+      }
+      close();
+    }
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", outside, true);
+    document.addEventListener("keydown", escape, true);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("focusin", outside, true);
+      document.removeEventListener("keydown", escape, true);
+      desktop.removeEventListener("change", close);
+    };
+  }, [mobileAttachmentOpen]);
 
   useLayoutEffect(() => {
     const input = inputRef.current;
@@ -116,6 +161,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   }, []);
 
   function updateValue(text: string) {
+    setMobileAttachmentOpen(false);
     if (editing) onEditText(text);
     else setDraft(text);
     setCursor(inputRef.current?.selectionStart ?? text.length);
@@ -147,6 +193,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   function send() {
     const text = value.trim();
     if (!canSend) return;
+    setMobileAttachmentOpen(false);
     if (composition?.kind === "edit") {
       onSaveEdit(composition.message.id, text);
     } else {
@@ -164,6 +211,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   function openAttachmentPicker(key: Key) {
     const picker = key === "media" ? mediaPicker.current : key === "files" ? filePicker.current : null;
     if (!picker) return;
+    setMobileAttachmentOpen(false);
     picker.value = "";
     // Invoke synchronously from the menu action to retain browser user activation.
     picker.click();
@@ -263,10 +311,11 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               ))}
             </ul>
           )}
-          <div className={`flex min-w-0 items-end gap-1.5 p-1.5 ${composerRowStyle}`}>
+          <div className={`relative flex min-w-0 items-end gap-1.5 p-1.5 ${composerRowStyle}`}>
             {!editing && (
               <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
-                <MenuTrigger direction="top" align="start">
+                <div className="hidden md:flex">
+                  <MenuTrigger direction="top" align="start">
                   <ActionButton
                     isQuiet
                     size="M"
@@ -285,7 +334,55 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                       <Text slot="label">Files</Text>
                     </MenuItem>
                   </Menu>
-                </MenuTrigger>
+                  </MenuTrigger>
+                </div>
+                <div ref={mobileAttachmentRef} className="flex md:hidden">
+                  <div data-attachment-trigger-wrapper>
+                    <ActionButton
+                      isQuiet
+                      size="M"
+                      aria-label="Add attachments"
+                      aria-expanded={mobileAttachmentOpen}
+                      aria-controls={mobileAttachmentOpen ? attachmentPanelId : undefined}
+                      preventFocusOnPress
+                      onPress={() => setMobileAttachmentOpen(open => !open)}
+                      UNSAFE_style={{ borderRadius: "9999px" }}
+                    >
+                      <Add />
+                    </ActionButton>
+                  </div>
+                  {mobileAttachmentOpen && (
+                    <div
+                      id={attachmentPanelId}
+                      role="group"
+                      aria-label="Attachment options"
+                      className={`absolute bottom-full left-0 z-20 mb-2 flex w-max max-w-full flex-col gap-1 p-2 ${attachmentPanelStyle}`}
+                    >
+                      <ActionButton
+                        size="M"
+                        isQuiet
+                        preventFocusOnPress
+                        styles={attachmentOptionStyle}
+                        UNSAFE_style={{ justifyContent: "start" }}
+                        onPress={() => openAttachmentPicker("media")}
+                      >
+                        <ImageIcon />
+                        <Text>Photos &amp; videos</Text>
+                      </ActionButton>
+                      <ActionButton
+                        size="M"
+                        isQuiet
+                        preventFocusOnPress
+                        styles={attachmentOptionStyle}
+                        UNSAFE_style={{ justifyContent: "start" }}
+                        onPress={() => openAttachmentPicker("files")}
+                      >
+                        <FileIcon />
+                        <Text>Files</Text>
+                      </ActionButton>
+                    </div>
+                  )}
+                </div>
                 <FileTrigger ref={mediaPicker} acceptedFileTypes={["image/*", "video/*"]} allowsMultiple onSelect={selectFiles} />
                 <FileTrigger ref={filePicker} allowsMultiple onSelect={selectFiles} />
               </div>
