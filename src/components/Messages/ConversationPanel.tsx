@@ -1,9 +1,5 @@
 import { useEffect, useState, type Ref } from "react";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { AlertDialog, DialogContainer } from "@react-spectrum/s2/AlertDialog";
-import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
-import Archive from "@react-spectrum/s2/icons/Archive";
-import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { Tabs, TabList, Tab, TabPanel } from "@react-spectrum/s2/Tabs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -23,11 +19,11 @@ const filters = [
   { id: "all", label: "All" },
   { id: "unread", label: "Unread" },
   { id: "groups", label: "Groups" },
+  { id: "archived", label: "Archived" },
 ] as const;
 
 export default function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, headingRef }: ConversationPanelProps) {
   const [query, setQuery] = useState("");
-  const [isArchiveView, setArchiveView] = useState(false);
   const [openSwipeId, setOpenSwipeId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Conversation | null>(null);
   const [feedback, setFeedback] = useState("");
@@ -69,7 +65,7 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
   }
 
   function getItems(filter: typeof filters[number]["id"]) {
-    return (isArchiveView ? archivedItems : items).filter(item =>
+    return (filter === "archived" ? archivedItems : items).filter(item =>
       (filter !== "unread" || !item.isRead) &&
       (filter !== "groups" || item.isGroup) &&
       (!search || [item.name, item.preview].some(value => value.toLowerCase().includes(search)))
@@ -81,19 +77,7 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
       <Tabs aria-label="Conversation filters" defaultSelectedKey="all" onSelectionChange={() => setOpenSwipeId(null)} styles={style({ width: "full" })}>
         <div className={`sticky top-14 z-10 shrink-0 pb-2 md:top-0 ${style({ backgroundColor: "layer-2" })}`}>
           <header className="flex flex-col gap-3 px-4 pt-3">
-            <div className="flex items-center justify-between gap-2">
-              <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>{isArchiveView ? "Archived" : "Messages"}</h1>
-              <TooltipTrigger>
-                <ActionButton size="M" isQuiet aria-label={isArchiveView ? "Back to messages" : "Archived conversations"} onPress={() => {
-                  setOpenSwipeId(null);
-                  setQuery("");
-                  setArchiveView(value => !value);
-                }}>
-                  {isArchiveView ? <ChevronLeft /> : <Archive />}
-                </ActionButton>
-                <Tooltip>{isArchiveView ? "Back to messages" : "Archived conversations"}</Tooltip>
-              </TooltipTrigger>
-            </div>
+            <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
             <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={value => { setQuery(value); setOpenSwipeId(null); }} styles={style({ width: "full" })} />
           </header>
           <div className="px-4">
@@ -109,7 +93,7 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
           return (
             <TabPanel key={filter.id} id={filter.id}>
               <div className="pb-3 pt-1 md:px-2">
-                {matches.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>No conversations found.</p>}
+                {matches.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>{filter.id === "archived" && !search ? "No archived conversations." : "No conversations found."}</p>}
                 {ordered.length > 0 && (
                   <ul aria-label="Conversations" className="m-0 list-none p-0">
                     {ordered.map(item => (
