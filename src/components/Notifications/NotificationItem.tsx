@@ -25,7 +25,7 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Notifi
   const readStatus = item.isRead ? "Read" : "Unread";
   const stateStyle = item.isRead
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
-    : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-subtle:hovered" } });
+    : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
   const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
 
   return (

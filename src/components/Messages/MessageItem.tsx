@@ -27,7 +27,7 @@ const idleStyle = style<{ isHovered: boolean; isPressed: boolean }>({
 });
 
 const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
-  backgroundColor: { default: "accent-subtle", isHovered: "accent-subtle:hovered", isPressed: "accent-subtle:pressed" },
+  backgroundColor: { default: "accent-subtle", isHovered: "accent-200", isPressed: "accent-300" },
   borderRadius: "default",
 });
 
