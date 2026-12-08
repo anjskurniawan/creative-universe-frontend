@@ -90,7 +90,7 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
           <header className="flex flex-col gap-3 px-4 pt-3">
             <div className="flex items-center justify-between gap-2">
               <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
-              <MenuTrigger>
+              <MenuTrigger direction="bottom" align="end">
                 <ActionButton isQuiet size="M" aria-label="Compose"><Edit /></ActionButton>
                 <Menu onAction={key => {
                   if (key !== "message" && key !== "group") return;
