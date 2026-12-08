@@ -1,6 +1,6 @@
 "use client";
 
-import { Container } from "@/components/Layout";
+import { Container, Grid } from "@/components/Layout";
 import { useState } from "react";
 import { Link } from "@react-spectrum/s2/Link";
 import { Switch } from "@react-spectrum/s2/Switch";
@@ -27,7 +27,7 @@ export default function OperationalAttentionPage() {
           <Switch isSelected={isDarkMode} onChange={setDarkMode}>Dark mode</Switch>
         </div>
       </header>
-      <div className="grid grid-cols-4 gap-8 md:grid-cols-8 lg:grid-cols-12 lg:gap-6">
+      <Grid>
         <div className="col-span-4 flex min-w-0 flex-col gap-4">
           <p className={style({ font: "detail", color: "gray-700" })}>Leader · SPV / Manager</p>
           <OperationalAttention role="leader" items={previewItems("leader")} />
@@ -36,7 +36,7 @@ export default function OperationalAttentionPage() {
           <p className={style({ font: "detail", color: "gray-700" })}>Admin</p>
           <OperationalAttention role="admin" items={previewItems("admin")} />
         </div>
-      </div>
+      </Grid>
       <p className={style({ font: "ui-sm", color: "gray-700" })}>{allResolved ? "All items resolved. Operational Attention is hidden." : "Mock queue counts. Only categories with pending actions are displayed."}</p>
     </Container>
   );
