@@ -1,0 +1,150 @@
+# PROJECT CONTEXT
+
+Status: Draft v0.2 (belum disetujui secara keseluruhan)
+Tanggal: 2026-12-08
+
+Dokumen ini menyimpan rancangan konteks project untuk pembahasan lanjutan. Bagian Repository Ecosystem memuat keputusan pengguna yang telah disepakati. Bagian lain merupakan usulan yang masih dapat direvisi dan belum menjadi standar final.
+
+## 1. Project Identity
+
+| Attribute | Description |
+|---|---|
+| Project Name | Creative Universe |
+| Repository | anjskurniawan/uiux |
+| Project Type | UI/UX Design & Frontend Prototype |
+| Product Category | Creative Operations & Management Platform |
+| Project Owner | Anjas Kurniawan |
+| Design System | Adobe Spectrum 2 |
+| Framework | Next.js |
+| Deployment | Vercel |
+| Status | Active Development |
+
+## 2. Project Overview
+
+Creative Universe merupakan portal internal PT Doran Sukses Indonesia yang menyatukan alat kerja tim Creative dan menyediakan satu pintu bagi divisi lain untuk mengajukan bantuan Creative.
+
+Creative Universe diposisikan sebagai lingkungan kerja digital terintegrasi, bukan sekadar dashboard atau aplikasi manajemen proyek. Setiap modul memiliki fungsi dan kebutuhan interaksi tersendiri dalam satu sistem pengalaman pengguna yang konsisten.
+
+Repository UI/UX Creative Universe berfungsi sebagai lingkungan perancangan, eksplorasi, validasi, dan implementasi prototipe antarmuka sebelum diintegrasikan ke aplikasi produk.
+
+## 3. Project Vision
+
+Membangun ekosistem kerja kreatif yang terintegrasi, intuitif, modular, adaptif, dan scalable, dengan pengalaman pengguna yang konsisten di seluruh aplikasi. Creative Universe harus mampu mengakomodasi kompleksitas operasional tanpa menciptakan kompleksitas interaksi yang tidak diperlukan bagi pengguna.
+
+## 4. Project Objectives
+
+- Membangun fondasi UI/UX yang konsisten untuk seluruh ekosistem Creative Universe.
+- Mengembangkan antarmuka yang mendukung produktivitas dan efisiensi kerja.
+- Menyediakan pengalaman pengguna yang relevan dengan peran, kebutuhan, dan tanggung jawab masing-masing pengguna.
+- Membangun komponen antarmuka yang modular, reusable, dan scalable.
+- Memvalidasi user interface, user flow, dan interaction behavior melalui prototipe fungsional.
+- Mengurangi fragmentasi pengalaman pengguna antar aplikasi.
+- Membangun fondasi frontend yang dapat digunakan dan dikembangkan pada tahap implementasi produk.
+
+## 5. Target Users
+
+Kategori pengalaman pengguna yang sedang dirancang:
+
+- **User:** pengguna non-Creative yang membutuhkan layanan, informasi, dan permintaan pekerjaan kreatif.
+- **Creative Agent:** pengguna yang terlibat dalam produksi kreatif, pengelolaan pekerjaan, kolaborasi, dan penyelesaian tugas.
+- **Supervisor:** pengguna yang bertanggung jawab terhadap koordinasi dan pengawasan operasional tim.
+- **Manager:** pengguna yang bertanggung jawab terhadap pengambilan keputusan, evaluasi performa, perencanaan, dan pengelolaan sumber daya.
+- **Administrator:** pengguna yang bertanggung jawab terhadap administrasi sistem, akun, konfigurasi, dan pengelolaan akses.
+
+Kategori tersebut bukan definisi final sistem otorisasi. Peran formal, izin tambahan, penugasan, cakupan akses, dan aktor eksternal mengikuti dokumentasi produk pada project-notes/Creative Universe. Role preview tidak menggantikan kebijakan authorization.
+
+## 6. Product Characteristics
+
+- **Unified Ecosystem:** berbagai aplikasi dan layanan memiliki identitas, navigasi, dan pengalaman pengguna yang konsisten.
+- **Modular Application:** setiap aplikasi memiliki tanggung jawab dan fungsi yang jelas dan dapat dikembangkan tanpa menghilangkan konsistensi ekosistem.
+- **Role-Based Experience:** informasi, fitur, navigasi, dan prioritas antarmuka dapat disesuaikan berdasarkan kebutuhan dan tanggung jawab pengguna.
+- **AI-Integrated Experience:** AI mendukung aktivitas, produktivitas, pengambilan keputusan, dan penyelesaian pekerjaan ketika memiliki manfaat fungsional.
+- **Scalable Architecture:** sistem mengakomodasi pertumbuhan aplikasi, fitur, pengguna, komponen, dan kompleksitas operasional.
+- **Cross-Device Experience:** antarmuka beradaptasi terhadap perangkat dan konteks penggunaan dengan tetap mempertahankan konsistensi pengalaman pengguna.
+
+## 7. Project Scope
+
+### In Scope
+
+- User interface dan user experience design.
+- Information architecture dan navigation system.
+- Design system dan component architecture.
+- Application layout, interaction design, responsive design, dan accessibility.
+- Role-based interface.
+- Functional frontend prototype.
+- Mock data dan simulasi workflow.
+- Visual dan interaction validation.
+- Dokumentasi UI/UX dan frontend.
+
+### Out of Scope
+
+Pada tahap UI/UX, project tidak berfokus pada:
+
+- Production backend dan database.
+- Authentication dan authorization production.
+- Business logic dan integrasi API production.
+- Infrastruktur operasional.
+- Implementasi model AI production.
+
+Simulasi fungsi tersebut diperbolehkan untuk memvalidasi pengalaman pengguna.
+
+## 8. Development Approach
+
+Project dikembangkan secara iteratif dan incremental. Setiap halaman, komponen, dan pola interaksi dapat melalui eksplorasi, implementasi, evaluasi, penyempurnaan, dan validasi tanpa menunggu seluruh rancangan ekosistem selesai.
+
+Keputusan yang telah divalidasi menjadi fondasi pengembangan berikutnya dan dapat diperbarui apabila terdapat kebutuhan atau alasan yang relevan.
+
+## 9. Project Boundaries
+
+Repository ini merupakan ruang pengembangan UI/UX dan prototipe frontend Creative Universe. Mock data, simulasi, role preview, dan antarmuka fungsional tidak menunjukkan bahwa backend, permission, maupun integrasi production telah tersedia.
+
+Keputusan UI/UX mempertimbangkan kebutuhan implementasi produk tanpa membebani eksplorasi dengan kompleksitas teknis yang belum diperlukan.
+
+## 10. Repository Ecosystem
+
+Status bagian ini: disepakati pada 2026-12-08.
+
+Tiga repository resmi yang digunakan sebagai acuan Creative Universe:
+
+| Repository | Otoritas |
+|---|---|
+| [project-notes/Creative Universe](https://github.com/anjskurniawan/project-notes/tree/main/Creative%20Universe) | Product requirements, business logic, workflow, role, permission, dan data model. |
+| [uiux](https://github.com/anjskurniawan/uiux) | UI/UX design, design system, component, layout, interaction design, dan prototipe frontend. |
+| [creative-universe-app](https://github.com/anjskurniawan/creative-universe-app) | Software architecture, backend, frontend production, dan implementasi produk. |
+
+### Cross-Repository Governance
+
+- Ketiga repository saling melengkapi dengan otoritas berdasarkan domain tanggung jawab masing-masing, bukan saling menggantikan.
+- Gunakan project-notes sebagai referensi produk hanya dalam folder Creative Universe/.
+- Gunakan creative-universe-app sebagai referensi arsitektur dan kompatibilitas implementasi.
+- Akses repository pendukung secara default bersifat read-only. Perubahan memerlukan instruksi eksplisit pengguna.
+- Baca referensi yang relevan dengan tugas berdasarkan versi terbaru repository.
+- Identifikasi dan laporkan konflik antardokumentasi atau implementasi; jangan menyelesaikannya berdasarkan asumsi AI.
+- creative-universe-guidebook dan creativeuniverse-platform tidak termasuk sumber referensi aktif project.
+
+## 11. Source of Truth
+
+Repository uiux adalah sumber referensi utama dalam domain UI/UX. Dokumentasi yang telah disetujui menjadi acuan normatif pengembangan, sedangkan source code merepresentasikan kondisi implementasi aktual.
+
+Perbedaan antara dokumentasi dan implementasi harus diidentifikasi dan diselesaikan secara terarah sesuai otoritas domain dan keputusan pengguna. Draft tidak dianggap sebagai keputusan final.
+
+## 12. Success Criteria
+
+Project menghasilkan fondasi UI/UX yang:
+
+- Konsisten di seluruh ekosistem.
+- Relevan terhadap kebutuhan pengguna.
+- Mudah dipahami dan digunakan.
+- Efisien dalam mendukung aktivitas kerja.
+- Modular dan mudah dikembangkan.
+- Adaptif terhadap perubahan kebutuhan.
+- Dapat diterjemahkan menjadi implementasi produk.
+- Memiliki dokumentasi yang dapat dipahami designer, developer, dan AI Agent.
+
+## 13. Pending Review
+
+- Validasi identitas project, vision, objectives, scope, dan success criteria.
+- Validasi kategori pengguna dan kesesuaiannya dengan kebutuhan produk.
+- Validasi posisi AI dalam pengalaman pengguna.
+- Finalisasi dokumen sebelum digunakan sebagai pedoman normatif.
+- Lanjutkan pembahasan dokumen lain secara terpisah; jangan mengisi dokumen lain sebelum dibahas dan disetujui.
