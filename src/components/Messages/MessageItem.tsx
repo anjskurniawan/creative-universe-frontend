@@ -2,7 +2,7 @@ import { NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import PinOn from "@react-spectrum/s2/icons/PinOn";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
 
 interface MessageItemProps {
@@ -10,18 +10,33 @@ interface MessageItemProps {
   onOpen: () => void;
   isSelected?: boolean;
   showPin?: boolean;
+  density?: "regular" | "compact";
 }
 
 const rowStyle = style<{ isFocusVisible: boolean }>({
   display: "flex",
-  alignItems: "start",
   gap: 12,
   paddingX: 16,
-  paddingY: 12,
   outlineColor: "focus-ring",
   outlineStyle: { default: "none", isFocusVisible: "solid" },
   outlineWidth: 2,
   outlineOffset: -2,
+});
+
+const regularRowStyle = style({ alignItems: "start", paddingY: 12 });
+const compactRowStyle = style({ alignItems: "center", paddingY: 8, minHeight: 56 });
+
+const regularTextStyle = style({
+  flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4,
+});
+const compactTextStyle = style({
+  flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2,
+});
+const regularMetaStyle = style({
+  display: "flex", flexDirection: "column", alignItems: "end", gap: 4, flexShrink: 0,
+});
+const compactMetaStyle = style({
+  display: "flex", flexDirection: "column", alignItems: "end", gap: 2, flexShrink: 0,
 });
 
 const idleStyle = style<{ isHovered: boolean; isPressed: boolean }>({
@@ -33,8 +48,9 @@ const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
   borderRadius: "default",
 });
 
-export default function MessageItem({ item, onOpen, isSelected = false, showPin = false }: MessageItemProps) {
+export default function MessageItem({ item, onOpen, isSelected = false, showPin = false, density = "regular" }: MessageItemProps) {
   const isPinned = showPin && item.isPinned;
+  const isCompact = density === "compact";
 
   return (
     <Button
@@ -42,7 +58,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       onPress={onOpen}
       data-conversation-id={item.id}
       aria-current={isSelected ? "true" : undefined}
-      className={state => `${rowStyle(state)} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
+      className={state => `${rowStyle(state)} ${isCompact ? compactRowStyle : regularRowStyle} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
     >
       {isSelected && (
         <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${style({ backgroundColor: "accent", borderRadius: "full" })}`} />
@@ -50,14 +66,14 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       <div className={style({ width: 40, flexShrink: 0 })}>
         <Avatar src={item.avatarSrc} size={40} alt="" />
       </div>
-      <div className={style({ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 })}>
-        <span className={`${style({ font: "ui" })} truncate ${item.isRead ? "font-normal" : "font-semibold"}`}>{item.name}</span>
-        <span className={`${style({ font: "detail" })} truncate ${item.isRead ? "font-normal" : "font-medium"}`}>{item.preview}</span>
+      <div className={isCompact ? compactTextStyle : regularTextStyle}>
+        <span className={`truncate ${isCompact ? (item.isRead ? style({ font: "ui-sm", fontWeight: "medium" }) : style({ font: "ui-sm", fontWeight: "bold" })) : `${style({ font: "ui" })} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
+        <span className={`truncate ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : `${style({ font: "detail" })} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
       </div>
-      <div className={style({ display: "flex", flexDirection: "column", alignItems: "end", gap: 4, flexShrink: 0 })}>
-        <span className={style({ font: "detail" })}>{item.time}</span>
-        <span className="flex min-h-3 items-center justify-end gap-1">
-          {isPinned && <PinOn aria-hidden="true" />}
+      <div className={isCompact ? compactMetaStyle : regularMetaStyle}>
+        <span className={isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : style({ font: "detail" })}>{item.time}</span>
+        <span className={`flex items-center justify-end gap-1 ${isCompact ? "min-h-4" : "min-h-3"}`}>
+          {isPinned && <PinOn aria-hidden="true" styles={isCompact ? iconStyle({ size: "S", color: "neutral" }) : undefined} />}
           {!item.isRead && <span className="flex h-3 w-3 items-center justify-center"><NotificationBadge /></span>}
           {!item.isRead || isPinned ? null : <span className="h-3 w-3" />}
         </span>

@@ -60,6 +60,7 @@ export default function ConversationPanel({ items, activeId, onOpen, headingRef 
                           item={item}
                           isSelected={item.id === activeId}
                           showPin
+                          density="compact"
                           onOpen={() => onOpen(item.id)}
                         />
                       </li>
