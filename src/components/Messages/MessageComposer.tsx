@@ -29,20 +29,28 @@ interface MessageComposerProps {
 const inputStyle = style({
   font: "body-sm",
   color: "neutral",
-  backgroundColor: "transparent",
+  backgroundColor: "gray-100",
   borderWidth: 0,
-  outlineStyle: "none",
-  padding: 0,
+  borderRadius: "lg",
+  outlineStyle: { default: "none", ":focus-visible": "solid" },
+  outlineColor: "focus-ring",
+  outlineWidth: 2,
+  outlineOffset: 0,
+  paddingX: 12,
+  paddingY: 8,
 });
 
 function resizeInput(input: HTMLTextAreaElement) {
   const computed = window.getComputedStyle(input);
   const lineHeight = Number.parseFloat(computed.lineHeight)
     || Number.parseFloat(computed.fontSize) * 1.5;
+  const verticalPadding = (Number.parseFloat(computed.paddingTop) || 0)
+    + (Number.parseFloat(computed.paddingBottom) || 0);
   input.style.height = "auto";
   const contentHeight = input.scrollHeight;
-  const maxHeight = Math.ceil(lineHeight * 5);
-  input.style.height = `${Math.max(Math.ceil(lineHeight), Math.min(contentHeight, maxHeight))}px`;
+  const minHeight = Math.ceil(lineHeight + verticalPadding);
+  const maxHeight = Math.ceil(lineHeight * 5 + verticalPadding);
+  input.style.height = `${Math.max(minHeight, Math.min(contentHeight, maxHeight))}px`;
   input.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
 }
 
@@ -270,7 +278,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               aria-label={`Message ${name}`}
               value={value}
               onChange={updateValue}
-              className="min-w-0 flex-1 self-center px-1"
+              className="min-w-0 flex-1 self-center"
             >
               <TextArea
                 ref={inputRef}
