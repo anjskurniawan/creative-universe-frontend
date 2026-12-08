@@ -5,6 +5,7 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 const pages = [
   { label: "Navbar", href: "/navbar" },
+  { label: "SideNav", href: "/sidenav" },
   { label: "Login", href: "/login" },
   { label: "Home · Creative Agent", href: "/home" },
   { label: "Home · User", href: "/home/user" },
