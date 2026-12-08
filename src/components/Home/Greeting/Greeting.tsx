@@ -37,7 +37,7 @@ export default function Greeting({ date, name, division }: GreetingProps) {
             lg: "heading-2xl",
             "2xl": "heading-3xl",
           },
-          fontWeight: "medium",
+          fontWeight: "bold",
           color: "gray-900",
         })}
       >
