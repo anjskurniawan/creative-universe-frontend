@@ -18,7 +18,7 @@ export default function HomePrompt() {
         }}
         onChange={() => setSubmitted(false)}
       >
-        <PromptTokenField placeholder="Ask anything..." />
+        <PromptTokenField placeholder="How can I help you today?" />
         <PromptFieldToolbar>
           <span aria-hidden="true" />
           <PromptFieldSubmitButton />

@@ -1,7 +1,8 @@
 "use client";
 
 import { ListView, ListViewItem, Text } from "@react-spectrum/s2/ListView";
-import File from "@react-spectrum/s2/icons/File";
+import ReviewLink from "@react-spectrum/s2/icons/ReviewLink";
+import FileUser from "@react-spectrum/s2/icons/FileUser";
 import AlertTriangle from "@react-spectrum/s2/icons/AlertTriangle";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { attentionItems } from "./attention.data";
@@ -16,8 +17,8 @@ export default function AttentionPanel() {
       <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: "gray-300", borderRadius: "default", backgroundColor: "gray-25" })}>
         <ListView aria-labelledby="attention-heading" selectionMode="none" isQuiet styles={style({ width: "full", height: 102 })}>
           {attentionItems.map(item => (
-            <ListViewItem key={item.id} id={item.id} textValue={item.title} href={`/home/attention/${item.id}`}>
-              <File />
+            <ListViewItem key={item.id} id={item.id} textValue={item.title} hasChildItems href={`/home/attention/${item.id}`}>
+              {item.id === "review-design-request" ? <ReviewLink /> : <FileUser />}
               <Text>{item.title}</Text>
               <Text slot="description" styles={style({ fontSize: "ui-xs" })}>{item.description}</Text>
             </ListViewItem>
