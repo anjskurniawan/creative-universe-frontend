@@ -16,7 +16,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
     <div className={styles.navigation}>
       <AriaButton
         className={styles.navigationButton}
-        aria-label="Previous application"
+        aria-label="Previous card"
         isDisabled={
           layout === "stack" &&
           !apps.slice(0, selected).some((item) => !item.isDisabled)
@@ -27,7 +27,7 @@ export function CarouselNavigation({ apps, layout, selected, navigate }: Carouse
       </AriaButton>
       <AriaButton
         className={styles.navigationButton}
-        aria-label="Next application"
+        aria-label="Next card"
         isDisabled={
           layout === "stack" &&
           !apps.slice(selected + 1).some((item) => !item.isDisabled)

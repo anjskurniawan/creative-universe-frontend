@@ -4,9 +4,14 @@ import { Card, CardPreview, Image, Text, Footer } from "@react-spectrum/s2/Card"
 import { Button } from "@react-spectrum/s2/Button";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import styles from "./ApplicationCard.module.css";
-import { application } from "./showcase.data";
+import type { ApplicationCardData } from "./showcase.types";
 
-export default function ApplicationCard({ onOpen }: { onOpen: () => void }) {
+interface ApplicationCardProps {
+  application: ApplicationCardData;
+  onOpen: () => void;
+}
+
+export default function ApplicationCard({ application, onOpen }: ApplicationCardProps) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>

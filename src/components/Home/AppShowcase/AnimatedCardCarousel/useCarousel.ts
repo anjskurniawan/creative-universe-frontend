@@ -56,8 +56,8 @@ export function useCarousel({ apps, onExplore, selectedId, onActiveChange, layou
     setPreviousSelected(selected);
     setSelected(next);
     if (focus)
-      (stageRef.current?.children[next] as HTMLElement | undefined)?.focus({
-        preventScroll: true,
+      requestAnimationFrame(() => {
+        (stageRef.current?.children[next] as HTMLElement | undefined)?.focus({ preventScroll: true });
       });
   }
   function navigate(direction: number) {

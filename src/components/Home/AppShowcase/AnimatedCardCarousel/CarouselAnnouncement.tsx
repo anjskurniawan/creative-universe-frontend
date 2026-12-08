@@ -10,7 +10,7 @@ export function CarouselAnnouncement({ app, running }: { app: CarouselApp; runni
     >
       {app.profile
         ? `${app.profile.label ?? "Profile showcase"}: ${app.profile.name}. ${app.profile.role}.`
-        : `${app.name}. ${app.audience}. Sub-app preview.`}
+        : `${app.name}. ${app.description}`}
     </span>
   );
 }

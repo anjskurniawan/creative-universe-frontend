@@ -29,7 +29,10 @@ export interface SubAppCardData {
   };
 }
 
+export type ShowcaseKind = "application" | "profile" | "workflow" | "schedule" | "announcement";
+
 export interface CarouselApp extends SubAppCardData {
+  kind?: ShowcaseKind;
   description: string;
   audience: string;
   detail: string;

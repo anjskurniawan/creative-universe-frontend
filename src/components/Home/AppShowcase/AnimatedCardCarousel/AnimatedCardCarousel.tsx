@@ -16,7 +16,7 @@ export function AnimatedCardCarousel({
   centerHoverOnly = false,
   wheelDrag = false,
   showBackdrop = true,
-  galleryLabel = "Sub-app poster gallery",
+  galleryLabel = "Creative Universe showcase",
   autoRotate = true,
   showNavigation = false,
   showActiveLabel = false,
@@ -41,7 +41,7 @@ export function AnimatedCardCarousel({
         if (!event.currentTarget.contains(event.relatedTarget as Node | null))
           setFocusWithin(false);
       }}
-      aria-label="Explore the sub-apps"
+      aria-label="Explore your workspace"
       aria-roledescription="carousel"
       tabIndex={-1}
     >

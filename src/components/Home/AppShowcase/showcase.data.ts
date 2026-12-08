@@ -1,10 +1,30 @@
-import type { CarouselApp } from "./showcase.types";
+import type { CarouselApp, ShowcaseKind } from "./showcase.types";
+import { announcement, profile } from "@/components/ShowcaseCards";
 
-export const apps: CarouselApp[] = [
-  ["studio", "Creative Studio", "#ef619c"], ["requests", "Work Requests", "#d7db4f"],
-  ["board", "Creative Board", "#b6cdaa"], ["library", "Asset Library", "#e99a50"],
-  ["review", "Creative Review", "#c8ace4"], ["calendar", "Creative Calendar", "#729bdc"],
-  ["brand", "Brand Guidelines", "#e36755"],
-].map(([id, name, color]) => ({ id, name, color, artwork: `/images/sub-apps/${id}-poster.png`, description: "", audience: "", detail: "" }));
+const applicationDefinitions = [
+  ["studio", "Creative Studio", "#ef619c", "Your workspace for creative production."],
+  ["requests", "Work Requests", "#d7db4f", "Manage incoming creative requests."],
+  ["board", "Creative Board", "#b6cdaa", "Organize creative tasks and projects."],
+  ["library", "Asset Library", "#e99a50", "Discover and manage creative assets."],
+  ["review", "Creative Review", "#c8ace4", "Review work and share feedback."],
+  ["calendar", "Creative Calendar", "#729bdc", "Plan creative activities and deadlines."],
+  ["brand", "Brand Guidelines", "#e36755", "Access brand standards and resources."],
+] as const;
 
-export const carouselApps = [...apps, ...apps.map((app) => ({ ...app, id: `${app.id}-second` }))];
+export const apps: CarouselApp[] = applicationDefinitions.map(([id, name, color, description]) => ({
+  id, name, color, description, kind: "application",
+  artwork: `/images/sub-apps/${id}-poster.png`,
+  audience: "", detail: "",
+}));
+
+function informationCard(kind: Exclude<ShowcaseKind, "application">, name: string, description: string): CarouselApp {
+  return { id: kind, kind, name, description, artwork: "", color: "", audience: "", detail: "" };
+}
+
+export const carouselApps: CarouselApp[] = [
+  ...apps,
+  informationCard("profile", profile.name, profile.role),
+  informationCard("workflow", "Daily workflow", "Today's task completion"),
+  informationCard("schedule", "Today's schedule", "Meetings and internal events"),
+  informationCard("announcement", announcement.title, announcement.description),
+];
