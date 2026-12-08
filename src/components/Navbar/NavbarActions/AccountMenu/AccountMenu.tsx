@@ -1,5 +1,6 @@
 "use client";
 
+import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Popover } from "@react-spectrum/s2/Popover";
@@ -33,9 +34,9 @@ interface AccountMenuProps {
 }
 
 export default function AccountMenu({
-  name = "Anjas Kurniawan",
+  name = getPrototypeIdentity().name,
   email = "user@example.com",
-  avatarSrc = "https://i.imgur.com/xIe7Wlb.png",
+  avatarSrc = getPrototypeIdentity().avatarSrc,
   onPress,
   onAccountAction,
   isDarkMode,

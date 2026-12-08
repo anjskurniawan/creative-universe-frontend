@@ -1,3 +1,4 @@
+import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import type { HomeRole } from "./home.types";
 import { greetingData } from "./home.data";
 import { attentionItems, roleAttentionItems } from "./AttentionPanel";
@@ -5,9 +6,9 @@ import { operationalItems } from "@/components/OperationalAttention";
 
 export const homeConfig = {
   creative: { greeting: greetingData, attention: attentionItems, operationalRole: null, defaultCard: "workflow" },
-  user: { greeting: { ...greetingData, division: "Marketing Division · User" }, attention: roleAttentionItems.user, operationalRole: null, defaultCard: "requests" },
-  leader: { greeting: { ...greetingData, division: "Creative Division · Leader" }, attention: roleAttentionItems.leader, operationalRole: "leader", defaultCard: "team-workflow" },
-  admin: { greeting: { ...greetingData, division: "Administration · Admin" }, attention: roleAttentionItems.admin, operationalRole: "admin", defaultCard: "admin-dashboard" },
+  user: { greeting: { ...greetingData, division: getPrototypeIdentity("user").division }, attention: roleAttentionItems.user, operationalRole: null, defaultCard: "requests" },
+  leader: { greeting: { ...greetingData, division: getPrototypeIdentity("leader").division }, attention: roleAttentionItems.leader, operationalRole: "leader", defaultCard: "team-workflow" },
+  admin: { greeting: { ...greetingData, division: getPrototypeIdentity("admin").division }, attention: roleAttentionItems.admin, operationalRole: "admin", defaultCard: "admin-dashboard" },
 } as const;
 
 export function getHomeConfig(role: HomeRole) {

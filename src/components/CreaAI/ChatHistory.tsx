@@ -1,5 +1,6 @@
 import { ActionButton, Text } from "@react-spectrum/s2/ActionButton";
 import { ListView, ListViewItem, Text as ListText } from "@react-spectrum/s2/ListView";
+import { Avatar } from "@react-spectrum/s2/Avatar";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Add from "@react-spectrum/s2/icons/Add";
@@ -12,6 +13,7 @@ import { ChatActions } from "./ChatActions";
 import type { Conversation, ConversationAction, CreaAIView } from "./creaAI.types";
 
 interface ChatHistoryProps {
+  identity: { name: string; division: string; avatarSrc: string };
   conversations: Conversation[];
   activeId: string | null;
   canStartNewChat: boolean;
@@ -55,7 +57,7 @@ function groupChats(conversations: Conversation[], today: number) {
 }
 
 export default function ChatHistory({
-  conversations, activeId, canStartNewChat, view, onNavigate, onSelect, onAction,
+  identity, conversations, activeId, canStartNewChat, view, onNavigate, onSelect, onAction,
 }: ChatHistoryProps) {
   const [query, setQuery] = useState("");
   const [today, setToday] = useState(() => dayStart(Date.now()));
@@ -171,6 +173,13 @@ export default function ChatHistory({
             <Settings /><ListText slot="label">Settings</ListText>
           </ListViewItem>
         </ListView>
+        <div className="flex min-w-0 items-center gap-3 px-2 pt-3">
+          <Avatar src={identity.avatarSrc} size={32} />
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className={`truncate ${style({ font: "ui", fontWeight: "medium", color: "neutral" })}`}>{identity.name}</span>
+            <span className={`truncate ${style({ font: "detail-sm", color: "gray-700" })}`}>{identity.division}</span>
+          </div>
+        </div>
       </div>
     </nav>
   );

@@ -8,7 +8,7 @@ import { createIcon } from "@react-spectrum/s2/Icon";
 import Add from "@react-spectrum/s2/icons/Add";
 import { DialogContainer } from "@react-spectrum/s2/Dialog";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { AppShell, Container } from "@/components/Layout";
+import { Container } from "@/components/Layout";
 import ChatComposer from "./ChatComposer";
 import { ChatActions, DeleteChatDialog, EditPromptDialog, RenameChatDialog } from "./ChatActions";
 import type { ChatMessage, Conversation, ConversationAction, CreaAIView } from "./creaAI.types";
@@ -17,6 +17,7 @@ import ChatThread from "./ChatThread";
 import { getPromptConfig, createSuggestionValue } from "@/components/PromptContext";
 import CreaAISections from "./CreaAISections";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
+import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import { useCreaAI } from "./useCreaAI";
 
 type ChatDialog = { kind: "rename" | "delete"; conversation: Conversation } | { kind: "edit"; message: ChatMessage; conversationId: string };
@@ -81,6 +82,7 @@ export default function CreaAIPage() {
   }
 
   const history = {
+    identity: getPrototypeIdentity(role ?? "creative"),
     conversations: chat.conversations,
     activeId: chat.activeId,
     canStartNewChat,
@@ -109,7 +111,7 @@ export default function CreaAIPage() {
   );
 
   return (
-    <AppShell className="h-dvh overflow-hidden">
+    <div className={`flex h-dvh min-h-0 flex-col overflow-hidden ${style({ backgroundColor: "base" })}`}>
       <header className="flex min-h-12 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8">
         <TooltipTrigger placement="bottom">
           <ActionButton
@@ -224,6 +226,6 @@ export default function CreaAIPage() {
           }} />
         )}
       </DialogContainer>
-    </AppShell>
+    </div>
   );
 }

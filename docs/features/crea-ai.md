@@ -6,7 +6,7 @@ Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt
 
 ## Baseline
 
-- Existing AppShell and compact Container, an initially closed, responsive history sidebar.
+- Isolated full-viewport Crea AI shell with compact Container and an initially closed, responsive sidebar.
 - Native Spectrum AI Chat, Thread, UserMessage, PromptField, attachments, suggestions, response status and feedback.
 - Native Spectrum 2 list, search, dialogs, and actions.
 - Local in-memory conversation creation, selection, search, simulated streaming response, stop (preserving partial output), and copy.
@@ -14,7 +14,7 @@ Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt
 - Conversation state is not persisted and resets on reload. The current conversation is view state on the single route.
 - Real model selection and production tools are outside this prototype.
 
-This baseline keeps existing global navigation on mobile. Responsive layout and accessibility require browser validation.
+Crea AI does not render the Global Navbar at any viewport. Responsive layout and accessibility require browser validation.
 
 ## Conversation management
 
@@ -26,7 +26,7 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 
 ## Workspace refinement
 
-- Contextual chat header uses a 48px minimum height, quiet native icon actions with tooltips, and no independent bottom border. The Global Navbar remains unchanged.
+- Contextual chat header uses a 48px minimum height, quiet native icon actions with tooltips, and no independent bottom border. The Global Navbar is omitted only within Crea AI.
 - The native PromptField disclaimer uses 12px of external top spacing (Spectrum spacing-200) through its content slot. Native input styling is unchanged.
 
 ## Context and workspace refinements
@@ -68,9 +68,14 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Sidebar uses a subtle native layer-2 surface, fixed search and contextual New chat controls, and a separately scrollable conversation list.
 - Native quiet ListView groups show Pinned, Today, Yesterday, Previous 7 days, and Older when populated. Activity timestamps are recorded locally at submission or regeneration/edit; grouping uses local calendar dates. Chat titles remain single-line and row action menus use native small sizing.
 - Search matches title, message text, and attachment names within existing in-memory conversations and shows a flat Search results list. Empty states distinguish new workspace and no results. No synthetic history, duplicate account controls, or placeholder navigation is added.
-- The existing New chat visibility rule, global navigation, and desktop/mobile sidebar behavior are preserved. Runtime validation remains outstanding.
+- The existing New chat visibility rule and desktop/mobile sidebar behavior are preserved. Runtime validation remains outstanding.
 
 ## Crea AI module navigation
 
 - Projects and Explore are workspace destinations above chat history; Settings is anchored below it. They are specific to Crea AI, independent of the global navbar. Navigation remains local view state at /crea-ai.
 - Initial prototype views: local project groups can be created and associated with the currently selected conversation; Explore reuses role-specific prompt suggestions; Settings controls prompt suggestions and identifies demo model status. No production service or persistence. Detailed feature designs remain open for review.
+
+## Isolated sub-app
+
+- Crea AI uses its own full-viewport app frame and contextual header. Global Navbar is not rendered. Root providers, role context, design system, route and other portal screens are preserved.
+- The fixed sidebar footer places a native 32px Avatar, name and role-specific division below Settings with 12px spacing. It is an informational profile row, not a new account menu. Home, existing Account Menu defaults, and Crea AI consume the same prototype identity fixture. No authentication, separate deployment or production integration is added.
