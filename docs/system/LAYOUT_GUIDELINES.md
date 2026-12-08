@@ -59,18 +59,45 @@ Container selain Full menggunakan margin responsif. Maximum width bukan fixed wi
 
 ## 5. Spacing System
 
-Ikuti prinsip spacing Spectrum: relational, proportional, dan perceptual.
+Adobe Spectrum Spacing merupakan otoritas untuk seluruh spacing UI. Ikuti prinsip relational, proportional, dan perceptual: jarak menyampaikan hubungan, pengelompokan, hierarki, dan struktur, bukan sekadar konsistensi angka.
 
-Gunakan skala layout berikut dalam satuan px:
+### Layout spacing
 
-`2, 4, 8, 12, 16, 24, 32, 48, 64`
+Gunakan global spacing tokens Spectrum untuk jarak antar komponen, section, pattern, dan region.
 
-Gunakan 6px apabila diperlukan untuk micro-spacing.
+| Token | Value (px) |
+|---|---:|
+| `spacing-25` | 1 |
+| `spacing-50` | 2 |
+| `spacing-75` | 4 |
+| `spacing-85` | 6 |
+| `spacing-100` | 8 |
+| `spacing-200` | 12 |
+| `spacing-300` | 16 |
+| `spacing-350` | 20 |
+| `spacing-400` | 24 |
+| `spacing-500` | 32 |
+| `spacing-600` | 40 |
+| `spacing-700` | 48 |
+| `spacing-750` | 56 |
+| `spacing-800` | 64 |
+| `spacing-900` | 80 |
+| `spacing-1000` | 96 |
 
-- Gunakan spacing untuk menunjukkan hubungan, pengelompokan, dan hierarki.
-- Bedakan layout spacing dan component spacing.
-- Pertahankan internal spacing native Spectrum.
-- Hindari spacing yang tidak memiliki tujuan struktural.
+- Pilih token berdasarkan hubungan aktual antar elemen: lebih kecil untuk hubungan erat, lebih besar untuk kelompok yang independen.
+- Pertahankan proximity yang konsisten di dalam kelompok dan bedakan jarak antar kelompok.
+- Jangan memaksakan fixed 4px/8px grid, atau satu nilai tetap untuk setiap jenis section.
+- Gunakan Tailwind CSS utilities yang ekuivalen dengan nilai token untuk layout, sesuai styling architecture yang berlaku. Jangan mendefinisikan ulang global tokens Spectrum.
+
+### Component spacing
+
+- Pertahankan spacing bawaan native Spectrum 2, termasuk padding, gap, size, dan density.
+- Untuk custom components, gunakan semantic spacing tokens dan structural templates Spectrum yang relevan (base, group, list, container) sesuai API yang tersedia.
+- Bedakan spacing internal komponen dari spacing eksternal antar komponen; parent mengatur layout spacing.
+- Gunakan density variant native jika tersedia dan diperlukan; jangan mengubah internal spacing native melalui override.
+- Jangan memakai global layout scale sebagai pengganti semantic component spacing.
+
+Gunakan [Spectrum Layout Spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/layout-spacing) dan [Spectrum Component Spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/component-spacing) untuk menentukan nilai dan penerapannya. Verifikasi visual hierarchy pada viewport yang terdampak sebelum menyelesaikan perubahan.
 
 ## 6. Layout Patterns
 
@@ -121,6 +148,8 @@ Gunakan stretch columns sesuai responsive grid. Reference frame bukan batas ukur
 - [Spectrum Content Area](https://spectrum.adobe.com/foundations/app-frame/content-area-browsing-context)
 - [Spectrum Side Navigation](https://spectrum.adobe.com/foundations/app-frame/side-navigation-browsing-context)
 - [Spectrum Spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/overview)
+- [Spectrum Layout Spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/layout-spacing)
+- [Spectrum Component Spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/component-spacing)
 - [Spectrum Containers](https://spectrum.adobe.com/foundations/layout-and-structure/containers)
 - [Tailwind CSS](https://tailwindcss.com/docs)
 
