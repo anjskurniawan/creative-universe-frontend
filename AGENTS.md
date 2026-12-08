@@ -1,3 +1,49 @@
+# AGENTS
+
+Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creative Universe UI/UX.
+
+## 1. Context Loading
+
+Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.md](README.md). Gunakan versi terbaru pada branch yang sedang dikerjakan.
+
+- Gunakan documentation map untuk membaca guidelines yang relevan dengan tugas.
+- Baca [Component Registry](docs/COMPONENT_REGISTRY.md) sebelum membuat atau mengubah modul komponen.
+- Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
+- Periksa source code, public exports, dan konfigurasi aktual sebelum melakukan perubahan.
+- Akses repository pendukung hanya sesuai otoritas dan batasan yang ditetapkan dalam PROJECT_CONTEXT.md.
+
+## 2. Authority & Scope
+
+- Ikuti instruksi Project Owner dan dokumentasi yang telah disetujui.
+- Bedakan draft, keputusan final, dan implementasi aktual. Jangan memperlakukan rancangan sebagai persetujuan implementasi.
+- Identifikasi konflik antarsumber. Jangan mengubah keputusan desain atau standar yang telah disetujui tanpa persetujuan Project Owner.
+- Kerjakan hanya scope yang diminta. Pertahankan fungsi dan desain yang tidak terdampak.
+- Jangan memperluas scope ke production backend, database, authorization, atau business logic.
+- Jangan mengarang informasi atau mengklaim akses, implementasi, maupun verifikasi yang tidak tersedia.
+
+## 3. Implementation
+
+- Ikuti Spectrum-first Hybrid Styling Architecture dan guidelines terkait.
+- Gunakan native Spectrum 2 terlebih dahulu, Spectrum AI untuk AI interface, dan React Aria untuk custom accessible components sesuai kebutuhan.
+- Gunakan kembali komponen yang tersedia. Pertahankan Atomic Design, parent-child ownership, component colocation, semantic naming, dan readable code.
+- Pertahankan konfigurasi build dan styling yang disetujui. Jangan menambah dependency, mengganti design system, atau melakukan refactor di luar scope tanpa persetujuan.
+- Sebelum mengedit, periksa perubahan yang sudah ada. Jangan menimpa atau menghapus pekerjaan pengguna yang tidak berkaitan dengan tugas.
+
+## 4. Documentation Maintenance
+
+- Perbarui Component Registry dalam perubahan yang sama ketika nama, lokasi, tanggung jawab, public components, atau public state API modul berubah, termasuk penambahan dan penghapusan modul.
+- Catat keputusan desain signifikan yang disetujui dalam satu decision record per keputusan. Perbarui indeks dalam commit yang sama.
+- Pertahankan riwayat keputusan. Tandai keputusan yang digantikan sebagai Superseded dan sinkronkan dokumentasi terkait.
+- Jangan mencatat draft sebagai keputusan final atau menduplikasi detail source code dan guidelines.
+
+## 5. Validation & Handoff
+
+- Untuk perubahan kode, lakukan validasi sesuai README.md dan guidelines terkait.
+- Periksa desktop, mobile, accessibility, dan interaction states yang terdampak. Jalankan pengujian khusus fitur jika relevan.
+- Laporkan perubahan, hasil validasi, keterbatasan, konflik, dan pemeriksaan yang belum dilakukan secara ringkas.
+- Jangan menyatakan pengujian, build, deployment, commit, atau push berhasil tanpa verifikasi.
+- Ikuti instruksi pengguna terkait commit, push, dan deployment.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
