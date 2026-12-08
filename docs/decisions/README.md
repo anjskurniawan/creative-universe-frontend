@@ -31,6 +31,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-019 | [Messages Attachment System](DD-019-messages-attachment-system.md) | Feature | Approved |
 | DD-020 | [Messages Advanced Composition](DD-020-messages-advanced-composition.md) | Feature | Approved |
 | DD-021 | [Messages Attachment Contextual Menu](DD-021-messages-attachment-menu.md) | Feature | Approved |
+| DD-022 | [Crea AI Native Chat Foundation](DD-022-crea-ai-foundation.md) | Feature | Approved |
 
 ## Decision Status
 

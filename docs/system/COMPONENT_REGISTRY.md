@@ -31,6 +31,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
+| [CreaAI](../../src/components/CreaAI/) | Dedicated AI chat workspace and local prototype conversations. | CreaAIPage |
 | [Home](../../src/components/Home/) | Role-based home composition dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
 | [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessagesPopover, MessagesPage |

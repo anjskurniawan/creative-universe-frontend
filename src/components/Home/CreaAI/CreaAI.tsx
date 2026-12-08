@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Link } from "@react-spectrum/s2/Link";
 import { AIButton } from "@react-spectrum/ai";
 import { Disclosure, DisclosureTitle, DisclosurePanel } from "@react-spectrum/s2/Disclosure";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -46,6 +47,7 @@ export default function CreaAI({ role = "creative", isExpanded, onExpandedChange
           <div className="flex min-w-0 flex-col gap-3">
             <CreaPrompt contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
             {active && !submitted && <PromptSuggestions suggestions={config.suggestions} onSelect={selectSuggestion} />}
+            <Link href="/crea-ai">Open Crea AI</Link>
           </div>
         </DisclosurePanel>
       </Disclosure>
