@@ -1,4 +1,4 @@
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import AttentionDisclosure from "@/components/AttentionDisclosure";
 import OperationalAttentionCard from "./OperationalAttentionCard";
 import type { OperationalItem, OperationalRole } from "./operational.types";
 
@@ -11,14 +11,18 @@ export default function OperationalAttention({ role, items }: OperationalAttenti
   const pendingItems = items.filter(item => item.role === role && item.count > 0);
   if (pendingItems.length === 0) return null;
 
-  const headingId = `operational-attention-${role}`;
   return (
-    <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-3">
-      <h2 id={headingId} className={style({ font: "title", fontWeight: "medium", color: "gray-900" })}>Operational Attention</h2>
-      {/* Tertiary Card paints a 2px outer shadow; reserve room inside scroll containers. */}
+    <AttentionDisclosure
+      headingId={`operational-attention-${role}`}
+      title="Operational Attention"
+      count={pendingItems.length}
+      countLabel={pendingItems.length === 1 ? "category" : "categories"}
+      preferenceKey={`operational:${role}`}
+    >
+      {/* Reserve room for the native tertiary Card outlines. */}
       <div className="flex min-w-0 flex-col gap-3 p-0.5">
         {pendingItems.map(item => <OperationalAttentionCard key={item.id} item={item} />)}
       </div>
-    </section>
+    </AttentionDisclosure>
   );
 }

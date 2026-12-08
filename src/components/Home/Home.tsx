@@ -18,7 +18,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
         <div className="grid flex-1 grid-cols-4 lg:min-h-0 gap-4 md:grid-cols-8 lg:grid-cols-12 lg:gap-6">
           <div className={`col-span-4 flex min-w-0 flex-col gap-8 lg:overflow-y-auto md:col-span-8 ${equalLayout ? "lg:col-span-6" : "lg:col-span-4"}`}>
             <Greeting {...config.greeting} />
-            <AttentionPanel items={config.attention} />
+            <AttentionPanel items={config.attention} role={role} />
             {config.operationalRole && <OperationalAttention role={config.operationalRole} items={config.operational} />}
             <CreaAI role={role} />
           </div>

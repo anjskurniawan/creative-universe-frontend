@@ -1,15 +1,25 @@
 import AttentionList from "./AttentionList";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-
+import AttentionDisclosure from "@/components/AttentionDisclosure";
+import type { HomeRole } from "../home.types";
 import type { AttentionItemData } from "./attention.types";
 import { attentionItems } from "./attention.data";
 
-export default function AttentionPanel({ items = attentionItems }: { items?: readonly AttentionItemData[] } = {}) {
+interface AttentionPanelProps {
+  items?: readonly AttentionItemData[];
+  role?: HomeRole;
+}
+
+export default function AttentionPanel({ items = attentionItems, role = "creative" }: AttentionPanelProps = {}) {
   if (items.length === 0) return null;
   return (
-    <section aria-labelledby="attention-heading" className="flex min-w-0 flex-col gap-3">
-      <h2 id="attention-heading" className={style({ font: "title", fontWeight: "medium", color: "gray-900" })}>Need Attention</h2>
+    <AttentionDisclosure
+      headingId="attention-heading"
+      title="Need Attention"
+      count={items.length}
+      countLabel={items.length === 1 ? "item" : "items"}
+      preferenceKey={`personal:${role}`}
+    >
       <AttentionList items={items} />
-    </section>
+    </AttentionDisclosure>
   );
 }
