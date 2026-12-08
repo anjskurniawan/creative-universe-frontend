@@ -30,12 +30,8 @@ const fieldStyle = style({
   backgroundColor: "layer-2",
   borderStyle: "solid",
   borderWidth: 1,
-  borderColor: { default: "gray-500", ":focus-within": "gray-800" },
+  borderColor: "gray-500",
   borderRadius: "xl",
-  outlineColor: "gray-800",
-  outlineWidth: 1,
-  outlineOffset: 0,
-  outlineStyle: { default: "none", ":focus-within": "solid" },
 });
 
 const inputStyle = style({
