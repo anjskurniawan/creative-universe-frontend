@@ -1,5 +1,5 @@
 import {
-  Attachment, AttachmentPreview, AttachFileMenuItem, InsertMenuButton,
+  Attachment, AttachmentPreview, AttachFileMenuItem, InsertMenuButton, LightboxTrigger,
   PromptField, PromptFieldAttachmentList, PromptFieldSubmitButton,
   PromptFieldToolbar, PromptTokenField, PromptToken, InsertTokenMenuItem, InsertTextMenuItem,
   type PromptFieldAttachment, type PromptFieldValue,
@@ -7,6 +7,7 @@ import {
 import type { ComponentRef, RefObject } from "react";
 import { commands, contextToken, renderCompletions, type PromptContext } from "@/components/PromptContext";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import AttachmentLightbox from "./AttachmentLightbox";
 
 interface ChatComposerProps {
   value: PromptFieldValue;
@@ -32,7 +33,7 @@ export default function ChatComposer({
       onChange={onChange}
       attachments={attachments}
       onAttachmentsChange={onAttachmentsChange}
-      acceptedAttachmentTypes={["image/*", "application/pdf", "text/*", "application/zip", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]}
+      acceptedAttachmentTypes={["*/*"]}
       isGenerating={isGenerating || isBusyElsewhere}
       onSubmit={onSubmit}
       onStop={onStop}
@@ -44,13 +45,23 @@ export default function ChatComposer({
         </span>
       }
     >
-      <PromptFieldAttachmentList>
-        {attachment => (
-          <Attachment id={attachment.id} textValue={attachment.file.name}>
-            <AttachmentPreview mimeType={attachment.file.type} src={attachment.image} />
-          </Attachment>
-        )}
-      </PromptFieldAttachmentList>
+      {attachments.length > 0 && (
+        <LightboxTrigger>
+          <PromptFieldAttachmentList>
+            {attachment => (
+              <Attachment id={attachment.id} textValue={attachment.file.name}>
+                <AttachmentPreview mimeType={attachment.file.type} src={attachment.image} />
+              </Attachment>
+            )}
+          </PromptFieldAttachmentList>
+          <AttachmentLightbox attachments={attachments.map(attachment => ({
+            id: attachment.id,
+            name: attachment.file.name,
+            mimeType: attachment.file.type,
+            src: attachment.image || undefined,
+          }))} />
+        </LightboxTrigger>
+      )}
       <PromptTokenField
         placeholder="Ask Crea AI anything…"
         completionTrigger={/(?<=^|\s)[@/]/}

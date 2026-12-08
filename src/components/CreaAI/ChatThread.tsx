@@ -1,12 +1,14 @@
 import {
   Alert, AttachmentGrid, AttachmentGridItem, AttachmentPreview, MessageFeedback, ResponseStatus, ResponseStatusTitle,
-  Thread, ThreadItem, UserMessage,
+  Thread, ThreadItem, UserMessage, LightboxTrigger,
 } from "@react-spectrum/ai";
 import { cc } from "@react-spectrum/ai/loader";
 import { prose } from "@react-spectrum/ai/style" with { type: "macro" };
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import Copy from "@react-spectrum/s2/icons/Copy";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import AttachmentLightbox from "./AttachmentLightbox";
 import type { ChatMessage } from "./creaAI.types";
 
 async function copyResponse(text: string) {
@@ -38,25 +40,36 @@ export default function ChatThread({ messages, isBusy, onEdit, onRegenerate, onF
         >
           {message.role === "user" ? (
             <>
-            <UserMessage>
-              <div className="flex min-w-0 flex-col gap-2">
-                {message.attachments?.length ? (
-                  <AttachmentGrid aria-label="Attached files">
-                    {message.attachments.map(file => (
-                      <AttachmentGridItem key={file.id} id={file.id} textValue={file.name} aria-label={file.name}>
-                        <AttachmentPreview mimeType={file.mimeType} />
-                      </AttachmentGridItem>
-                    ))}
-                  </AttachmentGrid>
-                ) : null}
-                {message.text && <div className="whitespace-pre-wrap break-words">{message.text}</div>}
-                {message.attachments?.length ? (
-                  <ul className="m-0 list-none p-0 text-xs" aria-label="File names">
-                    {message.attachments.map(file => <li key={file.id} className="break-words">{file.name}</li>)}
-                  </ul>
-                ) : null}
-              </div>
-            </UserMessage>
+              <UserMessage>
+                <div className={style({ display: "flex", flexDirection: "column", gap: 12 })}>
+                  {message.attachments?.length ? (
+                    <LightboxTrigger>
+                      <AttachmentGrid
+                        aria-label="Uploaded files"
+                        align="end"
+                        styles={style({ maxWidth: 380, height: 128 })}
+                      >
+                        {message.attachments.map(attachment => (
+                          <AttachmentGridItem
+                            key={attachment.id}
+                            id={attachment.id}
+                            aria-label={attachment.name}
+                            textValue={attachment.name}
+                          >
+                            <AttachmentPreview
+                              mimeType={attachment.mimeType}
+                              slot="thumbnail"
+                              src={attachment.src}
+                            />
+                          </AttachmentGridItem>
+                        ))}
+                      </AttachmentGrid>
+                      <AttachmentLightbox attachments={message.attachments} />
+                    </LightboxTrigger>
+                  ) : null}
+                  {message.text && <div className="whitespace-pre-wrap break-words">{message.text}</div>}
+                </div>
+              </UserMessage>
             <div className="flex justify-end">
               <ActionButton isQuiet size="S" isDisabled={isBusy} onPress={() => onEdit(message)}>Edit</ActionButton>
             </div>

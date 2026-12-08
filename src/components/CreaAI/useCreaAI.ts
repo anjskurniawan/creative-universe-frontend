@@ -15,10 +15,36 @@ export function useCreaAI() {
   const [pendingId, setPendingId] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pending = useRef<{ conversationId: string; messageId: string; responseText: string } | null>(null);
+  const previewUrls = useRef(new Set<string>());
   const active = conversations.find(conversation => conversation.id === activeId);
 
   useEffect(() => () => {
     if (timer.current !== null) clearTimeout(timer.current);
+  }, []);
+
+  // Native PromptField creates local object URLs for image previews. Keep them
+  // alive while either the draft or a sent message references them.
+  useEffect(() => {
+    const current = new Set<string>();
+    for (const attachment of attachments) {
+      if (attachment.image?.startsWith("blob:")) current.add(attachment.image);
+    }
+    for (const conversation of conversations) {
+      for (const message of conversation.messages) {
+        for (const attachment of message.attachments ?? []) {
+          if (attachment.src?.startsWith("blob:")) current.add(attachment.src);
+        }
+      }
+    }
+    for (const url of previewUrls.current) {
+      if (!current.has(url)) URL.revokeObjectURL(url);
+    }
+    previewUrls.current = current;
+  }, [attachments, conversations]);
+
+  useEffect(() => () => {
+    for (const url of previewUrls.current) URL.revokeObjectURL(url);
+    previewUrls.current.clear();
   }, []);
 
   function resetComposer() {
@@ -103,6 +129,7 @@ export function useCreaAI() {
         id: String(file.id),
         name: file.file.name,
         mimeType: file.file.type,
+        src: file.image || undefined,
       })),
     };
     const response = pendingMessage();

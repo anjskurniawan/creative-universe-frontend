@@ -2,6 +2,7 @@ export interface ChatAttachment {
   id: string;
   name: string;
   mimeType: string;
+  src?: string;
 }
 
 export interface ChatMessage {

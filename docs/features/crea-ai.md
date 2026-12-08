@@ -10,7 +10,7 @@ Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt
 - Native Spectrum AI Chat, Thread, UserMessage, PromptField, attachments, suggestions, response status and feedback.
 - Native Spectrum 2 list, search, dialogs, and actions.
 - Local in-memory conversation creation, selection, search, simulated streaming response, stop (preserving partial output), and copy.
-- Attachments are selected locally; sent messages use native AttachmentGrid with file-type previews and accessible filenames, not uploaded content. No AI request or workspace data access occurs.
+- Attachments are selected locally; sent messages use native AttachmentGrid and retain local image previews. No AI request or workspace data access occurs.
 - Conversation state is not persisted and resets on reload. The current conversation is view state on the single route.
 - Real model selection and production tools are outside this prototype.
 
@@ -36,3 +36,9 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Mock response text reflects the chosen command, context labels, and attachment count without accessing workspace records or analyzing files. Regeneration repeats the same simulation; editing a submitted prompt converts its context references to plain text.
 - Desktop history toggle remains mounted for keyboard focus; mobile history remains a native dialog. Filtered history selection, scroll containment, bottom safe-area spacing, and streamed message announcements are addressed in source.
 - No real model picker, web search, image generation, microphone service, or production context retrieval is simulated as a working integration. Runtime validation is still outstanding.
+
+## Native attachment example
+
+- Follow the official [Spectrum AI attachments and chat thread examples](https://react-spectrum.adobe.com/ai-components): PromptFieldAttachmentList and AttachmentGrid are wrapped in LightboxTrigger with LightboxCarousel, LightboxPicker, and LightboxItems.
+- Selected files support the native insert menu, removal, paste, and drag/drop. Images retain their local preview after submission; other files show a native placeholder with filename and MIME type in the lightbox. No files are uploaded or analyzed.
+- Local image object URLs are released when no draft or conversation references them, and on workspace unmount. Existing context and command actions are unchanged. Browser/build verification is outstanding.
