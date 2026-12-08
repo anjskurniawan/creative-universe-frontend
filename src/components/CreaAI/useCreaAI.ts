@@ -3,6 +3,10 @@ import { PromptFieldValue, type PromptFieldAttachment } from "@react-spectrum/ai
 import { demoResponse } from "./creaAI.data";
 import type { ChatMessage, Conversation } from "./creaAI.types";
 
+function pendingMessage(): ChatMessage {
+  return { id: crypto.randomUUID(), role: "pending", text: "Preparing a demo response…" };
+}
+
 export function useCreaAI() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -28,25 +32,55 @@ export function useCreaAI() {
     resetComposer();
   }
 
-  function completeResponse(stopped = false) {
-    const request = pending.current;
-    if (!request) return;
+  function updateConversation(id: string, update: (conversation: Conversation) => Conversation) {
+    setConversations(current => current.map(conversation => conversation.id === id ? update(conversation) : conversation));
+  }
+
+  function cancelPending() {
     if (timer.current !== null) clearTimeout(timer.current);
     timer.current = null;
     pending.current = null;
     setPendingId(null);
-    setConversations(current => current.map(conversation =>
-      conversation.id === request.conversationId
-        ? {
-            ...conversation,
-            messages: conversation.messages.map(message =>
-              message.id === request.messageId
-                ? { ...message, role: stopped ? "stopped" : "assistant", text: stopped ? (message.role === "streaming" ? message.text : "") : demoResponse }
-                : message,
-            ),
-          }
-        : conversation,
-    ));
+  }
+
+  function completeResponse(stopped = false) {
+    const request = pending.current;
+    if (!request) return;
+    cancelPending();
+    updateConversation(request.conversationId, conversation => ({
+      ...conversation,
+      messages: conversation.messages.map(message =>
+        message.id === request.messageId
+          ? {
+              ...message,
+              role: stopped ? "stopped" : "assistant",
+              text: stopped ? (message.role === "streaming" ? message.text : "") : demoResponse,
+            }
+          : message,
+      ),
+    }));
+  }
+
+  function startResponse(conversationId: string, messageId: string) {
+    pending.current = { conversationId, messageId };
+    setPendingId(conversationId);
+    let offset = 0;
+
+    function streamNext() {
+      if (pending.current?.messageId !== messageId) return;
+      offset = Math.min(demoResponse.length, offset + 12);
+      const chunk = demoResponse.slice(0, offset);
+      updateConversation(conversationId, conversation => ({
+        ...conversation,
+        messages: conversation.messages.map(message =>
+          message.id === messageId ? { ...message, role: "streaming", text: chunk } : message,
+        ),
+      }));
+      if (offset === demoResponse.length) completeResponse();
+      else timer.current = setTimeout(streamNext, 65);
+    }
+
+    timer.current = setTimeout(streamNext, 600);
   }
 
   function submit(prompt: PromptFieldValue, files: PromptFieldAttachment[]) {
@@ -55,7 +89,6 @@ export function useCreaAI() {
     if (!text && !files.length) return;
 
     const conversationId = activeId ?? crypto.randomUUID();
-    const messageId = crypto.randomUUID();
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),
       role: "user",
@@ -66,7 +99,7 @@ export function useCreaAI() {
         mimeType: file.file.type,
       })),
     };
-    const response: ChatMessage = { id: messageId, role: "pending", text: "Preparing a demo response…" };
+    const response = pendingMessage();
     const title = text.replace(/\s+/g, " ").slice(0, 70) || files[0]?.file.name || "New chat";
 
     setConversations(current => {
@@ -78,32 +111,72 @@ export function useCreaAI() {
     });
     setActiveId(conversationId);
     resetComposer();
-    pending.current = { conversationId, messageId };
-    setPendingId(conversationId);
-    let offset = 0;
-    function streamNext() {
-      if (pending.current?.messageId !== messageId) return;
-      offset = Math.min(demoResponse.length, offset + 12);
-      const chunk = demoResponse.slice(0, offset);
-      setConversations(current => current.map(conversation =>
-        conversation.id === conversationId
-          ? {
-              ...conversation,
-              messages: conversation.messages.map(message =>
-                message.id === messageId ? { ...message, role: "streaming", text: chunk } : message,
-              ),
-            }
-          : conversation,
-      ));
-      if (offset === demoResponse.length) completeResponse();
-      else timer.current = setTimeout(streamNext, 65);
+    startResponse(conversationId, response.id);
+  }
+
+  function renameConversation(id: string, title: string) {
+    const next = title.trim();
+    if (next) updateConversation(id, conversation => ({ ...conversation, title: next }));
+  }
+
+  function togglePin(id: string) {
+    updateConversation(id, conversation => ({ ...conversation, isPinned: !conversation.isPinned }));
+  }
+
+  function deleteConversation(id: string) {
+    if (pending.current?.conversationId === id) cancelPending();
+    setConversations(current => current.filter(conversation => conversation.id !== id));
+    if (activeId === id) {
+      setActiveId(null);
+      resetComposer();
     }
-    timer.current = setTimeout(streamNext, 600);
+  }
+
+  function regenerate(messageId: string) {
+    if (!active || pending.current) return;
+    const last = active.messages.at(-1);
+    if (last?.id !== messageId || (last.role !== "assistant" && last.role !== "stopped")) return;
+
+    const response = pendingMessage();
+    updateConversation(active.id, conversation => ({
+      ...conversation,
+      messages: [...conversation.messages.slice(0, -1), response],
+    }));
+    startResponse(active.id, response.id);
+  }
+
+  function editPrompt(messageId: string, text: string) {
+    if (!active || pending.current) return;
+    const index = active.messages.findIndex(message => message.id === messageId && message.role === "user");
+    if (index < 0) return;
+    const original = active.messages[index];
+    const next = text.trim();
+    if ((!next && !original.attachments?.length) || next === original.text) return;
+
+    const response = pendingMessage();
+    updateConversation(active.id, conversation => ({
+      ...conversation,
+      messages: [
+        ...conversation.messages.slice(0, index),
+        { ...original, text: next },
+        response,
+      ],
+    }));
+    startResponse(active.id, response.id);
+  }
+
+  function setFeedback(messageId: string, feedback: ChatMessage["feedback"]) {
+    if (!active) return;
+    updateConversation(active.id, conversation => ({
+      ...conversation,
+      messages: conversation.messages.map(message => message.id === messageId ? { ...message, feedback } : message),
+    }));
   }
 
   return {
     conversations, active, activeId, value, setValue, attachments, setAttachments,
-    selectConversation, submit, stop: () => completeResponse(true),
+    selectConversation, submit, renameConversation, togglePin, deleteConversation,
+    regenerate, editPrompt, setFeedback, stop: () => completeResponse(true),
     isGenerating: pendingId !== null && pendingId === activeId,
     isBusyElsewhere: pendingId !== null && pendingId !== activeId,
   };

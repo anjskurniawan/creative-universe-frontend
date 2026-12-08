@@ -1,20 +1,25 @@
 import { ActionButton, Text } from "@react-spectrum/s2/ActionButton";
-import { ListView, ListViewItem } from "@react-spectrum/s2/ListView";
+import { ListView, ListViewItem, Text as ListText } from "@react-spectrum/s2/ListView";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Add from "@react-spectrum/s2/icons/Add";
 import { useState } from "react";
-import type { Conversation } from "./creaAI.types";
+import PinOn from "@react-spectrum/s2/icons/PinOn";
+import { ChatActions } from "./ChatActions";
+import type { Conversation, ConversationAction } from "./creaAI.types";
 
 interface ChatHistoryProps {
   conversations: Conversation[];
   activeId: string | null;
   onSelect: (id: string | null) => void;
+  onAction: (action: ConversationAction, conversation: Conversation) => void;
 }
 
-export default function ChatHistory({ conversations, activeId, onSelect }: ChatHistoryProps) {
+export default function ChatHistory({ conversations, activeId, onSelect, onAction }: ChatHistoryProps) {
   const [query, setQuery] = useState("");
-  const filtered = conversations.filter(chat => chat.title.toLowerCase().includes(query.trim().toLowerCase()));
+  const filtered = conversations
+    .filter(chat => chat.title.toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
 
   return (
     <nav aria-label="Chat history" className="flex min-h-0 flex-1 flex-col gap-4">
@@ -38,7 +43,13 @@ export default function ChatHistory({ conversations, activeId, onSelect }: ChatH
           }}
           styles={style({ width: "full", flexGrow: 1 })}
         >
-          {chat => <ListViewItem id={chat.id} textValue={chat.title}>{chat.title}</ListViewItem>}
+          {chat => (
+            <ListViewItem id={chat.id} textValue={chat.title}>
+              {chat.isPinned && <PinOn />}
+              <ListText slot="label">{chat.title}</ListText>
+              <ChatActions conversation={chat} onAction={onAction} />
+            </ListViewItem>
+          )}
         </ListView>
       ) : (
         <p className={style({ font: "body", color: "gray-700", margin: 0 })}>

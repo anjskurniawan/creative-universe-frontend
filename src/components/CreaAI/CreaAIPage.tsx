@@ -7,25 +7,44 @@ import { Dialog, DialogContainer, Heading, Content, Button, ButtonGroup } from "
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell, Container } from "@/components/Layout";
 import ChatComposer from "./ChatComposer";
+import { ChatActions, DeleteChatDialog, EditPromptDialog, RenameChatDialog } from "./ChatActions";
+import type { ChatMessage, Conversation, ConversationAction } from "./creaAI.types";
 import ChatHistory from "./ChatHistory";
 import ChatThread from "./ChatThread";
 import { suggestions } from "./creaAI.data";
 import { useCreaAI } from "./useCreaAI";
 
+type ChatDialog = { kind: "rename" | "delete"; conversation: Conversation } | { kind: "edit"; message: ChatMessage; conversationId: string };
+
 export default function CreaAIPage() {
   const chat = useCreaAI();
   const [desktopHistory, setDesktopHistory] = useState(true);
   const [mobileHistory, setMobileHistory] = useState(false);
+  const [dialog, setDialog] = useState<ChatDialog | null>(null);
 
   function selectChat(id: string | null) {
     chat.selectConversation(id);
     setMobileHistory(false);
   }
 
+  function handleAction(action: ConversationAction, conversation: Conversation) {
+    if (action === "pin") {
+      chat.togglePin(conversation.id);
+      return;
+    }
+    setMobileHistory(false);
+    setDialog({ kind: action, conversation });
+  }
+
+  function closeDialog() {
+    setDialog(null);
+  }
+
   const history = {
     conversations: chat.conversations,
     activeId: chat.activeId,
     onSelect: selectChat,
+    onAction: handleAction,
   };
 
   const composer = (
@@ -65,11 +84,20 @@ export default function CreaAIPage() {
             )}
             <h2 className={`min-w-0 flex-1 truncate ${style({ font: "title", margin: 0 })}`}>{chat.active?.title ?? "Crea AI"}</h2>
             <ActionButton isQuiet onPress={() => selectChat(null)}>New chat</ActionButton>
+            {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
           </header>
           {chat.active ? (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col pb-4 pt-4">
               <Chat key={chat.active.id} styles={style({ width: "full", height: "full" })}>
-                <ChatThread messages={chat.active.messages} />
+                <ChatThread
+                  messages={chat.active.messages}
+                  isBusy={chat.isGenerating || chat.isBusyElsewhere}
+                  onEdit={message => {
+                    if (chat.activeId) setDialog({ kind: "edit", message, conversationId: chat.activeId });
+                  }}
+                  onRegenerate={chat.regenerate}
+                  onFeedback={chat.setFeedback}
+                />
                 {composer}
               </Chat>
             </Container>
@@ -104,6 +132,26 @@ export default function CreaAIPage() {
               <Button variant="secondary" onPress={() => setMobileHistory(false)}>Close</Button>
             </ButtonGroup>
           </Dialog>
+        )}
+      </DialogContainer>
+      <DialogContainer onDismiss={closeDialog}>
+        {dialog?.kind === "rename" && (
+          <RenameChatDialog key={dialog.conversation.id} conversation={dialog.conversation} onClose={closeDialog} onSave={title => {
+            chat.renameConversation(dialog.conversation.id, title);
+            closeDialog();
+          }} />
+        )}
+        {dialog?.kind === "delete" && (
+          <DeleteChatDialog conversation={dialog.conversation} onDelete={() => {
+            chat.deleteConversation(dialog.conversation.id);
+            closeDialog();
+          }} />
+        )}
+        {dialog?.kind === "edit" && (
+          <EditPromptDialog key={dialog.message.id} message={dialog.message} onClose={closeDialog} onSave={text => {
+            if (chat.activeId === dialog.conversationId) chat.editPrompt(dialog.message.id, text);
+            closeDialog();
+          }} />
         )}
       </DialogContainer>
     </AppShell>

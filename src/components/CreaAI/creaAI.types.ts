@@ -9,10 +9,14 @@ export interface ChatMessage {
   role: "user" | "assistant" | "pending" | "streaming" | "stopped";
   text: string;
   attachments?: ChatAttachment[];
+  feedback?: "up" | "down" | null;
 }
 
 export interface Conversation {
   id: string;
   title: string;
+  isPinned?: boolean;
   messages: ChatMessage[];
 }
+
+export type ConversationAction = "rename" | "pin" | "delete";

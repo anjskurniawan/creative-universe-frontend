@@ -1,6 +1,6 @@
 # Crea AI
 
-Status: Initial frontend implementation, prototype only.
+Status: Frontend implementation, prototype only.
 
 Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt behavior is unchanged.
 
@@ -12,6 +12,14 @@ Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt
 - Local in-memory conversation creation, selection, search, simulated streaming response, stop (preserving partial output), and copy.
 - Attachments are selected locally; sent messages use native AttachmentGrid with file-type previews and accessible filenames, not uploaded content. No AI request or workspace data access occurs.
 - Conversation state is not persisted and resets on reload. The current conversation is view state on the single route.
-- Model selection, tool integration, advanced history actions, and shared role context are deferred.
+- Model selection, tool integration, and shared role context are deferred.
 
 This baseline keeps existing global navigation on mobile. Responsive layout and accessibility require browser validation.
+
+## Conversation management
+
+- Native ActionMenu in chat history and conversation header supports rename, pin/unpin, and delete. Pinned items appear first; other items retain activity order.
+- Native Dialog and AlertDialog handle rename, destructive deletion, and prompt editing.
+- Edit a previous user prompt to regenerate from that point. The dialog explicitly warns that subsequent messages are replaced; prior turns and attachment references are retained.
+- Regenerate the latest completed or stopped response only. Both editing and regeneration are disabled during generation. Feedback is controlled per response and stays with the conversation in memory.
+- All actions operate locally and do not call an AI service. Browser and build validation remain outstanding.

@@ -18,16 +18,26 @@ async function copyResponse(text: string) {
   }
 }
 
-export default function ChatThread({ messages }: { messages: ChatMessage[] }) {
+interface ChatThreadProps {
+  messages: ChatMessage[];
+  isBusy: boolean;
+  onEdit: (message: ChatMessage) => void;
+  onRegenerate: (id: string) => void;
+  onFeedback: (id: string, feedback: ChatMessage["feedback"]) => void;
+}
+
+export default function ChatThread({ messages, isBusy, onEdit, onRegenerate, onFeedback }: ChatThreadProps) {
+  const lastId = messages.at(-1)?.id;
   return (
     <Thread items={messages} aria-label="Crea AI conversation">
       {message => (
         <ThreadItem
           id={message.id}
           textValue={message.text || message.attachments?.map(file => file.name).join(", ")}
-          isStreaming={message.role === "streaming"}
+          isStreaming={message.role === "pending" || message.role === "streaming" ? true : message.role === "user" ? undefined : false}
         >
           {message.role === "user" ? (
+            <>
             <UserMessage>
               <div className="flex min-w-0 flex-col gap-2">
                 {message.attachments?.length ? (
@@ -42,6 +52,10 @@ export default function ChatThread({ messages }: { messages: ChatMessage[] }) {
                 {message.text && <div className="whitespace-pre-wrap break-words">{message.text}</div>}
               </div>
             </UserMessage>
+            <div className="flex justify-end">
+              <ActionButton isQuiet size="S" isDisabled={isBusy} onPress={() => onEdit(message)}>Edit</ActionButton>
+            </div>
+            </>
           ) : message.role === "pending" ? (
             <ResponseStatus status="pending">
               <ResponseStatusTitle pixelLoader={cc}>{message.text}</ResponseStatusTitle>
@@ -52,6 +66,7 @@ export default function ChatThread({ messages }: { messages: ChatMessage[] }) {
             <>
               {message.text && <div className={prose()}><p>{message.text}</p></div>}
               <Alert variant="neutral">Response stopped.</Alert>
+              {message.id === lastId && <ActionButton isQuiet size="S" isDisabled={isBusy} onPress={() => onRegenerate(message.id)}>Regenerate</ActionButton>}
             </>
           ) : (
             <>
@@ -60,7 +75,8 @@ export default function ChatThread({ messages }: { messages: ChatMessage[] }) {
                 <ActionButton isQuiet size="S" aria-label="Copy response" onPress={() => void copyResponse(message.text)}>
                   <Copy />
                 </ActionButton>
-                <MessageFeedback size="S" />
+                <MessageFeedback size="S" value={message.feedback ?? null} onChange={feedback => onFeedback(message.id, feedback)} />
+                {message.id === lastId && <ActionButton isQuiet size="S" isDisabled={isBusy} onPress={() => onRegenerate(message.id)}>Regenerate</ActionButton>}
               </div>
             </>
           )}
