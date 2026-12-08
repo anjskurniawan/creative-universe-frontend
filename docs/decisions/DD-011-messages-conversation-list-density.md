@@ -1,7 +1,8 @@
 # DD-011: Messages Conversation List Density
 
 Date: 2026-12-08
-Status: Approved
+Status: Superseded
+Superseded by: [DD-013](DD-013-messages-conversation-avatar-proportion.md)
 
 ## Decision
 

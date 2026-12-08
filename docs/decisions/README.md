@@ -20,8 +20,9 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-008 | [AppShowcase Interaction](DD-008-app-showcase.md) | Feature | Approved |
 | DD-009 | [Prototype Application Navigation](DD-009-prototype-navigation.md) | System | Approved |
 | DD-010 | [Messages Mobile Navigation](DD-010-messages-mobile-navigation.md) | Feature | Approved |
-| DD-011 | [Messages Conversation List Density](DD-011-messages-conversation-list-density.md) | Feature | Approved |
+| DD-011 | [Messages Conversation List Density](DD-011-messages-conversation-list-density.md) | Feature | Superseded |
 | DD-012 | [Messages Mobile List Boundary](DD-012-messages-mobile-list-boundary.md) | Feature | Approved |
+| DD-013 | [Messages Conversation Avatar Proportion](DD-013-messages-conversation-avatar-proportion.md) | Feature | Approved |
 
 ## Decision Status
 

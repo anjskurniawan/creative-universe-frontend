@@ -15,7 +15,6 @@ interface MessageItemProps {
 
 const rowStyle = style<{ isFocusVisible: boolean }>({
   display: "flex",
-  gap: 12,
   paddingX: 16,
   outlineColor: "focus-ring",
   outlineStyle: { default: "none", isFocusVisible: "solid" },
@@ -23,7 +22,7 @@ const rowStyle = style<{ isFocusVisible: boolean }>({
   outlineOffset: -2,
 });
 
-const regularRowStyle = style({ alignItems: "start", paddingY: 12 });
+const regularRowStyle = style({ alignItems: "start", gap: 12, paddingY: 12 });
 const compactRowStyle = style({ alignItems: "center", paddingY: 8, minHeight: 56 });
 
 const regularTextStyle = style({
@@ -58,14 +57,18 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       onPress={onOpen}
       data-conversation-id={item.id}
       aria-current={isSelected ? "true" : undefined}
-      className={state => `${rowStyle(state)} ${isCompact ? `${compactRowStyle} max-md:rounded-none` : regularRowStyle} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
+      className={state => `${rowStyle(state)} ${isCompact ? `${compactRowStyle} gap-2 max-md:rounded-none` : regularRowStyle} ${isSelected ? selectedStyle(state) : idleStyle(state)} relative w-full cursor-pointer text-left text-inherit`}
     >
       {isSelected && (
         <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${style({ backgroundColor: "accent", borderRadius: "full" })}`} />
       )}
-      <div className={style({ width: 40, flexShrink: 0 })}>
-        <Avatar src={item.avatarSrc} size={40} alt="" />
-      </div>
+      {isCompact ? (
+        <Avatar src={item.avatarSrc} size={48} alt="" />
+      ) : (
+        <div className={style({ width: 40, flexShrink: 0 })}>
+          <Avatar src={item.avatarSrc} size={40} alt="" />
+        </div>
+      )}
       <div className={isCompact ? compactTextStyle : regularTextStyle}>
         <span className={`truncate ${isCompact ? (item.isRead ? style({ font: "ui-sm", fontWeight: "medium" }) : style({ font: "ui-sm", fontWeight: "bold" })) : `${style({ font: "ui" })} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
         <span className={`truncate ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : `${style({ font: "detail" })} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
