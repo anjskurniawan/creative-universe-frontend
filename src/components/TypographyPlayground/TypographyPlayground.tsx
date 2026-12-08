@@ -171,6 +171,27 @@ export default function TypographyPlayground() {
         <div><Button variant="secondary" onPress={() => setCustomText("")}>Reset sample</Button></div>
       </section>
 
+      <section className="mt-8 flex flex-col gap-3" aria-labelledby="article-preview">
+        <header className="flex flex-col gap-1">
+          <h2 id="article-preview" className={style({ font: "title-lg" })}>Article preview</h2>
+          <p className={metadataStyle}>Test typography hierarchy and reading comfort in context.</p>
+        </header>
+        <article className={`flex min-w-0 flex-col gap-4 p-4 md:p-6 ${panelStyle}`}>
+          <header className="flex flex-col gap-2">
+            <p className={style({ font: "detail-sm" })}>Creative Universe · December 9, 2026</p>
+            <h3 className={style({ font: "heading-lg" })}>Designing a better creative workflow</h3>
+            <p className={style({ font: "detail" })}>Creative Team · 1 min read</p>
+          </header>
+          <p className={style({ font: "body" })}>
+            A shared creative workspace helps teams stay aligned from the first idea to the final delivery.
+            By bringing project updates, design feedback, and daily tasks into one place, everyone can
+            focus on the work that matters. A clear information hierarchy and consistent visual language
+            make it easier to find information, understand priorities, and collaborate across different devices.
+          </p>
+        </article>
+        <p className={metadataStyle}>Heading: heading-lg · Body: body · Metadata: detail / detail-sm</p>
+      </section>
+
       <div ref={containerRef} className="mt-8 flex min-w-0 flex-col gap-8">
         {groups.map(group => (
           <section key={group.name} aria-labelledby={`scale-${group.name}`} className="flex min-w-0 flex-col gap-3">
