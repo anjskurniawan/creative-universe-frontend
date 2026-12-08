@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardPreview, Image, Text } from "@react-spectrum/s2/Card";
+import { Card, CardPreview, Image, Text, Footer } from "@react-spectrum/s2/Card";
 import { Button } from "@react-spectrum/s2/Button";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import styles from "./ApplicationCard.module.css";
@@ -30,11 +30,13 @@ export default function ApplicationCard({ onOpen }: { onOpen: () => void }) {
           <Text slot="title">{application.name}</Text>
           <Text slot="description">{application.description}</Text>
         </div>
-        <div className={styles.actions}>
-          <Button size="S" variant="primary" onPress={onOpen}>
-            Open application
-          </Button>
-        </div>
+        <Footer>
+          <div className={styles.actions}>
+            <Button size="L" variant="primary" onPress={onOpen}>
+              Open application
+            </Button>
+          </div>
+        </Footer>
       </div>
     </Card>
   );
