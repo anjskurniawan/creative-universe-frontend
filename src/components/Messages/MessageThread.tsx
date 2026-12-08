@@ -71,7 +71,9 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                     <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
                       <div className={style({ font: "detail", color: "gray-700" })}>{message.isOwn ? "You" : message.sender} · {message.time}</div>
                       <div className="min-w-0 max-w-full">
-                        <UserMessage><span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</span></UserMessage>
+                        <UserMessage styles={message.isOwn ? style({ backgroundColor: "transparent" }) : undefined}>
+                          <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</span>
+                        </UserMessage>
                       </div>
                     </div>
                   </div>
