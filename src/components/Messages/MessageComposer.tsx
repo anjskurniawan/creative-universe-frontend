@@ -5,7 +5,6 @@ import { CloseButton } from "@react-spectrum/s2/CloseButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import Checkmark from "@react-spectrum/s2/icons/Checkmark";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
-import { FileTrigger } from "@react-spectrum/s2/FileTrigger";
 import { MenuTrigger, Menu, MenuItem, Text } from "@react-spectrum/s2/Menu";
 import ImageIcon from "@react-spectrum/s2/icons/Image";
 import FileIcon from "@react-spectrum/s2/icons/File";
@@ -383,8 +382,23 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                     </div>
                   )}
                 </div>
-                <FileTrigger ref={mediaPicker} acceptedFileTypes={["image/*", "video/*"]} allowsMultiple onSelect={selectFiles} />
-                <FileTrigger ref={filePicker} allowsMultiple onSelect={selectFiles} />
+                <input
+                  ref={mediaPicker}
+                  type="file"
+                  hidden
+                  accept="image/*,video/*"
+                  multiple
+                  onClick={event => event.stopPropagation()}
+                  onChange={event => selectFiles(event.currentTarget.files)}
+                />
+                <input
+                  ref={filePicker}
+                  type="file"
+                  hidden
+                  multiple
+                  onClick={event => event.stopPropagation()}
+                  onChange={event => selectFiles(event.currentTarget.files)}
+                />
               </div>
             )}
             <TextField
