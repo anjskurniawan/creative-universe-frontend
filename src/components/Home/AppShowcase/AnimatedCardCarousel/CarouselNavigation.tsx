@@ -9,7 +9,8 @@ import styles from "./AnimatedCardCarousel.module.css";
 
 const navigationVisuals = style<{ isHovered: boolean; isPressed: boolean; isDisabled: boolean }>({
   backgroundColor: { default: "base", isHovered: "gray-100", isPressed: "gray-200", isDisabled: "gray-100" },
-  color: { default: "neutral", isDisabled: "disabled" },
+  color: { default: "neutral", isDisabled: "disabled", forcedColors: { default: "ButtonText", isDisabled: "GrayText" } },
+  "--iconPrimary": { type: "fill", value: "currentColor" },
   outlineColor: { default: "focus-ring", forcedColors: "Highlight" },
   borderRadius: "full",
 });
