@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState, type ComponentRef } from "react";
+import { useRef, useState, useSyncExternalStore, type ComponentRef } from "react";
 import { Chat, PromptField } from "@react-spectrum/ai";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
-import History from "@react-spectrum/s2/icons/History";
+import { createIcon } from "@react-spectrum/s2/Icon";
 import Add from "@react-spectrum/s2/icons/Add";
 import { DialogContainer } from "@react-spectrum/s2/Dialog";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -20,19 +20,38 @@ import { useCreaAI } from "./useCreaAI";
 
 type ChatDialog = { kind: "rename" | "delete"; conversation: Conversation } | { kind: "edit"; message: ChatMessage; conversationId: string };
 
+const SidebarIcon = createIcon(props => (
+  <svg viewBox="0 0 20 20" fill="none" {...props}>
+    <rect x="2.75" y="3.25" width="14.5" height="13.5" rx="1.5" stroke="var(--iconPrimary, currentColor)" strokeWidth="1.5" />
+    <path d="M7.25 3.5v13" stroke="var(--iconPrimary, currentColor)" strokeWidth="1.5" />
+  </svg>
+));
+
+function subscribeMobile(callback: () => void) {
+  const query = window.matchMedia("(max-width: 767px)");
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+
 export default function CreaAIPage() {
   const chat = useCreaAI();
   const { role } = usePrototypeRole();
   const config = getPromptConfig(role ?? "creative");
   const promptRef = useRef<ComponentRef<typeof PromptField>>(null);
-  const [historyOpen, setHistoryOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
+  const sidebarToggleRef = useRef<ComponentRef<typeof ActionButton>>(null);
   const canStartNewChat = Boolean(chat.active || chat.value.toString().trim() || chat.attachments.length);
   const [dialog, setDialog] = useState<ChatDialog | null>(null);
 
   function selectChat(id: string | null) {
     chat.selectConversation(id);
-    if (window.matchMedia("(max-width: 767px)").matches) setHistoryOpen(false);
-    if (id === null) requestAnimationFrame(() => promptRef.current?.focus());
+    if (isMobile) setSidebarOpen(false);
+    if (id === null || isMobile) requestAnimationFrame(() => promptRef.current?.focus());
   }
 
   function handleAction(action: ConversationAction, conversation: Conversation) {
@@ -41,6 +60,11 @@ export default function CreaAIPage() {
       return;
     }
     setDialog({ kind: action, conversation });
+  }
+
+  function closeSidebar() {
+    setSidebarOpen(false);
+    sidebarToggleRef.current?.focus();
   }
 
   function closeDialog() {
@@ -77,16 +101,17 @@ export default function CreaAIPage() {
       <header className="flex min-h-12 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8">
         <TooltipTrigger placement="bottom">
           <ActionButton
+            ref={sidebarToggleRef}
             isQuiet
             size="M"
-            aria-label={historyOpen ? "Hide chat history" : "Show chat history"}
-            aria-expanded={historyOpen}
-            aria-controls="crea-ai-history"
-            onPress={() => setHistoryOpen(current => !current)}
+            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            aria-expanded={sidebarOpen}
+            aria-controls="crea-ai-sidebar"
+            onPress={() => setSidebarOpen(current => !current)}
           >
-            <History />
+            <SidebarIcon />
           </ActionButton>
-          <Tooltip>{historyOpen ? "Hide chat history" : "Show chat history"}</Tooltip>
+          <Tooltip>{sidebarOpen ? "Close sidebar" : "Open sidebar"}</Tooltip>
         </TooltipTrigger>
         <div className="min-w-0 flex-1">
           {chat.active && (
@@ -103,16 +128,29 @@ export default function CreaAIPage() {
         )}
         {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
       </header>
-      <div className="flex min-h-0 flex-1">
+      <div className="relative isolate flex min-h-0 flex-1">
+        {sidebarOpen && (
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 z-10 md:hidden ${style({ backgroundColor: "transparent-overlay-1000/20" })}`}
+            onClick={closeSidebar}
+          />
+        )}
         <aside
-          id="crea-ai-history"
-          aria-label="Chat history"
-          hidden={!historyOpen}
-          className={`${historyOpen ? "flex" : "hidden"} w-full shrink-0 flex-col overflow-hidden p-4 md:w-[280px] md:border-0 md:border-r md:border-solid ${style({ backgroundColor: "base", borderColor: "gray-300" })}`}
+          id="crea-ai-sidebar"
+          aria-label="Crea AI sidebar"
+          hidden={!sidebarOpen}
+          onKeyDown={event => {
+            if (event.key === "Escape" && !event.defaultPrevented) {
+              event.stopPropagation();
+              closeSidebar();
+            }
+          }}
+          className={`${sidebarOpen ? "flex" : "hidden"} absolute inset-y-0 start-0 z-20 w-[280px] max-w-[85%] shrink-0 flex-col overflow-hidden border-0 border-e border-solid p-4 md:static md:z-auto md:max-w-none ${style({ backgroundColor: "base", borderColor: "gray-300" })}`}
         >
           <ChatHistory {...history} />
         </aside>
-        <section aria-label="Crea AI workspace" className={`${historyOpen ? "hidden md:flex" : "flex"} min-h-0 min-w-0 flex-1 flex-col`}>
+        <section aria-label="Crea AI workspace" inert={sidebarOpen && isMobile} className="flex min-h-0 min-w-0 flex-1 flex-col">
           {chat.active ? (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
               <Chat key={chat.active.id} styles={style({ width: "full", height: "full" })}>

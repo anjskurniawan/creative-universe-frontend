@@ -60,5 +60,5 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 ## Header and history refinement
 
 - Remove the default Crea AI title from the contextual header and the sidebar. Retain the active conversation title when applicable.
-- History uses one initially closed sidebar: a 280px side panel on desktop and a full-width inline history view on mobile, without a modal. The toggle remains available in the fixed header, and choosing a conversation closes mobile history.
+- The initially closed sidebar uses a dedicated sidebar icon and open/close labels. It remains a 280px inline panel on desktop and opens from the left over the still-visible workspace on mobile (maximum 85% viewport width), rather than replacing the entire view. Mobile backdrop and Escape dismiss the sidebar, the workspace is inert while it is open, and selecting a conversation closes it. The header toggle remains accessible.
 - New chat actions in the header and history appear only when the current draft contains text/tokens, attachments, or a submitted conversation exists. New chat resets the draft even when the current conversation is not yet submitted; existing conversation history is preserved.
