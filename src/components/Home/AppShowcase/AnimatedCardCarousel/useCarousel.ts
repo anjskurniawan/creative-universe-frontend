@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { AnimatedCardCarouselProps, CarouselGesture } from "./carousel.types";
 import { getEnabledBoundary, getNavigationTarget } from "./carousel.utils";
-import { useReducedMotion } from "./useReducedMotion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useCarouselAutoplay } from "./useCarouselAutoplay";
 import { useCarouselWheel } from "./useCarouselWheel";
 import { useCarouselDrag } from "./useCarouselDrag";
