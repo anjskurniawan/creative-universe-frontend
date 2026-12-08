@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { SideNavPanelProps, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
+import type { SideNavPanelProps, SideNavProps as SpectrumSideNavProps } from "@react-spectrum/s2/SideNavPanel";
 
 export interface SideNavEntry {
   id: string;
@@ -10,11 +10,11 @@ export interface SideNavEntry {
   children?: readonly SideNavEntry[];
 }
 
-export interface SideNavPropsContract {
+export interface SideNavProps {
   label: string;
   items: readonly SideNavEntry[];
   selectedRoute?: string | null;
-  defaultExpandedKeys?: SideNavProps<SideNavEntry>["defaultExpandedKeys"];
+  defaultExpandedKeys?: SpectrumSideNavProps<SideNavEntry>["defaultExpandedKeys"];
   isCollapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (isCollapsed: boolean) => void;

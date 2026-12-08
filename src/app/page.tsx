@@ -19,7 +19,7 @@ const pages = [
   { label: "Operational Attention", href: "/operational-attention" },
 ];
 
-export default function Home() {
+export default function PlaygroundPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6">
       <h1 className={style({ font: "title-xl" })}>UI Playground</h1>
