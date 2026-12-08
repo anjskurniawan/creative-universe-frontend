@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Popover } from "@react-spectrum/s2/Popover";
 import { MenuTrigger } from "@react-spectrum/s2/Menu";
@@ -41,8 +42,13 @@ export default function AccountMenu({
   onDarkModeChange,
 }: AccountMenuProps) {
   const theme = useTheme();
+  const { openRoleSelection } = usePrototypeRole();
 
   function handleAccountAction(key: string) {
+    if (key === "switch-role") {
+      openRoleSelection();
+      return;
+    }
     if (onAccountAction) {
       onAccountAction(key);
       return;

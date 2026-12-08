@@ -13,7 +13,7 @@ import { useCollapsedPreference } from "./useCollapsedPreference";
 
 export default function SideNavPlayground() {
   const { isDarkMode, setDarkMode } = useTheme();
-  const [route, setRoute] = useState("/sidenav?view=overview");
+  const [route, setRoute] = useState("/playground/sidenav?view=overview");
   const { isCollapsed, onCollapsedChange } = useCollapsedPreference();
 
   return (
@@ -34,7 +34,7 @@ export default function SideNavPlayground() {
         </div>
         <main className={`min-w-0 flex-1 overflow-y-auto p-4 md:p-6 ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link href="/">UI Playground</Link>
+            <Link href="/playground">UI Playground</Link>
             <Switch isSelected={isDarkMode} onChange={setDarkMode}>Dark mode</Switch>
           </div>
           <h1 className={`mt-6 ${style({ font: "heading-xl" })}`}>SideNav</h1>

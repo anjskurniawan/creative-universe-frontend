@@ -12,7 +12,7 @@ export default function NotificationsPage() {
   return (
     <Container variant="compact" className="py-4 sm:py-6">
       <div className={style({ paddingBottom: 16 })}>
-        <LinkButton href="/navbar" variant="secondary" size="M">Back to Navbar</LinkButton>
+        <LinkButton href="/" variant="secondary" size="M">Back to Home</LinkButton>
       </div>
       <section className={`rounded-xl ${style({ backgroundColor: "layer-1" })}`}>
         <NotificationHeader />

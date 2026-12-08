@@ -18,7 +18,7 @@ export default function OperationalAttentionPage() {
     <Container variant="wide" className="flex flex-1 flex-col gap-8 py-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col items-start gap-2">
-          <Link href="/">UI Playground</Link>
+          <Link href="/playground">UI Playground</Link>
           <h1 className={style({ font: "heading-xl", fontWeight: "bold" })}>Operational Attention</h1>
           <p className={style({ font: "body", color: "gray-700" })}>Native Spectrum 2 · Vertical stack · Role-specific preview</p>
         </div>

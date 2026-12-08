@@ -20,6 +20,7 @@ export default function AccountActions({ onAction }: AccountActionsProps) {
       </MenuSection>
 
       <MenuSection aria-label="Other actions">
+        <MenuItem id="switch-role">Switch Role</MenuItem>
         <MenuItem id="help">Help &amp; support</MenuItem>
 
         <MenuItem id="sign-out">Sign out</MenuItem>

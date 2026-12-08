@@ -31,7 +31,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Home](../../src/components/Home/) | Role-based home composition dan attention detail. Public attention data: `allAttentionItems`. | Home, AttentionDetail |
+| [Home](../../src/components/Home/) | Role-based home composition dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
 | [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessagesPopover, MessagesPage |
 | [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationPopover, NotificationsPage |
@@ -46,7 +46,7 @@ Kategori registry bukan struktur folder wajib.
 | [SideNavPlayground](../../src/components/SideNavPlayground/) | Preview module navigation, theme, dan collapse preference. | SideNavPlayground |
 | [ShowcaseCardPlayground](../../src/components/ShowcaseCardPlayground/) | Showcase card preview dan visual testing. | ShowcaseCardPlayground |
 
-Playground bukan komponen produk. Gunakan route dalam `src/app/` untuk menemukan preview yang tersedia.
+Playground bukan komponen produk. Gunakan `/playground` untuk menemukan preview komponen yang tersedia.
 
 ## 6. Public State API
 
@@ -54,6 +54,7 @@ Playground bukan komponen produk. Gunakan route dalam `src/app/` untuk menemukan
 |---|---|---|
 | Messages | MessagesProvider | useMessages |
 | Notifications | NotificationsProvider | useNotifications |
+| [PrototypeRoleProvider](../../src/providers/PrototypeRoleProvider.tsx) | PrototypeRoleProvider | usePrototypeRole |
 | [ThemeProvider](../../src/providers/ThemeProvider.tsx) | ThemeProvider | useTheme |
 
 ## 7. Ownership & Reusability

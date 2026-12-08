@@ -4,6 +4,7 @@ Baca hanya dokumentasi fitur yang relevan dengan tugas. Dokumen fitur melengkapi
 
 | Feature | Documentation | Related modules |
 |---|---|---|
+| Prototype navigation | [Application routes and role selection](prototype-navigation.md) | [PrototypeRoleProvider](../../src/providers/PrototypeRoleProvider.tsx), [Navbar](../../src/components/Navbar/) |
 | Home | [Role-based personalization](home-role-personalization.md) | [Home](../../src/components/Home/), [OperationalAttention](../../src/components/OperationalAttention/) |
 | AppShowcase | [Implementation notes](app-showcase.md) | [AppShowcase](../../src/components/Home/AppShowcase/), [ShowcaseCards](../../src/components/ShowcaseCards/) |
 

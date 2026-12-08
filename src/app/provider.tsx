@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider, useTheme } from "@/providers/ThemeProvider";
+import { PrototypeRoleProvider } from "@/providers/PrototypeRoleProvider";
 import { MessagesProvider } from "@/components/Messages";
 import { NotificationsProvider } from "@/components/Notifications";
 import { useRouter } from "next/navigation";
@@ -34,7 +35,9 @@ function ProviderContent({
       router={{ navigate: router.push }}
     >
       <NotificationsProvider>
-        <MessagesProvider>{children}</MessagesProvider>
+        <MessagesProvider>
+          <PrototypeRoleProvider>{children}</PrototypeRoleProvider>
+        </MessagesProvider>
       </NotificationsProvider>
       <ToastContainer />
     </Provider>

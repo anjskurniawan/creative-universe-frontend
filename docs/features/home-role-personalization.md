@@ -43,20 +43,19 @@ The Workflow variants are reusable, with role-appropriate metrics and data scope
 
 Retain the approved Need Attention ListView for personal/actionable items. The user requested a separate operational section for leaders and administrators, inspired by the previous native Spectrum Card variant of Need Attention (commit d04187e500). That variant used a vertical stack of compact S tertiary Cards with title, description, href and 8px spacing.
 
-Section name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. The initial size S baseline was refined to size M, compact density; see the refinement below. A standalone /operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description, count, and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
+Section name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. The initial size S baseline was refined to size M, compact density; see the refinement below. A standalone /playground/operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description, count, and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
 
 Visibility rule: Operational Attention is an exception-driven attention feed, not a permanent operational navigation menu. Render a card only for a pending, actionable queue with count greater than zero within the selected role's scope. Hide the entire section when no items require action. The playground includes mixed pending/zero fixtures and an All resolved switch to demonstrate the hidden state. Do not reserve space for absent cards or impose a fixed number of visible cards. Ordering follows the supplied queue order; final urgency rules and real data remain pending.
 
-## Role-specific preview routes
+## Role-specific Home and prototype navigation
 
-- /home: approved Creative Agent baseline, existing composition and initial card preserved.
-- /home/user: User, 4:8 desktop layout, Work Requests first, no operational feed or workflow metric.
-- /home/leader: SPV/Manager, 4:8 desktop layout, Team Workflow (Modular) first, Leadership Dashboard, operational attention.
-- /home/admin: Admin, 4:8 desktop layout, Admin Dashboard first, Administrative Overview (Modular), operational attention.
+- `/` is the single Home route for all four roles: Creative Agent, User, SPV/Manager (Leader), and Admin.
+- First access to Home requires a native Spectrum 2 role selection dialog. The selected role is stored in sessionStorage for the current tab; Account Menu → Switch Role reopens the dialog.
+- Home retains the existing role-specific configuration and shared composition. User sees Work Requests first; Leader sees Team Workflow first; Admin sees Admin Dashboard first; Creative Agent keeps the baseline workflow.
+- Personal attention details live at `/attention/[id]`; operational queue details remain at `/operational-attention/[id]`. Back to Home restores the fixture's originating role, including for direct links. These destinations are temporary until their owning product modules exist.
+- Component-only previews live under `/playground`. Login, Messages, and Notifications retain their application routes.
 
-AttentionDetail returns to the Home preview associated with its attention fixture group (Creative Agent, User, Leader, or Admin). The mapping uses unique prototype item IDs and also works for direct detail URLs; it is navigation context only, not authorization. If fixtures are shared across roles in the future, carry explicit originating role context instead.
-
-The three additional previews use shared Home, role-specific greeting, personal attention, prompt suggestions/context tokens, carousel visibility/order, profile and schedule fixtures. Leader/Admin operational cards appear only for pending actionable queues. All role fixtures, app allowlists and dashboard routes are illustrative UI data, not authorization policy or implemented backend features. The new dashboard artwork uses a native Spectrum illustration as a placeholder.
+All role fixtures, app allowlists, and dashboard routes are illustrative UI data, not authorization policy or implemented backend features. See [Prototype navigation](prototype-navigation.md).
 
 Operational Attention refinement: native Card size M, compact density (12px native padding), count uses heading-lg, tabular numerals and a shared trailing alignment. Reserve 2px around the vertical stack for native tertiary Card outlines so they do not clip inside Home's scrollable column; use 12px layout gap to retain approximately 8px visible gap between the 2px outlines. Title and description use 2px micro-spacing.
 

@@ -3,11 +3,16 @@
 import { Container } from "@/components/Layout";
 import Navbar from "@/components/Navbar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { LinkButton } from "@react-spectrum/s2/LinkButton";
-import { getAttentionHomeHref } from "../attention.data";
+import { Button } from "@react-spectrum/s2/Button";
+import { useRouter } from "next/navigation";
+import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
+import { getAttentionRole } from "../attention.data";
 import type { AttentionItemData } from "../attention.types";
 
 export default function AttentionDetail({ item }: { item: AttentionItemData }) {
+  const router = useRouter();
+  const { selectRole } = usePrototypeRole();
+
   return (
     <>
       <Navbar />
@@ -17,7 +22,7 @@ export default function AttentionDetail({ item }: { item: AttentionItemData }) {
         <p className={style({ font: "ui", color: "gray-700" })}>{item.description}</p>
         <p className={style({ font: "body" })}>{item.detail}</p>
         <p className={style({ font: "detail-sm" })}>Mock item for previewing Home interactions.</p>
-        <LinkButton href={getAttentionHomeHref(item.id)} variant="secondary">Back to Home</LinkButton>
+        <Button variant="secondary" onPress={() => { selectRole(getAttentionRole(item.id)); router.push("/"); }}>Back to Home</Button>
       </Container>
     </>
   );

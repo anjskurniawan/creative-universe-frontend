@@ -1,0 +1,25 @@
+# Prototype navigation
+
+Status: Approved, 2026-12-08. Prototype only.
+
+| Route | Responsibility |
+|---|---|
+| `/` | Shared role-based Home and initial role selection |
+| `/login` | Login interface simulation |
+| `/messages` | Messages workspace and conversation selection |
+| `/notifications` | Notifications |
+| `/attention/[id]` | Temporary personal attention detail |
+| `/operational-attention/[id]` | Temporary operational queue detail |
+| `/playground` | Development preview index |
+| `/playground/navbar` | Global navigation preview |
+| `/playground/sidenav` | Side navigation preview |
+| `/playground/action-menu` | Action menu preview |
+| `/playground/picker` | Picker preview |
+| `/playground/showcase-card` | Showcase card preview |
+| `/playground/operational-attention` | Operational attention preview |
+
+The role selection dialog uses Spectrum 2 Dialog and RadioGroup. The active role is stored in sessionStorage; if storage is unavailable, in-memory selection remains usable until reload. Account Menu → Switch Role reopens selection and returns to Home after confirmation. Attention detail return actions restore their fixture role.
+
+No authentication, permissions, role-specific data authorization, or production sessions are introduced. The product route tree specifies login at `/` for guests and Home at `/home` for active accounts; the prototype deliberately differs for UI validation. Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
+
+Decision: [DD-009](../decisions/DD-009-prototype-navigation.md).

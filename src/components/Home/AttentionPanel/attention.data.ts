@@ -1,3 +1,4 @@
+import type { HomeRole } from "../home.types";
 import type { AttentionItemData } from "./attention.types";
 
 export const attentionItems = [
@@ -24,21 +25,21 @@ export const roleAttentionItems = {
   ],
 } as const satisfies Record<string, readonly AttentionItemData[]>;
 
-const attentionHomeRoutes = [
-  { items: attentionItems, href: "/home" },
-  { items: roleAttentionItems.user, href: "/home/user" },
-  { items: roleAttentionItems.leader, href: "/home/leader" },
-  { items: roleAttentionItems.admin, href: "/home/admin" },
-] as const satisfies readonly { items: readonly AttentionItemData[]; href: string }[];
+const attentionRoleGroups = [
+  { items: attentionItems, role: "creative" },
+  { items: roleAttentionItems.user, role: "user" },
+  { items: roleAttentionItems.leader, role: "leader" },
+  { items: roleAttentionItems.admin, role: "admin" },
+] as const satisfies readonly { items: readonly AttentionItemData[]; role: HomeRole }[];
 
-type AttentionFixture = (typeof attentionHomeRoutes)[number]["items"][number];
+type AttentionFixture = (typeof attentionRoleGroups)[number]["items"][number];
 
-export const allAttentionItems = attentionHomeRoutes.flatMap<AttentionFixture>(
+export const allAttentionItems = attentionRoleGroups.flatMap<AttentionFixture>(
   ({ items }) => items
 );
 
-export function getAttentionHomeHref(id: string) {
-  return attentionHomeRoutes.find(({ items }) =>
+export function getAttentionRole(id: string) {
+  return attentionRoleGroups.find(({ items }) =>
     items.some(item => item.id === id)
-  )?.href ?? "/home";
+  )?.role ?? "creative";
 }
