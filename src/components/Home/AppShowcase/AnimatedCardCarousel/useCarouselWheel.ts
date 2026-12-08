@@ -6,7 +6,7 @@ interface CarouselWheelOptions extends CarouselGestureOptions {
   isPreviewOpen: boolean;
 }
 
-export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, selected, layout, appsLength, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected }: CarouselWheelOptions) {
+export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, setHovered, setDragging, setDragOffset, commitOffset }: CarouselWheelOptions) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!wheelDrag || !stage) return;
@@ -41,10 +41,7 @@ export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, sel
       }
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const target = selected + Math.round(offset);
-        const next = layout === "stack" ? Math.max(0, Math.min(appsLength - 1, target)) : ((target % appsLength) + appsLength) % appsLength;
-        setPreviousSelected(next);
-        setSelected(next);
+        commitOffset(Math.round(offset));
         offset = 0;
         setDragOffset(0);
         setDragging(false);
@@ -55,6 +52,6 @@ export function useCarouselWheel({ wheelDrag, isPreviewOpen, stageRef, drag, sel
       stage.removeEventListener("wheel", wheel);
       clearTimeout(timer);
     };
-  }, [wheelDrag, selected, layout, appsLength, isPreviewOpen, stageRef, drag, setHovered, setDragging, setDragOffset, setPreviousSelected, setSelected]);
+  }, [wheelDrag, isPreviewOpen, stageRef, drag, setHovered, setDragging, setDragOffset, commitOffset]);
 
 }

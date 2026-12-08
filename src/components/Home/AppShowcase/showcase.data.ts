@@ -40,9 +40,9 @@ const roleProfiles = {
 };
 
 const roleSchedules = {
-  user: [{ time: "10:00", title: "Campaign briefing" }, { time: "14:00", title: "Design feedback" }],
-  leader: [{ time: "09:00", title: "Team stand-up" }, { time: "13:30", title: "Resource review" }, { time: "15:00", title: "Weekly evaluation" }],
-  admin: [{ time: "10:00", title: "Account onboarding" }, { time: "14:00", title: "Access review" }],
+  user: [{ id: "campaign-briefing", time: "10:00", title: "Campaign briefing" }, { id: "design-feedback", time: "14:00", title: "Design feedback" }],
+  leader: [{ id: "team-stand-up", time: "09:00", title: "Team stand-up" }, { id: "resource-review", time: "13:30", title: "Resource review" }, { id: "weekly-evaluation", time: "15:00", title: "Weekly evaluation" }],
+  admin: [{ id: "account-onboarding", time: "10:00", title: "Account onboarding" }, { id: "access-review", time: "14:00", title: "Access review" }],
 };
 
 export function getShowcaseCards(role: HomeRole): readonly CarouselApp[] {

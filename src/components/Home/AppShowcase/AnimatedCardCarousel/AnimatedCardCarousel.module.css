@@ -113,7 +113,8 @@
   box-shadow: 0 24px 45px -22px #0008;
 }
 .posterButton:focus-visible {
-  outline: 3px solid #2344d9;
+  outline-width: 3px;
+  outline-style: solid;
   outline-offset: 6px;
   border-radius: 16px;
 }
@@ -135,8 +136,6 @@
   transform: translate(-50%, 5px);
   padding: 8px 12px;
   border-radius: 999px;
-  background: #151513;
-  color: #fff;
   font-size: var(--landing-label-size, var(--text-caption, 12px));
   line-height: var(--landing-label-line-height, normal);
   white-space: nowrap;

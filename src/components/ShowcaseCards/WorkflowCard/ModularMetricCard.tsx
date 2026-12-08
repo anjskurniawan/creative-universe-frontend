@@ -6,6 +6,7 @@ import { StatusLight } from "@react-spectrum/s2/StatusLight";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { WorkflowData } from "../showcase.types";
 import styles from "./WorkflowCard.module.css";
+import { getWorkflowMetrics } from "./workflow.utils";
 
 interface ModularMetricCardProps {
   workflow: WorkflowData;
@@ -14,13 +15,7 @@ interface ModularMetricCardProps {
 }
 
 export default function ModularMetricCard({ workflow, title = "Daily workflow", unit = "tasks" }: ModularMetricCardProps) {
-  const completion = workflow.total > 0 ? Math.round(workflow.completed / workflow.total * 100) : 0;
-  const metrics = [
-    { label: "Assigned", value: workflow.total },
-    { label: "Completed", value: workflow.completed, status: "positive" },
-    { label: "In progress", value: workflow.inProgress, status: "informative" },
-    { label: "Pending", value: workflow.pending, status: "neutral" },
-  ] as const;
+  const { completion, metrics } = getWorkflowMetrics(workflow);
   const segments = Math.min(workflow.total, 8);
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>

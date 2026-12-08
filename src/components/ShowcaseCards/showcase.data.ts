@@ -15,9 +15,9 @@ export const profile = {
 export const workflow = { completed: 6, total: 8, inProgress: 1, pending: 1 };
 
 export const schedule = [
-  { time: "10:00", title: "Creative briefing" },
-  { time: "13:30", title: "Product meeting" },
-  { time: "15:00", title: "Weekly evaluation" },
+  { id: "creative-briefing", time: "10:00", title: "Creative briefing" },
+  { id: "product-meeting", time: "13:30", title: "Product meeting" },
+  { id: "weekly-evaluation", time: "15:00", title: "Weekly evaluation" },
 ];
 
 export const announcement = {

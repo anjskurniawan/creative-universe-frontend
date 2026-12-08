@@ -55,7 +55,7 @@ export function AnimatedCardCarousel({
         </CarouselStage>
         {showNavigation && <CarouselNavigation apps={apps} layout={layout} selected={selected} navigate={navigate} />}
       </div>
-      <CarouselAnnouncement app={app} running={running} />
+      {!app.isDisabled && <CarouselAnnouncement app={app} running={running} />}
     </section>
   );
 }

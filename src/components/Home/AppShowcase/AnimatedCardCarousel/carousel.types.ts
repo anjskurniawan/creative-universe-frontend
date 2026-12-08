@@ -28,14 +28,10 @@ export interface CarouselGesture {
 }
 
 export interface CarouselGestureOptions {
-  appsLength: number;
-  selected: number;
-  layout: CarouselLayout;
   stageRef: RefObject<HTMLDivElement | null>;
   drag: RefObject<CarouselGesture | null>;
   setHovered: (value: number | null) => void;
   setDragging: (value: boolean) => void;
   setDragOffset: (value: number) => void;
-  setPreviousSelected: (value: number) => void;
-  setSelected: (value: number) => void;
+  commitOffset: (steps: number) => void;
 }

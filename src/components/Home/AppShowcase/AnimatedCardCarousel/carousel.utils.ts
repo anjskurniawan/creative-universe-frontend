@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { CarouselLayout } from "./carousel.types";
+import type { CarouselEntry, CarouselLayout } from "./carousel.types";
 
 export function posterSpread(stage: HTMLElement) {
   const mobile = window.matchMedia("(max-width: 700px)").matches;
@@ -76,4 +76,34 @@ export function getPosterLayout({ index, count, layout, selected, previousSelect
         : 1,
   } as CSSProperties;
   return { slot, previousSlot, distance, style };
+}
+
+export function getEnabledBoundary(apps: readonly Pick<CarouselEntry, "isDisabled">[], end = false): number | undefined {
+  for (let index = end ? apps.length - 1 : 0; index >= 0 && index < apps.length; index += end ? -1 : 1) {
+    if (!apps[index].isDisabled) return index;
+  }
+  return undefined;
+}
+
+export function getNavigationTarget(apps: readonly Pick<CarouselEntry, "isDisabled">[], selected: number, steps: number, layout: CarouselLayout): number | undefined {
+  const count = apps.length;
+  if (!count || !Number.isSafeInteger(steps) || steps === 0 || selected < 0 || selected >= count) return undefined;
+  const direction = Math.sign(steps);
+  if (layout === "stack") {
+    const target = Math.max(0, Math.min(count - 1, selected + steps));
+    for (let index = target; index >= 0 && index < count && index !== selected; index += direction) {
+      if (!apps[index].isDisabled) return index;
+    }
+    // At a bounded edge, settle on the last enabled card in the direction of travel.
+    for (let index = target; index !== selected; index -= direction) {
+      if (!apps[index].isDisabled) return index;
+    }
+    return undefined;
+  }
+  const wrap = (index: number) => ((index % count) + count) % count;
+  const target = wrap(selected + (steps % count));
+  for (let index = target; index !== selected; index = wrap(index + direction)) {
+    if (!apps[index].isDisabled) return index;
+  }
+  return undefined;
 }

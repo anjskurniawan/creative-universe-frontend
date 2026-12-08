@@ -1,3 +1,5 @@
+import type { ProfileData, ScheduleDate, ScheduleEvent, WorkflowData } from "@/components/ShowcaseCards";
+
 export type ShowcaseKind = "full-image" | "application" | "profile" | "workflow" | "schedule" | "announcement" | "team-workflow" | "admin-overview" | "dashboard";
 
 export interface CarouselApp {
@@ -6,11 +8,11 @@ export interface CarouselApp {
   artwork: string;
   video?: string;
   kind?: ShowcaseKind;
-  identity?: { name: string; role: string; division: string; avatar: string };
-  events?: readonly { time: string; title: string }[];
-  workflow?: { completed: number; total: number; inProgress: number; pending: number };
+  identity?: ProfileData;
+  events?: readonly ScheduleEvent[];
+  workflow?: WorkflowData;
   workflowDate?: string;
-  scheduleDate?: { month: string; day: string; weekday: string };
+  scheduleDate?: ScheduleDate;
   description: string;
   isDisabled?: boolean;
 }

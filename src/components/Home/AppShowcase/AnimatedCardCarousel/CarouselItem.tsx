@@ -1,5 +1,6 @@
 import type { KeyboardEvent, PointerEvent } from "react";
 import { Button as AriaButton } from "react-aria-components";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { CarouselEntry } from "./carousel.types";
 import type { AnimatedCardCarouselProps, CarouselLayout } from "./carousel.types";
 import type { useCarousel } from "./useCarousel";
@@ -21,9 +22,9 @@ interface CarouselItemProps {
 
 export function CarouselItem({ item, index, count, layout, centerHoverOnly, selectedId, isPreviewOpen, onExplore, renderCard, carousel }: CarouselItemProps) {
   const { selected, previousSelected, hovered, dragging, dragOffset, reducedMotion, drag, suppressPress, setHovered, select, keyNavigate } = carousel;
-  const { slot, previousSlot, distance, style } = getPosterLayout({ index, count, layout, selected, previousSelected, hovered, dragging, dragOffset });
-  const active = index === selected;
-  const hoverable = !centerHoverOnly || active;
+  const { slot, previousSlot, distance, style: posterStyle } = getPosterLayout({ index, count, layout, selected, previousSelected, hovered, dragging, dragOffset });
+  const active = index === selected && !item.isDisabled;
+  const hoverable = !item.isDisabled && (!centerHoverOnly || active);
 
   function tilt(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse" || drag.current?.active || reducedMotion || !hoverable) return;
@@ -46,6 +47,7 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       aria-roledescription="slide"
       aria-label={`${item.name}, ${index + 1} of ${count}`}
       aria-hidden={!active || undefined}
+      aria-disabled={item.isDisabled || undefined}
       tabIndex={active ? 0 : -1}
       data-choice-selected={selectedId === item.id || undefined}
       data-front={active || undefined}
@@ -55,8 +57,8 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       data-hoverable={hoverable}
       data-hovered={hovered === index || undefined}
       data-wrapped={(layout !== "stack" && !dragging && Math.abs(slot - previousSlot) > Math.floor(count / 2)) || undefined}
-      className={styles.posterButton}
-      style={style}
+      className={`${styles.posterButton} ${style({ outlineColor: "accent-900" })}`}
+      style={posterStyle}
       onPointerEnter={() => {
         if (!drag.current?.active && !reducedMotion && hoverable) setHovered(index);
       }}
@@ -82,7 +84,7 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       {!active && (
         <AriaButton className={styles.slideSelector} aria-label={`Show ${item.name}`} excludeFromTabOrder preventFocusOnPress isDisabled={item.isDisabled} onPress={selectSlide} />
       )}
-      <span className={styles.posterTag} aria-hidden="true">{item.name}</span>
+      <span className={`${styles.posterTag} ${style({ backgroundColor: "gray-900", color: "gray-50" })}`} aria-hidden="true">{item.name}</span>
     </div>
   );
 }

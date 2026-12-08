@@ -8,10 +8,10 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Checkmark from "@react-spectrum/s2/illustrations/gradient/generic1/Checkmark";
 import type { WorkflowData } from "../showcase.types";
 import styles from "./WorkflowCard.module.css";
+import { getWorkflowMetrics } from "./workflow.utils";
 
 export default function EditorialMetricCard({ workflow, date }: { workflow: WorkflowData; date: string }) {
-  const completion = workflow.total > 0 ? Math.round(workflow.completed / workflow.total * 100) : 0;
-  const metrics = [{ label: "Assigned", value: workflow.total }, { label: "Completed", value: workflow.completed, status: "positive" }, { label: "In progress", value: workflow.inProgress, status: "informative" }, { label: "Pending", value: workflow.pending, status: "neutral" }] as const;
+  const { completion, metrics } = getWorkflowMetrics(workflow);
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <div className={styles.editorial}>
