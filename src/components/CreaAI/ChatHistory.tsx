@@ -4,14 +4,19 @@ import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Add from "@react-spectrum/s2/icons/Add";
 import Chat from "@react-spectrum/s2/icons/Chat";
+import Project from "@react-spectrum/s2/icons/Project";
+import Discover from "@react-spectrum/s2/icons/Discover";
+import Settings from "@react-spectrum/s2/icons/Settings";
 import { useEffect, useState } from "react";
 import { ChatActions } from "./ChatActions";
-import type { Conversation, ConversationAction } from "./creaAI.types";
+import type { Conversation, ConversationAction, CreaAIView } from "./creaAI.types";
 
 interface ChatHistoryProps {
   conversations: Conversation[];
   activeId: string | null;
   canStartNewChat: boolean;
+  view: CreaAIView;
+  onNavigate: (view: CreaAIView) => void;
   onSelect: (id: string | null) => void;
   onAction: (action: ConversationAction, conversation: Conversation) => void;
 }
@@ -50,7 +55,7 @@ function groupChats(conversations: Conversation[], today: number) {
 }
 
 export default function ChatHistory({
-  conversations, activeId, canStartNewChat, onSelect, onAction,
+  conversations, activeId, canStartNewChat, view, onNavigate, onSelect, onAction,
 }: ChatHistoryProps) {
   const [query, setQuery] = useState("");
   const [today, setToday] = useState(() => dayStart(Date.now()));
@@ -73,7 +78,7 @@ export default function ChatHistory({
     : groupChats(filtered, today);
 
   return (
-    <nav aria-label="Conversations" className="flex min-h-0 flex-1 flex-col gap-4">
+    <nav aria-label="Crea AI navigation" className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="flex shrink-0 flex-col gap-3">
         {canStartNewChat && (
           <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
@@ -88,6 +93,26 @@ export default function ChatHistory({
           onChange={setQuery}
           styles={style({ width: "full" })}
         />
+        <ListView
+          aria-label="AI workspace"
+          selectionMode="single"
+          selectionStyle="highlight"
+          selectedKeys={view === "projects" || view === "explore" ? [view] : []}
+          onSelectionChange={keys => {
+            if (keys === "all") return;
+            const key = [...keys][0];
+            if (key === "projects" || key === "explore") onNavigate(key);
+          }}
+          isQuiet
+          styles={style({ width: "full" })}
+        >
+          <ListViewItem id="projects" textValue="Projects">
+            <Project /><ListText slot="label">Projects</ListText>
+          </ListViewItem>
+          <ListViewItem id="explore" textValue="Explore">
+            <Discover /><ListText slot="label">Explore</ListText>
+          </ListViewItem>
+        </ListView>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
         {filtered.length ? groups.map(group => (
@@ -101,8 +126,8 @@ export default function ChatHistory({
               selectionMode="single"
               selectionStyle="highlight"
               isQuiet
-              selectedKeys={activeId && group.items.some(chat => chat.id === activeId) ? [activeId] : []}
-              disallowEmptySelection={Boolean(activeId && group.items.some(chat => chat.id === activeId))}
+              selectedKeys={view === "chat" && activeId && group.items.some(chat => chat.id === activeId) ? [activeId] : []}
+              disallowEmptySelection={Boolean(view === "chat" && activeId && group.items.some(chat => chat.id === activeId))}
               onSelectionChange={keys => {
                 if (keys === "all") return;
                 const id = [...keys][0];
@@ -129,6 +154,23 @@ export default function ChatHistory({
             </p>
           </div>
         )}
+      </div>
+      <div className={`shrink-0 pt-3 ${style({ borderTopWidth: 1, borderStyle: "solid", borderColor: "gray-200" })}`}>
+        <ListView
+          aria-label="AI preferences"
+          selectionMode="single"
+          selectionStyle="highlight"
+          selectedKeys={view === "settings" ? ["settings"] : []}
+          onSelectionChange={keys => {
+            if (keys !== "all" && keys.has("settings")) onNavigate("settings");
+          }}
+          isQuiet
+          styles={style({ width: "full" })}
+        >
+          <ListViewItem id="settings" textValue="Settings">
+            <Settings /><ListText slot="label">Settings</ListText>
+          </ListViewItem>
+        </ListView>
       </div>
     </nav>
   );

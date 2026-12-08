@@ -23,3 +23,5 @@ export interface Conversation {
 }
 
 export type ConversationAction = "rename" | "pin" | "delete";
+
+export type CreaAIView = "chat" | "projects" | "explore" | "settings";

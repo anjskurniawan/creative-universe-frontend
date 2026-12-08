@@ -35,6 +35,8 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-023 | [Crea AI Conversation Management](DD-023-crea-ai-conversation-management.md) | Feature | Approved |
 | DD-024 | [Shared Crea AI Prompt Context](DD-024-shared-crea-ai-prompt-context.md) | Feature | Approved |
 
+| DD-025 | [Crea AI Module Navigation](DD-025-crea-ai-module-navigation.md) | Feature | Approved |
+
 ## Decision Status
 
 | Status | Meaning |

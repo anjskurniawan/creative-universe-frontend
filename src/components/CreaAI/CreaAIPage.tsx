@@ -11,10 +11,11 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell, Container } from "@/components/Layout";
 import ChatComposer from "./ChatComposer";
 import { ChatActions, DeleteChatDialog, EditPromptDialog, RenameChatDialog } from "./ChatActions";
-import type { ChatMessage, Conversation, ConversationAction } from "./creaAI.types";
+import type { ChatMessage, Conversation, ConversationAction, CreaAIView } from "./creaAI.types";
 import ChatHistory from "./ChatHistory";
 import ChatThread from "./ChatThread";
-import { getPromptConfig } from "@/components/PromptContext";
+import { getPromptConfig, createSuggestionValue } from "@/components/PromptContext";
+import CreaAISections from "./CreaAISections";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useCreaAI } from "./useCreaAI";
 
@@ -43,15 +44,23 @@ export default function CreaAIPage() {
   const config = getPromptConfig(role ?? "creative");
   const promptRef = useRef<ComponentRef<typeof PromptField>>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [view, setView] = useState<CreaAIView>("chat");
+  const [suggestionsEnabled, setSuggestionsEnabled] = useState(true);
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
   const sidebarToggleRef = useRef<ComponentRef<typeof ActionButton>>(null);
   const canStartNewChat = Boolean(chat.active || chat.value.toString().trim() || chat.attachments.length);
   const [dialog, setDialog] = useState<ChatDialog | null>(null);
 
   function selectChat(id: string | null) {
+    setView("chat");
     chat.selectConversation(id);
     if (isMobile) setSidebarOpen(false);
     if (id === null || isMobile) requestAnimationFrame(() => promptRef.current?.focus());
+  }
+
+  function navigate(next: CreaAIView) {
+    setView(next);
+    if (isMobile) closeSidebar();
   }
 
   function handleAction(action: ConversationAction, conversation: Conversation) {
@@ -75,6 +84,8 @@ export default function CreaAIPage() {
     conversations: chat.conversations,
     activeId: chat.activeId,
     canStartNewChat,
+    view,
+    onNavigate: navigate,
     onSelect: selectChat,
     onAction: handleAction,
   };
@@ -85,6 +96,7 @@ export default function CreaAIPage() {
       contexts={config.contexts}
       suggestions={config.suggestions}
       showWelcomeHeading={!chat.active}
+      suggestionsEnabled={suggestionsEnabled}
       value={chat.value}
       attachments={chat.attachments}
       onChange={chat.setValue}
@@ -114,7 +126,9 @@ export default function CreaAIPage() {
           <Tooltip>{sidebarOpen ? "Close sidebar" : "Open sidebar"}</Tooltip>
         </TooltipTrigger>
         <div className="min-w-0 flex-1">
-          {chat.active && (
+          {view !== "chat" ? (
+            <h2 className={`capitalize ${style({ font: "title-sm", margin: 0 })}`}>{view}</h2>
+          ) : chat.active && (
             <h2 className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>{chat.active.title}</h2>
           )}
         </div>
@@ -126,7 +140,8 @@ export default function CreaAIPage() {
             <Tooltip>New chat</Tooltip>
           </TooltipTrigger>
         )}
-        {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
+        {view !== "chat" && <ActionButton isQuiet onPress={() => navigate("chat")}>Back to chat</ActionButton>}
+        {view === "chat" && chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
       </header>
       <div className="relative isolate flex min-h-0 flex-1">
         {sidebarOpen && (
@@ -151,7 +166,21 @@ export default function CreaAIPage() {
           <ChatHistory {...history} />
         </aside>
         <section aria-label="Crea AI workspace" inert={sidebarOpen && isMobile} className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {chat.active ? (
+          <CreaAISections
+            view={view}
+            conversations={chat.conversations}
+            activeId={chat.activeId}
+            suggestions={config.suggestions}
+            suggestionsEnabled={suggestionsEnabled}
+            onSuggestionsChange={setSuggestionsEnabled}
+            onSelectChat={selectChat}
+            onUsePrompt={suggestion => {
+              chat.setValue(createSuggestionValue(suggestion));
+              setView("chat");
+              requestAnimationFrame(() => promptRef.current?.focus());
+            }}
+          />
+          {view === "chat" && (chat.active ? (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
               <Chat key={chat.active.id} styles={style({ width: "full", height: "full" })}>
                 <ChatThread
@@ -172,7 +201,7 @@ export default function CreaAIPage() {
                 {composer}
               </div>
             </Container>
-          )}
+          ))}
         </section>
       </div>
       <DialogContainer onDismiss={closeDialog}>

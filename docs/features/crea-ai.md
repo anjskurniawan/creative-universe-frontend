@@ -69,3 +69,8 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Native quiet ListView groups show Pinned, Today, Yesterday, Previous 7 days, and Older when populated. Activity timestamps are recorded locally at submission or regeneration/edit; grouping uses local calendar dates. Chat titles remain single-line and row action menus use native small sizing.
 - Search matches title, message text, and attachment names within existing in-memory conversations and shows a flat Search results list. Empty states distinguish new workspace and no results. No synthetic history, duplicate account controls, or placeholder navigation is added.
 - The existing New chat visibility rule, global navigation, and desktop/mobile sidebar behavior are preserved. Runtime validation remains outstanding.
+
+## Crea AI module navigation
+
+- Projects and Explore are workspace destinations above chat history; Settings is anchored below it. They are specific to Crea AI, independent of the global navbar. Navigation remains local view state at /crea-ai.
+- Initial prototype views: local project groups can be created and associated with the currently selected conversation; Explore reuses role-specific prompt suggestions; Settings controls prompt suggestions and identifies demo model status. No production service or persistence. Detailed feature designs remain open for review.

@@ -22,6 +22,7 @@ interface ChatComposerProps {
   contexts: readonly PromptContext[];
   suggestions: readonly PromptSuggestion[];
   showWelcomeHeading: boolean;
+  suggestionsEnabled: boolean;
   promptRef: RefObject<ComponentRef<typeof PromptField> | null>;
   attachments: PromptFieldAttachment[];
   onChange: (value: PromptFieldValue) => void;
@@ -33,11 +34,11 @@ interface ChatComposerProps {
 }
 
 export default function ChatComposer({
-  value, contexts, suggestions, showWelcomeHeading, promptRef, attachments, onChange, onAttachmentsChange, onSubmit, onStop, isGenerating, isBusyElsewhere,
+  value, contexts, suggestions, showWelcomeHeading, suggestionsEnabled, promptRef, attachments, onChange, onAttachmentsChange, onSubmit, onStop, isGenerating, isBusyElsewhere,
 }: ChatComposerProps) {
   const [isPromptActive, setPromptActive] = useState(false);
-  const showSuggestions = isPromptActive && !isGenerating && !isBusyElsewhere;
-  const showHeading = showWelcomeHeading && !isPromptActive;
+  const showSuggestions = suggestionsEnabled && isPromptActive && !isGenerating && !isBusyElsewhere;
+  const showHeading = showWelcomeHeading && (!isPromptActive || !suggestionsEnabled);
 
   function selectSuggestion(suggestion: PromptSuggestion) {
     onChange(createSuggestionValue(suggestion));
