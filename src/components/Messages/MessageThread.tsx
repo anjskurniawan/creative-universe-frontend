@@ -1,11 +1,10 @@
 import { useEffect, useRef, type Ref } from "react";
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
-import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import { UserMessage } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageComposer from "./MessageComposer";
-import type { Conversation } from "./messages.types";
+import ConversationHeader from "./ConversationHeader";
+import type { Conversation, ConversationAction } from "./messages.types";
 import { getThreadMessages } from "./messages.data";
 
 interface MessageThreadProps {
@@ -13,9 +12,11 @@ interface MessageThreadProps {
   onBack: () => void;
   headingRef: Ref<HTMLHeadingElement>;
   onSend: (text: string) => void;
+  onAction: (action: ConversationAction, item: Conversation) => void;
+  isDraft: boolean;
 }
 
-export default function MessageThread({ conversation, onBack, onSend, headingRef }: MessageThreadProps) {
+export default function MessageThread({ conversation, onBack, onSend, headingRef, onAction, isDraft }: MessageThreadProps) {
   const messages = getThreadMessages(conversation);
   const timeline = useRef<HTMLDivElement>(null);
 
@@ -26,16 +27,13 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
 
   return (
     <div className="grid min-h-0 min-w-0 flex-1 grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden">
-      <header className={`flex h-14 shrink-0 items-center gap-3 border-b border-solid px-3 md:px-6 ${style({ borderColor: "gray-200" })}`}>
-        <div className="md:hidden">
-          <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}><ChevronLeft /></ActionButton>
-        </div>
-        <Avatar src={conversation.avatarSrc} size={32} alt="" />
-        <div className="min-w-0">
-          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>{conversation.name}</h2>
-          <p className={style({ font: "detail", color: "gray-700", margin: 0 })}>{conversation.isGroup ? (conversation.memberIds ? `${conversation.memberIds.length + 1} members` : "Group conversation") : "Direct message"}</p>
-        </div>
-      </header>
+      <ConversationHeader
+        conversation={conversation}
+        headingRef={headingRef}
+        onBack={onBack}
+        onAction={onAction}
+        isDraft={isDraft}
+      />
       <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-4 py-6 md:overscroll-contain md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
           {messages.length === 0 ? (

@@ -1,0 +1,84 @@
+import { useState, type Ref } from "react";
+import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { AlertDialog, DialogContainer } from "@react-spectrum/s2/AlertDialog";
+import { Avatar } from "@react-spectrum/s2/Avatar";
+import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { MessageActionMenu } from "./MessageActions";
+import type { Conversation, ConversationAction } from "./messages.types";
+
+interface ConversationHeaderProps {
+  conversation: Conversation;
+  headingRef: Ref<HTMLHeadingElement>;
+  onBack: () => void;
+  onAction: (action: ConversationAction, item: Conversation) => void;
+  isDraft: boolean;
+}
+
+export default function ConversationHeader({
+  conversation,
+  headingRef,
+  onBack,
+  onAction,
+  isDraft,
+}: ConversationHeaderProps) {
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const subtitle = conversation.isGroup
+    ? conversation.memberIds
+      ? `${conversation.memberIds.length + 1} members`
+      : "Group conversation"
+    : "Direct message";
+
+  function handleAction(action: ConversationAction) {
+    if (action === "delete") {
+      setDeleteOpen(true);
+      return;
+    }
+    onAction(action, conversation);
+  }
+
+  return (
+    <header className={`flex min-h-14 w-full shrink-0 items-center gap-3 border-0 border-b border-solid px-2 py-2 md:px-6 ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="shrink-0 md:hidden">
+          <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}>
+            <ChevronLeft />
+          </ActionButton>
+        </div>
+        <div className="shrink-0">
+          <Avatar src={conversation.avatarSrc} size={40} alt="" />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>
+            {conversation.name}
+          </h2>
+          <p className={`truncate ${style({ font: "detail", color: "neutral-subdued", margin: 0 })}`}>
+            {subtitle}
+          </p>
+        </div>
+      </div>
+      {!isDraft && (
+        <div className="shrink-0">
+          <MessageActionMenu item={conversation} onAction={handleAction} />
+        </div>
+      )}
+      <DialogContainer onDismiss={() => setDeleteOpen(false)}>
+        {deleteOpen && (
+          <AlertDialog
+            variant="destructive"
+            title="Delete conversation?"
+            cancelLabel="Cancel"
+            primaryActionLabel="Delete"
+            autoFocusButton="cancel"
+            onPrimaryAction={() => {
+              setDeleteOpen(false);
+              onAction("delete", conversation);
+            }}
+          >
+            This will remove the conversation with {conversation.name} from this prototype, including its messages.
+          </AlertDialog>
+        )}
+      </DialogContainer>
+    </header>
+  );
+}

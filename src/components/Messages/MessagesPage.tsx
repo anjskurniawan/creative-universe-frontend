@@ -151,13 +151,13 @@ export default function MessagesPage() {
 
   return (
     <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
-      <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:gap-2 md:p-2 md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
-        <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
+      <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
+        <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden md:border-r md:border-solid ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
           <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />
         </div>
-        <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
+        <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2" })}`}>
           {active ? (
-            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} />
+            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onAction={handleConversationAction} isDraft={isDirectDraft} />
           ) : (
             <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
           )}
