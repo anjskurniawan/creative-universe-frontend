@@ -3,15 +3,16 @@
 import { Card, CardPreview, Content, Text, Footer } from "@react-spectrum/s2/Card";
 import { Meter } from "@react-spectrum/s2/Meter";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import styles from "./ShowcaseCardPlayground.module.css";
 import Checkmark from "@react-spectrum/s2/illustrations/gradient/generic1/Checkmark";
 import { workflow } from "./showcase.data";
 
 export default function WorkflowCard() {
   const progress = Math.round(workflow.completed / workflow.total * 100);
   return (
-    <Card styles={style({ width: "full" })}>
+    <Card styles={style({ width: "full", height: "full" })}>
       <CardPreview>
-        <Checkmark />
+        <div className={styles.previewMedia}><Checkmark /></div>
       </CardPreview>
       <Content>
         <Text slot="title">Daily workflow</Text>

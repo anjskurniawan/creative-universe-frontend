@@ -5,6 +5,7 @@ import { Link } from "@react-spectrum/s2/Link";
 import { Switch } from "@react-spectrum/s2/Switch";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/app/provider";
+import styles from "./ShowcaseCardPlayground.module.css";
 import ApplicationCard from "./ApplicationCard";
 import ProfileCard from "./ProfileCard";
 import WorkflowCard from "./WorkflowCard";
@@ -20,16 +21,16 @@ export default function ShowcaseCardPlayground() {
         <div className="flex flex-col items-start gap-2">
           <Link href="/">UI Playground</Link>
           <h1 className={style({ font: "heading-xl", fontWeight: "bold" })}>Showcase Card</h1>
-          <p className={style({ font: "body", color: "gray-700" })}>Native Spectrum 2 card exploration · Creative Universe</p>
+          <p className={style({ font: "body", color: "gray-700" })}>Native Spectrum 2 · 5:7 Showcase card exploration</p>
         </div>
         <Switch isSelected={isDarkMode} onChange={setDarkMode}>Dark mode</Switch>
       </header>
-      <section aria-label="Native card variants" className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-        <div className="flex min-w-0 flex-col gap-3"><h2 className={style({ font: "title" })}>Application</h2><ApplicationCard onOpen={() => setAction("Open Creative Studio")} /></div>
-        <div className="flex min-w-0 flex-col gap-3"><h2 className={style({ font: "title" })}>Profile</h2><ProfileCard /></div>
-        <div className="flex min-w-0 flex-col gap-3"><h2 className={style({ font: "title" })}>Daily workflow</h2><WorkflowCard /></div>
-        <div className="flex min-w-0 flex-col gap-3"><h2 className={style({ font: "title" })}>Schedule</h2><ScheduleCard /></div>
-        <div className="flex min-w-0 flex-col gap-3"><h2 className={style({ font: "title" })}>Announcement</h2><AnnouncementCard onRead={() => setAction("Read December update")} /></div>
+      <section aria-label="Native card variants" className={styles.gallery}>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Application</h2><div className={styles.cardFrame}><ApplicationCard onOpen={() => setAction("Open Creative Studio")} /></div></div>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Profile</h2><div className={styles.cardFrame}><ProfileCard /></div></div>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Daily workflow</h2><div className={styles.cardFrame}><WorkflowCard /></div></div>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Schedule</h2><div className={styles.cardFrame}><ScheduleCard /></div></div>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Announcement</h2><div className={styles.cardFrame}><AnnouncementCard onRead={() => setAction("Read December update")} /></div></div>
       </section>
       <p role="status" className={style({ font: "ui-sm", color: "gray-700" })}>Preview action: {action}</p>
     </main>

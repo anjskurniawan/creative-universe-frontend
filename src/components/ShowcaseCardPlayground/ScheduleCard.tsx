@@ -2,15 +2,16 @@
 
 import { Card, CardPreview, Content, Text, Footer } from "@react-spectrum/s2/Card";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import styles from "./ShowcaseCardPlayground.module.css";
 import { schedule } from "./showcase.data";
 
 export default function ScheduleCard() {
   return (
-    <Card styles={style({ width: "full" })}>
+    <Card styles={style({ width: "full", height: "full" })}>
       <CardPreview>
-        <div className={`flex w-full flex-col items-center justify-center gap-1 py-8 ${style({ backgroundColor: "gray-100" })}`}>
+        <div className={`${styles.previewMedia} flex w-full flex-col items-center justify-center gap-1 ${style({ backgroundColor: "gray-100" })}`}>
           <Text styles={style({ font: "ui", color: "gray-700" })}>December</Text>
-          <Text styles={style({ font: "heading-3xl", fontWeight: "bold" })}>08</Text>
+          <Text styles={style({ font: "heading-2xl", fontWeight: "bold" })}>08</Text>
           <Text styles={style({ font: "title" })}>Tuesday</Text>
         </div>
       </CardPreview>

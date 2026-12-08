@@ -1,0 +1,50 @@
+.gallery {
+  /* Desktop sizing mirrors Home's 8-column panel, including the right bleed. */
+  --sample-width: min(100%, 320px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    --sample-width: min(100%, calc(29.333333vw - 7.04px), 480px, max(0px, calc((100dvh - 56px) / 2)));
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallery {
+    --sample-width: min(100%, calc(29.333333vw - 8.213333px), 480px, max(0px, calc((100dvh - 56px) / 2)));
+  }
+}
+
+.sample {
+  display: flex;
+  flex: 0 0 var(--sample-width);
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+
+.cardFrame {
+  container-type: size;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  min-width: 0;
+}
+
+.previewMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: min(34cqh, 220px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.previewMedia > svg {
+  max-width: 100%;
+  max-height: 100%;
+}
