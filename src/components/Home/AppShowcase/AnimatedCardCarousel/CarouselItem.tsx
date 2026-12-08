@@ -75,7 +75,7 @@ export function CarouselItem({ item, index, count, layout, centerHoverOnly, sele
       onKeyDown={handleKeyDown}
     >
       <div className={styles.poster} inert={!active} data-showcase-content>
-        <ShowcaseItemCard item={item} onExplore={(entry) => {
+        <ShowcaseItemCard item={item} active={active && !isPreviewOpen && !reducedMotion} onExplore={(entry) => {
           if (!suppressPress.current && active && !isPreviewOpen) onExplore(entry);
         }} />
       </div>

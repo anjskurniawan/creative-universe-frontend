@@ -1,3 +1,4 @@
+export { default as FullImageCard } from "./FullImageCard";
 export { default as ApplicationCard } from "./ApplicationCard";
 export { default as ProfileCard } from "./ProfileCard";
 export { default as ScheduleCard } from "./ScheduleCard";

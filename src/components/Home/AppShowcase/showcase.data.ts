@@ -11,13 +11,15 @@ const applicationDefinitions = [
   ["brand", "Brand Guidelines", "#e36755", "Access brand standards and resources."],
 ] as const;
 
+const fullImageApps = new Set<string>(["studio", "board", "review"]);
+
 export const apps: CarouselApp[] = applicationDefinitions.map(([id, name, color, description]) => ({
-  id, name, color, description, kind: "application",
+  id, name, color, description, kind: fullImageApps.has(id) ? "full-image" : "application",
   artwork: `/images/sub-apps/${id}-poster.png`,
   audience: "", detail: "",
 }));
 
-function informationCard(kind: Exclude<ShowcaseKind, "application">, name: string, description: string): CarouselApp {
+function informationCard(kind: Exclude<ShowcaseKind, "application" | "full-image">, name: string, description: string): CarouselApp {
   return { id: kind, kind, name, description, artwork: "", color: "", audience: "", detail: "" };
 }
 

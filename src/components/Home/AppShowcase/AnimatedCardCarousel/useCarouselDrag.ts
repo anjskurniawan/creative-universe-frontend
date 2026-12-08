@@ -10,7 +10,7 @@ export function useCarouselDrag({ appsLength, selected, layout, drag, setHovered
   useEffect(() => () => clearTimeout(suppressTimer.current), []);
   function pointerDown(event: PointerEvent<HTMLDivElement>) {
             if (event.button !== 0 || event.isPrimary === false) return;
-            if (event.target instanceof Element && event.target.closest("[data-showcase-content] button, [data-showcase-content] a")) return;
+            if (event.target instanceof Element && event.target.closest("[data-showcase-content] button:not([data-showcase-drag-surface]), [data-showcase-content] a")) return;
             drag.current = {
               x: event.clientX,
               y: event.clientY,

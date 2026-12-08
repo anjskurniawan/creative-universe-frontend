@@ -1,13 +1,16 @@
-import { ApplicationCard, ProfileCard, EditorialMetricCard, ScheduleCard, AnnouncementCard } from "@/components/ShowcaseCards";
+import { FullImageCard, ApplicationCard, ProfileCard, EditorialMetricCard, ScheduleCard, AnnouncementCard } from "@/components/ShowcaseCards";
 import type { CarouselApp } from "./showcase.types";
 
 interface ShowcaseItemCardProps {
   item: CarouselApp;
+  active: boolean;
   onExplore: (item: CarouselApp) => void;
 }
 
-export default function ShowcaseItemCard({ item, onExplore }: ShowcaseItemCardProps) {
+export default function ShowcaseItemCard({ item, active, onExplore }: ShowcaseItemCardProps) {
   switch (item.kind) {
+    case "full-image":
+      return <FullImageCard name={item.name} artwork={item.artwork} video={item.video} active={active} onOpen={() => onExplore(item)} />;
     case "profile":
       return <ProfileCard />;
     case "workflow":

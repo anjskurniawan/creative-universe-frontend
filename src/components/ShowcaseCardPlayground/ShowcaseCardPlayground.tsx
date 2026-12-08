@@ -6,7 +6,7 @@ import { Switch } from "@react-spectrum/s2/Switch";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/app/provider";
 import styles from "./ShowcaseCardPlayground.module.css";
-import { ApplicationCard, ProfileCard, ModularMetricCard, EditorialMetricCard, ScheduleCard, AnnouncementCard, application } from "@/components/ShowcaseCards";
+import { FullImageCard, ApplicationCard, ProfileCard, ModularMetricCard, EditorialMetricCard, ScheduleCard, AnnouncementCard, application } from "@/components/ShowcaseCards";
 
 export default function ShowcaseCardPlayground() {
   const { isDarkMode, setDarkMode } = useTheme();
@@ -22,6 +22,7 @@ export default function ShowcaseCardPlayground() {
         <Switch isSelected={isDarkMode} onChange={setDarkMode}>Dark mode</Switch>
       </header>
       <section aria-label="Native card variants" className={styles.gallery}>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Full image</h2><div className={styles.cardFrame}><FullImageCard name={application.name} artwork={application.artwork} onOpen={() => setAction("Open Creative Studio poster")} /></div></div>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Application</h2><div className={styles.cardFrame}><ApplicationCard application={application} onOpen={() => setAction("Open Creative Studio")} /></div></div>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Profile</h2><div className={styles.cardFrame}><ProfileCard /></div></div>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Daily workflow · Modular</h2><div className={styles.cardFrame}><ModularMetricCard /></div></div>

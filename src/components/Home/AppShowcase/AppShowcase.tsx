@@ -32,7 +32,7 @@ export default function AppShowcase() {
           <Dialog aria-label={preview?.name ?? "Showcase preview"} className="flex flex-col gap-4 outline-none">
             <h2 className={style({ font: "heading-xl", fontWeight: "bold" })}>{preview?.name}</h2>
             <p className={style({ font: "body" })}>{preview?.description}</p>
-            {preview?.kind === "application" && <p className={style({ font: "body-sm", color: "gray-700" })}>Application preview. The workspace route is not connected yet.</p>}
+            {(preview?.kind === "application" || preview?.kind === "full-image") && <p className={style({ font: "body-sm", color: "gray-700" })}>Application preview. The workspace route is not connected yet.</p>}
             <div className="flex justify-end"><Button variant="primary" onPress={() => setPreview(null)}>Close</Button></div>
           </Dialog>
         </Modal>
