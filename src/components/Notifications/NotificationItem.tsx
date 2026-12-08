@@ -23,6 +23,8 @@ const rowStyle = style({
 export default function NotificationItem({item, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
+  const readStatus = item.isRead ? "Read" : "Unread";
+  const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
 
   return (
     <article className={rowStyle}>
@@ -37,9 +39,12 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Notifi
         </div>
         <div className={style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
           <p className={style({font: "ui", margin: 0})}>
-            <strong>{item.name}</strong>{" "}{item.message}
+            <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
           </p>
-          <p className={style({font: "detail", margin: 0})}>{item.time}</p>
+          <p className={style({font: "detail", margin: 0})}>
+            {item.time}{" "}<span aria-hidden="true">·</span>{" "}
+            <span role="status" className={unreadEmphasis}>{readStatus}</span>
+          </p>
         </div>
         <div className={style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           <NotificationActions name={item.name} isRead={item.isRead}
