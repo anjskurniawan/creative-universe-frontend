@@ -1,9 +1,9 @@
 # PROJECT CONTEXT
 
-Status: Draft v0.3 (belum disetujui secara keseluruhan)
+Status: Draft v0.4 (belum disetujui secara keseluruhan)
 Tanggal: 2026-12-08
 
-Dokumen ini menyimpan rancangan konteks project untuk pembahasan lanjutan. Bagian Repository Ecosystem memuat keputusan pengguna yang telah disepakati. Bagian lain merupakan usulan yang masih dapat direvisi dan belum menjadi standar final.
+Dokumen ini menyimpan rancangan konteks project untuk pembahasan lanjutan. Bagian Repository Ecosystem dan Technology and Styling Architecture memuat keputusan pengguna yang telah disepakati. Bagian lain merupakan usulan yang masih dapat direvisi dan belum menjadi standar final.
 
 ## 1. Project Identity
 
@@ -18,6 +18,32 @@ Dokumen ini menyimpan rancangan konteks project untuk pembahasan lanjutan. Bagia
 | Framework | Next.js |
 | Deployment | Vercel |
 | Status | Active Development |
+
+### Technology and Styling Architecture
+
+Status bagian ini: hasil audit konfigurasi dan source code pada commit `85a739e`, disetujui untuk didokumentasikan pada 2026-12-08.
+
+Project menggunakan pendekatan **Spectrum-first Hybrid Styling Architecture**. Spectrum 2 menjadi design system utama; Tailwind CSS mendukung layout dan composition, bukan menggantikan design system Spectrum.
+
+| Technology | Responsibility |
+|---|---|
+| Next.js, React, TypeScript | Framework aplikasi, routing, dan implementasi frontend. |
+| React Spectrum 2 (`@react-spectrum/s2`) | Native UI components dan visual system utama. |
+| React Spectrum AI (`@react-spectrum/ai`) | Komponen UI berbasis AI yang tersedia dalam library. |
+| React Aria Components (`react-aria-components`) | Accessible behavior untuk custom components. |
+| Spectrum Style Macros | Semantic visual styling, design token, typography, dan interaction states. |
+| Tailwind CSS v4 | Layout, composition, spacing, responsive utilities, dan custom styling yang terkontrol. |
+| CSS Modules | Styling lokal untuk kebutuhan khusus, seperti animasi kompleks dan container queries. |
+| PostCSS | Pemrosesan Tailwind melalui `@tailwindcss/postcss`. |
+| Webpack dan Parcel Macros | Build pipeline dan pemrosesan Spectrum Style Macros melalui `unplugin-parcel-macros`. |
+
+Integrasi Tailwind menggunakan CSS Cascade Layers, import theme dan utilities secara terpisah, tanpa Tailwind Preflight, serta minimal reset manual. Audit tidak menemukan custom theme atau custom breakpoint Tailwind dalam `src/app/globals.css`; jangan menganggap project memiliki theme Tailwind yang sepenuhnya dikustomisasi.
+
+Pertahankan konfigurasi integrasi yang ada. Jangan mengubah global CSS reset, urutan cascade layers, atau bundler tanpa kebutuhan yang jelas dan validasi kompatibilitas. Development dan production build menggunakan Webpack; `next.config.ts` mengatur macro plugin, memory cache, dan pengelompokan CSS Spectrum.
+
+Referensi detail: [Tailwind CSS integration](DESIGN_SYSTEM.md#tailwind-css-integration) dan [Tailwind CSS layout implementation](LAYOUT_GUIDELINES.md#tailwind-css-layout-implementation). Versi dependency aktual mengikuti `package.json` dan `package-lock.json`; konfigurasi teknis mengikuti source code.
+
+Audit ini merupakan static review; runtime, compiled CSS, dan build ulang belum diuji.
 
 ## 2. Project Overview
 
@@ -129,8 +155,10 @@ Tiga repository resmi yang digunakan sebagai acuan Creative Universe:
 | [Adobe Spectrum](https://spectrum.adobe.com/) | Pedoman visual, UX, design foundations, layout, dan pola interaksi. |
 | [React Spectrum 2](https://react-spectrum.adobe.com/getting-started) | Referensi implementasi komponen native Spectrum 2 (`@react-spectrum/s2`), API, styling, dan state. |
 | [React Aria](https://react-aria.adobe.com/) | Referensi custom accessible components, interaction behavior, keyboard navigation, dan focus management. |
+| [Tailwind CSS](https://tailwindcss.com/docs) | Referensi resmi utility classes, theme, cascade layers, Preflight, dan responsive design. |
+| [Next.js](https://nextjs.org/docs) | Referensi framework dan build configuration; untuk implementasi ikuti juga dokumentasi versi terpasang sesuai AGENTS.md. |
 
-Gunakan dokumentasi resmi yang relevan sebelum merancang atau mengimplementasikan komponen. Cocokkan API dengan versi library yang terpasang. Aturan penggunaan dan batasan kustomisasi akan dijabarkan dalam DESIGN_SYSTEM.md setelah pembahasan dan persetujuan pengguna.
+Gunakan dokumentasi resmi yang relevan sebelum merancang atau mengimplementasikan komponen. Cocokkan API dengan versi library yang terpasang. Aturan penggunaan dan batasan kustomisasi Tailwind dijabarkan dalam DESIGN_SYSTEM.md dan LAYOUT_GUIDELINES.md. Bagian lain dari dokumen tersebut tetap menunggu pembahasan dan persetujuan pengguna.
 
 ## 11. Source of Truth
 
