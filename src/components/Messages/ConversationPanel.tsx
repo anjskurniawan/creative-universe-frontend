@@ -34,7 +34,7 @@ export default function ConversationPanel({ items, activeId, onOpen, headingRef 
     <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain">
       <Tabs aria-label="Conversation filters" defaultSelectedKey="all" styles={style({ width: "full" })}>
         <div className={`sticky top-14 z-10 shrink-0 pb-2 md:top-0 ${style({ backgroundColor: "layer-2" })}`}>
-          <header className="flex flex-col gap-2 px-4 pt-4">
+          <header className="flex flex-col gap-3 px-4 pt-3">
             <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
             <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={setQuery} styles={style({ width: "full" })} />
           </header>
