@@ -5,7 +5,7 @@ import type { CarouselLayout } from "./carousel.types";
 import { getNavigationTarget } from "./carousel.utils";
 import styles from "./AnimatedCardCarousel.module.css";
 
-const navigationColors = style({ backgroundColor: { default: "base", ":hover": "gray-100", ":active": "gray-200" }, color: "gray-900", borderColor: "gray-300", outlineColor: "accent-900" });
+const navigationColors = style({ backgroundColor: { default: "base", ":hover": "gray-100", ":active": "gray-200" }, color: "gray-900", outlineColor: "accent-900" });
 
 interface CarouselNavigationProps {
   apps: readonly CarouselEntry[];
