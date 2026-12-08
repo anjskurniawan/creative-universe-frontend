@@ -26,7 +26,7 @@ interface MessageComposerProps {
   onSaveEdit: (id: string, text: string) => void;
 }
 
-const fieldStyle = style({
+const composerRowStyle = style({
   backgroundColor: "layer-2",
   borderStyle: "solid",
   borderWidth: 1,
@@ -263,7 +263,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               ))}
             </ul>
           )}
-          <div className="flex min-w-0 items-end gap-2">
+          <div className={`flex min-w-0 items-end gap-1 p-1 ${composerRowStyle}`}>
             {!editing && (
               <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
                 <MenuTrigger direction="top" align="start">
@@ -287,7 +287,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               aria-label={`Message ${name}`}
               value={value}
               onChange={updateValue}
-              className={`flex min-h-10 min-w-0 flex-1 items-center px-3 py-1.5 ${fieldStyle}`}
+              className="flex min-h-10 min-w-0 flex-1 items-center px-1 py-1.5"
             >
               <TextArea
                 ref={inputRef}
