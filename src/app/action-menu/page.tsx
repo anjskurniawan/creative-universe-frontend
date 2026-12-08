@@ -1,5 +1,8 @@
 "use client";
 
+import { focusRing, setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { useTheme } from "@/providers/ThemeProvider";
+
 import { useState } from "react";
 
 import {
@@ -21,18 +24,62 @@ import {
   MenuItem as AriaMenuItem
 } from "react-aria-components";
 
+const pageStyle = style({ backgroundColor: "base" });
+const panelStyle = style({ backgroundColor: "layer-1", borderRadius: "lg" });
+const headingStyle = style({ font: "heading-xl" });
+const titleStyle = style({ font: "title" });
+const detailStyle = style({ font: "body-sm", color: "neutral-subdued" });
+
+const popoverStyle = style({
+  ...setColorScheme(),
+  backgroundColor: "elevated",
+  borderColor: "gray-300",
+  borderStyle: "solid",
+  borderWidth: 1,
+  borderRadius: "default",
+  boxShadow: "elevated",
+});
+
+const triggerStyle = style({
+  ...focusRing(),
+  font: "ui",
+  color: "neutral",
+  borderRadius: "default",
+  backgroundColor: {
+    default: "gray-100",
+    isHovered: "gray-200",
+    isPressed: "gray-300",
+  },
+  cursor: "pointer",
+});
+
+const menuItemStyle = style({
+  ...focusRing(),
+  font: "ui",
+  borderRadius: "default",
+  backgroundColor: {
+    default: "transparent",
+    isHovered: "gray-100",
+    isFocused: "gray-200",
+    isPressed: "gray-300",
+  },
+  cursor: "pointer",
+});
+
 export default function ActionMenuTest() {
+  const { isDarkMode } = useTheme();
+  const colorScheme = isDarkMode ? "dark" : "light";
   const [spectrumAction, setSpectrumAction] = useState("None");
   const [ariaAction, setAriaAction] = useState("None");
 
   return (
-    <main className="min-h-screen bg-neutral-100 p-10 text-neutral-900">
+    <main className={`min-h-screen px-4 py-8 md:px-6 xl:px-8 ${pageStyle}`}>
 
-      <h1 className="mb-2 text-3xl font-bold">
+      <h1 className={`mb-2 ${headingStyle}`}>
         ActionMenu Playground
       </h1>
 
-      <p className="mb-10 text-sm text-neutral-500">
+      <p className={`mb-8 ${detailStyle}`}>
         Spectrum 2 and React Aria
       </p>
 
@@ -40,9 +87,9 @@ export default function ActionMenuTest() {
 
         {/* SPECTRUM 2 */}
 
-        <section className="rounded-xl bg-white p-6">
+        <section className={`min-w-0 p-6 ${panelStyle}`}>
 
-          <h2 className="mb-6 text-lg font-semibold">
+          <h2 className={`mb-6 ${titleStyle}`}>
             React Spectrum 2
           </h2>
 
@@ -86,7 +133,7 @@ export default function ActionMenuTest() {
 
           </ActionMenu>
 
-          <p className="mt-6 text-sm">
+          <p className={`mt-6 ${detailStyle}`}>
             Last action: {spectrumAction}
           </p>
 
@@ -94,9 +141,9 @@ export default function ActionMenuTest() {
 
         {/* REACT ARIA */}
 
-        <section className="rounded-xl bg-white p-6">
+        <section className={`min-w-0 p-6 ${panelStyle}`}>
 
-          <h2 className="mb-6 text-lg font-semibold">
+          <h2 className={`mb-6 ${titleStyle}`}>
             React Aria Custom
           </h2>
 
@@ -104,14 +151,14 @@ export default function ActionMenuTest() {
 
             <Button
               aria-label="Custom actions"
-              className="flex size-9 items-center justify-center rounded-md bg-neutral-100 text-lg text-neutral-900 data-[hovered]:bg-neutral-200 data-[pressed]:bg-neutral-300 data-[focus-visible]:outline-2 data-[focus-visible]:outline-blue-500"
+              className={state => `flex size-9 items-center justify-center ${triggerStyle(state)}`}
             >
               ···
             </Button>
 
-            <Popover className="min-w-48 rounded-lg border border-solid border-neutral-200 bg-white p-1 shadow-lg">
+            <Popover className={`min-w-48 p-1 ${popoverStyle({ colorScheme })}`}>
 
-              <Menu className="outline-none">
+              <Menu className={style({ outlineStyle: "none" })}>
 
                 {["Copy", "Cut", "Paste"].map(action => (
                   <AriaMenuItem
@@ -119,7 +166,7 @@ export default function ActionMenuTest() {
                     id={action}
                     textValue={action}
                     onAction={() => setAriaAction(action)}
-                    className="cursor-pointer rounded-md px-4 py-3 text-sm text-neutral-900 outline-none data-[focused]:bg-neutral-100"
+                    className={state => `px-4 py-3 ${menuItemStyle(state)}`}
                   >
                     {action}
                   </AriaMenuItem>
@@ -131,7 +178,7 @@ export default function ActionMenuTest() {
 
           </MenuTrigger>
 
-          <p className="mt-6 text-sm">
+          <p className={`mt-6 ${detailStyle}`}>
             Last action: {ariaAction}
           </p>
 
