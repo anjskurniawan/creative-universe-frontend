@@ -26,30 +26,31 @@ interface MessageComposerProps {
   onSaveEdit: (id: string, text: string) => void;
 }
 
+const fieldStyle = style({
+  backgroundColor: "layer-2",
+  borderStyle: "solid",
+  borderWidth: 1,
+  borderColor: { default: "gray-500", ":focus-within": "accent-900" },
+  borderRadius: "lg",
+});
+
 const inputStyle = style({
   font: "body-sm",
   color: "neutral",
-  backgroundColor: "gray-100",
+  backgroundColor: "transparent",
   borderWidth: 0,
-  borderRadius: "lg",
-  outlineStyle: { default: "none", ":focus-visible": "solid" },
-  outlineColor: "focus-ring",
-  outlineWidth: 2,
-  outlineOffset: 0,
-  paddingX: 12,
-  paddingY: 8,
+  outlineStyle: "none",
+  padding: 0,
 });
 
 function resizeInput(input: HTMLTextAreaElement) {
   const computed = window.getComputedStyle(input);
   const lineHeight = Number.parseFloat(computed.lineHeight)
     || Number.parseFloat(computed.fontSize) * 1.5;
-  const verticalPadding = (Number.parseFloat(computed.paddingTop) || 0)
-    + (Number.parseFloat(computed.paddingBottom) || 0);
   input.style.height = "auto";
   const contentHeight = input.scrollHeight;
-  const minHeight = Math.ceil(lineHeight + verticalPadding);
-  const maxHeight = Math.ceil(lineHeight * 5 + verticalPadding);
+  const minHeight = Math.ceil(lineHeight);
+  const maxHeight = Math.ceil(lineHeight * 5);
   input.style.height = `${Math.max(minHeight, Math.min(contentHeight, maxHeight))}px`;
   input.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
 }
@@ -103,7 +104,15 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
       resizeInput(input);
     });
     observer.observe(field);
-    return () => observer.disconnect();
+    let active = true;
+    // Font loading can change the measured line height without changing the field width.
+    void document.fonts.ready.then(() => {
+      if (active) resizeInput(input);
+    });
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
   }, []);
 
   function updateValue(text: string) {
@@ -256,7 +265,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
           )}
           <div className="flex min-w-0 items-end gap-1">
             {!editing && (
-              <div className="shrink-0">
+              <div className="flex min-h-10 shrink-0 items-center">
                 <MenuTrigger direction="top" align="start">
                   <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
                   <Menu onAction={openAttachmentPicker}>
@@ -278,7 +287,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               aria-label={`Message ${name}`}
               value={value}
               onChange={updateValue}
-              className="min-w-0 flex-1 self-center"
+              className={`flex min-h-10 min-w-0 flex-1 items-center px-3 py-1.5 ${fieldStyle}`}
             >
               <TextArea
                 ref={inputRef}
@@ -286,10 +295,10 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                 placeholder={editing ? "Edit message..." : "Write a message..."}
                 onSelect={event => { setCursor(event.currentTarget.selectionStart); setActiveMention(0); }}
                 onKeyDown={handleKeyDown}
-                className={`block w-full resize-none ${inputStyle}`}
+                className={`block min-h-[1lh] w-full resize-none ${inputStyle}`}
               />
             </TextField>
-            <div className="shrink-0">
+            <div className="flex min-h-10 shrink-0 items-center">
               <Button variant="accent" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend}>
                 {editing ? <Checkmark /> : <Send />}
               </Button>
