@@ -1,0 +1,64 @@
+.artwork {
+  width: 100%;
+  height: 75cqh;
+  overflow: hidden;
+}
+
+.information {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.identity > :first-child {
+  flex: 0 0 32px;
+}
+
+.copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+@container (max-height: 440px) {
+  .information {
+    gap: 4px;
+    padding-top: 4px;
+  }
+}
+
+@container (max-height: 360px) {
+  .information {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .copy {
+    overflow: hidden;
+  }
+  .copy > :last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
