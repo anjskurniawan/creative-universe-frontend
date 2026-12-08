@@ -6,7 +6,7 @@ Status: Approved
 ## Decision
 
 - Mobile: swipe left untuk menampilkan Pin/Unpin, Archive, dan Delete; swipe right atau tap di luar untuk menutup. Maksimal satu row terbuka. Gesture tidak menjalankan action otomatis, tidak mengganggu vertical scroll, dan menghormati reduced motion.
-- Native Spectrum ActionMenu pada desktop dan sebagai alternatif gesture yang dapat diakses di mobile. Gunakan native icons dan semantic styling; Delete menggunakan negative styling.
+- Native Spectrum ActionMenu pada conversation list hanya ditampilkan pada desktop (mulai breakpoint md), dengan hover/focus visibility untuk fine pointer. Pada mobile, row tidak menyediakan ActionMenu maupun ruang layout untuknya; swipe actions tetap tersedia, dan Conversation Header menyediakan akses alternatif tanpa gesture. Gunakan native icons dan semantic styling; Delete menggunakan negative styling.
 - Pin mengubah urutan pinned; Archive menyembunyikan conversation dari daftar utama dan menyediakan akses melalui tab Archived (setelah Groups), serta Unarchive. Judul Messages tetap dan tidak menggunakan tombol Archive pada header; Delete membutuhkan destructive confirmation dialog.
 - Implementasi hanya mock state dalam memory; tanpa backend atau persistence.
 

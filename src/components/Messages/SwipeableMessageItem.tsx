@@ -109,7 +109,7 @@ export default function SwipeableMessageItem({ item, isSelected, isOpen, onOpenC
             else onOpen();
           }} />
         </div>
-        <div data-action-menu className="shrink-0 pr-2 md:pointer-fine:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+        <div data-action-menu className="hidden shrink-0 pr-2 md:block md:pointer-fine:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
           <MessageActionMenu item={item} onAction={activate} />
         </div>
       </div>
