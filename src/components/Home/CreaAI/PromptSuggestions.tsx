@@ -1,12 +1,12 @@
 import { MessageSuggestion, MessageSuggestionList } from "@react-spectrum/ai";
-import { suggestions } from "./prompt.data";
 import type { PromptSuggestion } from "./prompt.types";
 
 interface PromptSuggestionsProps {
+  suggestions: readonly PromptSuggestion[];
   onSelect: (suggestion: PromptSuggestion) => void;
 }
 
-export default function PromptSuggestions({ onSelect }: PromptSuggestionsProps) {
+export default function PromptSuggestions({ suggestions, onSelect }: PromptSuggestionsProps) {
   return (
     <MessageSuggestionList title="Try asking" size="S">
       {suggestions.map(suggestion => (

@@ -1,8 +1,9 @@
 import { InsertTextMenuItem, InsertTokenMenuItem } from "@react-spectrum/ai";
-import { contexts, commands } from "./prompt.data";
+import type { PromptContext } from "./prompt.types";
+import { commands } from "./prompt.data";
 import { contextToken } from "./prompt.utils";
 
-export function renderCompletions(filterValue: string, valueType: string | null) {
+export function renderCompletions(filterValue: string, valueType: string | null, contexts: readonly PromptContext[]) {
   const query = filterValue.slice(1).toLowerCase();
   if (filterValue.startsWith("@") && (!valueType || valueType === "context")) {
     return contexts.filter(context => context.label.toLowerCase().includes(query)).map(context => (

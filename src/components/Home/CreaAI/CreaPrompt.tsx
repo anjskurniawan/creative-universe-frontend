@@ -1,9 +1,11 @@
 import type { ComponentRef, RefObject } from "react";
 import { PromptField, PromptFieldValue, PromptToken, PromptTokenField, PromptFieldToolbar, PromptFieldSubmitButton } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import type { PromptContext } from "./prompt.types";
 import { renderCompletions } from "./PromptCompletions";
 
 interface CreaPromptProps {
+  contexts: readonly PromptContext[];
   promptRef: RefObject<ComponentRef<typeof PromptField> | null>;
   value: PromptFieldValue;
   submitted: boolean;
@@ -11,7 +13,7 @@ interface CreaPromptProps {
   onChange: (value: PromptFieldValue) => void;
 }
 
-export default function CreaPrompt({ promptRef, value, submitted, onSubmit, onChange }: CreaPromptProps) {
+export default function CreaPrompt({ contexts, promptRef, value, submitted, onSubmit, onChange }: CreaPromptProps) {
   return (
     <PromptField
       ref={promptRef}
@@ -25,7 +27,7 @@ export default function CreaPrompt({ promptRef, value, submitted, onSubmit, onCh
       <PromptTokenField
         placeholder="How can I help you today?"
         completionTrigger={/(?<=^|\s)[@/]/}
-        renderCompletions={renderCompletions}
+        renderCompletions={(filterValue, valueType) => renderCompletions(filterValue, valueType, contexts)}
       >
         {token => <PromptToken token={token}>{token.text}</PromptToken>}
       </PromptTokenField>

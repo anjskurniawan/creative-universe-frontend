@@ -5,7 +5,7 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import styles from "./ScheduleCard.module.css";
 import { schedule } from "./showcase.data";
 
-export default function ScheduleCard() {
+export default function ScheduleCard({ events = schedule }: { events?: readonly { time: string; title: string }[] } = {}) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
@@ -21,14 +21,14 @@ export default function ScheduleCard() {
           <Text slot="description">Meetings and internal events.</Text>
         </div>
         <ul className={`${styles.events} ${style({ font: "ui" })}`}>
-          {schedule.map(event => (
+          {events.map(event => (
             <li key={event.time} className={styles.event}>
               <time dateTime={event.time} className={style({ font: "ui-sm", color: "gray-700" })}>{event.time}</time>
               <span>{event.title}</span>
             </li>
           ))}
         </ul>
-        <Footer><Text styles={style({ font: "ui-sm", color: "gray-700" })}>{schedule.length} events today</Text></Footer>
+        <Footer><Text styles={style({ font: "ui-sm", color: "gray-700" })}>{events.length} events today</Text></Footer>
       </div>
     </Card>
   );

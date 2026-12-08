@@ -8,7 +8,7 @@ import GearSetting from "@react-spectrum/s2/illustrations/gradient/generic1/Gear
 import styles from "./ProfileCard.module.css";
 import { profile } from "./showcase.data";
 
-export default function ProfileCard() {
+export default function ProfileCard({ data = profile }: { data?: typeof profile } = {}) {
   return (
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
@@ -18,11 +18,11 @@ export default function ProfileCard() {
       </CardPreview>
       <div className={styles.information}>
         <div className={styles.avatar}>
-          <Avatar src={profile.avatar} alt="" size={64} isOverBackground />
+          <Avatar src={data.avatar} alt="" size={64} isOverBackground />
         </div>
         <div className={styles.copy}>
-          <Text slot="title">{profile.name}</Text>
-          <Text slot="description">{profile.role} · {profile.division}</Text>
+          <Text slot="title">{data.name}</Text>
+          <Text slot="description">{data.role} · {data.division}</Text>
         </div>
         <div className={styles.status}>
           <StatusLight size="S" variant="positive">Available</StatusLight>

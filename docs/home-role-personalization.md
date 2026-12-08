@@ -1,6 +1,6 @@
 # Home role-based personalization
 
-Status: Home base design approved; role-specific composition direction agreed, implementation pending.
+Status: Home base design approved; three role-specific Home previews implemented, visual review pending.
 Date: 2026-12-08.
 
 ## Principles
@@ -43,6 +43,15 @@ The Workflow variants are reusable, with role-appropriate metrics and data scope
 
 Retain the approved Need Attention ListView for personal/actionable items. The user requested a separate operational section for leaders and administrators, inspired by the previous native Spectrum Card variant of Need Attention (commit d04187e500). That variant used a vertical stack of compact S tertiary Cards with title, description, href and 8px spacing.
 
-Proposed working name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. Use native tertiary Cards, size S, compact density, and 8px spacing between cards as the initial design baseline. A standalone /operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description, count, and trailing chevron. Queue counts and detail routes are mock previews. Home integration and final role configuration remain pending design review.
+Proposed working name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. Use native tertiary Cards, size S, compact density, and 8px spacing between cards as the initial design baseline. A standalone /operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description, count, and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
 
-Visibility rule: Operational Attention is an exception-driven attention feed, not a permanent operational navigation menu. Render a card only for a pending, actionable queue with count greater than zero within the selected role's scope. Hide the entire section when no items require action. The playground includes mixed pending/zero fixtures and an All resolved switch to demonstrate the hidden state. Do not reserve space for absent cards or impose a fixed number of visible cards. Ordering follows the supplied queue order; final urgency rules and real data are pending Home integration.
+Visibility rule: Operational Attention is an exception-driven attention feed, not a permanent operational navigation menu. Render a card only for a pending, actionable queue with count greater than zero within the selected role's scope. Hide the entire section when no items require action. The playground includes mixed pending/zero fixtures and an All resolved switch to demonstrate the hidden state. Do not reserve space for absent cards or impose a fixed number of visible cards. Ordering follows the supplied queue order; final urgency rules and real data remain pending.
+
+## Role-specific preview routes
+
+- /home: approved Creative Agent baseline, existing composition and initial card preserved.
+- /home/user: User, 6:6 desktop layout, Work Requests first, no operational feed or workflow metric.
+- /home/leader: SPV/Manager, 4:8 desktop layout, Team Workflow (Modular) first, Leadership Dashboard, operational attention.
+- /home/admin: Admin, 4:8 desktop layout, Admin Dashboard first, Administrative Overview (Modular), operational attention.
+
+The three additional previews use shared Home, role-specific greeting, personal attention, prompt suggestions/context tokens, carousel visibility/order, profile and schedule fixtures. Leader/Admin operational cards appear only for pending actionable queues. All role fixtures, app allowlists and dashboard routes are illustrative UI data, not authorization policy or implemented backend features. The new dashboard artwork uses a native Spectrum illustration as a placeholder.

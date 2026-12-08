@@ -1,0 +1,25 @@
+.media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(70cqh, max(0px, calc(100cqh - 152px)));
+  overflow: hidden;
+}
+
+.media > svg {
+  max-width: 75%;
+  max-height: 75%;
+}
+
+.content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 16px;
+}
+
+.content > :last-child {
+  margin-top: auto;
+  flex-shrink: 0;
+}

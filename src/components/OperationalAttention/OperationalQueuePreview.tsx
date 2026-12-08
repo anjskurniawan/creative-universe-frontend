@@ -12,7 +12,7 @@ export default function OperationalQueuePreview({ item }: { item: OperationalIte
       <p className={style({ font: "heading-2xl", fontWeight: "bold" })}>{item.count}</p>
       <p className={style({ font: "body" })}>{item.description}</p>
       <p className={style({ font: "ui-sm", color: "gray-700" })}>Queue preview using mock data. No operational records are connected.</p>
-      <LinkButton href="/operational-attention" variant="secondary">Back to preview</LinkButton>
+      <div className="flex flex-wrap gap-2"><LinkButton href={`/home/${item.role}`} variant="secondary">Back to Home</LinkButton><LinkButton href="/operational-attention" variant="secondary">Back to preview</LinkButton></div>
     </main>
   );
 }

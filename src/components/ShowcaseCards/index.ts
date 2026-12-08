@@ -6,3 +6,4 @@ export { default as AnnouncementCard } from "./AnnouncementCard";
 export { ModularMetricCard, EditorialMetricCard } from "./WorkflowCard";
 export { application, profile, workflow, schedule, announcement } from "./showcase.data";
 export type { ApplicationCardData } from "./showcase.types";
+export { default as DashboardCard } from "./DashboardCard";
