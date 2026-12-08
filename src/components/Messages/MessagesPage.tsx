@@ -61,6 +61,11 @@ export default function MessagesPage() {
         frame.style.removeProperty("top");
         return;
       }
+      if (window.matchMedia(DESKTOP_QUERY).matches) {
+        frame.style.removeProperty("height");
+        frame.style.removeProperty("top");
+        return;
+      }
       const height = viewport?.height ?? window.innerHeight;
       if (height <= 0) return;
       frame.style.height = `${height}px`;
@@ -196,9 +201,9 @@ export default function MessagesPage() {
   return (
     <div
       ref={mobileFrame}
-      className={isMobileThread ? "fixed inset-x-0 top-0 flex h-dvh flex-col overflow-hidden" : "contents"}
+      className={selected ? "flex h-dvh min-h-0 w-full flex-col overflow-hidden max-md:fixed max-md:inset-x-0 max-md:top-0" : "contents"}
     >
-      <AppShell hideNavbarOnMobile={Boolean(selected)} className={isMobileThread ? "h-full max-h-full min-h-0! overflow-hidden" : selected ? "h-dvh max-h-dvh overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
+      <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-full max-h-full min-h-0! overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
         <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
           <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden md:border-r md:border-solid ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
             <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />

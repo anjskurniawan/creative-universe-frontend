@@ -7,7 +7,7 @@ Status: Approved
 
 - Pada viewport di bawah breakpoint `md`, global Navbar tampil pada conversation list dan disembunyikan saat conversation thread aktif.
 - Conversation header tetap tampil dengan back action yang mengembalikan pengguna ke conversation list dan memulihkan global Navbar.
-- Mobile focused conversation menggunakan fixed frame yang mengikuti height dan offsetTop dari Visual Viewport API, dengan fallback dynamic viewport/window.innerHeight. Keyboard virtual hanya memperkecil area timeline; header dan composer tetap berada dalam frame. Timeline memiliki overscroll containment; listener viewport dibersihkan saat kembali ke list atau desktop. Pinch zoom tidak dinonaktifkan. Tidak mengubah viewport metadata, global CSS, atau AppShell shared.
+- Mobile focused conversation menggunakan fixed frame yang mengikuti height dan offsetTop dari Visual Viewport API, dengan fallback dynamic viewport/window.innerHeight. Keyboard virtual hanya memperkecil area timeline; header dan composer tetap berada dalam frame. Timeline memiliki overscroll containment; listener viewport dibersihkan saat kembali ke list atau desktop. Pinch zoom tidak dinonaktifkan. Tidak mengubah viewport metadata, global CSS, atau AppShell shared. Struktur wrapper dan class AppShell untuk conversation terpilih sama pada SSR dan hydration; responsive positioning ditentukan oleh CSS breakpoint, bukan hasil matchMedia saat render. VisualViewport hanya memperbarui dimensi frame setelah mount pada mobile.
 - Pada breakpoint `md` dan di atasnya, global Navbar tetap tampil dalam split view.
 - Pertahankan scroll ownership, message composer, conversation selection, serta focus restoration yang sudah berjalan.
 
