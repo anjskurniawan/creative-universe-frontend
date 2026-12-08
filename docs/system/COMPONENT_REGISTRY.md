@@ -41,6 +41,9 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
+| [ActionMenuPlayground](../../src/components/ActionMenuPlayground/) | Perbandingan native Spectrum dan custom React Aria action menu. | ActionMenuPlayground |
+| [PickerPlayground](../../src/components/PickerPlayground/) | Perbandingan native Spectrum, raw React Aria, dan custom React Aria picker. | PickerPlayground |
+| [SideNavPlayground](../../src/components/SideNavPlayground/) | Preview module navigation, theme, dan collapse preference. | SideNavPlayground |
 | [ShowcaseCardPlayground](../../src/components/ShowcaseCardPlayground/) | Showcase card preview dan visual testing. | ShowcaseCardPlayground |
 
 Playground bukan komponen produk. Gunakan route dalam `src/app/` untuk menemukan preview yang tersedia.
