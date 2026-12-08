@@ -19,16 +19,16 @@ export default function ApplicationCard({ onOpen }: { onOpen: () => void }) {
         </div>
       </CardPreview>
       <div className={styles.information}>
-        <div className={styles.identity}>
+        <div className={styles.logo}>
           <Image
             src={application.thumbnail}
             alt=""
-            styles={style({ width: 32, height: 32, objectFit: "contain" })}
+            styles={style({ width: "full", height: "full", objectFit: "contain" })}
           />
-          <div className={styles.copy}>
-            <Text slot="title">{application.name}</Text>
-            <Text slot="description">{application.description}</Text>
-          </div>
+        </div>
+        <div className={styles.copy}>
+          <Text slot="title">{application.name}</Text>
+          <Text slot="description">{application.description}</Text>
         </div>
         <div className={styles.actions}>
           <Button size="S" variant="primary" onPress={onOpen}>

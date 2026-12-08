@@ -5,29 +5,31 @@
 }
 
 .information {
+  position: relative;
   display: flex;
   flex: 1 1 0;
   min-height: 0;
   flex-direction: column;
   justify-content: center;
   gap: 8px;
-  padding-top: 8px;
+  padding-top: 28px;
 }
 
-.identity {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.identity > :first-child {
-  flex: 0 0 32px;
+.logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--s2-container-bg);
+  transform: translateY(-50%);
 }
 
 .copy {
   display: flex;
-  flex: 1;
   min-width: 0;
   flex-direction: column;
   gap: 2px;
@@ -39,20 +41,25 @@
   flex-shrink: 0;
 }
 
-@container (max-height: 440px) {
+@container (max-height: 480px) {
   .information {
     gap: 4px;
-    padding-top: 4px;
+    padding-top: 24px;
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
   }
 }
 
-@container (max-height: 360px) {
+@container (max-height: 440px) {
   .information {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
   .copy {
+    flex: 1;
     overflow: hidden;
   }
   .copy > :last-child {
