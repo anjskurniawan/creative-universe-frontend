@@ -1,17 +1,26 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Group, TextArea, TextField } from "react-aria-components";
 import { Button } from "@react-spectrum/s2/Button";
+import { CloseButton } from "@react-spectrum/s2/CloseButton";
+import { Avatar } from "@react-spectrum/s2/Avatar";
+import Checkmark from "@react-spectrum/s2/icons/Checkmark";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { FileTrigger } from "@react-spectrum/s2/FileTrigger";
 import Add from "@react-spectrum/s2/icons/Add";
 import Send from "@react-spectrum/s2/icons/Send";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageAttachmentCard from "./MessageAttachmentCard";
-import type { MessageAttachment } from "./messages.types";
+import type { MessageAttachment, MessageComposition, MessagePerson } from "./messages.types";
+import { MessageQuote } from "./MessageComposition";
 
 interface MessageComposerProps {
   name: string;
-  onSend: (text: string, attachments?: MessageAttachment[]) => void;
+  onSend: (text: string, attachments?: MessageAttachment[], replyToId?: string) => void;
+  composition: MessageComposition | null;
+  mentionPeople: MessagePerson[];
+  onCancelComposition: () => void;
+  onEditText: (text: string) => void;
+  onSaveEdit: (id: string, text: string) => void;
 }
 
 const composerStyle = style<{ isFocusWithin: boolean; isHovered: boolean }>({
@@ -50,16 +59,40 @@ function resizeInput(input: HTMLTextAreaElement) {
   input.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
 }
 
-export default function MessageComposer({ name, onSend }: MessageComposerProps) {
+export default function MessageComposer({ name, onSend, composition, mentionPeople, onCancelComposition, onEditText, onSaveEdit }: MessageComposerProps) {
   const [draft, setDraft] = useState("");
   const [attachments, setAttachments] = useState<MessageAttachment[]>([]);
-  const canSend = Boolean(draft.trim() || attachments.length);
+  const editing = composition?.kind === "edit";
+  const value = composition?.kind === "edit" ? composition.text : draft;
+  const canSend = editing
+    ? Boolean(value.trim() && value.trim() !== composition.message.text)
+    : Boolean(value.trim() || attachments.length);
+  const [cursor, setCursor] = useState(0);
+  const [dismissedMention, setDismissedMention] = useState<string | null>(null);
+  const [activeMention, setActiveMention] = useState(0);
+  const contextKey = composition ? composition.kind + ":" + composition.message.id : null;
+  const match = value.slice(0, cursor).match(/(?:^|\s)@([^\s@]*)$/);
+  const mentionKey = match ? value.slice(0, cursor) : null;
+  const suggestions = match && mentionKey !== dismissedMention
+    ? mentionPeople.filter(person => person.name.toLowerCase().includes(match[1].toLowerCase()))
+    : [];
+  const selectedMention = suggestions.length ? activeMention % suggestions.length : 0;
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useLayoutEffect(() => {
     const input = inputRef.current;
     if (input) resizeInput(input);
-  }, [draft]);
+  }, [value]);
+
+  useLayoutEffect(() => {
+    if (!contextKey) return;
+    const frame = requestAnimationFrame(() => {
+      const input = inputRef.current;
+      input?.focus({ preventScroll: true });
+      if (input) input.setSelectionRange(input.value.length, input.value.length);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [contextKey]);
 
   useLayoutEffect(() => {
     const input = inputRef.current;
@@ -76,12 +109,49 @@ export default function MessageComposer({ name, onSend }: MessageComposerProps) 
     return () => observer.disconnect();
   }, []);
 
+  function updateValue(text: string) {
+    if (editing) onEditText(text);
+    else setDraft(text);
+    setCursor(inputRef.current?.selectionStart ?? text.length);
+    setActiveMention(0);
+    setDismissedMention(null);
+  }
+
+  function chooseMention(person: MessagePerson) {
+    if (!match) return;
+    const start = cursor - match[1].length - 1;
+    const inserted = "@" + person.name + " ";
+    const next = value.slice(0, start) + inserted + value.slice(cursor);
+    updateValue(next);
+    const position = start + inserted.length;
+    setCursor(position);
+    requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true });
+      inputRef.current?.setSelectionRange(position, position);
+    });
+  }
+
+  function cancelComposition() {
+    onCancelComposition();
+    setDismissedMention(null);
+    setActiveMention(0);
+    requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+  }
+
   function send() {
-    const text = draft.trim();
+    const text = value.trim();
     if (!canSend) return;
-    onSend(text, attachments);
-    setDraft("");
-    setAttachments([]);
+    if (composition?.kind === "edit") {
+      onSaveEdit(composition.message.id, text);
+    } else {
+      onSend(text, attachments, composition?.message.id);
+      setDraft("");
+      setAttachments([]);
+      onCancelComposition();
+    }
+    setCursor(0);
+    setDismissedMention(null);
+    setActiveMention(0);
     inputRef.current?.focus({ preventScroll: true });
   }
 
@@ -97,6 +167,29 @@ export default function MessageComposer({ name, onSend }: MessageComposerProps) 
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    if (suggestions.length) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setDismissedMention(mentionKey);
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        setActiveMention((selectedMention + (event.key === "ArrowDown" ? 1 : suggestions.length - 1)) % suggestions.length);
+        return;
+      }
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        chooseMention(suggestions[selectedMention]);
+        return;
+      }
+    }
+    if (event.key === "Escape" && composition) {
+      event.preventDefault();
+      cancelComposition();
+      return;
+    }
     if (
       event.key !== "Enter"
       || event.shiftKey
@@ -119,7 +212,35 @@ export default function MessageComposer({ name, onSend }: MessageComposerProps) 
           aria-label="Message composer"
           className={state => `flex min-h-12 flex-col gap-2 p-2 ${composerStyle(state)}`}
         >
-          {attachments.length > 0 && (
+          {composition && (
+            <div className="flex min-w-0 items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <p className={style({ font: "ui-xs", color: "neutral-subdued", margin: 0 })}>
+                  {editing ? "Editing message" : "Replying to " + (composition.message.isOwn ? "yourself" : composition.message.sender)}
+                </p>
+                <MessageQuote message={composition.message} />
+              </div>
+              <CloseButton size="M" aria-label={editing ? "Cancel editing" : "Cancel reply"} onPress={cancelComposition} />
+            </div>
+          )}
+          {suggestions.length > 0 && (
+            <div className={`min-w-0 rounded-lg p-2 ${style({ backgroundColor: "gray-100" })}`}>
+              <p className={style({ font: "ui-xs", color: "neutral-subdued", margin: 0 })} role="status">
+                {suggestions.length} mention suggestions · {suggestions[selectedMention].name} selected
+              </p>
+              <ul aria-label="Mention suggestions" className="m-0 max-h-32 list-none overflow-y-auto p-0">
+                {suggestions.map((person, index) => (
+                  <li key={person.id} className={index === selectedMention ? style({ backgroundColor: "gray-200", borderRadius: "sm" }) : undefined}>
+                    <ActionButton isQuiet size="M" aria-label={`Mention ${person.name}`} onPress={() => chooseMention(person)}>
+                      <Avatar src={person.avatarSrc} size={20} alt="" />
+                      {person.name}
+                    </ActionButton>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!editing && attachments.length > 0 && (
             <ul aria-label="Selected attachments" className="m-0 flex max-h-36 min-w-0 flex-col gap-2 overflow-y-auto list-none p-0">
               {attachments.map(attachment => (
                 <li key={attachment.id} className="min-w-0">
@@ -129,28 +250,29 @@ export default function MessageComposer({ name, onSend }: MessageComposerProps) 
             </ul>
           )}
           <div className="flex min-w-0 items-end gap-1">
-            <div className="shrink-0">
+            {!editing && <div className="shrink-0">
               <FileTrigger allowsMultiple onSelect={selectFiles}>
                 <ActionButton isQuiet size="M" aria-label="Add attachments"><Add /></ActionButton>
               </FileTrigger>
-            </div>
+            </div>}
             <TextField
               aria-label={`Message ${name}`}
-              value={draft}
-              onChange={setDraft}
+              value={value}
+              onChange={updateValue}
               className="min-w-0 flex-1 self-center px-1"
             >
               <TextArea
                 ref={inputRef}
                 rows={1}
-                placeholder="Write a message..."
+                placeholder={editing ? "Edit message..." : "Write a message..."}
+                onSelect={event => { setCursor(event.currentTarget.selectionStart); setActiveMention(0); }}
                 onKeyDown={handleKeyDown}
                 className={`block w-full resize-none ${inputStyle}`}
               />
             </TextField>
             <div className="shrink-0">
-              <Button variant="accent" size="M" type="submit" aria-label="Send message" isDisabled={!canSend}>
-                <Send />
+              <Button variant="accent" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend}>
+                {editing ? <Checkmark /> : <Send />}
               </Button>
             </div>
           </div>

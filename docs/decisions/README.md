@@ -29,6 +29,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-017 | [Messages Timeline Spacing](DD-017-messages-timeline-spacing.md) | Feature | Approved |
 | DD-018 | [Messages Composer Foundation](DD-018-messages-composer-foundation.md) | Feature | Approved |
 | DD-019 | [Messages Attachment System](DD-019-messages-attachment-system.md) | Feature | Approved |
+| DD-020 | [Messages Advanced Composition](DD-020-messages-advanced-composition.md) | Feature | Approved |
 
 ## Decision Status
 

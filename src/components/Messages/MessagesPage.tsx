@@ -30,7 +30,7 @@ export default function MessagesPage() {
   const router = useRouter();
   const params = useSearchParams();
   const {
-    conversations, archivedConversations, markRead, sendMessage, togglePin, setArchived,
+    conversations, archivedConversations, markRead, sendMessage, editMessage, togglePin, setArchived,
     deleteConversation, createDirectConversation, createGroupConversation,
   } = useMessages();
   const allConversations = [...conversations, ...archivedConversations];
@@ -128,12 +128,12 @@ export default function MessagesPage() {
     return Boolean(id);
   }
 
-  function sendActiveMessage(text: string, attachments: MessageAttachment[] = []) {
+  function sendActiveMessage(text: string, attachments: MessageAttachment[] = [], replyToId?: string) {
     if (isDirectDraft && recipient) {
       createDirectConversation(recipient, text, attachments);
       router.replace(`/messages?conversation=${encodeURIComponent(recipient.id)}`, { scroll: false });
     } else if (active) {
-      sendMessage(active.id, text, attachments);
+      sendMessage(active.id, text, attachments, replyToId);
     }
   }
 
@@ -157,7 +157,7 @@ export default function MessagesPage() {
         </div>
         <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2" })}`}>
           {active ? (
-            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onAction={handleConversationAction} isDraft={isDirectDraft} />
+            <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} />
           ) : (
             <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
           )}

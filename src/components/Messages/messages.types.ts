@@ -11,7 +11,13 @@ export interface ThreadMessage {
   sentAt: string;
   isOwn: boolean;
   attachments?: MessageAttachment[];
+  replyToId?: string;
+  editedAt?: string;
 }
+
+export type MessageComposition =
+  | { kind: "reply"; message: ThreadMessage }
+  | { kind: "edit"; message: ThreadMessage; text: string };
 
 export interface Conversation {
   id: string;
