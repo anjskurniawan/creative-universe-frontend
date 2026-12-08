@@ -53,7 +53,7 @@ export function useCreaAI() {
   }
 
   function selectConversation(id: string | null) {
-    if (id === activeId) return;
+    if (id === activeId && id !== null) return;
     setActiveId(id);
     resetComposer();
   }

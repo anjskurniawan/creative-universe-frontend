@@ -6,7 +6,7 @@ Route: `/crea-ai`. The existing Home AI disclosure has an entry link; its prompt
 
 ## Baseline
 
-- Existing AppShell and compact Container, collapsible desktop history and mobile history dialog.
+- Existing AppShell and compact Container, an initially closed, responsive history sidebar.
 - Native Spectrum AI Chat, Thread, UserMessage, PromptField, attachments, suggestions, response status and feedback.
 - Native Spectrum 2 list, search, dialogs, and actions.
 - Local in-memory conversation creation, selection, search, simulated streaming response, stop (preserving partial output), and copy.
@@ -34,7 +34,7 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - Home and Crea AI reuse the public PromptContext module; existing Home prompt behavior remains unchanged.
 - Role-based suggestions insert native tokens. Typing @ opens context completions; / opens the existing summarize, review, and plan commands. The native insert menu provides attachments, context references, and command shortcuts.
 - Mock response text reflects the chosen command, context labels, and attachment count without accessing workspace records or analyzing files. Regeneration repeats the same simulation; editing a submitted prompt converts its context references to plain text.
-- Desktop history toggle remains mounted for keyboard focus; mobile history remains a native dialog. Filtered history selection, scroll containment, bottom safe-area spacing, and streamed message announcements are addressed in source.
+- The history toggle remains mounted for keyboard focus across viewport sizes. Filtered history selection, scroll containment, bottom safe-area spacing, and streamed message announcements are addressed in source.
 - No real model picker, web search, image generation, microphone service, or production context retrieval is simulated as a working integration. Runtime validation is still outstanding.
 
 ## Native attachment example
@@ -56,3 +56,9 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 - The welcome heading and Try asking suggestions share the same composer focus state. The heading is visible in the inactive welcome view and hidden as soon as the editable prompt receives focus, regardless of draft content. Suggestions replace the heading while the composer is active and generation is idle. The heading returns when focus leaves the composer. The editor remains mounted to preserve focus.
 
 - The welcome heading and suggestion layers share one intrinsic-height grid slot, preserving the prompt position when focus changes, including wrapped suggestions on narrow screens. Heading clearance remains 24px and suggestion clearance 12px. The active layer fades and settles by 4px after the outgoing layer fades, with hidden content inert. In an existing conversation, the suggestion region expands above the bottom-anchored prompt. Reduced-motion users receive immediate state changes. Runtime validation remains outstanding.
+
+## Header and history refinement
+
+- Remove the default Crea AI title from the contextual header and the sidebar. Retain the active conversation title when applicable.
+- History uses one initially closed sidebar: a 280px side panel on desktop and a full-width inline history view on mobile, without a modal. The toggle remains available in the fixed header, and choosing a conversation closes mobile history.
+- New chat actions in the header and history appear only when the current draft contains text/tokens, attachments, or a submitted conversation exists. New chat resets the draft even when the current conversation is not yet submitted; existing conversation history is preserved.

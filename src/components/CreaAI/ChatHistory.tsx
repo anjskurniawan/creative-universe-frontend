@@ -11,11 +11,12 @@ import type { Conversation, ConversationAction } from "./creaAI.types";
 interface ChatHistoryProps {
   conversations: Conversation[];
   activeId: string | null;
+  canStartNewChat: boolean;
   onSelect: (id: string | null) => void;
   onAction: (action: ConversationAction, conversation: Conversation) => void;
 }
 
-export default function ChatHistory({ conversations, activeId, onSelect, onAction }: ChatHistoryProps) {
+export default function ChatHistory({ conversations, activeId, canStartNewChat, onSelect, onAction }: ChatHistoryProps) {
   const [query, setQuery] = useState("");
   const filtered = conversations
     .filter(chat => chat.title.toLowerCase().includes(query.trim().toLowerCase()))
@@ -23,9 +24,11 @@ export default function ChatHistory({ conversations, activeId, onSelect, onActio
 
   return (
     <nav aria-label="Chat history" className="flex min-h-0 flex-1 flex-col gap-4">
-      <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
-        <Add /><Text>New chat</Text>
-      </ActionButton>
+      {canStartNewChat && (
+        <ActionButton onPress={() => onSelect(null)} styles={style({ width: "full" })}>
+          <Add /><Text>New chat</Text>
+        </ActionButton>
+      )}
       <SearchField aria-label="Search chats" placeholder="Search chats" value={query} onChange={setQuery} styles={style({ width: "full" })} />
       <h2 className={style({ font: "title", margin: 0 })}>Recent chats</h2>
       {filtered.length ? (

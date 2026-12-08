@@ -6,7 +6,7 @@ import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import History from "@react-spectrum/s2/icons/History";
 import Add from "@react-spectrum/s2/icons/Add";
-import { Dialog, DialogContainer, Heading, Content, Button, ButtonGroup } from "@react-spectrum/s2/Dialog";
+import { DialogContainer } from "@react-spectrum/s2/Dialog";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell, Container } from "@/components/Layout";
 import ChatComposer from "./ChatComposer";
@@ -25,13 +25,14 @@ export default function CreaAIPage() {
   const { role } = usePrototypeRole();
   const config = getPromptConfig(role ?? "creative");
   const promptRef = useRef<ComponentRef<typeof PromptField>>(null);
-  const [desktopHistory, setDesktopHistory] = useState(true);
-  const [mobileHistory, setMobileHistory] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const canStartNewChat = Boolean(chat.active || chat.value.toString().trim() || chat.attachments.length);
   const [dialog, setDialog] = useState<ChatDialog | null>(null);
 
   function selectChat(id: string | null) {
     chat.selectConversation(id);
-    setMobileHistory(false);
+    if (window.matchMedia("(max-width: 767px)").matches) setHistoryOpen(false);
+    if (id === null) requestAnimationFrame(() => promptRef.current?.focus());
   }
 
   function handleAction(action: ConversationAction, conversation: Conversation) {
@@ -39,7 +40,6 @@ export default function CreaAIPage() {
       chat.togglePin(conversation.id);
       return;
     }
-    setMobileHistory(false);
     setDialog({ kind: action, conversation });
   }
 
@@ -50,6 +50,7 @@ export default function CreaAIPage() {
   const history = {
     conversations: chat.conversations,
     activeId: chat.activeId,
+    canStartNewChat,
     onSelect: selectChat,
     onAction: handleAction,
   };
@@ -73,42 +74,45 @@ export default function CreaAIPage() {
 
   return (
     <AppShell className="h-dvh overflow-hidden">
-      <div className="flex min-h-0 flex-1">
-        {desktopHistory && (
-          <aside className={`hidden w-[280px] shrink-0 flex-col gap-4 overflow-hidden p-4 md:flex ${style({ backgroundColor: "base", borderRightWidth: 1, borderStyle: "solid", borderColor: "gray-300" })}`}>
-            <h1 className={style({ font: "title", margin: 0 })}>Crea AI</h1>
-            <ChatHistory {...history} />
-          </aside>
+      <header className="flex min-h-12 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8">
+        <TooltipTrigger placement="bottom">
+          <ActionButton
+            isQuiet
+            size="M"
+            aria-label={historyOpen ? "Hide chat history" : "Show chat history"}
+            aria-expanded={historyOpen}
+            aria-controls="crea-ai-history"
+            onPress={() => setHistoryOpen(current => !current)}
+          >
+            <History />
+          </ActionButton>
+          <Tooltip>{historyOpen ? "Hide chat history" : "Show chat history"}</Tooltip>
+        </TooltipTrigger>
+        <div className="min-w-0 flex-1">
+          {chat.active && (
+            <h2 className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>{chat.active.title}</h2>
+          )}
+        </div>
+        {canStartNewChat && (
+          <TooltipTrigger placement="bottom">
+            <ActionButton isQuiet size="M" aria-label="New chat" onPress={() => selectChat(null)}>
+              <Add />
+            </ActionButton>
+            <Tooltip>New chat</Tooltip>
+          </TooltipTrigger>
         )}
-        <section aria-label="Crea AI workspace" className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <header className="flex min-h-12 shrink-0 items-center gap-2 px-4 md:px-6 xl:px-8">
-            <div className="shrink-0 md:hidden">
-              <TooltipTrigger placement="bottom">
-                <ActionButton isQuiet size="M" aria-label="Chat history" onPress={() => setMobileHistory(true)}>
-                  <History />
-                </ActionButton>
-                <Tooltip>Chat history</Tooltip>
-              </TooltipTrigger>
-            </div>
-            <div className="hidden shrink-0 md:block">
-              <TooltipTrigger placement="bottom">
-                <ActionButton isQuiet size="M" aria-label={desktopHistory ? "Hide chat history" : "Show chat history"} onPress={() => setDesktopHistory(current => !current)}>
-                  <History />
-                </ActionButton>
-                <Tooltip>{desktopHistory ? "Hide chat history" : "Show chat history"}</Tooltip>
-              </TooltipTrigger>
-            </div>
-            <h2 className={`min-w-0 flex-1 truncate ${style({ font: "title-sm", margin: 0 })}`}>
-              {chat.active?.title ?? "Crea AI"}
-            </h2>
-            <TooltipTrigger placement="bottom">
-              <ActionButton isQuiet size="M" aria-label="New chat" onPress={() => selectChat(null)}>
-                <Add />
-              </ActionButton>
-              <Tooltip>New chat</Tooltip>
-            </TooltipTrigger>
-            {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
-          </header>
+        {chat.active && <ChatActions conversation={chat.active} onAction={handleAction} />}
+      </header>
+      <div className="flex min-h-0 flex-1">
+        <aside
+          id="crea-ai-history"
+          aria-label="Chat history"
+          hidden={!historyOpen}
+          className={`${historyOpen ? "flex" : "hidden"} w-full shrink-0 flex-col overflow-hidden p-4 md:w-[280px] md:border-0 md:border-r md:border-solid ${style({ backgroundColor: "base", borderColor: "gray-300" })}`}
+        >
+          <ChatHistory {...history} />
+        </aside>
+        <section aria-label="Crea AI workspace" className={`${historyOpen ? "hidden md:flex" : "flex"} min-h-0 min-w-0 flex-1 flex-col`}>
           {chat.active ? (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
               <Chat key={chat.active.id} styles={style({ width: "full", height: "full" })}>
@@ -133,19 +137,6 @@ export default function CreaAIPage() {
           )}
         </section>
       </div>
-      <DialogContainer onDismiss={() => setMobileHistory(false)}>
-        {mobileHistory && (
-          <Dialog size="S">
-            <Heading slot="title">Chats</Heading>
-            <Content>
-              <ChatHistory {...history} />
-            </Content>
-            <ButtonGroup>
-              <Button variant="secondary" onPress={() => setMobileHistory(false)}>Close</Button>
-            </ButtonGroup>
-          </Dialog>
-        )}
-      </DialogContainer>
       <DialogContainer onDismiss={closeDialog}>
         {dialog?.kind === "rename" && (
           <RenameChatDialog key={dialog.conversation.id} conversation={dialog.conversation} onClose={closeDialog} onSave={title => {
