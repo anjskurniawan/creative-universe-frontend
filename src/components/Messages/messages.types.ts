@@ -3,6 +3,7 @@ export interface ThreadMessage {
   sender: string;
   text: string;
   time: string;
+  sentAt: string;
   isOwn: boolean;
 }
 

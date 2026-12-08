@@ -4,7 +4,7 @@ import { UserMessage } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageComposer from "./MessageComposer";
 import ConversationHeader from "./ConversationHeader";
-import type { Conversation, ConversationAction } from "./messages.types";
+import type { Conversation, ConversationAction, ThreadMessage } from "./messages.types";
 import { getThreadMessages } from "./messages.data";
 
 interface MessageThreadProps {
@@ -16,8 +16,27 @@ interface MessageThreadProps {
   isDraft: boolean;
 }
 
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Jakarta",
+});
+
+function groupMessagesByDate(messages: ThreadMessage[]) {
+  const groups: { date: string; messages: ThreadMessage[] }[] = [];
+  for (const message of messages) {
+    const date = dateFormatter.format(new Date(message.sentAt));
+    const previous = groups[groups.length - 1];
+    if (previous?.date === date) previous.messages.push(message);
+    else groups.push({ date, messages: [message] });
+  }
+  return groups;
+}
+
 export default function MessageThread({ conversation, onBack, onSend, headingRef, onAction, isDraft }: MessageThreadProps) {
   const messages = getThreadMessages(conversation);
+  const dateGroups = groupMessagesByDate(messages);
   const timeline = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,29 +54,31 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
         isDraft={isDraft}
       />
       <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-6 md:overscroll-contain md:px-6 ${style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 })}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
-        <div className="mx-auto flex w-full max-w-4xl flex-col gap-3">
+        <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
           {messages.length === 0 ? (
             <p className={`m-0 py-6 text-center ${style({ font: "body-sm", color: "neutral-subdued" })}`}>
               {conversation.isGroup ? "Group created. Send the first message." : `Start a conversation with ${conversation.name}.`}
             </p>
-          ) : (
-            <p className={`m-0 text-center ${style({ font: "ui-xs", color: "neutral-subdued" })}`}>
-              Conversation history
-            </p>
-          )}
-          <div className="flex flex-col gap-5">
-            {messages.map(message => (
-              <div key={message.id} className={`flex items-start gap-2 ${message.isOwn ? "justify-end" : "justify-start"}`}>
-                {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}
-                <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
-                  <div className={style({ font: "detail", color: "gray-700" })}>{message.isOwn ? "You" : message.sender} · {message.time}</div>
-                  <div className="min-w-0 max-w-full">
-                    <UserMessage><span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</span></UserMessage>
+          ) : dateGroups.map(group => (
+            <div key={group.messages[0].id} className="flex flex-col gap-3">
+              <p className={`m-0 text-center ${style({ font: "ui-xs", color: "neutral-subdued" })}`}>
+                {group.date}
+              </p>
+              <div className="flex flex-col gap-5">
+                {group.messages.map(message => (
+                  <div key={message.id} className={`flex items-start gap-2 ${message.isOwn ? "justify-end" : "justify-start"}`}>
+                    {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}
+                    <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
+                      <div className={style({ font: "detail", color: "gray-700" })}>{message.isOwn ? "You" : message.sender} · {message.time}</div>
+                      <div className="min-w-0 max-w-full">
+                        <UserMessage><span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</span></UserMessage>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
       <MessageComposer name={conversation.name} onSend={onSend} />

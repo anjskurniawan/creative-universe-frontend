@@ -40,7 +40,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     const value = text.trim();
     if (!value) return;
     const message: ThreadMessage = {
-      id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", isOwn: true,
+      id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", sentAt: new Date().toISOString(), isOwn: true,
     };
     setConversations(current => {
       const existing = current.find(item => item.id === person.id && !item.isGroup);
@@ -86,7 +86,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     const value = text.trim();
     if (!value) return;
     const message: ThreadMessage = {
-      id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", isOwn: true,
+      id: crypto.randomUUID(), sender: "You", text: value, time: "Just now", sentAt: new Date().toISOString(), isOwn: true,
     };
     setConversations(current => current.map(item => item.id === id ? {
       ...item, messages: [...getThreadMessages(item), message], preview: value, time: "Now", isRead: true,

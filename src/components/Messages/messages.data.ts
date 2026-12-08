@@ -196,16 +196,30 @@ export function createDirectDraft(person: MessagePerson): Conversation {
   };
 }
 
+// Fixed timestamps for the prototype fixtures, consistent with their sample ages.
+const fixtureDates: Record<string, string> = {
+  "5m": "2026-12-08T21:18:00+07:00",
+  "1h": "2026-12-08T20:23:00+07:00",
+  "1d": "2026-12-07T12:00:00+07:00",
+  "2d": "2026-12-06T12:00:00+07:00",
+  "3d": "2026-12-05T12:00:00+07:00",
+  "4d": "2026-12-04T12:00:00+07:00",
+  "5d": "2026-12-03T12:00:00+07:00",
+  "6d": "2026-12-02T12:00:00+07:00",
+  "1w": "2026-12-01T12:00:00+07:00",
+  "2w": "2026-11-24T12:00:00+07:00",
+};
+
 export function getThreadMessages(conversation: Conversation): ThreadMessage[] {
   if (conversation.messages) return conversation.messages;
   const initial: ThreadMessage = {
     id: `${conversation.id}-initial`,
     sender: conversation.isGroup ? "Alex Morgan" : conversation.name,
-    text: conversation.body, time: conversation.time, isOwn: false,
+    text: conversation.body, time: conversation.time, sentAt: fixtureDates[conversation.time] ?? fixtureDates["5m"], isOwn: false,
   };
   return conversation.id === "creative-team" ? [
-    { id: "team-1", sender: "Alex Morgan", text: "Morning! The campaign review is scheduled for tomorrow.", time: "10:15", isOwn: false },
-    { id: "team-2", sender: "You", text: "Sounds good. I'm finishing the visual direction and preparing the assets.", time: "10:18", isOwn: true },
+    { id: "team-1", sender: "Alex Morgan", text: "Morning! The campaign review is scheduled for tomorrow.", time: "10:15", sentAt: "2026-12-07T10:15:00+07:00", isOwn: false },
+    { id: "team-2", sender: "You", text: "Sounds good. I'm finishing the visual direction and preparing the assets.", time: "10:18", sentAt: "2026-12-07T10:18:00+07:00", isOwn: true },
     initial,
   ] : [initial];
 }
