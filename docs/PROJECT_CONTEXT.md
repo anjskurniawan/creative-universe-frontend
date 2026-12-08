@@ -83,11 +83,11 @@ Detail konfigurasi dan aturan styling mengikuti dokumentasi terkait serta source
 | [COMPONENT_GUIDELINES.md](COMPONENT_GUIDELINES.md) | Standar pengembangan komponen. |
 | [INTERACTION_GUIDELINES.md](INTERACTION_GUIDELINES.md) | Standar interaksi. |
 | [COMPONENT_REGISTRY.md](COMPONENT_REGISTRY.md) | Inventaris komponen. |
-| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Riwayat keputusan desain. |
+| [decisions/README.md](decisions/README.md) | Indeks keputusan desain modular. |
 | [README.md](../README.md) | Dokumentasi teknis repository. |
 | [AGENTS.md](../AGENTS.md) | Instruksi AI Agent. |
 
-Baca dokumentasi yang relevan dengan tugas.
+Baca dokumentasi yang relevan dengan tugas. Gunakan indeks keputusan untuk membaca hanya decision records yang berkaitan dengan tugas.
 
 Dokumentasi yang telah disetujui merupakan standar pengembangan. Draft bukan keputusan final. Source code merepresentasikan kondisi implementasi aktual.
 

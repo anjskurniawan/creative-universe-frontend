@@ -1,0 +1,59 @@
+# DESIGN DECISIONS
+
+Status: Approved v1.0
+Approved: 2026-12-08
+Type: Living Document
+
+Catat keputusan desain signifikan yang telah disetujui Project Owner. Gunakan indeks ini untuk menemukan dan membaca hanya keputusan yang relevan dengan tugas. Jangan memuat seluruh folder secara default.
+
+## Decision Index
+
+| ID | Decision | Status |
+|---|---|---|
+| DD-001 | [Spectrum-first Design System](DD-001-spectrum-first.md) | Approved |
+| DD-002 | [Hybrid Styling Architecture](DD-002-hybrid-styling.md) | Approved |
+| DD-003 | [Adaptive Layout System](DD-003-adaptive-layout.md) | Approved |
+| DD-004 | [Component Architecture](DD-004-component-architecture.md) | Approved |
+| DD-005 | [Role-based Home](DD-005-role-based-home.md) | Approved |
+| DD-006 | [Operational Attention](DD-006-operational-attention.md) | Approved |
+| DD-007 | [Home Section Expansion](DD-007-home-expansion.md) | Approved |
+| DD-008 | [AppShowcase Interaction](DD-008-app-showcase.md) | Approved |
+
+## Decision Status
+
+| Status | Meaning |
+|---|---|
+| Approved | Keputusan telah disetujui dan berlaku. |
+| Superseded | Keputusan telah digantikan oleh keputusan baru. |
+| Rejected | Keputusan tidak digunakan. |
+
+Draft dan eksplorasi tidak dicatat sebagai keputusan final. Status keputusan bukan status implementasi atau pengujian. Periksa source code untuk kondisi aktual.
+
+## Entry Format
+
+Satu keputusan signifikan, satu file `DD-XXX-short-title.md`.
+
+```markdown
+# DD-XXX: Decision Title
+
+Date: YYYY-MM-DD
+Status: Approved
+
+## Decision
+
+## Rationale
+
+## Supersedes (optional)
+
+## References (optional)
+```
+
+## Maintenance
+
+- Catat keputusan signifikan setelah persetujuan Project Owner.
+- Gunakan ID unik dan berurutan.
+- Perbarui indeks dan file keputusan dalam commit yang sama.
+- Pertahankan riwayat; tandai keputusan lama sebagai Superseded dan tautkan penggantinya.
+- Perbarui dokumentasi terkait agar tidak terjadi konflik.
+- Hindari pencatatan perubahan minor dan duplikasi spesifikasi guidelines.
+- Jangan mengubah keputusan yang telah disetujui tanpa persetujuan Project Owner.
