@@ -41,15 +41,12 @@
 
 .status {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-shrink: 0;
 }
 
 @container (max-height: 540px) {
   .information {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
     gap: 4px;
     padding-top: 32px;
   }
