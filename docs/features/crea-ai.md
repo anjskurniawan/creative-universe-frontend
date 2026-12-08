@@ -47,3 +47,8 @@ This baseline keeps existing global navigation on mobile. Responsive layout and 
 
 - Match the official Spectrum AI overview example using the native InsertMenuButton with AttachFileMenuItem, Commands, Skills, and Reference an object submenus, native icons, item labels, and descriptions.
 - Commands retain the existing summarize/review/plan prompt insertion; object references retain the current role-scoped workspace contexts. The example's /docx and /pptx skills insert native prompt tokens only, labeled as demo; no document or slide generation service is connected. Existing slash autocomplete is unchanged.
+
+## Prompt suggestion refinement
+
+- Native role-based Try asking suggestions appear above the composer in both welcome and conversation views when the editable prompt receives focus. They remain available while focus moves within the composer and suggestions, disappear when focus leaves or a response is generating, and return focus to the prompt on selection.
+- Composer-to-suggestions spacing is 12px. Shared Home suggestions and native PromptField styling remain unchanged.

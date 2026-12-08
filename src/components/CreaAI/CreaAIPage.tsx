@@ -14,7 +14,7 @@ import { ChatActions, DeleteChatDialog, EditPromptDialog, RenameChatDialog } fro
 import type { ChatMessage, Conversation, ConversationAction } from "./creaAI.types";
 import ChatHistory from "./ChatHistory";
 import ChatThread from "./ChatThread";
-import { getPromptConfig, createSuggestionValue, PromptSuggestions, type PromptSuggestion } from "@/components/PromptContext";
+import { getPromptConfig } from "@/components/PromptContext";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useCreaAI } from "./useCreaAI";
 
@@ -28,11 +28,6 @@ export default function CreaAIPage() {
   const [desktopHistory, setDesktopHistory] = useState(true);
   const [mobileHistory, setMobileHistory] = useState(false);
   const [dialog, setDialog] = useState<ChatDialog | null>(null);
-
-  function selectSuggestion(suggestion: PromptSuggestion) {
-    chat.setValue(createSuggestionValue(suggestion));
-    promptRef.current?.focus();
-  }
 
   function selectChat(id: string | null) {
     chat.selectConversation(id);
@@ -63,6 +58,7 @@ export default function CreaAIPage() {
     <ChatComposer
       promptRef={promptRef}
       contexts={config.contexts}
+      suggestions={config.suggestions}
       value={chat.value}
       attachments={chat.attachments}
       onChange={chat.setValue}
@@ -132,7 +128,6 @@ export default function CreaAIPage() {
               <div className="my-auto flex flex-col gap-6">
                 <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
                 {composer}
-                <PromptSuggestions suggestions={config.suggestions} onSelect={selectSuggestion} />
               </div>
             </Container>
           )}
