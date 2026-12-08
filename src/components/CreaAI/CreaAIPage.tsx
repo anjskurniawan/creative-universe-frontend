@@ -126,7 +126,9 @@ export default function CreaAIPage() {
           ) : (
             <Container variant="compact" className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6">
               <div className="my-auto flex flex-col gap-6">
-                <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
+                {!chat.value.toString().trim() && (
+                  <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
+                )}
                 {composer}
               </div>
             </Container>
