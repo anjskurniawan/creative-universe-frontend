@@ -8,7 +8,7 @@ import { useTheme } from "@/app/provider";
 import styles from "./ShowcaseCardPlayground.module.css";
 import ApplicationCard from "./ApplicationCard";
 import ProfileCard from "./ProfileCard";
-import WorkflowCard from "./WorkflowCard";
+import { ModularMetricCard, EditorialMetricCard } from "./WorkflowCard";
 import ScheduleCard from "./ScheduleCard";
 import AnnouncementCard from "./AnnouncementCard";
 
@@ -28,7 +28,8 @@ export default function ShowcaseCardPlayground() {
       <section aria-label="Native card variants" className={styles.gallery}>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Application</h2><div className={styles.cardFrame}><ApplicationCard onOpen={() => setAction("Open Creative Studio")} /></div></div>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Profile</h2><div className={styles.cardFrame}><ProfileCard /></div></div>
-        <div className={styles.sample}><h2 className={style({ font: "title" })}>Daily workflow</h2><div className={styles.cardFrame}><WorkflowCard /></div></div>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Daily workflow · Modular</h2><div className={styles.cardFrame}><ModularMetricCard /></div></div>
+        <div className={styles.sample}><h2 className={style({ font: "title" })}>Daily workflow · Editorial</h2><div className={styles.cardFrame}><EditorialMetricCard /></div></div>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Schedule</h2><div className={styles.cardFrame}><ScheduleCard /></div></div>
         <div className={styles.sample}><h2 className={style({ font: "title" })}>Announcement</h2><div className={styles.cardFrame}><AnnouncementCard onRead={() => setAction("Read December update")} /></div></div>
       </section>
