@@ -1,6 +1,6 @@
 # PROJECT CONTEXT
 
-Status: Draft v0.4 (belum disetujui secara keseluruhan)
+Status: Draft v0.5 (belum disetujui secara keseluruhan)
 Tanggal: 2026-12-08
 
 Dokumen ini menyimpan rancangan konteks project untuk pembahasan lanjutan. Bagian Repository Ecosystem dan Technology and Styling Architecture memuat keputusan pengguna yang telah disepakati. Bagian lain merupakan usulan yang masih dapat direvisi dan belum menjadi standar final.
@@ -42,6 +42,8 @@ Integrasi Tailwind menggunakan CSS Cascade Layers, import theme dan utilities se
 Pertahankan konfigurasi integrasi yang ada. Jangan mengubah global CSS reset, urutan cascade layers, atau bundler tanpa kebutuhan yang jelas dan validasi kompatibilitas. Development dan production build menggunakan Webpack; `next.config.ts` mengatur macro plugin, memory cache, dan pengelompokan CSS Spectrum.
 
 Referensi detail: [Tailwind CSS integration](DESIGN_SYSTEM.md#tailwind-css-integration) dan [Tailwind CSS layout implementation](LAYOUT_GUIDELINES.md#tailwind-css-layout-implementation). Versi dependency aktual mengikuti `package.json` dan `package-lock.json`; konfigurasi teknis mengikuti source code.
+
+**Fluent UI:** Dependency `@fluentui/react-components` dan `@fluentui/react-icons` tetap dipertahankan sebagaimana keputusan pengguna. Fluent UI bukan bagian dari design system aktif dan tidak digunakan sebagai acuan atau implementasi UI project. Keberadaan dependency tersebut bukan alasan untuk menghapus, mengganti, atau menggunakannya tanpa instruksi eksplisit pengguna.
 
 Audit ini merupakan static review; runtime, compiled CSS, dan build ulang belum diuji.
 
