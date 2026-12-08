@@ -10,7 +10,8 @@ Status: Approved
 - Pesan berurutan dari pengirim yang sama dalam satu tanggal menggunakan gap 8px, pergantian pengirim 16px, dan pergantian tanggal 24px.
 - Incoming menggunakan native Spectrum AI UserMessage dengan background dan internal padding bawaan. Outgoing tetap transparan, dengan padding horizontal dan vertikal 0 melalui styles API untuk menghilangkan ruang kosong yang tidak diperlukan.
 - Parent message content menjadi satu-satunya pembatas proporsi lebar: maksimum 85% mobile dan 75% desktop. UserMessage menggunakan maxWidth full terhadap parent untuk menghindari pembatasan bertingkat.
-- Pertahankan avatar, metadata, typography, scroll ownership, header, composer, dan shared mock state.
+- Typography chat room menggunakan token body-sm untuk incoming dan outgoing message serta composer input; metadata sender, timestamp, dan tanggal menggunakan ui-xs dengan neutral-subdued. Pertahankan native adaptive font sizing Spectrum, tanpa override global.
+- Pertahankan avatar, scroll ownership, header, composer interaction, dan shared mock state.
 
 ## Rationale
 

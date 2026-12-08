@@ -43,7 +43,7 @@ const composerStyle = style<{ isFocusWithin: boolean; isHovered: boolean }>({
 });
 
 const inputStyle = style({
-  font: "body",
+  font: "body-sm",
   color: "neutral",
   backgroundColor: "transparent",
   borderWidth: 0,

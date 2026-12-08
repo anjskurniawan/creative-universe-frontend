@@ -27,9 +27,10 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Jakarta",
 });
 
-const incomingMessageStyle = style({ maxWidth: "full" });
+const incomingMessageStyle = style({ maxWidth: "full", font: "body-sm" });
 const outgoingMessageStyle = style({
   maxWidth: "full",
+  font: "body-sm",
   backgroundColor: "transparent",
   paddingX: 0,
   paddingY: 0,
@@ -94,7 +95,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                       {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}
                       <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
                         <div className="flex min-w-0 max-w-full items-center gap-1">
-                          <span className={style({ font: "detail", color: "gray-700" })}>
+                          <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>
                             {message.isOwn ? "You" : message.sender} · {message.time}{message.editedAt ? " · Edited" : ""}
                           </span>
                           <div className="shrink-0">
