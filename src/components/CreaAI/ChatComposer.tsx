@@ -67,7 +67,7 @@ export default function ChatComposer({
               inert={!showHeading}
               aria-hidden={!showHeading}
             >
-              <h2 className={`text-center ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
+              <h2 className={`text-center cu-type-heading-xl ${style({ font: "title-lg", margin: 0 })}`}>How can I help you?</h2>
             </div>
           )}
           <div

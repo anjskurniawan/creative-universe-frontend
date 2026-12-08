@@ -40,10 +40,10 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Notifi
           )}
         </div>
         <div className={style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
-          <p className={style({font: "ui", margin: 0})}>
+          <p className={`cu-type-body-m ${style({ font: "ui", margin: 0})}`}>
             <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
           </p>
-          <p className={style({font: "detail", margin: 0})}>{item.time}</p>
+          <p className={`cu-type-detail ${style({ font: "detail", margin: 0})}`}>{item.time}</p>
           <span role="status" className="sr-only">{item.name}: {readStatus}</span>
         </div>
         <div className={style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
