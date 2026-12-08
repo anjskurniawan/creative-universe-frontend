@@ -1,0 +1,61 @@
+.artwork {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: min(70cqh, max(0px, calc(100cqh - 152px)));
+  place-items: center;
+  overflow: hidden;
+}
+
+.illustration {
+  display: grid;
+  place-items: center;
+  width: 52%;
+  max-height: 80%;
+}
+
+.illustration > svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.information {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding-top: 16px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.copy > :last-child {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.information > :last-child {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+@container (max-height: 480px) {
+  .information {
+    padding-top: 12px;
+  }
+}
