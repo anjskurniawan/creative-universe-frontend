@@ -38,7 +38,7 @@ export default function ConversationHeader({
   }
 
   return (
-    <header className={`flex min-h-14 w-full shrink-0 items-center gap-3 border-0 border-b border-solid px-2 py-2 md:px-6 ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
+    <header className={`flex h-14 w-full shrink-0 items-center gap-3 border-0 border-b border-solid px-2 md:px-6 ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <div className="shrink-0 md:hidden">
           <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}>
@@ -46,10 +46,10 @@ export default function ConversationHeader({
           </ActionButton>
         </div>
         <div className="shrink-0">
-          <Avatar src={conversation.avatarSrc} size={40} alt="" />
+          <Avatar src={conversation.avatarSrc} size={32} alt="" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "title-sm", margin: 0 })}`}>
+          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
             {conversation.name}
           </h2>
           <p className={`truncate ${style({ font: "detail", color: "neutral-subdued", margin: 0 })}`}>
