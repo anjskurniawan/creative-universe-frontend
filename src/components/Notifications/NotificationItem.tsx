@@ -45,7 +45,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const isCompact = isPreview && isMobile;
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
-  const stateStyle = item.isRead
+  const stateStyle = isCompact || item.isRead
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
   const unreadEmphasis = isCompact ? "notification-actor" : item.isRead ? undefined : style({ fontWeight: "bold" });
