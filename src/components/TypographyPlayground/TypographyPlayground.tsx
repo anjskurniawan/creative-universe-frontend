@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { Link } from "@react-spectrum/s2/Link";
 import { TextField } from "@react-spectrum/s2/TextField";
+import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
+import { Tabs, TabList, Tab, TabPanel, type Key } from "@react-spectrum/s2/Tabs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Container } from "@/components/Layout";
 
@@ -149,6 +151,9 @@ export default function TypographyPlayground() {
   const [viewport, setViewport] = useState<number | null>(null);
   const [pointerType, setPointerType] = useState<"coarse" | "other" | null>(null);
   const [customText, setCustomText] = useState("");
+  const [tab, setTab] = useState<Key>("presets");
+  const [category, setCategory] = useState("all");
+  const visibleGroups = category === "all" ? groups : groups.filter(group => group.name === category);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -188,147 +193,180 @@ export default function TypographyPlayground() {
       pointer.removeEventListener("change", measure);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [tab, category]);
 
   return (
-    <Container variant="compact" className="flex-1 py-8">
-      <header className="flex flex-col gap-2">
+    <Container variant="wide" className="flex-1 py-6 md:py-8">
+      <header className="flex flex-col gap-3">
         <Link href="/playground">Back to Playground</Link>
-        <h1 className={style({ font: "title-xl" })}>Typography Playground</h1>
-        <p className={style({ font: "body", color: "neutral-subdued" })}>
-          Complete reference for the documented React Spectrum 2 font presets and Adobe's foundation font-size tokens.
-        </p>
-        <p className={metadataStyle}>
-          Viewport: {viewport === null ? "Measuring..." : `${viewport}px`}
-          {" · "}Primary pointer: {pointerType === null ? "Measuring..." : pointerType === "coarse" ? "Coarse" : "Other"}
-          {" · "}{specimenCount} native presets
-        </p>
-        <nav aria-label="Typography sections" className="flex flex-wrap gap-x-4 gap-y-2">
-          <a className={style({ font: "ui-sm", color: "accent" })} href="#font-size-reference">Size reference</a>
-          {groups.map(group => (
-            <a key={group.name} className={style({ font: "ui-sm", color: "accent" })} href={`#scale-${group.name}`}>{group.name}</a>
-          ))}
-          <a className={style({ font: "ui-sm", color: "accent" })} href="#article-preview">Article comparison</a>
-        </nav>
+        <div className="flex flex-col gap-1">
+          <h1 className={style({ font: "title-xl" })}>Typography Playground</h1>
+          <p className={metadataStyle}>Native Spectrum 2 · {specimenCount} font presets · {foundationSizes.length} foundation sizes</p>
+        </div>
+        <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 ${panelStyle} ${metadataStyle}`}>
+          <span>Viewport: <strong className="tabular-nums">{viewport === null ? "Measuring..." : `${viewport}px`}</strong></span>
+          <span>Primary pointer: <strong>{pointerType === null ? "Measuring..." : pointerType === "coarse" ? "Coarse" : "Other"}</strong></span>
+        </div>
+      </header>
+
+      <div ref={containerRef} className="mt-4 min-w-0">
+        <Tabs aria-label="Typography playground views" selectedKey={tab} onSelectionChange={setTab} styles={style({ width: "full" })}>
+          <TabList>
+            <Tab id="presets">Presets</Tab>
+            <Tab id="article">Article</Tab>
+            <Tab id="reference">Sizes</Tab>
+          </TabList>
+
+          <TabPanel id="presets">
+            <div className="flex min-w-0 flex-col gap-6 pt-4">
+              <section className={`flex flex-col gap-3 p-4 ${panelStyle}`} aria-label="Specimen controls">
+                <div className="grid min-w-0 grid-cols-1 items-end gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]">
+                  <Picker label="Category" value={category} onChange={value => setCategory(String(value))} styles={style({ width: "full" })}>
+                    <PickerItem id="all">All presets ({specimenCount})</PickerItem>
+                    {groups.map(group => (
+                      <PickerItem key={group.name} id={group.name} textValue={group.name}>
+                        {group.name} ({group.specimens.length})
+                      </PickerItem>
+                    ))}
+                  </Picker>
+                  <TextField label="Sample text (optional)" value={customText} onChange={setCustomText}
+                    placeholder="Type to compare the same text" styles={style({ width: "full" })} />
+                  <Button variant="secondary" onPress={() => setCustomText("")} isDisabled={!customText}>Reset sample</Button>
+                </div>
+                <p className={metadataStyle}>Sizes below are measured from this browser, not fixed pixel overrides.</p>
+              </section>
+
+              {visibleGroups.map(group => (
+                <section key={group.name} aria-labelledby={`scale-${group.name}`} className="flex min-w-0 flex-col gap-3">
+                  <header className="flex flex-col gap-1">
+                    <h2 id={`scale-${group.name}`} className={style({ font: "title-lg" })}>{group.name} ({group.specimens.length})</h2>
+                    <p className={metadataStyle}>{group.description}</p>
+                  </header>
+                  <div className={`overflow-hidden px-4 ${panelStyle}`}>
+                    <div className={`hidden items-center gap-4 py-3 lg:grid lg:grid-cols-[140px_minmax(0,1fr)_240px] ${dividerStyle} ${metadataStyle}`} aria-hidden="true">
+                      <span>Token</span>
+                      <span>Preview</span>
+                      <div className="grid grid-cols-3 gap-2 text-right">
+                        <span>Size</span><span>Line height</span><span>Weight</span>
+                      </div>
+                    </div>
+                    {group.specimens.map((specimen, index) => {
+                      const measured = metrics[specimen.token];
+                      return (
+                        <div key={specimen.token} className={`grid min-w-0 grid-cols-1 items-center gap-2 py-3 lg:grid-cols-[140px_minmax(0,1fr)_240px] lg:gap-4 lg:py-4 ${index < group.specimens.length - 1 ? dividerStyle : ""}`}>
+                          <code className={`min-w-0 wrap-anywhere ${style({ font: "ui-sm", fontWeight: "medium" })}`}>{specimen.token}</code>
+                          <p data-font-token={specimen.token} className={`min-w-0 wrap-anywhere ${specimen.className}`}>
+                            {customText || group.sample}
+                          </p>
+                          <dl className={`m-0 grid grid-cols-3 gap-2 tabular-nums lg:text-right ${metadataStyle}`}>
+                            <div className="min-w-0">
+                              <dt className="lg:sr-only">Size</dt>
+                              <dd className={`m-0 ${style({ fontWeight: "medium", color: "neutral" })}`}>{measured?.size ?? "…"}</dd>
+                            </div>
+                            <div className="min-w-0"><dt className="lg:sr-only">Line height</dt><dd className="m-0">{measured?.lineHeight ?? "…"}</dd></div>
+                            <div className="min-w-0"><dt className="lg:sr-only">Weight</dt><dd className="m-0">{measured?.weight ?? "…"}</dd></div>
+                          </dl>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </TabPanel>
+
+          <TabPanel id="article">
+            <section className="flex min-w-0 flex-col gap-4 pt-4" aria-labelledby="article-preview">
+              <header className="flex flex-col gap-1">
+                <h2 id="article-preview" className={style({ font: "title-lg" })}>Article comparison</h2>
+                <p className={metadataStyle}>Identical content and layout, using standard and compact native Spectrum tokens.</p>
+              </header>
+              <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-6">
+                {articleVariants.map(variant => (
+                  <section key={variant.id} className="flex min-w-0 flex-col gap-3" aria-labelledby={`article-${variant.id}`}>
+                    <header className="flex flex-col gap-1">
+                      <h3 id={`article-${variant.id}`} className={style({ font: "title" })}>{variant.name}</h3>
+                      <p className={metadataStyle}>{variant.description}</p>
+                    </header>
+                    <article className={`flex min-w-0 flex-col gap-4 p-4 md:p-6 ${panelStyle}`}>
+                      <header className="flex flex-col gap-2">
+                        <p data-font-token={`article-${variant.id}-metadata`} className={variant.metadata}>Creative Universe · December 9, 2026</p>
+                        <h4 data-font-token={`article-${variant.id}-heading`} className={variant.heading}>Designing a better creative workflow</h4>
+                        <p className={variant.metadata}>Creative Team · 1 min read</p>
+                      </header>
+                      <p data-font-token={`article-${variant.id}-body`} className={variant.body}>
+                        A shared creative workspace helps teams stay aligned from the first idea to the final delivery.
+                        By bringing project updates, design feedback, and daily tasks into one place, everyone can
+                        focus on the work that matters. A clear information hierarchy and consistent visual language
+                        make it easier to find information, understand priorities, and collaborate across different devices.
+                      </p>
+                    </article>
+                    <div className={`px-4 ${panelStyle}`}>
+                      <table className={`w-full border-collapse text-left tabular-nums ${metadataStyle}`}>
+                        <thead><tr className={dividerStyle}>
+                          <th scope="col" className="py-2 font-medium">Role</th>
+                          <th scope="col" className="py-2 text-right font-medium">Size</th>
+                          <th scope="col" className="py-2 text-right font-medium">Line height</th>
+                          <th scope="col" className="py-2 text-right font-medium">Weight</th>
+                        </tr></thead>
+                        <tbody>
+                          {["heading", "body", "metadata"].map((role, index) => {
+                            const measured = metrics[`article-${variant.id}-${role}`];
+                            return (
+                              <tr key={role} className={index < 2 ? dividerStyle : ""}>
+                                <th scope="row" className="py-2 font-normal capitalize">{role}</th>
+                                <td className="py-2 text-right">{measured?.size ?? "…"}</td>
+                                <td className="py-2 text-right">{measured?.lineHeight ?? "…"}</td>
+                                <td className="py-2 text-right">{measured?.weight ?? "…"}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </section>
+          </TabPanel>
+
+          <TabPanel id="reference">
+            <section className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4 pt-4" aria-labelledby="font-size-reference">
+              <header className="flex flex-col gap-1">
+                <h2 id="font-size-reference" className={style({ font: "title-lg" })}>Foundation font sizes</h2>
+                <p className={metadataStyle}>Adobe design-data reference values for desktop and mobile. Actual rendering may differ according to device and browser settings.</p>
+              </header>
+              <div className={`overflow-x-auto px-4 ${panelStyle}`}>
+                <table className={`w-full border-collapse text-left ${style({ font: "ui-sm" })}`}>
+                  <thead><tr className={dividerStyle}>
+                    <th scope="col" className="py-3 font-medium">Token</th>
+                    <th scope="col" className="py-3 text-right font-medium">Desktop</th>
+                    <th scope="col" className="py-3 text-right font-medium">Mobile</th>
+                  </tr></thead>
+                  <tbody>
+                    {foundationSizes.map((size, index) => (
+                      <tr key={size.token} className={index < foundationSizes.length - 1 ? dividerStyle : ""}>
+                        <th scope="row" className="py-2 font-normal"><code>{size.token}</code></th>
+                        <td className="py-2 text-right tabular-nums">{size.desktop} px</td>
+                        <td className="py-2 text-right tabular-nums">{size.mobile} px</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </TabPanel>
+        </Tabs>
+      </div>
+
+      <footer className={`mt-8 flex flex-col gap-2 pt-4 ${metadataStyle}`}>
+        <p className={style({ font: "title-sm" })}>Official references</p>
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <Link href="https://react-spectrum.adobe.com/style-macro">React Spectrum Style Macro</Link>
           <Link href="https://spectrum.adobe.com/foundations/typography/typography-system">Adobe typography system</Link>
           <Link href="https://opensource.adobe.com/spectrum-design-data/tokens/typography/">Adobe design tokens</Link>
         </div>
-      </header>
-
-      <section className={`mt-6 flex flex-col gap-3 p-4 ${panelStyle}`} aria-labelledby="preview-controls">
-        <h2 id="preview-controls" className={style({ font: "title" })}>Preview text</h2>
-        <TextField
-          label="Custom sample (optional)"
-          value={customText}
-          onChange={setCustomText}
-          placeholder="Type to compare the same text"
-          styles={style({ width: "full" })}
-        />
-        <div><Button variant="secondary" onPress={() => setCustomText("")}>Reset sample</Button></div>
-      </section>
-
-      <div ref={containerRef} className="mt-8 flex min-w-0 flex-col gap-8">
-        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="font-size-reference">
-          <header className="flex flex-col gap-1">
-            <h2 id="font-size-reference" className={style({ font: "title-lg" })}>Foundation font sizes</h2>
-            <p className={metadataStyle}>
-              Adobe design-data reference values for desktop and mobile. These are documentation values, not CSS overrides.
-              Actual React Spectrum font sizes can differ according to device and browser settings.
-            </p>
-          </header>
-          <div className={`overflow-hidden px-4 ${panelStyle}`}>
-            <table className={`w-full border-collapse text-left ${style({ font: "ui-sm" })}`}>
-              <thead>
-                <tr className={dividerStyle}>
-                  <th scope="col" className="py-3 font-medium">Token</th>
-                  <th scope="col" className="py-3 text-right font-medium">Desktop</th>
-                  <th scope="col" className="py-3 text-right font-medium">Mobile</th>
-                </tr>
-              </thead>
-              <tbody>
-                {foundationSizes.map(size => (
-                  <tr key={size.token} className={dividerStyle}>
-                    <th scope="row" className="py-2 font-normal"><code>{size.token}</code></th>
-                    <td className="py-2 text-right tabular-nums">{size.desktop} px</td>
-                    <td className="py-2 text-right tabular-nums">{size.mobile} px</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {groups.map(group => (
-          <section key={group.name} aria-labelledby={`scale-${group.name}`} className="flex min-w-0 flex-col gap-3">
-            <header className="flex flex-col gap-1">
-              <h2 id={`scale-${group.name}`} className={style({ font: "title-lg" })}>{group.name} ({group.specimens.length})</h2>
-              <p className={metadataStyle}>{group.description}</p>
-            </header>
-            <div className={`px-4 ${panelStyle}`}>
-              {group.specimens.map(specimen => {
-                const measured = metrics[specimen.token];
-                return (
-                  <div key={specimen.token} className={`flex min-w-0 flex-col gap-2 py-4 ${dividerStyle}`}>
-                    <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 ${metadataStyle}`}>
-                      <code>{specimen.token}</code>
-                      <span>{measured ? `Size ${measured.size} · Line ${measured.lineHeight} · Weight ${measured.weight}` : "Measuring..."}</span>
-                    </div>
-                    <p data-font-token={specimen.token} className={`min-w-0 wrap-anywhere ${specimen.className}`}>
-                      {customText || group.sample}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-
-        <section className="flex flex-col gap-3" aria-labelledby="article-preview">
-          <header className="flex flex-col gap-1">
-            <h2 id="article-preview" className={style({ font: "title-lg" })}>Article comparison</h2>
-            <p className={metadataStyle}>
-              Identical content and layout using only native Spectrum tokens. Compare standard and compact sizes on this device.
-            </p>
-          </header>
-
-          {articleVariants.map(variant => (
-            <section key={variant.id} className="flex min-w-0 flex-col gap-2" aria-labelledby={`article-${variant.id}`}>
-              <h3 id={`article-${variant.id}`} className={style({ font: "title" })}>{variant.name}</h3>
-              <p className={metadataStyle}>{variant.description}</p>
-              <article className={`flex min-w-0 flex-col gap-4 p-4 md:p-6 ${panelStyle}`}>
-                <header className="flex flex-col gap-2">
-                  <p data-font-token={`article-${variant.id}-metadata`} className={variant.metadata}>
-                    Creative Universe · December 9, 2026
-                  </p>
-                  <h4 data-font-token={`article-${variant.id}-heading`} className={variant.heading}>
-                    Designing a better creative workflow
-                  </h4>
-                  <p className={variant.metadata}>Creative Team · 1 min read</p>
-                </header>
-                <p data-font-token={`article-${variant.id}-body`} className={variant.body}>
-                  A shared creative workspace helps teams stay aligned from the first idea to the final delivery.
-                  By bringing project updates, design feedback, and daily tasks into one place, everyone can
-                  focus on the work that matters. A clear information hierarchy and consistent visual language
-                  make it easier to find information, understand priorities, and collaborate across different devices.
-                </p>
-              </article>
-              <dl className={`grid grid-cols-1 gap-1 sm:grid-cols-3 ${metadataStyle}`}>
-                {["heading", "body", "metadata"].map(role => {
-                  const measured = metrics[`article-${variant.id}-${role}`];
-                  return (
-                    <div key={role}>
-                      <dt className="capitalize">{role}</dt>
-                      <dd className="m-0">{measured ? `${measured.size} / ${measured.lineHeight} / ${measured.weight}` : "Measuring..."}</dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            </section>
-          ))}
-        </section>
-      </div>
+      </footer>
     </Container>
   );
 }
