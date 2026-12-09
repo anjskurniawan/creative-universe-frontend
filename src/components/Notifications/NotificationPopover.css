@@ -1,5 +1,17 @@
 /* Keep the Adobe Clean preference local to the navbar notification popover. */
 .notification-container {
+  /* Keep the native Spectrum desktop scale stable for this popover. */
+  --s2-scale: 1;
+  --s2-font-size-base: 14;
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: var(--s2-font-family-sans), sans-serif;
+}
+
+/* Use the native touch-friendly scale on mobile regardless of input emulation.
+   Preserve Spectrum font presets, rem sizing, and native interaction behavior. */
+@media (width < 768px) {
+  .notification-container {
+    --s2-scale: 1.25;
+    --s2-font-size-base: 17;
+  }
 }
