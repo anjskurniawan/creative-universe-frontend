@@ -19,9 +19,11 @@ const referenceApps = [
 
 const artworkBase = "https://prod.adobeccstatic.com/unav/assets/";
 
-const tileStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
+const footerLinkStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
   ...focusRing(),
   color: "neutral",
+  "--cu-app-launcher-footer-hover-bg": { type: "backgroundColor", value: "gray-300" },
+  "--cu-app-launcher-footer-pressed-bg": { type: "backgroundColor", value: "gray-400" },
   backgroundColor: { default: "transparent", isHovered: "gray-100", isPressed: "gray-200" },
   disableTapHighlight: true,
 });
@@ -61,11 +63,11 @@ export default function AppLauncherDrawer() {
       <div className="cu-app-launcher-footer">
         <h2 className="cu-app-launcher-footer-title">My Adobe</h2>
         <div className="cu-app-launcher-footer-items">
-          <Link className={state => `cu-app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">
+          <Link className={state => `cu-app-launcher-footer-item ${footerLinkStyle(state)}`} href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">
             <Home aria-hidden="true" />
             <span className="cu-app-launcher-footer-label">Home</span>
           </Link>
-          <Link className={state => `cu-app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/apps" target="_blank" rel="noopener noreferrer">
+          <Link className={state => `cu-app-launcher-footer-item ${footerLinkStyle(state)}`} href="https://www.adobe.com/apps" target="_blank" rel="noopener noreferrer">
             <AppsAll aria-hidden="true" />
             <span className="cu-app-launcher-footer-label">All apps</span>
           </Link>

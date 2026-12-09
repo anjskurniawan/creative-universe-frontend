@@ -25,6 +25,16 @@
   line-height: 1.2;
 }
 
+/* The application theme, not the OS preference, controls portaled content.
+   Keep Spectrum's setColorScheme macro for its token compatibility variables. */
+.cu-app-launcher-drawer[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+.cu-app-launcher-drawer[data-color-scheme="dark"] {
+  color-scheme: dark;
+}
+
 .cu-app-launcher-content {
   outline: none;
   min-width: 0;
@@ -181,6 +191,18 @@
   font-size: 0.875rem;
   line-height: 1.5;
   cursor: pointer;
+}
+
+/* The dark footer is already a raised gray surface; use stronger semantic
+   state colors to keep feedback distinct from its resting background. */
+@media (forced-colors: none) {
+  .cu-app-launcher-drawer[data-color-scheme="dark"] .cu-app-launcher-footer-item[data-hovered] {
+    background-color: var(--cu-app-launcher-footer-hover-bg);
+  }
+
+  .cu-app-launcher-drawer[data-color-scheme="dark"] .cu-app-launcher-footer-item[data-pressed] {
+    background-color: var(--cu-app-launcher-footer-pressed-bg);
+  }
 }
 
 .cu-app-launcher-footer-item svg {

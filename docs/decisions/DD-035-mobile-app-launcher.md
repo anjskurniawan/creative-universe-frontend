@@ -36,6 +36,10 @@ Owner requested the reference's single generic div wrapper for My Adobe and its 
 
 The owner's inspection showed the footer heading stretched to 361.6 × 26px. Adobe's captured h2 is an intrinsic-width flex item (59.8 × 26px at the reference font), with display flex, border-box, align-self center, justify-content center, 8px top padding, 14px/18px typography, weight 700, and light color #292929. Match that alignment and sizing without a hardcoded text width; preserve the full-width link row, 95px footer target height, existing dark color, icons and link behavior. Actual text width depends on the rendered Adobe Clean font and must be verified in the browser.
 
+## Dark mode refinement
+
+Owner approved the reference layout and requested dark mode support. Keep ThemeProvider as the only theme source and retain Spectrum's setColorScheme macro and layer-2 surface. Add a scoped data-color-scheme attribute and explicit CSS color-scheme on the portaled App Launcher modal so custom light-dark() colors and native color-scheme-dependent rendering follow the application theme. Preserve approved light colors, artwork, geometry, spacing, links and grid-item state ownership. Dark text and footer retain the existing #e3e3e3 and #323232 values respectively. Dark footer links use stronger Spectrum gray-300/gray-400 hover/pressed tokens to distinguish them from the raised surface, while retaining the original light states and forced-colors behavior. Desktop and other drawers remain unchanged. Dark palette is a CU adaptation, not a measured Adobe dark reference. Browser verification and build remain pending.
+
 ## Validation
 
 Source-only implementation. Lint, TypeScript, build, browser comparison, actual icon visual sizes, keyboard focus restoration, small viewports, touch and both themes pending. Reference is a resting light-mode capture, not verification of all states.

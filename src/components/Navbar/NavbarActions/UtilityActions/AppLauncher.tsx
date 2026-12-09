@@ -45,6 +45,7 @@ interface AppLauncherProps {
 export default function AppLauncher({ onPress }: AppLauncherProps) {
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const { isDarkMode } = useTheme();
+  const colorScheme = isDarkMode ? "dark" : "light";
 
   if (isMobile) {
     return (
@@ -56,7 +57,10 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           <Tooltip>Apps</Tooltip>
         </TooltipTrigger>
         <ModalOverlay isDismissable className="cu-app-launcher-overlay">
-          <Modal className={`cu-app-launcher-drawer ${drawerSurface({ colorScheme: isDarkMode ? "dark" : "light" })}`}>
+          <Modal
+            data-color-scheme={colorScheme}
+            className={`cu-app-launcher-drawer ${drawerSurface({ colorScheme })}`}
+          >
             <Dialog aria-label="Apps launcher" className="cu-app-launcher-content">
               <AppLauncherDrawer />
             </Dialog>
