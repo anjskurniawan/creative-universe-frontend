@@ -1,0 +1,116 @@
+/* DD-034: Account drawer follows the approved Messages/Notifications frame. */
+.account-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  isolation: isolate;
+  background-color: rgb(0 0 0 / 40%);
+}
+
+.account-drawer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
+  max-height: 100%;
+  border-radius: 0;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+  overflow: hidden;
+}
+
+.account-drawer-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.account-drawer-body {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+}
+
+.account-drawer-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.account-drawer-identity-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.account-drawer-preferences {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-bottom: 8px;
+}
+
+.account-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-drawer-action {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+.account-drawer-overlay[data-entering] {
+  animation: account-backdrop-in 200ms linear both;
+}
+
+.account-drawer-overlay[data-exiting] {
+  animation: account-backdrop-in 130ms ease-in-out reverse both;
+}
+
+.account-drawer[data-entering] {
+  animation: account-drawer-in 200ms linear both;
+}
+
+.account-drawer[data-exiting] {
+  animation: account-drawer-in 130ms ease-in-out reverse both;
+}
+
+@keyframes account-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes account-drawer-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-drawer-overlay[data-entering],
+  .account-drawer-overlay[data-exiting],
+  .account-drawer[data-entering],
+  .account-drawer[data-exiting] {
+    animation: none;
+  }
+}

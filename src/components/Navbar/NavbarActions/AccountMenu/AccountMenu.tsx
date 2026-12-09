@@ -1,9 +1,11 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useTheme } from "@/providers/ThemeProvider";
-import { Popover } from "@react-spectrum/s2/Popover";
+import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
 import { MenuTrigger } from "@react-spectrum/s2/Menu";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 
@@ -15,6 +17,24 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
 import AccountActions from "./AccountActions";
+import AccountDrawer from "./AccountDrawer";
+import "./AccountMenu.css";
+
+const mobileQuery = "(width < 768px)";
+
+function subscribeMobile(listener: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(mobileQuery).matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 const prototypeFeedback: Record<string, string> = {
   profile: "Profile editing is not available in this prototype.",
@@ -42,6 +62,7 @@ export default function AccountMenu({
   isDarkMode,
   onDarkModeChange,
 }: AccountMenuProps) {
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const theme = useTheme();
   const { openRoleSelection } = usePrototypeRole();
 
@@ -57,6 +78,36 @@ export default function AccountMenu({
     ToastQueue.info(prototypeFeedback[key] ?? "This action is not available in this prototype.", { timeout: 5000 });
   }
 
+  const trigger = (
+    <ActionButton size="M" isQuiet aria-label="Account">
+      <Avatar src={avatarSrc} size={32} UNSAFE_className="navbar-account-avatar" />
+    </ActionButton>
+  );
+
+  if (isMobile) {
+    return (
+      <DialogTrigger onOpenChange={open => { if (open) onPress?.(); }}>
+        {trigger}
+        <ModalOverlay isDismissable className="account-drawer-overlay">
+          <Modal className={`account-drawer ${style({ backgroundColor: "layer-2" })}`}>
+            <Dialog aria-label="Account" className="account-drawer-content">
+              {({ close }) => (
+                <AccountDrawer
+                  name={name}
+                  email={email}
+                  avatarSrc={avatarSrc}
+                  isDarkMode={isDarkMode ?? theme.isDarkMode}
+                  onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}
+                  onAction={key => { close(); handleAccountAction(key); }}
+                />
+              )}
+            </Dialog>
+          </Modal>
+        </ModalOverlay>
+      </DialogTrigger>
+    );
+  }
+
   return (
     <MenuTrigger
       align="end"
@@ -65,11 +116,7 @@ export default function AccountMenu({
         if (isOpen) onPress?.();
       }}
     >
-      {/* Profile Trigger */}
-
-      <ActionButton size="M" isQuiet aria-label="Account">
-        <Avatar src={avatarSrc} size={32} UNSAFE_className="navbar-account-avatar" />
-      </ActionButton>
+      {trigger}
 
       {/* Account Popover */}
 
