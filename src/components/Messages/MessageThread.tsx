@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { ActionMenu, MenuItem, Text } from "@react-spectrum/s2/ActionMenu";
 import { UserMessage } from "@react-spectrum/ai";
@@ -48,8 +48,9 @@ function groupMessagesByDate(messages: ThreadMessage[]) {
 }
 
 export default function MessageThread({ conversation, onBack, onSend, headingRef, onAction, isDraft, onEdit }: MessageThreadProps) {
-  const messages = getThreadMessages(conversation);
-  const dateGroups = groupMessagesByDate(messages);
+  const messages = useMemo(() => getThreadMessages(conversation), [conversation]);
+  const dateGroups = useMemo(() => groupMessagesByDate(messages), [messages]);
+  const messagesById = useMemo(() => new Map(messages.map(message => [message.id, message])), [messages]);
   const [composition, setComposition] = useState<MessageComposition | null>(null);
   const mentionPeople = conversation.isGroup ? messagePeople.filter(person => conversation.memberIds
     ? conversation.memberIds.includes(person.id)
@@ -89,7 +90,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                     && previous.sender === message.sender;
                   const spacing = !previous ? "" : sameSender ? "mt-2" : "mt-4";
 
-                  const quoted = messages.find(item => item.id === message.replyToId);
+                  const quoted = message.replyToId ? messagesById.get(message.replyToId) : undefined;
                   return (
                     <div key={message.id} className={`flex items-start gap-2 ${spacing} ${message.isOwn ? "justify-end" : "justify-start"}`}>
                       {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}

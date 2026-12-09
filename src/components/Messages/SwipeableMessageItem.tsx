@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageItem from "./MessageItem";
 import { ACTION_WIDTH, MessageActionMenu, MessageActions } from "./MessageActions";
@@ -9,9 +9,9 @@ interface SwipeableMessageItemProps {
   isSelected: boolean;
   isDesktop: boolean;
   isOpen: boolean;
-  onOpenChange: (open: boolean) => void;
-  onOpen: () => void;
-  onAction: (action: ConversationAction) => void;
+  onOpenChange: (id: string, open: boolean) => void;
+  onOpen: (id: string) => void;
+  onAction: (action: ConversationAction, item: Conversation) => void;
 }
 
 interface Gesture {
@@ -25,13 +25,17 @@ interface Gesture {
 const INTENT_THRESHOLD = 8;
 const SNAP_THRESHOLD = 0.35;
 
-export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
+function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
   const width = ACTION_WIDTH * (item.isArchived ? 2 : 3);
   const [dragOffset, setDragOffset] = useState<number | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const suppressPress = useRef(false);
   const offset = dragOffset ?? (isOpen ? -width : 0);
   const rowRef = useRef<HTMLDivElement>(null);
+  const dragFrame = useRef(0);
+  const pendingOffset = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
 
   function start(event: PointerEvent<HTMLDivElement>) {
     suppressPress.current = false;
@@ -55,30 +59,38 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
       suppressPress.current = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       // Parent owns the single revealed row.
-      onOpenChange(true);
+      onOpenChange(item.id, true);
     }
-    setDragOffset(Math.max(-width, Math.min(0, current.base + dx)));
+    pendingOffset.current = Math.max(-width, Math.min(0, current.base + dx));
+    if (!dragFrame.current) {
+      dragFrame.current = requestAnimationFrame(() => {
+        dragFrame.current = 0;
+        setDragOffset(pendingOffset.current);
+      });
+    }
   }
 
   function finish(event: PointerEvent<HTMLDivElement>, canceled = false) {
     const current = gesture.current;
     if (!current || event.pointerId !== current.pointerId) return;
     gesture.current = null;
+    cancelAnimationFrame(dragFrame.current);
+    dragFrame.current = 0;
     if (current.intent === "horizontal") {
       const finalOffset = Math.max(-width, Math.min(0, current.base + event.clientX - current.x));
       const open = canceled ? current.base < 0
         : current.base < 0 ? finalOffset < -width * (1 - SNAP_THRESHOLD)
         : finalOffset < -width * SNAP_THRESHOLD;
-      onOpenChange(open);
+      onOpenChange(item.id, open);
     }
     setDragOffset(null);
   }
 
   function activate(action: ConversationAction) {
-    onOpenChange(false);
+    onOpenChange(item.id, false);
     // Restore focus to the surviving row before the action controls are hidden.
     rowRef.current?.querySelector<HTMLElement>("[data-conversation-id]")?.focus({ preventScroll: true });
-    onAction(action);
+    onAction(action, item);
   }
 
   return (
@@ -108,8 +120,8 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
         <div className="min-w-0 flex-1">
           <MessageItem item={item} isSelected={isSelected} showInteractionFeedback={isDesktop} showPin density="compact" onOpen={() => {
             if (suppressPress.current) return;
-            if (isOpen) onOpenChange(false);
-            else onOpen();
+            if (isOpen) onOpenChange(item.id, false);
+            else onOpen(item.id);
           }} />
         </div>
         {isDesktop && (
@@ -121,3 +133,5 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
     </div>
   );
 }
+
+export default memo(SwipeableMessageItem);

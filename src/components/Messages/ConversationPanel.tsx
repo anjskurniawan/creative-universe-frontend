@@ -1,4 +1,4 @@
-import { useEffect, useState, type Ref } from "react";
+import { memo, useCallback, useEffect, useMemo, useState, type Ref } from "react";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { MenuTrigger, Menu, MenuItem, Text } from "@react-spectrum/s2/Menu";
 import Edit from "@react-spectrum/s2/icons/Edit";
@@ -31,7 +31,7 @@ const filters = [
   { id: "archived", label: "Archived" },
 ] as const;
 
-export default function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, onStartDirect, onCreateGroup, isDesktop, headingRef }: ConversationPanelProps) {
+function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, onStartDirect, onCreateGroup, isDesktop, headingRef }: ConversationPanelProps) {
   const [query, setQuery] = useState("");
   const [selectedFilter, setSelectedFilter] = useState<string>("all");
   const [compose, setCompose] = useState<{ mode: ComposeMode; key: string } | null>(null);
@@ -63,7 +63,7 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
     };
   }, [openSwipeId]);
 
-  function runAction(action: ConversationAction, item: Conversation) {
+  const runAction = useCallback((action: ConversationAction, item: Conversation) => {
     setOpenSwipeId(null);
     if (action === "delete") {
       setDeleteTarget(item);
@@ -73,15 +73,25 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
     setFeedback(action === "pin"
       ? `${item.name} ${item.isPinned ? "unpinned" : "pinned"}.`
       : `${item.name} ${item.isArchived ? "unarchived" : "archived"}.`);
-  }
+  }, [onAction]);
 
-  function getItems(filter: typeof filters[number]["id"]) {
-    return (filter === "archived" ? archivedItems : items).filter(item =>
-      (filter !== "unread" || !item.isRead) &&
-      (filter !== "groups" || item.isGroup) &&
+  const changeSwipe = useCallback((id: string, open: boolean) => {
+    setOpenSwipeId(current => open ? id : current === id ? null : current);
+  }, []);
+
+  const openItem = useCallback((id: string) => {
+    setOpenSwipeId(null);
+    onOpen(id);
+  }, [onOpen]);
+
+  const ordered = useMemo(() => {
+    const matches = (selectedFilter === "archived" ? archivedItems : items).filter(item =>
+      (selectedFilter !== "unread" || !item.isRead) &&
+      (selectedFilter !== "groups" || item.isGroup) &&
       (!search || [item.name, item.preview].some(value => value.toLowerCase().includes(search)))
     );
-  }
+    return [...matches.filter(item => item.isPinned), ...matches.filter(item => !item.isPinned)];
+  }, [items, archivedItems, selectedFilter, search]);
 
   return (
     <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain">
@@ -108,16 +118,10 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
             <TabList>{filters.map(filter => <Tab key={filter.id} id={filter.id}>{filter.label}</Tab>)}</TabList>
           </div>
         </div>
-        {filters.map(filter => {
-          const matches = getItems(filter.id);
-          const ordered = [
-            ...matches.filter(item => item.isPinned),
-            ...matches.filter(item => !item.isPinned),
-          ];
-          return (
+        {filters.map(filter => (
             <TabPanel key={filter.id} id={filter.id}>
-              <div className="pb-3 pt-1 md:px-2">
-                {matches.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>{filter.id === "archived" && !search ? "No archived conversations." : "No conversations found."}</p>}
+              {selectedFilter === filter.id && <div className="pb-3 pt-1 md:px-2">
+                {ordered.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>{filter.id === "archived" && !search ? "No archived conversations." : "No conversations found."}</p>}
                 {ordered.length > 0 && (
                   <ul aria-label="Conversations" className="m-0 list-none p-0">
                     {ordered.map(item => (
@@ -127,18 +131,17 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
                           isSelected={item.id === activeId}
                           isDesktop={isDesktop}
                           isOpen={openSwipeId === item.id}
-                          onOpenChange={open => setOpenSwipeId(current => open ? item.id : current === item.id ? null : current)}
-                          onOpen={() => { setOpenSwipeId(null); onOpen(item.id); }}
-                          onAction={action => runAction(action, item)}
+                          onOpenChange={changeSwipe}
+                          onOpen={openItem}
+                          onAction={runAction}
                         />
                       </li>
                     ))}
                   </ul>
                 )}
-              </div>
+              </div>}
             </TabPanel>
-          );
-        })}
+        ))}
       </Tabs>
       <span className="sr-only" role="status">{feedback}</span>
       <DialogContainer onDismiss={() => setCompose(null)}>
@@ -184,3 +187,5 @@ export default function ConversationPanel({ items, archivedItems, activeId, onOp
     </aside>
   );
 }
+
+export default memo(ConversationPanel);

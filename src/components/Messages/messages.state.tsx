@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { initialConversations, getThreadMessages, createDirectDraft, defaultAvatarSrc, messagePeople } from "./messages.data";
 import type { Conversation, MessageAttachment, MessagePerson, ThreadMessage } from "./messages.types";
 
@@ -27,23 +27,23 @@ function getMessagePreview(text: string, attachments: MessageAttachment[]) {
 
 export function MessagesProvider({ children }: { children: ReactNode }) {
   const [conversations, setConversations] = useState(initialConversations);
-  function togglePin(id: string) {
+  const togglePin = useCallback((id: string) => {
     setConversations(current => current.map(item =>
       item.id === id && !item.isArchived ? { ...item, isPinned: !item.isPinned } : item
     ));
-  }
+  }, []);
 
-  function setArchived(id: string, archived: boolean) {
+  const setArchived = useCallback((id: string, archived: boolean) => {
     setConversations(current => current.map(item =>
       item.id === id ? { ...item, isArchived: archived, isPinned: false } : item
     ));
-  }
+  }, []);
 
-  function deleteConversation(id: string) {
+  const deleteConversation = useCallback((id: string) => {
     setConversations(current => current.filter(item => item.id !== id));
-  }
+  }, []);
 
-  function createDirectConversation(person: MessagePerson, text: string, attachments: MessageAttachment[] = []) {
+  const createDirectConversation = useCallback((person: MessagePerson, text: string, attachments: MessageAttachment[] = []) => {
     const value = text.trim();
     if (!value && attachments.length === 0) return;
     const message: ThreadMessage = {
@@ -62,9 +62,9 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       };
       return [updated, ...current.filter(item => item.id !== person.id)];
     });
-  }
+  }, []);
 
-  function createGroupConversation(name: string, memberIds: string[]) {
+  const createGroupConversation = useCallback((name: string, memberIds: string[]) => {
     const groupName = name.trim();
     const validMembers = [...new Set(memberIds)].filter(id => messagePeople.some(person => person.id === id));
     if (!groupName || validMembers.length < 2) return null;
@@ -83,14 +83,15 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     };
     setConversations(current => [conversation, ...current]);
     return id;
-  }
+  }, []);
 
-  function markRead(id: string) {
-    setConversations(current => current.map(item =>
-      item.id === id && !item.isRead ? { ...item, isRead: true } : item
-    ));
-  }
-  function sendMessage(id: string, text: string, attachments: MessageAttachment[] = [], replyToId?: string) {
+  const markRead = useCallback((id: string) => {
+    setConversations(current => {
+      if (!current.some(item => item.id === id && !item.isRead)) return current;
+      return current.map(item => item.id === id ? { ...item, isRead: true } : item);
+    });
+  }, []);
+  const sendMessage = useCallback((id: string, text: string, attachments: MessageAttachment[] = [], replyToId?: string) => {
     const value = text.trim();
     if (!value && attachments.length === 0) return;
     const message: ThreadMessage = {
@@ -109,9 +110,9 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
         isRead: true,
       };
     }));
-  }
+  }, []);
 
-  function editMessage(id: string, messageId: string, text: string) {
+  const editMessage = useCallback((id: string, messageId: string, text: string) => {
     const value = text.trim();
     if (!value) return;
     const editedAt = new Date().toISOString();
@@ -130,15 +131,18 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
         preview: latest.id === messageId ? getMessagePreview(latest.text, latest.attachments ?? []) : item.preview,
       };
     }));
-  }
+  }, []);
+
+  const value = useMemo(() => ({
+    conversations: conversations.filter(item => !item.isArchived),
+    archivedConversations: conversations.filter(item => item.isArchived),
+    markRead, sendMessage, editMessage, togglePin, setArchived, deleteConversation,
+    createDirectConversation, createGroupConversation,
+  }), [conversations, markRead, sendMessage, editMessage, togglePin, setArchived,
+    deleteConversation, createDirectConversation, createGroupConversation]);
 
   return (
-    <MessagesContext.Provider value={{
-      conversations: conversations.filter(item => !item.isArchived),
-      archivedConversations: conversations.filter(item => item.isArchived),
-      markRead, sendMessage, editMessage, togglePin, setArchived, deleteConversation,
-      createDirectConversation, createGroupConversation,
-    }}>
+    <MessagesContext.Provider value={value}>
       {children}
     </MessagesContext.Provider>
   );

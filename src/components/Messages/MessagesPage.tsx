@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell, Container } from "@/components/Layout";
@@ -33,7 +33,7 @@ export default function MessagesPage() {
     conversations, archivedConversations, markRead, sendMessage, editMessage, togglePin, setArchived,
     deleteConversation, createDirectConversation, createGroupConversation,
   } = useMessages();
-  const allConversations = [...conversations, ...archivedConversations];
+  const allConversations = useMemo(() => [...conversations, ...archivedConversations], [conversations, archivedConversations]);
   const recipient = messagePeople.find(person => person.id === params.get("recipient"));
   const selected = allConversations.find(item => item.id === params.get("conversation"))
     ?? (recipient ? allConversations.find(item => item.id === recipient.id && !item.isGroup) ?? createDirectDraft(recipient) : undefined);
@@ -158,29 +158,29 @@ export default function MessagesPage() {
     }
   }, [isDesktop, selectedId, activeId, focusThread, restoreListFocus]);
 
-  function openConversation(id: string) {
+  const openConversation = useCallback((id: string) => {
     markRead(id);
     if (id === selectedId) {
       focusThread();
       return;
     }
     router.push(`/messages?conversation=${encodeURIComponent(id)}`, { scroll: false });
-  }
+  }, [markRead, selectedId, focusThread, router]);
 
-  function startDirectMessage(person: MessagePerson) {
+  const startDirectMessage = useCallback((person: MessagePerson) => {
     const existing = allConversations.find(item => item.id === person.id && !item.isGroup);
     if (existing) {
       openConversation(existing.id);
       return;
     }
     router.push(`/messages?recipient=${encodeURIComponent(person.id)}`, { scroll: false });
-  }
+  }, [allConversations, openConversation, router]);
 
-  function startGroup(name: string, memberIds: string[]) {
+  const startGroup = useCallback((name: string, memberIds: string[]) => {
     const id = createGroupConversation(name, memberIds);
     if (id) router.push(`/messages?conversation=${encodeURIComponent(id)}`, { scroll: false });
     return Boolean(id);
-  }
+  }, [createGroupConversation, router]);
 
   function sendActiveMessage(text: string, attachments: MessageAttachment[] = [], replyToId?: string) {
     if (isDirectDraft && recipient) {
@@ -191,7 +191,7 @@ export default function MessagesPage() {
     }
   }
 
-  function handleConversationAction(action: ConversationAction, item: Conversation) {
+  const handleConversationAction = useCallback((action: ConversationAction, item: Conversation) => {
     if (action === "pin") {
       togglePin(item.id);
       return;
@@ -201,7 +201,7 @@ export default function MessagesPage() {
 
     if (selectedId === item.id) router.replace("/messages", { scroll: false });
     requestAnimationFrame(() => listHeading.current?.focus({ preventScroll: true }));
-  }
+  }, [togglePin, setArchived, deleteConversation, selectedId, router]);
 
   return (
     <div
