@@ -7,3 +7,15 @@
     min-height: calc(3.125rem * var(--s2-scale));
   }
 }
+
+/* Local color treatment only. Keep Spectrum's native row states and focus ring. */
+@media (forced-colors: none) {
+  .list :global([role="row"]) {
+    color: var(--attention-foreground);
+    border-color: var(--attention-divider);
+  }
+
+  .list :global([role="row"] [slot="description"]) {
+    color: var(--attention-foreground);
+  }
+}
