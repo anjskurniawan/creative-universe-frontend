@@ -1,6 +1,6 @@
 # DESIGN SYSTEM
 
-Status: Approved v1.3
+Status: Approved v1.4 (mobile font-base trial pending visual QA)
 Approved: 2026-12-09
 
 ## 1. Design System Authority
@@ -16,7 +16,7 @@ Jangan mencampurkan design system lain.
 | Foundation | Standard |
 |---|---|
 | Color | Spectrum semantic colors dan color scheme. |
-| Typography | Native Spectrum 2 typography system, type hierarchy, semantic tokens, dan native adaptive font-base. |
+| Typography | Native Spectrum 2 typography system, type hierarchy, semantic tokens, dan viewport-based mobile font-base trial; native adaptive desktop font-base. |
 | Iconography | Native Spectrum 2 icons. |
 | Illustration | Spectrum 2 illustration guidelines. |
 | Shape | Spectrum sizing dan corner radius tokens. |
@@ -34,11 +34,11 @@ Gunakan typography native Spectrum 2 dan semantic font tokens melalui API resmi 
 - Pertahankan font family, weight, line-height, dan scaling bawaan Spectrum; jangan membuat skala ukuran typography independen, global font-size override, atau custom fixed typography tokens.
 - Pertahankan native component sizing, touch target, dan accessibility. Gunakan API resmi untuk penyesuaian yang diperlukan.
 - Gunakan `/playground/typography` untuk menguji native typography tokens dan computed metrics pada perangkat aktual.
-- Font-base global tetap mengikuti native adaptive scaling Spectrum. Pertahankan pengecualian typography lokal yang sudah disetujui pada Navbar, Notifications, Messages mobile preview, dan compact NotificationActions menu.
+- Uji font-base global 14 pada viewport di bawah 768px sesuai DD-032. Hapus override font-base mobile yang redundan pada Navbar, Notifications dan Messages preview. Pertahankan native adaptive font-base desktop serta pengecualian lokal desktop dan compact NotificationActions menu. Hasil visual trial belum disetujui.
 
 ### 2.2 Component scale
 
-Gunakan [Global Viewport Scale (DD-032)](../decisions/DD-032-global-viewport-scale.md) sebagai standar sistem. Tetapkan `--s2-scale` di `:root` pada `src/app/globals.css`: 1,25 di bawah 768px dan 1 mulai 768px. Jangan menduplikasi deklarasi scale pada komponen. Pertahankan pengecualian compact NotificationActions menu yang telah disetujui. Jangan mengubah `--s2-font-size-base` secara global.
+Gunakan [Global Viewport Scale (DD-032)](../decisions/DD-032-global-viewport-scale.md) sebagai standar sistem. Tetapkan `--s2-scale` di `:root` pada `src/app/globals.css`: 1,25 di bawah 768px dan 1 mulai 768px. Jangan menduplikasi deklarasi scale pada komponen. Pertahankan pengecualian compact NotificationActions menu yang telah disetujui. Untuk trial mobile, tetapkan `--s2-font-size-base: 14` hanya di media query root di bawah 768px. Desktop tidak diubah.
 
 ## 3. Component Styling
 
@@ -87,7 +87,7 @@ Pertahankan konfigurasi pada `src/app/globals.css`:
 - Pertahankan minimal reset pada layer `base`.
 - Pertahankan default Tailwind theme kecuali perubahan disetujui.
 - Jangan menggunakan Tailwind untuk menggantikan native Spectrum styling.
-- Hindari global overrides dan duplikasi design tokens, kecuali kebijakan component scale global yang disetujui dalam DD-032.
+- Hindari global overrides dan duplikasi design tokens, kecuali kebijakan viewport scale dan trial font-base mobile dalam DD-032.
 - Pertahankan konfigurasi PostCSS, Webpack, dan Parcel Macros yang mendukung integrasi Spectrum.
 - Validasi kompatibilitas sebelum mengubah konfigurasi styling.
 

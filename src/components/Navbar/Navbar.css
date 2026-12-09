@@ -1,10 +1,6 @@
-/* Preserve the approved navbar font-base policy; component scale inherits DD-032. */
-.global-navbar {
-  --s2-font-size-base: 14;
-}
-
-@media (width < 768px) {
+/* Retain the existing desktop font-base. Mobile inherits DD-032. */
+@media (width >= 768px) {
   .global-navbar {
-    --s2-font-size-base: 17;
+    --s2-font-size-base: 14;
   }
 }

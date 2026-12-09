@@ -28,7 +28,7 @@
 
 /* DD-032: use the native Spectrum component scale by viewport.
    Keep this outside cascade layers so it overrides Spectrum's :where(:root)
-   input-capability defaults. Typography base remains native. */
+   input-capability defaults. Mobile font-base 14 is an owner-requested trial. */
 :root {
   --s2-scale: 1;
 }
@@ -36,5 +36,6 @@
 @media (width < 768px) {
   :root {
     --s2-scale: 1.25;
+    --s2-font-size-base: 14;
   }
 }

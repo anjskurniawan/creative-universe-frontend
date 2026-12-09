@@ -47,7 +47,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 
 | Keyword | Decision | Scope |
 |---|---|---|
-| `viewport-scale` | [DD-032: Global Viewport Scale](DD-032-global-viewport-scale.md) | Application-wide component scale; native font-base with existing approved local exceptions. |
+| `viewport-scale` | [DD-032: Global Viewport Scale](DD-032-global-viewport-scale.md) | Application-wide component scale; mobile font-base 14 trial, desktop unchanged, compact menu exception. |
 
 ## Decision Status
 
