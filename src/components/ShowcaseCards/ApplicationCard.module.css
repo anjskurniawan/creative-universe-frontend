@@ -1,4 +1,5 @@
 .artwork {
+  position: relative;
   width: 100%;
   height: 70cqh;
   overflow: hidden;

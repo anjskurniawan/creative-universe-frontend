@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { useSyncExternalStore } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
@@ -9,10 +11,14 @@ import Bell from "@react-spectrum/s2/icons/Bell";
 import { useTheme } from "@/providers/ThemeProvider";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import NotificationHeader from "./NotificationHeader";
-import NotificationList from "./NotificationList";
 import { useNotifications } from "./notifications.state";
 import NotificationFooter from "./NotificationFooter";
 import "./NotificationPopover.css";
+
+const NotificationList = dynamic(() => import("./NotificationList"), {
+  ssr: false,
+  loading: () => <div role="status" className="p-4">Loading notifications…</div>,
+});
 
 const mobileQuery = "(width < 768px)";
 

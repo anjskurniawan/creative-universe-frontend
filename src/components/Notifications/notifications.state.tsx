@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { initialNotifications } from "./notifications.data";
 import type { Notification } from "./notifications.types";
 
@@ -14,14 +14,15 @@ const NotificationsContext = createContext<NotificationsState | null>(null);
 
 export function NotificationsProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState(initialNotifications);
-  function toggleRead(id: string) {
+  const toggleRead = useCallback((id: string) => {
     setItems(current => current.map(item => item.id === id ? { ...item, isRead: !item.isRead } : item));
-  }
-  function dismiss(id: string) {
+  }, []);
+  const dismiss = useCallback((id: string) => {
     setItems(current => current.filter(item => item.id !== id));
-  }
+  }, []);
+  const value = useMemo(() => ({ items, toggleRead, dismiss }), [items, toggleRead, dismiss]);
   return (
-    <NotificationsContext.Provider value={{ items, toggleRead, dismiss }}>
+    <NotificationsContext.Provider value={value}>
       {children}
     </NotificationsContext.Provider>
   );

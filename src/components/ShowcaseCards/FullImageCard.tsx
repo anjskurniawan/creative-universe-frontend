@@ -1,5 +1,7 @@
 "use client";
 
+import NextImage from "next/image";
+
 import { Card, CardPreview, Image } from "@react-spectrum/s2/Card";
 import { Button as AriaButton } from "react-aria-components";
 import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -36,7 +38,11 @@ export default function FullImageCard({ name, artwork, video, active = true, onO
             {shouldPlayVideo ? (
               <video src={video} poster={artwork} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
             ) : (
+              artwork.startsWith("/images/sub-apps/") ? (
+              <NextImage src={artwork} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" style={{ objectFit: "cover" }} />
+            ) : (
               <Image src={artwork} alt="" styles={style({ width: "full", height: "full", objectFit: "cover" })} />
+            )
             )}
           </div>
         </CardPreview>

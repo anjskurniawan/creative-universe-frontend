@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { memo, useId, useState } from "react";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Image } from "@react-spectrum/s2/Image";
@@ -22,7 +22,7 @@ const rowStyle = style({
   paddingY: 12,
 });
 
-export default function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, onDismiss}: NotificationItemProps) {
+function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
   const containerId = `notificationContainer_${item.id}_${previewId}`;
@@ -169,3 +169,5 @@ export default function NotificationItem({item, useReferenceAssets, isCompact, o
     </ItemContainer>
   );
 }
+
+export default memo(NotificationItem);

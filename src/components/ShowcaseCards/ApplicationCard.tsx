@@ -1,5 +1,7 @@
 "use client";
 
+import NextImage from "next/image";
+
 import { Card, CardPreview, Image, Text, Footer } from "@react-spectrum/s2/Card";
 import { Button } from "@react-spectrum/s2/Button";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -16,11 +18,15 @@ export default function ApplicationCard({ application, onOpen }: ApplicationCard
     <Card size="L" density="compact" styles={style({ width: "full", alignSelf: "stretch" })}>
       <CardPreview>
         <div className={styles.artwork}>
-          <Image
+          {application.artwork.startsWith("/images/sub-apps/") ? (
+            <NextImage src={application.artwork} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" style={{ objectFit: "cover" }} />
+          ) : (
+            <Image
             src={application.artwork}
             alt=""
             styles={style({ width: "full", height: "full", objectFit: "cover" })}
           />
+          )}
         </div>
       </CardPreview>
       <div className={styles.information}>

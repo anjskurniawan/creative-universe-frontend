@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { useState, useSyncExternalStore } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { useRouter } from "next/navigation";
@@ -10,11 +12,15 @@ import Email from "@react-spectrum/s2/icons/Email";
 import { useTheme } from "@/providers/ThemeProvider";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageHeader from "./MessageHeader";
-import MessageList from "./MessageList";
 import MessageFooter from "./MessageFooter";
 import { useMessages } from "./messages.state";
 
 import "./MessagesPopover.css";
+
+const MessageList = dynamic(() => import("./MessageList"), {
+  ssr: false,
+  loading: () => <div role="status" className="p-4">Loading messages…</div>,
+});
 
 const PREVIEW_LIMIT = 5;
 const MOBILE_PREVIEW_LIMIT = 15;

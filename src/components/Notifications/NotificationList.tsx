@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import NotificationGroup from "./NotificationGroup";
 import NotificationEmptyState from "./NotificationEmptyState";
 import type { Notification } from "./notifications.types";
@@ -29,9 +29,9 @@ function getServerSnapshot() {
 
 export default function NotificationList({items, onToggleRead, onDismiss, isPreview = true}: NotificationListProps) {
   const isCompact = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
-  const groups = (["Today", "Earlier"] as const)
+  const groups = useMemo(() => (["Today", "Earlier"] as const)
     .map(title => ({ title, items: items.filter(item => item.group === title) }))
-    .filter(group => group.items.length > 0);
+    .filter(group => group.items.length > 0), [items]);
 
   return (
     <div className={isPreview

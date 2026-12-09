@@ -1,16 +1,22 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { useSyncExternalStore } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/providers/ThemeProvider";
-import AppLauncherDrawer from "./AppLauncherDrawer";
 import "./AppLauncher.css";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
+
+const AppLauncherDrawer = dynamic(() => import("./AppLauncherDrawer"), {
+  ssr: false,
+  loading: () => <div role="status" className="p-4">Loading apps…</div>,
+});
 
 const mobileQuery = "(width < 768px)";
 

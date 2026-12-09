@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { useSyncExternalStore } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
@@ -17,8 +19,12 @@ import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "m
 import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
 import AccountActions from "./AccountActions";
-import AccountDrawer from "./AccountDrawer";
 import "./AccountMenu.css";
+
+const AccountDrawer = dynamic(() => import("./AccountDrawer"), {
+  ssr: false,
+  loading: () => <div role="status" className="p-4">Loading account…</div>,
+});
 
 const mobileQuery = "(width < 768px)";
 
