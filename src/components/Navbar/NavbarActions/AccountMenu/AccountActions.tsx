@@ -36,9 +36,11 @@ export default function AccountActions(props: AccountActionsProps) {
             {actions.map(({ key, label }) => (
               <li key={key}>
                 <AccountActionItem
+                  variant="action"
+                  action={key}
                   label={label}
-                  trailingIcon={key === "switch-role" ? <ChevronRight aria-hidden="true" /> : undefined}
-                  onPress={() => onAction(key)}
+                  trailing={key === "switch-role" ? <ChevronRight aria-hidden="true" /> : undefined}
+                  onAction={onAction}
                 />
               </li>
             ))}
@@ -50,7 +52,7 @@ export default function AccountActions(props: AccountActionsProps) {
         </div>
 
         <div className={`account-drawer-sign-out ${styles["account-drawer-sign-out"]}`}>
-          <AccountActionItem label="Sign out" onPress={() => onAction("sign-out")} />
+          <AccountActionItem variant="action" action="sign-out" label="Sign out" onAction={onAction} />
         </div>
       </>
     );
