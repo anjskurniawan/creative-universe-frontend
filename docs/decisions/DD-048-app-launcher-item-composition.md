@@ -6,7 +6,7 @@ Level: Feature
 
 ## Decision
 
-Colocate AppLauncher under Navbar UtilityActions with a single public entry point. Extract two private reusable children: AppLauncherTile for each web app and AppLauncherFooterItem for footer navigation. Keep the reference fixture data private to AppLauncher in appLauncher.data.ts, separate from rendering. The drawer owns grid geometry; tile owns icon, label, link and grid-item state surface; footer owns the footer layout and link styling.
+Colocate AppLauncher under Navbar UtilityActions with a single public entry point. Extract one private reusable child, AppLauncherTile, for each web app. Keep footer navigation links directly inside AppLauncherFooter; the owner clarified that a separate footer item component is unnecessary. Keep the reference fixture data private to AppLauncher in appLauncher.data.ts, separate from rendering. The drawer owns grid geometry; tile owns icon, label, link and grid-item state surface; footer owns the footer layout and link styling.
 
 Retain the existing semantic DOM structure, wrapping flex layout, hidden presentational spacing tile and subpixel basis adjustment, all 11 reference app names, artwork and destinations, footer links, dark/light states, shared MobileDrawer composition and desktop behavior. Do not add global shared components or introduce new state or dependencies. The spacer remains until a replacement is visually verified.
 
