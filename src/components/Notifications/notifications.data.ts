@@ -8,7 +8,7 @@ export const initialNotifications: Notification[] = [
     time: "5 minutes ago",
     image: "/notifications/avatar-team.svg",
     mobileReference: {
-      avatar: "https://i.imgur.com/kJOwAdv.png",
+      avatar: "https://mockmind-api.uifaces.co/content/human/219.jpg",
     },
     imageType: "avatar",
     group: "Today",
