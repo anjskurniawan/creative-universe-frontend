@@ -1,0 +1,9 @@
+/* Spectrum ListView's internal useScale() uses input capabilities to choose
+   a 40/50 row minimum independently of the root viewport-scale variables.
+   Use its large-row minimum on mobile, preserving font-relative sizing,
+   native collection semantics, focus, and content-driven growth. */
+@media (width < 768px) {
+  .list :global([role="row"][data-has-trailing-icon]) {
+    min-height: calc(3.125rem * var(--s2-scale));
+  }
+}

@@ -26,6 +26,10 @@ Use an unlayered root rule to take precedence over Spectrum's low-specificity `:
 
 Centralize component scale, including controls in portaled overlays, instead of requiring repeated per-component implementation. Equal viewport widths use the same component-scale value independent of touch/mouse emulation. During the mobile trial, font-dependent sizing also uses a stable base at equal mobile viewport widths. Desktop font-base remains native/adaptive except for existing local exceptions; desktop typography is outside this trial. No change to the existing breakpoint, layout, semantic tokens or interaction behavior is intended.
 
+## Native input-dependent component sizing
+
+Spectrum ListView in 1.9.0 additionally calls an internal useScale() hook based on hover/pointer capabilities, choosing a 40/50 row minimum and virtualizer estimate independently of the CSS variables. For the Home Need Attention ListView, apply a scoped mobile row min-height matching the native large-row minimum (50px at a 16px root (3.125rem) multiplied by the viewport component scale, 62.5px at a 16px root). Keep the native ListView, collection/navigation semantics, desktop styles, and content-driven growth. This is a targeted correction, not a global override of interaction media queries; other input-dependent internal sizing needs separate evidence and QA. Verify measured row height and virtualizer layout with both input modes.
+
 ## Validation
 
 Source-level checks only in this change. Compare root and representative component computed variables with touch emulation on and off at the same viewport; check 767px/768px, typography, layout overflow, modal/popover sizing, dark mode, focus, zoom, and actual touch targets. Large touch screens now inherit scale 1 by width, so verify accessibility rather than assuming every control retains its native touch dimensions. Run lint, TypeScript and production build. Recheck the internal Spectrum variables after library upgrades. No deployment requested.
