@@ -68,8 +68,8 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
   );
 
-  return (
-    <article className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}>
+  const content = (
+    <>
       <div className={isCompact
         ? "notification-header-box"
         : style({display: "flex", alignItems: "start", gap: 12})}>
@@ -130,6 +130,12 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
           )}
         </div>
       )}
+    </>
+  );
+
+  return (
+    <article className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}>
+      {isCompact ? <div className="notification-timeline">{content}</div> : content}
     </article>
   );
 }

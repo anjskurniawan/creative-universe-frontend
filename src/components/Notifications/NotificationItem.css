@@ -4,7 +4,7 @@
   box-sizing: border-box;
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   width: 100%;
   padding: 8px 8px 8px 18px;
   border: 1.6px solid transparent;
@@ -14,6 +14,13 @@
   overflow-wrap: break-word;
   font-size: 0.875rem;
   font-weight: 400;
+}
+
+.notification-container .notification-timeline {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
 }
 
 .notification-container .notification-header-box {
@@ -103,17 +110,11 @@
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.125rem;
+  max-height: 3.375rem;
   color: light-dark(#4b4b4b, currentColor);
   margin: 0;
   overflow-wrap: break-word;
   text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-.notification-container .notification-content > div {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   overflow: hidden;
 }
 
