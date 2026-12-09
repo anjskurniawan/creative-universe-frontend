@@ -8,7 +8,7 @@ interface AppIconProps {
 
 export default function AppIcon({
   color = "#593DDF",
-  width = 29,
+  width = 29.1,
   height = 32,
 }: AppIconProps) {
   return (
@@ -16,10 +16,10 @@ export default function AppIcon({
       <svg
         width={width}
         height={height}
-        viewBox="0 0 20 22"
+        viewBox="0.7 0.77 18.6 20.46"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        style={{ color }}
+        style={{ color, width: `${width / 16}rem`, height: `${height / 16}rem` }}
         aria-hidden="true"
       >
         <g clipPath="url(#clip0_5_730)">
