@@ -1,48 +1,53 @@
 import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function usePromptResizeTransition(enabled: boolean) {
-  const containerRef = useRef<HTMLElement>(null);
+export function usePromptResizeTransition(enabled: boolean, compact: boolean) {
+  const regionRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<Animation | null>(null);
+  const previous = useRef<boolean | null>(null);
   const reducedMotion = useReducedMotion();
 
   useLayoutEffect(() => {
-    const container = containerRef.current;
+    const region = regionRef.current;
     const content = contentRef.current;
-    if (!enabled || reducedMotion || !container || !content ||
-        typeof ResizeObserver === "undefined" || typeof container.animate !== "function") return;
+    const wasCompact = previous.current;
+    previous.current = enabled ? compact : null;
 
-    let previousHeight = content.getBoundingClientRect().height;
-    let animation: Animation | null = null;
+    if (!enabled || reducedMotion || !region || !content ||
+        typeof region.animate !== "function") {
+      animationRef.current?.cancel();
+      animationRef.current = null;
+      return;
+    }
+    if (wasCompact === null || wasCompact === compact) return;
 
-    // Measure the intrinsic content, not the animated outer section.
-    // This preserves native prompt focus and lets following sections reflow.
-    const observer = new ResizeObserver(() => {
-      const nextHeight = content.getBoundingClientRect().height;
-      if (Math.abs(nextHeight - previousHeight) < 0.5) return;
+    const fullHeight = content.getBoundingClientRect().height;
+    const gap = parseFloat(getComputedStyle(region.parentElement!).rowGap) || 0;
+    const currentAnimation = animationRef.current;
+    const interrupted = currentAnimation?.playState === "running" || currentAnimation?.pending;
+    const currentStyle = getComputedStyle(region);
+    const fromHeight = interrupted ? region.getBoundingClientRect().height : wasCompact ? 0 : fullHeight;
+    const fromMargin = interrupted ? parseFloat(currentStyle.marginBlockStart) : wasCompact ? -gap : 0;
+    const fromOpacity = interrupted ? Number(currentStyle.opacity) : wasCompact ? 0 : 1;
+    currentAnimation?.cancel();
 
-      const fromHeight = animation?.playState === "running" || animation?.pending
-        ? container.getBoundingClientRect().height
-        : previousHeight;
-      previousHeight = nextHeight;
-      animation?.cancel();
+    // Animate the toolbar's actual layout contribution inside the native surface.
+    // The prompt border and background therefore grow downward with the toolbar.
+    animationRef.current = region.animate(
+      [
+        { height: `${fromHeight}px`, marginBlockStart: `${fromMargin}px`, opacity: fromOpacity, overflow: "clip" },
+        { height: `${compact ? 0 : fullHeight}px`, marginBlockStart: `${compact ? -gap : 0}px`, opacity: compact ? 0 : 1, overflow: "clip" },
+      ],
+      { duration: 380, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
+    );
+  }, [enabled, compact, reducedMotion]);
 
-      animation = container.animate(
-        [
-          { height: `${fromHeight}px`, overflow: "clip", overflowClipMargin: "12px" },
-          { height: `${nextHeight}px`, overflow: "clip", overflowClipMargin: "12px" },
-        ],
-        { duration: 240, easing: "cubic-bezier(0.2, 0, 0, 1)" }
-      );
-    });
+  useLayoutEffect(() => () => {
+    animationRef.current?.cancel();
+    animationRef.current = null;
+    previous.current = null;
+  }, []);
 
-    observer.observe(content);
-
-    return () => {
-      observer.disconnect();
-      animation?.cancel();
-    };
-  }, [enabled, reducedMotion]);
-
-  return { containerRef, contentRef };
+  return { regionRef, contentRef };
 }

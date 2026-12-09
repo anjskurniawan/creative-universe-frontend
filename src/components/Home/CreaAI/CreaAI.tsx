@@ -7,7 +7,6 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import CreaPrompt from "./CreaPrompt";
 import { PromptSuggestions, getPromptConfig } from "@/components/PromptContext";
 import { useCreaPrompt } from "./useCreaPrompt";
-import { usePromptResizeTransition } from "./usePromptResizeTransition";
 import type { HomeRole } from "../home.types";
 
 interface CreaAIProps {
@@ -21,7 +20,6 @@ export default function CreaAI({ role = "creative", isCollapsible = true, isExpa
   const config = getPromptConfig(role);
   const { submitted, active, value, promptRef, selectSuggestion, onSubmit, onChange, onFocus, onBlur } = useCreaPrompt();
   const triggerRef = useRef<HTMLDivElement>(null);
-  const { containerRef, contentRef } = usePromptResizeTransition(!isCollapsible);
 
   useEffect(() => {
     if (isCollapsible && isExpanded) promptRef.current?.focus();
@@ -43,15 +41,15 @@ export default function CreaAI({ role = "creative", isCollapsible = true, isExpa
   const compact = !isCollapsible && !active && !submitted && value.toString().length === 0;
 
   const content = (
-    <div ref={contentRef} className="flex min-w-0 flex-col gap-3">
-      <CreaPrompt compact={compact} contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
+    <div className="flex min-w-0 flex-col gap-3">
+      <CreaPrompt animateResize={!isCollapsible} compact={compact} contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
       {active && !submitted && <PromptSuggestions suggestions={config.suggestions} onSelect={selectSuggestion} />}
     </div>
   );
 
   if (!isCollapsible) {
     return (
-      <section ref={containerRef} aria-label="Crea AI" className="min-w-0" onFocusCapture={onFocus} onBlurCapture={onBlur}>
+      <section aria-label="Crea AI" className="min-w-0" onFocusCapture={onFocus} onBlurCapture={onBlur}>
         {content}
       </section>
     );

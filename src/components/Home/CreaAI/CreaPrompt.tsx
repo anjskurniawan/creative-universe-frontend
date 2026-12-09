@@ -2,6 +2,7 @@ import type { ComponentRef, RefObject } from "react";
 import { PromptField, PromptFieldValue, PromptToken, PromptTokenField, PromptFieldToolbar, PromptFieldSubmitButton } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { renderCompletions, type PromptContext } from "@/components/PromptContext";
+import { usePromptResizeTransition } from "./usePromptResizeTransition";
 
 interface CreaPromptProps {
   contexts: readonly PromptContext[];
@@ -9,11 +10,20 @@ interface CreaPromptProps {
   value: PromptFieldValue;
   submitted: boolean;
   compact?: boolean;
+  animateResize?: boolean;
   onSubmit: (prompt: PromptFieldValue) => void;
   onChange: (value: PromptFieldValue) => void;
 }
 
-export default function CreaPrompt({ contexts, promptRef, value, submitted, compact = false, onSubmit, onChange }: CreaPromptProps) {
+export default function CreaPrompt({ contexts, promptRef, value, submitted, compact = false, animateResize = false, onSubmit, onChange }: CreaPromptProps) {
+  const { regionRef, contentRef } = usePromptResizeTransition(animateResize, compact);
+  const toolbar = (
+    <PromptFieldToolbar>
+      <span aria-hidden="true" />
+      <PromptFieldSubmitButton />
+    </PromptFieldToolbar>
+  );
+
   return (
     <PromptField
       ref={promptRef}
@@ -31,12 +41,23 @@ export default function CreaPrompt({ contexts, promptRef, value, submitted, comp
       >
         {token => <PromptToken token={token}>{token.text}</PromptToken>}
       </PromptTokenField>
-      {!compact && (
-        <PromptFieldToolbar>
-          <span aria-hidden="true" />
-          <PromptFieldSubmitButton />
-        </PromptFieldToolbar>
-      )}
+      {animateResize ? (
+        <div
+          ref={regionRef}
+          inert={compact}
+          aria-hidden={compact || undefined}
+          style={{
+            flexShrink: 0,
+            height: compact ? 0 : undefined,
+            // Offset the native PromptField's 16px gap when the toolbar is hidden.
+            marginBlockStart: compact ? "-1rem" : undefined,
+            opacity: compact ? 0 : 1,
+            overflow: compact ? "clip" : undefined,
+          }}
+        >
+          <div ref={contentRef} className="flow-root">{toolbar}</div>
+        </div>
+      ) : !compact && toolbar}
     </PromptField>
   );
 }
