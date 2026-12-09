@@ -29,7 +29,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
       </TooltipTrigger>
       <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">
         <div className={style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}>
-          <NotificationHeader />
+          <NotificationHeader isPreview />
           <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
           <NotificationFooter />
         </div>
