@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+
 import { AppShell, Container, Grid } from "@/components/Layout";
 import OperationalAttention from "@/components/OperationalAttention";
 import Greeting from "./Greeting";
@@ -13,6 +15,7 @@ import { useHomeExpansion } from "./useHomeExpansion";
 export default function Home(
   { role = "creative" }: { role?: HomeRole } = {}
 ) {
+  const scrollContentRef = useRef<HTMLDivElement>(null);
   const config = getHomeConfig(role);
   const hasOperational = config.operational.some(item => item.count > 0);
   const { isMobile, expandedSection, setSectionExpanded } = useHomeExpansion(
@@ -25,9 +28,10 @@ export default function Home(
     <AppShell className="lg:h-dvh lg:overflow-hidden">
       <Container className="flex flex-1 flex-col lg:min-h-0 py-8 lg:py-10">
         <Grid className="flex-1 lg:min-h-0">
-          <div className="col-span-4 flex min-w-0 flex-col gap-8 lg:overflow-y-auto md:col-span-8 lg:col-span-4">
+          <div ref={scrollContentRef} className="col-span-4 flex min-w-0 flex-col gap-8 lg:overflow-y-auto md:col-span-8 lg:col-span-4">
             <Greeting {...config.greeting} />
             <CreaAI
+              scrollContentRef={scrollContentRef}
               role={role}
               isCollapsible={!isMobile}
               isExpanded={isMobile || expandedSection === "crea-ai"}
