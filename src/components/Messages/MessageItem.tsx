@@ -12,6 +12,7 @@ interface MessageItemProps {
   showPin?: boolean;
   showInteractionFeedback?: boolean;
   density?: "regular" | "compact";
+  isMobilePreview?: boolean;
 }
 
 const rowStyle = style<{ isFocusVisible: boolean }>({
@@ -50,9 +51,37 @@ const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
   borderRadius: "default",
 });
 
-export default function MessageItem({ item, onOpen, isSelected = false, showPin = false, showInteractionFeedback = true, density = "regular" }: MessageItemProps) {
+export default function MessageItem({ item, onOpen, isSelected = false, showPin = false, showInteractionFeedback = true, density = "regular", isMobilePreview = false }: MessageItemProps) {
   const isPinned = showPin && item.isPinned;
   const isCompact = density === "compact";
+
+  if (isMobilePreview) {
+    return (
+      <Button
+        className="message-container"
+        aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
+        onPress={onOpen}
+        data-conversation-id={item.id}
+        data-read={item.isRead}
+      >
+        <span className="message-avatar">
+          <Avatar src={item.avatarSrc} size={40} alt="" />
+        </span>
+        <span className="message-body">
+          <span className="message-content">
+            <span className="message-sender">{item.name}</span>
+            <span className="message-preview">{item.preview}</span>
+          </span>
+          <span className="message-time">{item.time}</span>
+        </span>
+        {!item.isRead && (
+          <span className="message-unread-indicator" aria-hidden="true">
+            <NotificationBadge />
+          </span>
+        )}
+      </Button>
+    );
+  }
 
   return (
     <Button
