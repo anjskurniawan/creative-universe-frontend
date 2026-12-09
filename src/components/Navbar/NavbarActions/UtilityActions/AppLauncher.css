@@ -1,0 +1,179 @@
+/* DD-035: content-sized mobile app launcher, measured Adobe reference. */
+.app-launcher-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  isolation: isolate;
+  background-color: rgb(0 0 0 / 40%);
+}
+
+.app-launcher-drawer {
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem 1rem max(1rem, env(safe-area-inset-bottom, 0px));
+  --s2-scale: 1;
+  --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
+  font-family: "Adobe Clean", var(--s2-font-family-sans), "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.app-launcher-content {
+  outline: none;
+  min-width: 0;
+}
+
+.app-launcher-header {
+  padding: 0 0.5rem 1rem;
+}
+
+.app-launcher-header h2 {
+  margin: 0;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: light-dark(#292929, #e3e3e3);
+}
+
+.app-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  padding: 0 0 1rem;
+  margin: 0;
+}
+
+.app-launcher-grid > li {
+  min-width: 0;
+}
+
+/* Match Adobe's space-between distribution for an incomplete final row. */
+.app-launcher-grid > li:last-child:nth-child(3n + 2) {
+  grid-column: 3;
+}
+
+.app-launcher-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 6.625rem;
+  padding: 0.5rem 1rem 0.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-launcher-artwork {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  max-width: 100%;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.app-launcher-label {
+  display: block;
+  align-self: stretch;
+  min-width: 0;
+  height: 2.625rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: light-dark(#292929, #e3e3e3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.app-launcher-footer {
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: light-dark(#e9e9e9, #323232);
+  text-align: center;
+}
+
+.app-launcher-footer h2 {
+  margin: 0;
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+  font-weight: 700;
+  color: light-dark(#292929, #e3e3e3);
+}
+
+.app-launcher-footer-items {
+  display: flex;
+  justify-content: center;
+}
+
+.app-launcher-footer-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 0 1 7.5rem;
+  min-width: 0;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.app-launcher-footer-item svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.app-launcher-overlay[data-entering] {
+  animation: app-launcher-fade 200ms linear both;
+}
+
+.app-launcher-overlay[data-exiting] {
+  animation: app-launcher-fade 130ms ease-in-out reverse both;
+}
+
+.app-launcher-drawer[data-entering] {
+  animation: app-launcher-slide 200ms linear both;
+}
+
+.app-launcher-drawer[data-exiting] {
+  animation: app-launcher-slide 130ms ease-in-out reverse both;
+}
+
+@keyframes app-launcher-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes app-launcher-slide {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-launcher-overlay[data-entering],
+  .app-launcher-overlay[data-exiting],
+  .app-launcher-drawer[data-entering],
+  .app-launcher-drawer[data-exiting] {
+    animation: none;
+  }
+}

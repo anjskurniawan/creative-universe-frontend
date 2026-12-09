@@ -38,7 +38,7 @@ Gunakan typography native Spectrum 2 dan semantic font tokens melalui API resmi 
 
 ### 2.2 Component scale
 
-Gunakan [Global Viewport Scale (DD-032)](../decisions/DD-032-global-viewport-scale.md) sebagai standar sistem. Tetapkan `--s2-scale` di `:root` pada `src/app/globals.css`: 1,25 di bawah 768px dan 1 mulai 768px. Jangan menduplikasi deklarasi scale pada komponen. Pertahankan pengecualian compact NotificationActions menu dan [Global Navbar mobile (DD-033)](../decisions/DD-033-compact-mobile-navbar.md) yang menggunakan scale 1. Untuk trial mobile, tetapkan `--s2-font-size-base: 14` hanya di media query root di bawah 768px. Desktop tidak diubah.
+Gunakan [Global Viewport Scale (DD-032)](../decisions/DD-032-global-viewport-scale.md) sebagai standar sistem. Tetapkan `--s2-scale` di `:root` pada `src/app/globals.css`: 1,25 di bawah 768px dan 1 mulai 768px. Jangan menduplikasi deklarasi scale pada komponen. Pertahankan pengecualian compact NotificationActions menu dan [Global Navbar mobile (DD-033)](../decisions/DD-033-compact-mobile-navbar.md) serta [Mobile App Launcher (DD-035)](../decisions/DD-035-mobile-app-launcher.md) yang menggunakan scale 1. Untuk trial mobile, tetapkan `--s2-font-size-base: 14` hanya di media query root di bawah 768px. Desktop tidak diubah.
 
 ## 3. Component Styling
 

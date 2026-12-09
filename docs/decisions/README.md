@@ -44,6 +44,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-032 | [Global Viewport Scale](DD-032-global-viewport-scale.md) | System | Approved |
 | DD-033 | [Compact Mobile Global Navbar](DD-033-compact-mobile-navbar.md) | Feature | Approved |
 | DD-034 | [Account Mobile Drawer](DD-034-account-mobile-drawer.md) | Feature | Approved |
+| DD-035 | [Mobile App Launcher](DD-035-mobile-app-launcher.md) | Feature | Approved |
 
 ## Keyword Index
 

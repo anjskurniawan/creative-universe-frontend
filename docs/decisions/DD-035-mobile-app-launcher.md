@@ -1,0 +1,23 @@
+# DD-035: Mobile App Launcher
+
+Date: 2026-12-09
+Status: Approved (reference direction; visual QA pending)
+Level: Feature
+
+## Decision
+
+Match the owner-provided Adobe App Switcher HTML and computed style on mobile only. Use a content-sized React Aria bottom drawer, max-width 600px, max-height viewport minus 100px at the reference viewport (responsive safe-area limit), no radius or shadow, 24px top / 16px inline / 16px bottom padding, 40% backdrop and existing drawer motion. The reference at 394 × 852 measures 393.6 × 626.4px for 11 apps. Do not force that height with a different app count.
+
+Use a local compact scale 1 as requested by the reference match, inherit root mobile font-base 14, explicitly propagate active Spectrum theme, and use the existing Adobe Clean stack. Header is 18px/23.4px weight 800, padding 0 8px 16px. Three equal columns, 106px tile pitch, no gaps, 8px top / 16px horizontal / 4px bottom tile padding (reconciles captured 106px tile and 94px child dimensions), 48px icon slot, 4px icon-to-label gap, 14px/21px single-line ellipsis label in 42px reserved height, 8px tile radius. Spread two trailing tiles to outer columns; reserve 16px below grid. Footer 12px top margin, 8px radius, light #e9e9e9, title 14px/18px bold with 8px top padding; two 120px items, 12px vertical / 8px horizontal padding, 20px icons, 4px gap, 14px/21px labels. Total footer 95px. Use existing theme-aware surfaces, focus and pressed states; dark equivalents and reduced motion are CU adaptations.
+
+Use existing seven CU showcase application definitions from shared prototype data plus the implemented Crea AI route. Current poster artwork and CU brand logo are temporary app icon substitutes, not Adobe artwork. No new product routes, authorization or backend: Home and Crea AI navigate to real prototype routes; unavailable app tiles and All apps show explicit prototype feedback. Desktop launcher remains unchanged. No new dependencies.
+
+## Validation
+
+Source-only implementation. Lint, TypeScript, build, browser comparison, actual icon visual sizes, keyboard focus restoration, small viewports, touch and both themes pending. Reference is a resting light-mode capture, not verification of all states.
+
+## References
+
+- [DD-032: Global Viewport Scale](DD-032-global-viewport-scale.md)
+- [DD-033: Compact Mobile Global Navbar](DD-033-compact-mobile-navbar.md)
+- [Prototype navigation](../features/prototype-navigation.md)

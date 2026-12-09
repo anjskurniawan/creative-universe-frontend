@@ -1,18 +1,9 @@
+import { applicationDefinitions } from "@/data/prototypeApps";
 import type { CarouselApp, ShowcaseKind } from "./showcase.types";
 import type { HomeRole } from "../home.types";
 import { announcement, profile, workflow, schedule } from "@/components/ShowcaseCards";
 
 const scheduleDate = { month: "December", day: "08", weekday: "Tuesday" } as const;
-
-const applicationDefinitions = [
-  ["studio", "Creative Studio", "Your workspace for creative production."],
-  ["requests", "Work Requests", "Manage incoming creative requests."],
-  ["board", "Creative Board", "Organize creative tasks and projects."],
-  ["library", "Asset Library", "Discover and manage creative assets."],
-  ["review", "Creative Review", "Review work and share feedback."],
-  ["calendar", "Creative Calendar", "Plan creative activities and deadlines."],
-  ["brand", "Brand Guidelines", "Access brand standards and resources."],
-] as const;
 
 const fullImageApps = new Set<string>(["studio", "board", "review"]);
 
