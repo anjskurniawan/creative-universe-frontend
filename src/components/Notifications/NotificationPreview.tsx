@@ -4,7 +4,8 @@ import OpenIn from "@react-spectrum/s2/icons/OpenIn";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { ProjectPreview } from "./notifications.types";
 
-export default function NotificationPreview({project, isCompact = false, referenceImages, referenceTitle, hidden = false}: {
+export default function NotificationPreview({id, project, isCompact = false, referenceImages, referenceTitle, hidden = false}: {
+  id?: string;
   project: ProjectPreview;
   isCompact?: boolean;
   referenceImages?: string[];
@@ -21,7 +22,7 @@ export default function NotificationPreview({project, isCompact = false, referen
       </svg>
     );
     return (
-      <div className="multiple-icons-wrapper" hidden={hidden} tabIndex={hidden ? undefined : 0}>
+      <div id={id} className="multiple-icons-wrapper" hidden={hidden} tabIndex={hidden ? undefined : 0}>
         {!hidden && (
           <div className="comment-wrapper">
             <div className="comment-container">
