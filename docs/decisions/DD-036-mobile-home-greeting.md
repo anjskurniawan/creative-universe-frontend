@@ -18,6 +18,10 @@ The owner supplied the reference's actual computed style: 64px font size, 700 fo
 
 Owner requested the mobile date and clock text match the supplied Adobe paragraph typography reference: 16px Adobe Clean Spectrum VF and light text color #717171. Apply 1rem font size, regular weight and 1.5 line-height (24px at the reference root), with #b3b3b3 as the dark counterpart for readability. The line-height and weight are visual implementation choices based on the paragraph reference, not independently measured computed values. Keep date and time content, tabular numerals, existing alignment and section spacing; the reference paragraph's 24px vertical margin belongs to its own layout and is not applied to the compact date row. Preserve the greeting heading, identity, desktop and global typography.
 
+## Identity typography refinement
+
+Owner requested the mobile identity line (name and division/role) use the same paragraph typography as the date and clock: 1rem, weight 400, line-height 1.5, light #717171 and dark #b3b3b3. Share the scoped date and identity rule and let the name inherit the identity typography and color, overriding its desktop-specific emphasis only on mobile. Preserve content, alignment, spacing, heading, desktop, and global typography.
+
 ## Validation
 
 Source-level review only. Browser typography, mobile wrapping, light/dark mode, desktop regression, lint, TypeScript and build pending.
