@@ -49,10 +49,10 @@ export default function ConversationHeader({
           <Avatar src={conversation.avatarSrc} size={32} alt="" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h2 ref={headingRef} tabIndex={-1} className={`cu-type-ui-label truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
+          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
             {conversation.name}
           </h2>
-          <p className={`cu-type-detail truncate ${style({ font: "detail", color: "neutral-subdued", margin: 0 })}`}>
+          <p className={`truncate ${style({ font: "detail", color: "neutral-subdued", margin: 0 })}`}>
             {subtitle}
           </p>
         </div>

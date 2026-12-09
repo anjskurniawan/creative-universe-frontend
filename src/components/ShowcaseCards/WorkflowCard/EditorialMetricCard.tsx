@@ -21,7 +21,7 @@ export default function EditorialMetricCard({ workflow, date }: { workflow: Work
         </div>
         <div className={styles.editorialSummary}>
           <div className={styles.metricHeadline}>
-            <p className={`cu-type-display ${style({ font: "heading-3xl", fontWeight: "bold", color: "gray-900" })}`}>{completion}%</p>
+            <p className={style({ font: "heading-3xl", fontWeight: "bold", color: "gray-900" })}>{completion}%</p>
             <div className={styles.illustration} aria-hidden="true"><Checkmark /></div>
           </div>
           <Text styles={style({ font: "body-sm", color: "gray-700" })}>Today&apos;s task completion</Text>
@@ -34,9 +34,9 @@ export default function EditorialMetricCard({ workflow, date }: { workflow: Work
               <dt>
                 {"status" in metric
                   ? <StatusLight size="M" variant={metric.status}>{metric.label}</StatusLight>
-                  : <span className={`cu-type-ui-label ${style({ font: "ui" })}`}>{metric.label}</span>}
+                  : <span className={style({ font: "ui" })}>{metric.label}</span>}
               </dt>
-              <dd className={`cu-type-title ${style({ font: "title", fontWeight: "bold", color: "gray-900" })}`}>{metric.value}</dd>
+              <dd className={style({ font: "title", fontWeight: "bold", color: "gray-900" })}>{metric.value}</dd>
             </div>
           ))}
         </dl>

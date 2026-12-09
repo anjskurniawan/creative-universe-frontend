@@ -67,10 +67,10 @@ export default function MessageAttachmentCard({ attachment, onRemove }: MessageA
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p title={file.name} className={`cu-type-ui-label truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
+        <p title={file.name} className={`truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
           {file.name}
         </p>
-        <p className={`cu-type-detail ${style({ font: "detail", color: "neutral-subdued", margin: 0 })}`}>
+        <p className={style({ font: "detail", color: "neutral-subdued", margin: 0 })}>
           {formatFileSize(file.size)}
         </p>
       </div>

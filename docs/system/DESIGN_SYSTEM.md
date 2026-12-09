@@ -1,6 +1,6 @@
 # DESIGN SYSTEM
 
-Status: Approved v1.1
+Status: Approved v1.2
 Approved: 2026-12-09
 
 ## 1. Design System Authority
@@ -16,7 +16,7 @@ Jangan mencampurkan design system lain.
 | Foundation | Standard |
 |---|---|
 | Color | Spectrum semantic colors dan color scheme. |
-| Typography | Creative Universe responsive size scale untuk owned text; Spectrum 2 untuk font family, weight, warna, dan native component typography. |
+| Typography | Native Spectrum 2 typography system, type hierarchy, semantic tokens, dan adaptive scaling. |
 | Iconography | Native Spectrum 2 icons. |
 | Illustration | Spectrum 2 illustration guidelines. |
 | Shape | Spectrum sizing dan corner radius tokens. |
@@ -26,24 +26,14 @@ Jangan mencampurkan design system lain.
 
 Prioritaskan semantic tokens dibanding hardcoded visual values. Jangan membuat ulang token Spectrum tanpa kebutuhan yang jelas.
 
-### 2.1 Responsive Typography
+### 2.1 Typography
 
-Creative Universe menggunakan semantic typography scale berikut untuk teks custom. Nilai px adalah referensi pada root 16px; implementasi menggunakan rem dan satu breakpoint md (48rem).
+Gunakan typography native Spectrum 2 dan semantic font tokens melalui API resmi Spectrum Style Macros, sesuai fungsi Heading, Title, Body, UI, Detail, dan Code. Pilih variasi ukuran token berdasarkan hierarki, konteks, dan keterbacaan aktual pada mobile maupun desktop.
 
-| Role | Mobile | Desktop | Line-height |
-|---|---:|---:|---:|
-| Display (`cu-type-display`) | 28px | 40px | 1.2 |
-| Heading XL (`cu-type-heading-xl`) | 24px | 32px | 1.25 |
-| Heading L (`cu-type-heading-l`) | 20px | 24px | 1.25 |
-| Heading M (`cu-type-heading-m`) | 18px | 20px | 1.3 |
-| Title (`cu-type-title`) | 16px | 18px | 1.375 |
-| Body L (`cu-type-body-l`) | 16px | 18px | 1.5 |
-| Body M (`cu-type-body-m`) | 14px | 16px | 1.5 |
-| Body S (`cu-type-body-s`) | 12px | 14px | 1.5 |
-| UI Label (`cu-type-ui-label`) | 14px | 14px | 1.5 |
-| Detail (`cu-type-detail`) | 12px | 12px | 1.5 |
-
-Gunakan class semantik dari `src/app/typography.css` pada elemen teks yang dimiliki aplikasi, dikombinasikan dengan Spectrum Style Macros untuk font family, weight, dan warna. Jangan mendefinisikan ukuran atau line-height lain pada elemen yang sama. Gunakan role berdasarkan fungsi, bukan ukuran kebetulan. Jangan mengubah root font-size, internal native Spectrum components, hit area, atau spacing. Native controls tetap menggunakan API size/density resmi. Playground menggunakan token yang sama; mode pembanding asli tetap dipertahankan. Migrasikan teks existing secara eksplisit, tanpa mengubah fungsi atau desain lainnya.
+- Gunakan ukuran native yang lebih compact apabila ukuran default terlalu besar.
+- Pertahankan font family, weight, line-height, dan scaling bawaan Spectrum; jangan membuat skala ukuran typography independen, global font-size override, atau custom fixed typography tokens.
+- Pertahankan native component sizing, touch target, dan accessibility. Gunakan API resmi untuk penyesuaian yang diperlukan.
+- Gunakan `/playground/typography` untuk menguji native typography tokens dan computed metrics pada perangkat aktual.
 
 ## 3. Component Styling
 

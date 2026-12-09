@@ -24,7 +24,7 @@ export default function ModularMetricCard({ workflow, title = "Daily workflow", 
         <div className={`${styles.summary} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
           <Text styles={style({ font: "body-sm", color: "gray-700" })}>Today&apos;s completion</Text>
           <div className={styles.metricHeadline}>
-            <p className={`cu-type-display ${style({ font: "heading-3xl", fontWeight: "bold", color: "gray-900" })}`}>{completion}%</p>
+            <p className={style({ font: "heading-3xl", fontWeight: "bold", color: "gray-900" })}>{completion}%</p>
             <div className={styles.taskGrid} aria-hidden="true">
               {Array.from({ length: segments }, (_, index) => {
                 const position = (index + 0.5) / segments * workflow.total;
@@ -44,7 +44,7 @@ export default function ModularMetricCard({ workflow, title = "Daily workflow", 
                   ? <StatusLight size="S" variant={metric.status}>{metric.label}</StatusLight>
                   : <Text styles={style({ font: "body-sm", color: "gray-700" })}>{metric.label}</Text>}
               </dt>
-              <dd className={`cu-type-heading-xl ${style({ font: "heading-xl", fontWeight: "bold", color: "gray-900" })}`}>{metric.value}</dd>
+              <dd className={style({ font: "heading-xl", fontWeight: "bold", color: "gray-900" })}>{metric.value}</dd>
             </div>
           ))}
         </dl>

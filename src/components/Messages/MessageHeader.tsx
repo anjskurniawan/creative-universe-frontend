@@ -17,7 +17,7 @@ export default function MessageHeader({ title, onBack }: MessageHeaderProps) {
             <ChevronLeft />
           </ActionButton>
         )}
-        <h2 className={`cu-type-title ${style({ font: "title", margin: 0 })}`}>{title}</h2>
+        <h2 className={style({ font: "title", margin: 0 })}>{title}</h2>
       </div>
       <Divider size="S" styles={style({ marginX: 16 })} />
     </header>
