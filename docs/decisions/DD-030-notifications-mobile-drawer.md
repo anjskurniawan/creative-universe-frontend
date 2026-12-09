@@ -22,6 +22,10 @@ The owner's Adobe state capture verifies a white read resting surface, a #f8f8f8
 
 For owner-led DevTools comparison, use a mobile item `div.notification-container` with the `notificationContainer_` ID prefix, using the item identifier and React's stable instance ID to avoid collisions. Rename the enclosing popover/drawer scope to `notification-menu-container` and migrate all local selectors, including viewport-scale. Keep the article accessibility role and descriptive accessible name because the prototype row contains independent interactive buttons rather than a selectable listbox option. Do not add the reference's `hyperlink` class or fictitious navigation. Preserve existing Spectrum-generated style classes, all visual values, item state and desktop/full-page article markup.
 
+## Header and avatar QA
+
+The owner's paired DevTools screenshots confirm 362.8 × 45px header, 44 × 44px image container and 40 × 40px avatar. Remove the header's 37px end padding and reserve the same action-rail space on the body via end margin, keeping the existing absolute rail and content width. Preserve inherited typography and color on the image container. For compact avatars only, use a direct fixed-size `img.avatar-icon` with the existing source/fallback, instead of the Spectrum Image wrapper, to match the inspected DOM naming and remove redundant wrappers. Decorative avatars remain outside the keyboard tab order; preserve existing native Spectrum controls and desktop image rendering. Verify dimensions and positioning in browser after the change.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.

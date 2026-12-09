@@ -51,11 +51,15 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const reference = isCompact ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
-  const image = reference ? (
-    <Image src={reference.avatar} alt="" width={138} height={138}
-      UNSAFE_className="avatar-icon "
-      styles={style({width: 40, borderRadius: "full"})}
-      renderError={() => <Avatar src={item.image} size={40} alt="" />} />
+  const image = isCompact && (reference || item.imageType === "avatar") ? (
+    // Reference comparison uses a fixed-size bitmap with the class on the img itself.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="avatar-icon" src={reference?.avatar ?? item.image} alt="" width={40} height={40}
+      onError={event => {
+        if (event.currentTarget.getAttribute("src") !== item.image) {
+          event.currentTarget.src = item.image;
+        }
+      }} />
   ) : item.imageType === "avatar" ? (
     <Avatar src={item.image} size={40} alt="" />
   ) : (
