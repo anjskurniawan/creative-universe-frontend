@@ -381,7 +381,7 @@
 }
 
 /* Wrapper layout follows the owner's measured Adobe computed styles.
-   Thumbnail layout is measured; footer spacing remains provisional. */
+   Wrapper, thumbnail layout and footer box follow the measured reference; footer child spacing remains provisional. */
 .notification-menu-container .multiple-icons-wrapper {
   box-sizing: border-box;
   width: 100%;
@@ -478,15 +478,27 @@
 }
 
 .notification-menu-container .comment-footer {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 8px;
-  padding: 0 10px 8px;
-  min-height: 18px;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 8px;
+  min-height: 28px;
   font-size: 14px;
   line-height: 18px;
+}
+
+/* Keep the existing icon insets without padding the footer itself.
+   Child spacing remains subject to individual reference QA. */
+.notification-menu-container .comment-footer > :first-child {
+  margin-inline-start: 10px;
+}
+
+.notification-menu-container .comment-footer > :last-child {
+  margin-inline-end: 10px;
 }
 
 .notification-menu-container .footer-content-text {
