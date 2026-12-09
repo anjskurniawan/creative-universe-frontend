@@ -180,7 +180,17 @@
   font-weight: 700;
 }
 
+.messages-menu-container .message-meta {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  margin-inline-start: 8px;
+}
+
 .messages-menu-container .message-time {
+  white-space: nowrap;
   font-size: 12px;
   line-height: 15px;
   color: light-dark(#6e6e6e, currentColor);
@@ -188,11 +198,9 @@
 
 .messages-menu-container .message-unread-indicator {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  flex: 0 0 32px;
   min-height: 18px;
-  margin-inline-start: 5px;
 }
 
 .messages-menu-container .messages-footer-actions {

@@ -7,7 +7,7 @@ Status: Approved (design direction; implementation awaiting owner QA)
 
 Use the owner-approved Notifications mobile drawer (DD-030) as the visual and interaction baseline for the navbar Messages menu below 768px. Match the drawer proportions, backdrop, motion, viewport-based native Spectrum scale, header geometry, edge-to-edge item density, 40px avatar, neutral state surfaces, focus indication and quiet right-aligned footer without a divider.
 
-Keep a single conversation list, the existing five-item preview limit, original message data, native unread badge, row-button semantics, markRead and navigation to the actual conversation route. Adapt sender and preview to separate lines, timestamp below, and unread indicator at the end; these are initial Messages-specific layout choices for owner QA, not measured Adobe message reference styles. Retain the native Spectrum LinkButton, React Aria modality and press behavior, and semantic local DOM classes.
+Keep a single conversation list, the existing five-item preview limit, original message data, native unread badge, row-button semantics, markRead and navigation to the actual conversation route. Keep sender and preview on separate lines in the central text block. At the owner's request, place the timestamp at the upper inline end, with the unread indicator beneath it in a separate metadata column. Keep the timestamp on one line and let the central text truncate. These are Messages-specific layout choices for owner QA, not measured Adobe message reference styles. Retain the native Spectrum LinkButton, React Aria modality and press behavior, and semantic local DOM classes.
 
 ## Mobile avatar structure
 

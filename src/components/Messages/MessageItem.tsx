@@ -75,13 +75,15 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
             <span className="message-sender">{item.name}</span>
             <span className="message-preview">{item.preview}</span>
           </span>
-          <span className="message-time">{item.time}</span>
         </span>
-        {!item.isRead && (
-          <span className="message-unread-indicator" aria-hidden="true">
-            <NotificationBadge />
-          </span>
-        )}
+        <span className="message-meta">
+          <span className="message-time">{item.time}</span>
+          {!item.isRead && (
+            <span className="message-unread-indicator" aria-hidden="true">
+              <NotificationBadge />
+            </span>
+          )}
+        </span>
       </Button>
     );
   }
