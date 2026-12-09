@@ -45,10 +45,12 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const isCompact = isPreview && isMobile;
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
-  const stateStyle = item.isRead
-    ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
-    : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
-  const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
+  const stateStyle = !isPreview
+    ? style({ backgroundColor: { default: "transparent", ":hover": "gray-75" } })
+    : item.isRead
+      ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
+      : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
+  const unreadEmphasis = item.isRead && isPreview ? undefined : style({ fontWeight: "bold" });
   const reference = isCompact ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
@@ -134,9 +136,14 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
                 : style({font: "ui", margin: 0})}>
                 <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
               </p>
-              <p className={isPreview
-                ? style({font: "detail-sm", margin: 0})
-                : style({font: "detail", margin: 0})}>{item.time}</p>
+              {isPreview ? (
+                <p className={style({font: "detail-sm", margin: 0})}>{item.time}</p>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <p className={style({font: "ui-xs", color: "neutral-subdued", margin: 0})}>{item.time}</p>
+                  {!item.isRead && <span aria-hidden="true" className={style({width: 6, height: 6, flexShrink: 0, borderRadius: "full", backgroundColor: "blue-900"})} />}
+                </div>
+              )}
             </>
           )}
           {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
@@ -180,7 +187,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     <ItemContainer
       id={isCompact ? containerId : undefined}
       role={isCompact ? "article" : undefined}
-      className={isCompact ? "notification-container" : `${rowStyle} ${stateStyle}`}
+      className={isCompact ? "notification-container" : `${isPreview ? rowStyle : style({paddingX: 12, paddingY: 12})} ${stateStyle}`}
       data-read={isCompact ? item.isRead : undefined}
       data-expanded={isCompact ? isExpanded : undefined}
       tabIndex={isCompact ? 0 : undefined}

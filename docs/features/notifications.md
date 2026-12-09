@@ -4,7 +4,7 @@ Status: Initial full-page implementation for owner visual review.
 
 ## Full notifications page
 
-The existing `/notifications` route is the destination of View all notifications in both the mobile drawer and desktop popover. Use the shared AppShell and compact Container (maximum 768px, responsive page margins), a back-to-home action and a page-level Notifications heading. The initial feed is a single neutral surface grouped into Today and Earlier, with page-level group headings. The document owns vertical scrolling.
+The existing `/notifications` route is the destination of View all notifications in both the mobile drawer and desktop popover. Use the shared AppShell and compact Container (maximum 768px, responsive page margins), a back-to-home action and a page-level Notifications heading. The revised layout follows Spectrum's single-section browsing content pattern: a flat feed on the app content background, without an enclosing bordered card. Native Divider separates the page heading and date groups; the return action uses a native secondary Link. Full-page rows use neutral hover surfaces, a consistently emphasized sender, subdued UI-xs timestamps and a small blue unread indicator rather than a full-row blue background. The original preview variants remain unchanged. The document owns vertical scrolling.
 
 Reuse NotificationList with its existing full-page variant, NotificationItem, NotificationPreview, empty state and the shared NotificationsProvider. Read/unread and dismiss actions remain synchronized with the navbar badge and preview during the current session. Project previews retain the existing expand/collapse interaction. The page uses original CU fixtures, not the mobile-only Adobe comparison assets.
 

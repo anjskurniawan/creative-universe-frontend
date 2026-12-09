@@ -18,7 +18,7 @@ export default function NotificationGroup({title, items, isPreview, onToggleRead
       <div className={isPreview ? style({font: "title-xs"}) : undefined}>
         <GroupHeading className={isPreview
           ? "segment-heading"
-          : style({font: "title-sm", margin: 0, paddingX: 16, paddingTop: 12, paddingBottom: 4})}>
+          : style({font: "title-sm", color: "neutral", margin: 0, paddingX: 12, paddingBottom: 8})}>
           {title}
         </GroupHeading>
       </div>
