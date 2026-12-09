@@ -36,8 +36,8 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-024 | [Shared Crea AI Prompt Context](DD-024-shared-crea-ai-prompt-context.md) | Feature | Approved |
 | DD-025 | [Crea AI Module Navigation](DD-025-crea-ai-module-navigation.md) | Feature | Approved |
 | DD-026 | [Crea AI Isolated Sub-app](DD-026-crea-ai-isolated-sub-app.md) | Feature | Approved |
-
-| DD-027 | [Creative Universe Responsive Typography](DD-027-responsive-typography.md) | System | Approved |
+| DD-027 | [Creative Universe Responsive Typography](DD-027-responsive-typography.md) | System | Superseded |
+| DD-028 | [Native Spectrum Typography](DD-028-native-spectrum-typography.md) | System | Approved |
 
 ## Decision Status
 

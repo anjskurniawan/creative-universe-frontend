@@ -1,7 +1,8 @@
 # DD-027: Creative Universe Responsive Typography
 
 Date: 2026-12-09
-Status: Approved
+Status: Superseded
+Superseded by: [DD-028](DD-028-native-spectrum-typography.md) (2026-12-09)
 
 ## Decision
 

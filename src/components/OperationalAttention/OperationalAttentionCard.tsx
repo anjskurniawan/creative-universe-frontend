@@ -21,7 +21,7 @@ export default function OperationalAttentionCard({ item }: { item: OperationalIt
           <Text slot="description">{item.description}</Text>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <span className={`cu-type-heading-l min-w-8 text-right tabular-nums ${style({ font: "heading-lg", fontWeight: "bold", color: "gray-900" })}`}>{item.count}</span>
+          <span className={`min-w-8 text-right tabular-nums ${style({ font: "heading-lg", fontWeight: "bold", color: "gray-900" })}`}>{item.count}</span>
           <span aria-hidden="true" className={`flex size-4 shrink-0 items-center justify-center ${style({ color: "gray-700" })}`}>
           <ChevronRight />
           </span>
