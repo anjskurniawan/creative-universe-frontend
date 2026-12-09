@@ -15,15 +15,13 @@ export default function NotificationGroup({title, items, isPreview, onToggleRead
   const GroupHeading = isPreview ? "h3" : "h2";
   return (
     <section aria-label={title}>
-      <div className={isPreview ? style({font: "title-xs"}) : undefined}>
-        <GroupHeading className={isPreview
-          ? "segment-heading"
-          : style({font: "title-sm", color: "neutral", margin: 0, paddingX: 12, paddingBottom: 8})}>
+      <div className={style({font: "title-xs"})}>
+        <GroupHeading className="segment-heading">
           {title}
         </GroupHeading>
       </div>
       {items.map(item => (
-        <NotificationItem key={item.id} item={item} isPreview={isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
+        <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
       ))}
     </section>
   );

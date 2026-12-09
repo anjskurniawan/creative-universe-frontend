@@ -1,13 +1,17 @@
 # Notifications
 
-Status: Initial full-page implementation for owner visual review.
+Status: Shared notification list baseline approved by owner; full-page visual QA pending.
+
+## Shared notification feed
+
+The Notification Menu is the visual and interaction source of truth for the full notifications page. Both surfaces compose the same NotificationList, NotificationGroup, NotificationItem, NotificationActions and NotificationPreview. The responsive mobile and desktop presentations already established by the menu apply to both surfaces. Typography, row layout, state treatment, thumbnails, group spacing and project expansion must not fork by surface.
+
+List styling is owned by the shared notification-list scope, not by the popover container. The preview flag controls scroll constraints, heading semantics and temporary reference fixtures only, not visual item variants. The temporary mobile Adobe comparison fixtures remain limited to menu previews; the full page retains original CU fixture content.
 
 ## Full notifications page
 
-The existing `/notifications` route is the destination of View all notifications in both the mobile drawer and desktop popover. Use the shared AppShell and compact Container (maximum 768px, responsive page margins), a back-to-home action and a page-level Notifications heading. The revised layout follows Spectrum's single-section browsing content pattern: a flat feed on the app content background, without an enclosing bordered card. Native Divider separates the page heading and date groups; the return action uses a native secondary Link. Full-page rows use neutral hover surfaces, a consistently emphasized sender, subdued UI-xs timestamps and a small blue unread indicator rather than a full-row blue background. The original preview variants remain unchanged. The document owns vertical scrolling.
+The existing `/notifications` route is the destination of View all notifications in the mobile drawer and desktop popover. It composes the shared AppShell and compact Container (maximum 768px, responsive margins), back-to-home link, page heading, and shared notification list on the same semantic surface layer as the menu. The document owns vertical scrolling; the preview retains its bounded scroll region. No enclosing card, page-specific row styles, unread indicator or extra group dividers.
 
-Reuse NotificationList with its existing full-page variant, NotificationItem, NotificationPreview, empty state and the shared NotificationsProvider. Read/unread and dismiss actions remain synchronized with the navbar badge and preview during the current session. Project previews retain the existing expand/collapse interaction. The page uses original CU fixtures, not the mobile-only Adobe comparison assets.
+All surfaces consume the same NotificationsProvider; read/unread and dismiss actions synchronize with the navbar badge during the current session. No new filters, settings, backend or persistence.
 
-This is an initial layout for review, not an approved design decision. No new filters, notification settings, backend, or persistence are introduced. The drawer and desktop popover retain their existing presentation and interactions.
-
-Reference: [DD-030 Notifications Mobile Drawer](../decisions/DD-030-notifications-mobile-drawer.md).
+Reference: [DD-030 Notifications Mobile Drawer](../decisions/DD-030-notifications-mobile-drawer.md). Its menu design remains unchanged; the full page now reuses that design.

@@ -12,7 +12,7 @@ import "./NotificationItem.css";
 
 interface NotificationItemProps {
   item: Notification;
-  isPreview: boolean;
+  useReferenceAssets: boolean;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
 }
@@ -37,21 +37,19 @@ function getServerSnapshot() {
   return false;
 }
 
-export default function NotificationItem({item, isPreview, onToggleRead, onDismiss}: NotificationItemProps) {
+export default function NotificationItem({item, useReferenceAssets, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
   const containerId = `notificationContainer_${item.id}_${previewId}`;
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
-  const isCompact = isPreview && isMobile;
+  const isCompact = isMobile;
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
-  const stateStyle = !isPreview
-    ? style({ backgroundColor: { default: "transparent", ":hover": "gray-75" } })
-    : item.isRead
-      ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
-      : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
-  const unreadEmphasis = item.isRead && isPreview ? undefined : style({ fontWeight: "bold" });
-  const reference = isCompact ? item.mobileReference : undefined;
+  const stateStyle = item.isRead
+    ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
+    : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
+  const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
+  const reference = isCompact && useReferenceAssets ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
   const stackImages = isCompact && item.project
@@ -131,19 +129,10 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
             </>
           ) : (
             <>
-              <p className={isPreview
-                ? style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})
-                : style({font: "ui", margin: 0})}>
+              <p className={style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})}>
                 <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
               </p>
-              {isPreview ? (
-                <p className={style({font: "detail-sm", margin: 0})}>{item.time}</p>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <p className={style({font: "ui-xs", color: "neutral-subdued", margin: 0})}>{item.time}</p>
-                  {!item.isRead && <span aria-hidden="true" className={style({width: 6, height: 6, flexShrink: 0, borderRadius: "full", backgroundColor: "blue-900"})} />}
-                </div>
-              )}
+              <p className={style({font: "detail-sm", margin: 0})}>{item.time}</p>
             </>
           )}
           {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
@@ -166,14 +155,14 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
         </div>
       </div>
       {item.project && (isCompact ? (
-        <NotificationPreview project={item.project} isPreview={isPreview} isCompact
+        <NotificationPreview project={item.project} isCompact
           hidden={!isExpanded}
           referenceImages={reference?.stackImages} referenceTitle={reference?.projectTitle} />
       ) : (
         <div id={previewId} hidden={!isExpanded}>
           {isExpanded && (
             <div className={style({marginTop: 12})}>
-              <NotificationPreview project={item.project} isPreview={isPreview} />
+              <NotificationPreview project={item.project} />
             </div>
           )}
         </div>
@@ -187,7 +176,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     <ItemContainer
       id={isCompact ? containerId : undefined}
       role={isCompact ? "article" : undefined}
-      className={isCompact ? "notification-container" : `${isPreview ? rowStyle : style({paddingX: 12, paddingY: 12})} ${stateStyle}`}
+      className={isCompact ? "notification-container" : `${rowStyle} ${stateStyle}`}
       data-read={isCompact ? item.isRead : undefined}
       data-expanded={isCompact ? isExpanded : undefined}
       tabIndex={isCompact ? 0 : undefined}

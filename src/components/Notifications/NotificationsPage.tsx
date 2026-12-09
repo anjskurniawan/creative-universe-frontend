@@ -20,7 +20,7 @@ export default function NotificationsPage() {
           </h1>
         </header>
         <Divider size="S" />
-        <section aria-labelledby="notifications-page-heading" className="min-w-0">
+        <section aria-labelledby="notifications-page-heading" className={`min-w-0 ${style({backgroundColor: "layer-2"})}`}>
           <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} isPreview={false} />
         </section>
       </Container>
