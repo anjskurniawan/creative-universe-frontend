@@ -19,8 +19,13 @@ const rowStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible:
   ...focusRing(),
   font: "ui",
   color: "neutral",
-  backgroundColor: { default: "transparent", isHovered: "gray-100", isPressed: "gray-200" },
-  borderRadius: "default",
+  backgroundColor: {
+    default: "transparent",
+    isHovered: "[light-dark(#00000007,#ffffff0d)]",
+    isPressed: "[light-dark(#0000000f,#ffffff1a)]",
+  },
+  outlineOffset: -2,
+  borderRadius: "none",
   disableTapHighlight: true,
 });
 

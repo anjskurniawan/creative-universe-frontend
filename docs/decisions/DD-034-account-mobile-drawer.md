@@ -36,6 +36,10 @@ At the owner's request, replace the mobile identity's My profile action with pla
 
 The owner reported that Dark theme appeared not to work. The existing controlled Switch is wired to the application ThemeProvider, but the custom React Aria modal lacks the explicit color scheme propagation used by native Spectrum Popover. Apply the Spectrum setColorScheme macro and layer-2 container background token to the mobile account modal using the active application theme. Keep the existing Switch callbacks, desktop popover and drawer geometry unchanged. Other overlays and global theme persistence are outside this change. Actual toggle behavior requires browser verification.
 
+## Full-width menu feedback
+
+Use edge-to-edge rectangular hover and pressed surfaces for mobile account action buttons, including Sign out. Keep the 24px inline inset on row content rather than the action list or footer. The supplied Adobe reference measures approximately #f8f8f8 on white; use a 7/255 black overlay in light mode, a subtle 5% white overlay in dark mode, and slightly stronger pressed overlays. Dark and pressed values are implementation choices. Preserve the identity and divider insets, native switch behavior, minimum row height, and inset keyboard focus ring. Desktop popover remains unchanged.
+
 ## Validation
 
 Source-only implementation. Owner visual QA, lint, TypeScript, build, touch and keyboard interaction, focus restoration, switch-role modal handoff and viewport transition remain pending. Performance optimization is deferred per owner request.
