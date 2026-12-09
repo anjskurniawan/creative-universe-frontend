@@ -44,21 +44,39 @@
 }
 
 .app-launcher-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  box-sizing: content-box;
   list-style: none;
-  padding: 0 0 1rem;
-  margin: 0;
+  padding: 0;
+  margin: 0 0 1px;
+  overflow: hidden;
 }
 
 .app-launcher-grid > li {
+  box-sizing: content-box;
+  flex: 0 0 calc(33.33% - 2rem);
   min-width: 0;
+  height: 5.625rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
 }
 
-/* Match Adobe's space-between distribution for an incomplete final row. */
-.app-launcher-grid > li:last-child:nth-child(3n + 2) {
-  grid-column: 3;
+/* At the reference width the last visible tile's intrinsic 90px content
+   width sends the hidden tile onto the next flex line. Keep that behavior
+   on narrower screens too without introducing an empty accessible item. */
+.app-launcher-grid > li:nth-last-child(2) {
+  flex-basis: calc(33.33% - 2rem + 0.5px);
+}
+
+/* The reference has a zero-height invisible tile on its own final flex line.
+   Its vertical padding supplies the 16px inside the list, not list padding. */
+.app-launcher-grid > .app-launcher-hidden-tile {
+  flex-basis: calc(33.33% - 2rem);
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .app-launcher-tile {
@@ -69,8 +87,8 @@
   gap: 0.25rem;
   width: 100%;
   min-width: 0;
-  min-height: 6.625rem;
-  padding: 0.5rem 1rem 0.25rem;
+  height: 5.875rem;
+  padding: 0;
   border: 0;
   border-radius: 0.5rem;
   font: inherit;

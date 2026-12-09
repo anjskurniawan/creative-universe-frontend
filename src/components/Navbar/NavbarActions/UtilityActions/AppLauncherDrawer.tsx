@@ -50,6 +50,7 @@ export default function AppLauncherDrawer({ onClose }: { onClose: () => void }) 
             </Button>
           </li>
         ))}
+        <li role="presentation" aria-hidden="true" className="app-launcher-hidden-tile" />
       </ul>
       <footer className="app-launcher-footer">
         <h2>My Adobe</h2>
