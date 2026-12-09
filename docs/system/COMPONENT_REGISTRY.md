@@ -29,7 +29,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions. | Navbar |
+| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; AppLauncher is a private colocated utility module with reusable application tiles and footer navigation items. | Navbar |
 | [SideNav](../../src/components/SideNav/) | Module navigation. | SideNav |
 
 ## 4. Feature Components
