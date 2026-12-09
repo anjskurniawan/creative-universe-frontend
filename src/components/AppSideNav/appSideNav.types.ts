@@ -1,19 +1,22 @@
-import type { ComponentProps, ReactNode } from "react";
-import type { SideNavPanel, SideNavProps as SpectrumSideNavProps } from "@react-spectrum/s2/SideNavPanel";
+import type { ComponentProps } from "react";
+import type { SideNavPanel, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
 
-export type MinimizedStyle = "partial" | "full";
+export type StateControl = "panel" | "hamburger";
 
-export interface AppSideNavProps {
-  label: string;
-  children?: SpectrumSideNavProps<object>["children"];
-  selectedRoute?: SpectrumSideNavProps<object>["selectedRoute"];
-  defaultExpandedKeys?: SpectrumSideNavProps<object>["defaultExpandedKeys"];
-  minimizedStyle?: MinimizedStyle;
-  minimized: boolean;
-  onMinimizedChange: (minimized: boolean) => void;
+export interface AppSideNavState {
+  stateControl: StateControl;
+  isMobile: boolean;
   mobileOpen: boolean;
   onMobileOpenChange: (open: boolean) => void;
-  createAction?: ReactNode;
-  endContent?: ReactNode;
+  isCollapsed: boolean;
+  onCollapsedChange: (isCollapsed: boolean) => void;
+}
+
+export interface AppSideNavProps {
+  state: AppSideNavState;
+  label: string;
+  children?: SideNavProps<object>["children"];
+  selectedRoute?: SideNavProps<object>["selectedRoute"];
+  defaultExpandedKeys?: SideNavProps<object>["defaultExpandedKeys"];
   styles?: ComponentProps<typeof SideNavPanel>["styles"];
 }

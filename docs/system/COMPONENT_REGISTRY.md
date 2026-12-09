@@ -11,7 +11,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Layout](../../src/components/Layout/) | Application shell dan responsive layout. AppShell mendukung opsi `hideNavbarOnMobile` untuk focused context. Container variants: `full` (no inline margins), `fluid`, `wide`, `compact`. | AppShell, Container, Grid |
+| [Layout](../../src/components/Layout/) | Application shell dan responsive layout. AppShell mendukung opsi `hideNavbarOnMobile` untuk focused context dan meneruskan optional `navigationTrigger` ke Navbar. Container variants: `full` (no inline margins), `fluid`, `wide`, `compact`. | AppShell, Container, Grid |
 
 ## 2. Shared Components
 
@@ -31,8 +31,8 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |
-| [AppSideNav](../../src/components/AppSideNav/) | App Frame side navigation foundation using native Spectrum navigation directly, with native partial minimize, full minimize, responsive mobile overlay and optional create/end content slots. Desktop preference and mobile state are separate. | AppSideNav, SideNavControl, useAppSideNavState |
+| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; optional `navigationTrigger` appears before BrandLink and remains consumer-owned; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |
+| [AppSideNav](../../src/components/AppSideNav/) | Native Spectrum SideNavPanel and SideNav with mutually exclusive panel or hamburger state control; shared desktop collapse state and independent mobile open state. Desktop and mobile share native SideNavPanel and SideNav. Mobile uses a React Aria modal container; native bottom control closes it. Desktop partial minimize. Other extensions deferred. | AppSideNav, AppSideNavTrigger, useAppSideNavState |
 
 ## 4. Feature Components
 
@@ -52,7 +52,7 @@ Kategori registry bukan struktur folder wajib.
 | [TypographyPlayground](../../src/components/TypographyPlayground/) | Official Spectrum 2 font preset inventory, foundation desktop/mobile size reference, standard and compact article comparisons, and computed typography metrics. | TypographyPlayground |
 | [ActionMenuPlayground](../../src/components/ActionMenuPlayground/) | Perbandingan native Spectrum dan custom React Aria action menu. | ActionMenuPlayground |
 | [PickerPlayground](../../src/components/PickerPlayground/) | Perbandingan native Spectrum, raw React Aria, dan custom React Aria picker. | PickerPlayground |
-| [SideNavPlayground](../../src/components/SideNavPlayground/) | Empty AppSideNav preview, partial/full minimize, mobile overlay and theme. | SideNavPlayground |
+| [SideNavPlayground](../../src/components/SideNavPlayground/) | Empty native AppSideNav preview with exclusive desktop trigger selection, real Navbar integration, mobile overlay and theme. | SideNavPlayground |
 | [ShowcaseCardPlayground](../../src/components/ShowcaseCardPlayground/) | Showcase card preview dan visual testing. | ShowcaseCardPlayground |
 
 Playground bukan komponen produk. Gunakan `/playground` untuk menemukan preview komponen yang tersedia.

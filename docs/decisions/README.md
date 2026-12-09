@@ -63,7 +63,12 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-051 | [Navbar Naming and Colocation](DD-051-navbar-naming-and-colocation.md) | Feature | Approved |
 | DD-052 | [Navbar Component Reference](DD-052-navbar-component-reference.md) | System | Approved |
 | DD-053 | [Side Navigation Foundations](DD-053-side-navigation-foundations.md) | System | Superseded |
-| DD-054 | [AppSideNav Focus](DD-054-app-side-nav-focus.md) | System | Approved |
+| DD-054 | [AppSideNav Focus](DD-054-app-side-nav-focus.md) | System | Superseded |
+| DD-055 | [AppSideNav Native Baseline](DD-055-app-side-nav-native-baseline.md) | System | Approved |
+| DD-056 | [AppSideNav State Control](DD-056-app-side-nav-state-control.md) | System | Approved |
+| DD-057 | [Navbar Navigation Trigger](DD-057-navbar-navigation-trigger.md) | System | Approved |
+| DD-058 | [AppSideNav Mobile Overlay](DD-058-app-side-nav-mobile-overlay.md) | System | Approved |
+| DD-059 | [Shared AppSideNav Panel Anatomy](DD-059-shared-app-side-nav-panel.md) | System | Approved |
 
 ## Keyword Index
 

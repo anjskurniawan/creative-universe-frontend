@@ -4,14 +4,23 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 interface AppShellProps {
   children: ReactNode;
+  navigationTrigger?: ReactNode;
   className?: string;
   hideNavbarOnMobile?: boolean;
 }
 
-export function AppShell({ children, className = "", hideNavbarOnMobile = false }: AppShellProps) {
+export function AppShell({
+  children,
+  navigationTrigger,
+  className = "",
+  hideNavbarOnMobile = false,
+}: AppShellProps) {
   return (
     <div className={`flex min-h-dvh flex-1 flex-col ${className} ${style({ backgroundColor: "base" })}`}>
-      <Navbar className={hideNavbarOnMobile ? "hidden md:block" : undefined} />
+      <Navbar
+        navigationTrigger={navigationTrigger}
+        className={hideNavbarOnMobile ? "hidden md:block" : undefined}
+      />
       {children}
     </div>
   );

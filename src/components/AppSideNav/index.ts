@@ -1,4 +1,4 @@
 export { default } from "./AppSideNav";
-export { default as SideNavControl } from "./SideNavControl";
+export { default as AppSideNavTrigger } from "./AppSideNavTrigger";
 export { useAppSideNavState } from "./useAppSideNavState";
-export type { AppSideNavProps, MinimizedStyle } from "./appSideNav.types";
+export type { AppSideNavProps, AppSideNavState, StateControl } from "./appSideNav.types";

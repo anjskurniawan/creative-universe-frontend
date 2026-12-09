@@ -2,8 +2,6 @@
 
 import type { ReactNode } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
-import Close from "@react-spectrum/s2/icons/Close";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/providers/ThemeProvider";
 import styles from "./AppSideNav.module.css";
@@ -25,24 +23,28 @@ interface SideNavOverlayProps {
   children: ReactNode;
 }
 
-export default function SideNavOverlay({ label, isOpen, onOpenChange, children }: SideNavOverlayProps) {
+export default function SideNavOverlay({
+  label,
+  isOpen,
+  onOpenChange,
+  children,
+}: SideNavOverlayProps) {
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
 
   return (
-    <ModalOverlay isOpen={isOpen} onOpenChange={onOpenChange} isDismissable className={styles.overlay}>
-      <Modal data-color-scheme={colorScheme} className={`${styles.panel} ${surface({ colorScheme })}`}>
+    <ModalOverlay
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      isDismissable
+      className={styles.overlay}
+    >
+      <Modal
+        data-color-scheme={colorScheme}
+        className={`${styles.panel} ${surface({ colorScheme })}`}
+      >
         <Dialog aria-label={label} className={styles.dialog}>
-          {({ close }) => (
-            <>
-              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
-              <div className="shrink-0 p-3">
-                <ActionButton isQuiet autoFocus aria-label="Close side navigation" onPress={close}>
-                  <Close />
-                </ActionButton>
-              </div>
-            </>
-          )}
+          {children}
         </Dialog>
       </Modal>
     </ModalOverlay>

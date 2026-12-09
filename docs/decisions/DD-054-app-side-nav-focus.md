@@ -1,7 +1,8 @@
 # DD-054: AppSideNav Focus
 
 Date: 2026-12-09
-Status: Approved
+Status: Superseded
+Superseded by: [DD-055](DD-055-app-side-nav-native-baseline.md)
 
 ## Decision
 
