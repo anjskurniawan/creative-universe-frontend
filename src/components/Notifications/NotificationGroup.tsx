@@ -15,7 +15,7 @@ export default function NotificationGroup({title, items, isPreview, onToggleRead
   return (
     <section aria-label={title}>
       <h3 className={isPreview
-        ? style({font: "title-xs", margin: 0, paddingX: 16, paddingTop: 12, paddingBottom: 4})
+        ? style({font: "title-xs", margin: 0, paddingX: 16, paddingTop: 16, paddingBottom: 8})
         : style({font: "title-sm", margin: 0, paddingX: 16, paddingTop: 12, paddingBottom: 4})}>
         {title}
       </h3>
