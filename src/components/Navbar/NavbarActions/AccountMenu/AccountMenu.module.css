@@ -6,10 +6,6 @@
 
 .account-drawer-body {
   box-sizing: border-box;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   padding-block: 1.5rem;
 }
 

@@ -74,17 +74,12 @@
   color: light-dark(#2c2c2c, currentColor);
 }
 
-.separator {
-  height: 2px;
-  margin-inline: 20px;
-  background-color: light-dark(#e1e1e1, #444);
-}
-
-@media (forced-colors: active) {
-  .separator {
-    background-color: CanvasText;
-    forced-color-adjust: none;
-  }
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .overlay[data-entering] {

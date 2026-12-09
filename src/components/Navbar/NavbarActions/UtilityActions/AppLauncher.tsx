@@ -35,6 +35,7 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
         <MobileDrawer
           label="Apps launcher"
           title="Web Apps"
+          headerBehavior="scroll"
           overlayClassName="cu-app-launcher-overlay"
           modalClassName={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]}`}
           dialogClassName={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}

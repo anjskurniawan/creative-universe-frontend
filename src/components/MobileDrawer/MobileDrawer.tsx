@@ -19,6 +19,9 @@ const drawerSurface = style({
 interface MobileDrawerProps {
   label: string;
   title?: string;
+  headerBehavior?: "fixed" | "scroll";
+  footer?: ComponentProps<typeof Dialog>["children"];
+  bodyClassName?: string;
   children: ComponentProps<typeof Dialog>["children"];
   variant?: "full" | "content";
   overlayClassName?: string;
@@ -30,6 +33,9 @@ interface MobileDrawerProps {
 export default function MobileDrawer({
   label,
   title,
+  headerBehavior = "fixed",
+  footer,
+  bodyClassName = "",
   children,
   variant = "full",
   overlayClassName = "",
@@ -38,6 +44,13 @@ export default function MobileDrawer({
 }: MobileDrawerProps) {
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
+  const header = title ? (
+    <header className={`mobile-drawer-header ${style({font: "title-lg"})}`}>
+      <div className={styles.headerRow}>
+        <h2 className={`mobile-drawer-title ${styles.title}`}>{title}</h2>
+      </div>
+    </header>
+  ) : null;
 
   return (
     <ModalOverlay isDismissable className={`${overlayClassName} ${styles.overlay}`}>
@@ -51,15 +64,12 @@ export default function MobileDrawer({
         >
           {dialogProps => (
             <>
-              {title && (
-                <header className={`mobile-drawer-header ${style({font: "title-lg"})}`}>
-                  <div className={styles.headerRow}>
-                    <h2 className={`mobile-drawer-title ${styles.title}`}>{title}</h2>
-                  </div>
-                  <div className={`mobile-drawer-separator ${styles.separator}`} role="separator" />
-                </header>
-              )}
-              {typeof children === "function" ? children(dialogProps) : children}
+              {headerBehavior === "fixed" && header}
+              <div className={`mobile-drawer-body ${styles.body} ${bodyClassName}`}>
+                {headerBehavior === "scroll" && header}
+                {typeof children === "function" ? children(dialogProps) : children}
+              </div>
+              {typeof footer === "function" ? footer(dialogProps) : footer}
             </>
           )}
         </Dialog>

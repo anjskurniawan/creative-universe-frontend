@@ -58,14 +58,13 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
         <MobileDrawer
           label="Messages"
           title="Messages"
+          bodyClassName="messages-drawer-body"
+          footer={<MessageFooter isMobilePreview onNavigate={() => setOpen(false)} />}
           overlayClassName="messages-drawer-overlay"
           modalClassName="messages-drawer"
           dialogClassName="messages-menu-container messages-drawer-content"
         >
-          <div className="messages-drawer-body">
-            <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
-          </div>
-          <MessageFooter isMobilePreview onNavigate={() => setOpen(false)} />
+          <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
         </MobileDrawer>
       ) : (
       <Popover placement="bottom end" aria-label="Messages" hideArrow padding="none">

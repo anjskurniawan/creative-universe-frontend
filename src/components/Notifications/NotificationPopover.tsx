@@ -41,18 +41,13 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
         <MobileDrawer
           label="Notifications"
           title="Notifications"
+          bodyClassName="notification-drawer-body"
+          footer={({close}) => <NotificationFooter isCompact onNavigate={close} />}
           overlayClassName="notification-drawer-overlay"
           modalClassName="notification-drawer"
           dialogClassName="notification-menu-container notification-drawer-content"
         >
-          {({close}) => (
-            <>
-              <div className="notification-drawer-body">
-                <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
-              </div>
-              <NotificationFooter isCompact onNavigate={close} />
-            </>
-          )}
+          <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
         </MobileDrawer>
       ) : (
         <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">

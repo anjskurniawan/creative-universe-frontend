@@ -17,7 +17,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [MobileDrawer](../../src/components/MobileDrawer/) | Shared React Aria mobile modal shell, theme propagation, dismissal, motion, backdrop and safe-area handling. Variants: full-height and content-sized; height is the only variant difference. Both inherit the global viewport scale. Optional title header uses the Notifications mobile baseline; feature content and trigger state remain local. | MobileDrawer |
+| [MobileDrawer](../../src/components/MobileDrawer/) | Shared React Aria mobile modal shell, theme propagation, dismissal, motion, backdrop and safe-area handling. Variants: full-height and content-sized; height is the only variant difference. Both inherit the global viewport scale. Optional separator-free title header uses the Notifications mobile baseline, with fixed (default) or scrolling behavior. Shared scroll body and optional persistent footer; feature content and trigger state remain local. | MobileDrawer |
 | [PromptContext](../../src/components/PromptContext/) | Shared role-based prompt context, native completions, and suggestions. Public helpers: getPromptConfig, commands, contextToken, createSuggestionValue, renderCompletions; public types: PromptContext, PromptSuggestion. | PromptSuggestions |
 | [AttentionDisclosure](../../src/components/AttentionDisclosure/) | Expand-collapse attention section; optional static presentation via `isCollapsible`. | AttentionDisclosure |
 | [ShowcaseCards](../../src/components/ShowcaseCards/) | Reusable showcase cards. | FullImageCard, ApplicationCard, ProfileCard, ScheduleCard, AnnouncementCard, DashboardCard, ModularMetricCard, EditorialMetricCard |
