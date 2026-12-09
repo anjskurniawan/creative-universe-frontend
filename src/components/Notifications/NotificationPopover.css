@@ -119,3 +119,50 @@
     animation: none;
   }
 }
+
+/* Quiet mobile navigation action; retain Spectrum's native link and focus behavior. */
+.notification-drawer-content .notification-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px;
+}
+
+.notification-drawer-content .notification-view-all {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: light-dark(#4b4b4b, #e3e3e3);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+
+.notification-drawer-content .notification-view-all-label {
+  display: block;
+  padding: 0;
+  font: inherit;
+}
+
+.notification-drawer-content .notification-view-all[data-hovered],
+.notification-drawer-content .notification-view-all[data-pressed] {
+  background: light-dark(#f5f5f5, #323232);
+}
+
+.notification-drawer-content .notification-view-all[data-focus-visible] {
+  outline: 2px solid #2680eb;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .notification-drawer-content .notification-view-all {
+    color: LinkText;
+    background: Canvas;
+  }
+
+  .notification-drawer-content .notification-view-all[data-focus-visible] {
+    outline-color: Highlight;
+  }
+}

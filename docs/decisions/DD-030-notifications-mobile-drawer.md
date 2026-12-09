@@ -78,6 +78,10 @@ The owner's latest visual comparison supersedes the earlier full-row expanded ba
 
 At the owner's request, omit the mobile drawer footer divider and align the existing View all notifications LinkButton to the inline end. Preserve footer padding, button size, navigation, drawer dismissal and desktop popover footer.
 
+## Mobile footer quiet navigation
+
+At the owner's request, use semantic local class names notification-footer, notification-footer-actions, notification-view-all and notification-view-all-label for the mobile footer. Replace the filled gray pill with a transparent quiet-style native Spectrum LinkButton, using scoped CSS because LinkButton has no isQuiet prop in S2 1.9.0. Use 14px medium text, a minimum 40px target, 12px horizontal button padding, 4px radius, neutral hover/pressed feedback and a visible focus ring. Retain generated Spectrum classes, actual link navigation, drawer dismissal, right alignment and 12px footer padding; desktop unchanged. These visual values are CU design choices rather than measured Adobe footer values.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.
