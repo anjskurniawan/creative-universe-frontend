@@ -9,6 +9,7 @@ Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.
 - Gunakan documentation map untuk memuat System standards yang relevan, lalu [Feature Index](docs/features/README.md) jika tugas menyangkut fitur tertentu. Jangan memuat seluruh folder dokumentasi secara default.
 - Baca [Component Registry](docs/system/COMPONENT_REGISTRY.md) sebelum membuat atau mengubah modul komponen.
 - Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
+- Jika Project Owner menyebut keyword yang terdaftar pada Keyword Index, baca decision record yang ditautkan sebelum implementasi. Ikuti scope dan statusnya; keyword bukan izin rollout global.
 - Periksa source code, public exports, dan konfigurasi aktual sebelum melakukan perubahan.
 - Akses repository pendukung hanya sesuai otoritas dan batasan yang ditetapkan dalam PROJECT_CONTEXT.md.
 

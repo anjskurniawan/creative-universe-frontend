@@ -34,6 +34,7 @@ Gunakan typography native Spectrum 2 dan semantic font tokens melalui API resmi 
 - Pertahankan font family, weight, line-height, dan scaling bawaan Spectrum; jangan membuat skala ukuran typography independen, global font-size override, atau custom fixed typography tokens.
 - Pertahankan native component sizing, touch target, dan accessibility. Gunakan API resmi untuk penyesuaian yang diperlukan.
 - Gunakan `/playground/typography` untuk menguji native typography tokens dan computed metrics pada perangkat aktual.
+- Pengecualian lokal yang disetujui: [`viewport-scale` (DD-029)](../decisions/DD-029-viewport-scale.md) untuk pilot Notification Menu. Native adaptive scaling tetap default sistem; penerapan ke komponen lain memerlukan instruksi eksplisit.
 
 ## 3. Component Styling
 

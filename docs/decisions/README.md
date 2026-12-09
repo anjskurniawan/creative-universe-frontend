@@ -38,6 +38,13 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-026 | [Crea AI Isolated Sub-app](DD-026-crea-ai-isolated-sub-app.md) | Feature | Approved |
 | DD-027 | [Creative Universe Responsive Typography](DD-027-responsive-typography.md) | System | Superseded |
 | DD-028 | [Native Spectrum Typography](DD-028-native-spectrum-typography.md) | System | Approved |
+| DD-029 | [Viewport Scale](DD-029-viewport-scale.md) | Feature | Approved |
+
+## Keyword Index
+
+| Keyword | Decision | Scope |
+|---|---|---|
+| `viewport-scale` | [DD-029: Viewport Scale](DD-029-viewport-scale.md) | Notifications pilot; reuse only for an explicitly named target. |
 
 ## Decision Status
 
