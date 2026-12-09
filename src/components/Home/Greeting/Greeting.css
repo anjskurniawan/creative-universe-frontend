@@ -1,5 +1,12 @@
 /* DD-036: reference-sized Home greeting on mobile only. */
 @media (width < 768px) {
+  .cu-home-greeting .cu-home-greeting-date {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: light-dark(#717171, #b3b3b3);
+  }
+
   .cu-home-greeting .cu-home-greeting-title {
     align-self: center;
     width: auto;
