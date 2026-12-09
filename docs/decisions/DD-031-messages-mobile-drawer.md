@@ -13,6 +13,10 @@ Keep a single conversation list, the existing five-item preview limit, original 
 
 At the owner's request, use the approved Notifications avatar structure and measured local styles for the mobile Messages preview: avatar > image-container > img.avatar-icon. Use span wrappers instead of divs because the conversation row is a native button and must contain phrasing content. Match the 40px avatar footprint, 44px image-container, 1.6px transparent border, 40px circular image, object-fit cover and 12px end/5px bottom margins. The direct img retains the conversation's existing avatarSrc and empty alternative text because the row already has an accessible conversation name. No notification service badge or stacked project imagery is added. Desktop and full-page Spectrum Avatar usage stays unchanged. No change to the approved Notifications implementation.
 
+## Unread emphasis
+
+At the owner's request, use regular sender and preview text for read conversations, and bold sender and preview for unread conversations. Keep timestamp typography unchanged. Reduce the native Spectrum notification badge to a 6px dot through a local semantic class, preserving its theme color, forced-color treatment and existing metadata alignment. Apply only to the mobile navbar Messages preview.
+
 ## Scope
 
 Navbar Messages mobile preview only. Desktop popover, Notifications approved baseline, full Messages page, conversation list density (DD-012/DD-013), thread, composer, state and backend scope remain unchanged. Keep the mobile CSS local; do not refactor the approved Notifications implementation during this pass.

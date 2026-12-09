@@ -80,7 +80,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
           <span className="message-time">{item.time}</span>
           {!item.isRead && (
             <span className="message-unread-indicator" aria-hidden="true">
-              <NotificationBadge />
+              <NotificationBadge UNSAFE_className="message-unread-dot " />
             </span>
           )}
         </span>

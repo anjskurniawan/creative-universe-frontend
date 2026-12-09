@@ -176,6 +176,11 @@
 }
 
 .messages-menu-container .message-sender {
+  font-weight: 400;
+}
+
+.messages-menu-container .message-container[data-read="false"] .message-sender,
+.messages-menu-container .message-container[data-read="false"] .message-preview {
   font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, sans-serif;
   font-weight: 700;
 }
@@ -201,6 +206,14 @@
   justify-content: flex-end;
   align-items: center;
   min-height: 18px;
+}
+
+.messages-menu-container .message-unread-dot {
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  padding: 0;
 }
 
 .messages-menu-container .messages-footer-actions {
