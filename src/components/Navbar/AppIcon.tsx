@@ -7,7 +7,7 @@ interface AppIconProps {
 }
 
 export default function AppIcon({
-  color = "#593DDF",
+  color = "var(--navbar-app-icon-color, #593DDF)",
   width = 29.1,
   height = 32,
 }: AppIconProps) {

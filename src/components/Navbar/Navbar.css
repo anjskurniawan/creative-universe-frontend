@@ -10,6 +10,7 @@
 @media (width < 768px) {
   .global-navbar {
     --s2-scale: 1;
+    --navbar-app-icon-color: light-dark(#000, #fff);
     background-color: var(--navbar-mobile-background);
     border-bottom-width: 0;
   }
