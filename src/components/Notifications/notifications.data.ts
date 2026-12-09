@@ -18,6 +18,7 @@ export const initialNotifications: Notification[] = [
     time: "4 days ago",
     image: "/notifications/project-4.svg",
     mobileReference: {
+      projectTitle: "Souris",
       stackImages: [
         "https://mir-s3-cdn-cf.behance.net/projects/202/830737257340581.Y3JvcCw5Njk2LDc1ODQsMCww.jpg",
         "https://mir-s3-cdn-cf.behance.net/projects/202/13e972244839095.Y3JvcCwyNzYxLDIxNjAsNzk5LDA.png",

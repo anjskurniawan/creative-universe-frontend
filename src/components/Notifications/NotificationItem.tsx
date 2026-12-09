@@ -44,7 +44,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const isCompact = isPreview && isMobile;
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
-  const stateStyle = isCompact || item.isRead
+  const stateStyle = item.isRead
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
   const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
@@ -143,7 +143,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
         <div className={isCompact ? "notification-item-actions morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           {isCompact ? <div className="morebutton-wrapper">{actions}</div> : actions}
           {item.project && (
-            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? "chevron-box chevronbutton " : undefined} aria-expanded={isExpanded} aria-controls={previewId}
+            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ` : undefined} aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isCompact
@@ -160,8 +160,9 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       {item.project && (
         <div id={previewId} hidden={!isExpanded}>
           {isExpanded && (
-            <div className={style({marginTop: 12})}>
-              <NotificationPreview project={item.project} isPreview={isPreview} />
+            <div className={isCompact ? "notification-project-preview-wrapper" : style({marginTop: 12})}>
+              <NotificationPreview project={item.project} isPreview={isPreview} isCompact={isCompact}
+                referenceImages={reference?.stackImages} referenceTitle={reference?.projectTitle} />
             </div>
           )}
         </div>
@@ -175,8 +176,9 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     <ItemContainer
       id={isCompact ? `notificationContainer_${item.id}_${previewId}` : undefined}
       role={isCompact ? "article" : undefined}
-      className={`${isCompact ? "notification-container" : rowStyle} ${stateStyle}`}
+      className={isCompact ? "notification-container" : `${rowStyle} ${stateStyle}`}
       data-read={isCompact ? item.isRead : undefined}
+      data-expanded={isCompact ? isExpanded : undefined}
       tabIndex={isCompact ? 0 : undefined}
       aria-label={isCompact ? `${displayName} ${displayMessage} ${item.time}, ${readStatus}` : undefined}
     >
