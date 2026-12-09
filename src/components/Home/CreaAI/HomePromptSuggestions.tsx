@@ -57,7 +57,7 @@ export default function HomePromptSuggestions({ resizeAnimationRef, suggestions,
       ),
       ...elements.map((element, index) => element.animate(
         [
-          { opacity: 0, translate: "0 5px", visibility: "hidden" },
+          { opacity: 0, translate: element === title ? "0 32px" : "0 24px", visibility: "hidden" },
           { opacity: 1, translate: "0 0", visibility: "visible" },
         ],
         { duration: 450, delay: index * 550, easing, fill: "backwards" }
