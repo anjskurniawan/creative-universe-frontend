@@ -48,7 +48,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
         <Tooltip>Notifications</Tooltip>
       </TooltipTrigger>
       {isMobile ? (
-        <ModalOverlay isDismissable className={`notification-drawer-overlay ${style({backgroundColor: "transparent-black-500"})}`}>
+        <ModalOverlay isDismissable className="notification-drawer-overlay">
           <Modal className={`notification-drawer ${style({backgroundColor: "layer-2"})}`}>
             <Dialog aria-label="Notifications" className="notification-container notification-drawer-content">
               {({close}) => (

@@ -42,11 +42,16 @@
   align-items: flex-end;
   justify-content: center;
   isolation: isolate;
+  background-color: rgba(0, 0, 0, 0.4);
 }
 
 .notification-drawer {
   width: 100%;
-  height: calc(100dvh - max(24px, env(safe-area-inset-top, 0px)));
+  max-width: 600px;
+  /* 100px top reveal on the reference viewport; shrink it on short screens. */
+  height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
+  border-radius: 0;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
   max-height: 100%;
   display: flex;
   flex-direction: column;
@@ -85,19 +90,19 @@
 }
 
 .notification-drawer-overlay[data-entering] {
-  animation: notification-backdrop-in 200ms ease-out both;
+  animation: notification-backdrop-in 200ms linear both;
 }
 
 .notification-drawer-overlay[data-exiting] {
-  animation: notification-backdrop-in 160ms ease-in reverse both;
+  animation: notification-backdrop-in 130ms ease-in-out reverse both;
 }
 
 .notification-drawer[data-entering] {
-  animation: notification-drawer-in 250ms ease-out both;
+  animation: notification-drawer-in 200ms linear both;
 }
 
 .notification-drawer[data-exiting] {
-  animation: notification-drawer-in 180ms ease-in reverse both;
+  animation: notification-drawer-in 130ms ease-in-out reverse both;
 }
 
 @keyframes notification-backdrop-in {
