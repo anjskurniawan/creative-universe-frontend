@@ -5,6 +5,8 @@ import { Divider } from "@react-spectrum/s2/Divider";
 import { Switch } from "@react-spectrum/s2/Switch";
 import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro" };
 
+import type { AccountAction } from "./account.types";
+
 interface AccountDrawerProps {
   name: string;
   email: string;
@@ -12,7 +14,7 @@ interface AccountDrawerProps {
   avatarSrc: string;
   isDarkMode: boolean;
   onDarkModeChange: (value: boolean) => void;
-  onAction: (key: string) => void;
+  onAction: (key: AccountAction) => void;
 }
 
 const rowStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
@@ -33,7 +35,7 @@ const actions = [
   { key: "settings", label: "Settings" },
   { key: "switch-role", label: "Switch Role" },
   { key: "help", label: "Help & support" },
-] as const;
+] as const satisfies readonly { key: AccountAction; label: string }[];
 
 export default function AccountDrawer({
   name, email, division, avatarSrc, isDarkMode, onDarkModeChange, onAction,
