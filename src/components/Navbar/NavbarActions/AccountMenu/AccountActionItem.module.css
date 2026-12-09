@@ -1,0 +1,32 @@
+/* The native switch label and action button share row geometry.
+   The switch remains a native independent control, not a nested button. */
+.account-drawer-action,
+.account-drawer-theme-switch > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 1.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.account-drawer-action {
+  border: 0;
+  text-align: start;
+}
+
+.account-drawer-action svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.account-drawer-theme-label {
+  order: -1;
+}
