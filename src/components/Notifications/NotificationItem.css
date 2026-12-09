@@ -108,12 +108,16 @@
 }
 
 .notification-menu-container .notification-body {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 45px;
-  margin-inline-end: 37px;
   display: flex;
+  flex: 0 1 auto;
   flex-direction: column;
+  /* Reference: 273.913px / 362.8px = 75.5%.
+     Reserve 52px for avatar + gap and at least 36px for the action rail. */
+  width: min(75.5%, calc(100% - 88px));
+  min-width: 0;
+  min-height: auto;
+  margin: 0;
+  padding: 0;
   gap: 3px;
 }
 
