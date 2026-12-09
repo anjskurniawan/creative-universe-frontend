@@ -61,6 +61,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-049 | [Account Drawer Component Composition](DD-049-account-drawer-component-composition.md) | Feature | Approved |
 | DD-050 | [Account Action Item Contract](DD-050-account-action-item-contract.md) | Feature | Approved |
 | DD-051 | [Navbar Naming and Colocation](DD-051-navbar-naming-and-colocation.md) | Feature | Approved |
+| DD-052 | [Navbar Component Reference](DD-052-navbar-component-reference.md) | System | Approved |
 
 ## Keyword Index
 

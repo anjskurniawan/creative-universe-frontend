@@ -72,6 +72,17 @@ Jangan membuat color system independen atau mengasumsikan Tailwind dark variant 
 
 Hindari konflik styling antar-layer dan deklarasi properti yang bertabrakan pada elemen yang sama.
 
+### 5.1 CSS Naming & Ownership
+
+- Gunakan CSS Modules untuk styling khusus komponen, dengan semantic keys yang singkat dan kontekstual seperti `root`, `body`, `grid`, `item`, `icon`, `label`, `title`, `details`, atau `signOut`.
+- Hindari prefix nama feature berulang pada module-local selectors; gunakan nama file dan module scope sebagai konteks. Gunakan dot notation untuk key yang valid sebagai identifier.
+- Jika plain DOM class atau cross-component selector memang diperlukan, gunakan nama semantic yang ringkas, teridentifikasi, dan cukup scoped untuk mencegah collision. Contoh: `navbar-badge`, `app-grid`, `account-action`, dan `notification-menu`.
+- Jangan menambah plain class yang tidak memiliki tujuan, atau mempertahankan alias lama tanpa consumer. Pisahkan styling lokal, shared styling, dan hooks lintas komponen. Audit seluruh consumer CSS, JS/TS, dan test sebelum rename.
+- Gunakan native Spectrum/React Aria class, state attributes, semantic tokens, dan API sebagaimana mestinya; jangan merename generated class atau membuat state paralel hanya untuk penamaan.
+- Pertahankan computed style, specificity, cascade, responsive behavior, dan interaksi ketika melakukan refactor class names. Verifikasi perubahan di browser.
+
+Rujukan organisasi aktual: [Navbar](COMPONENT_GUIDELINES.md#8-reference-implementation). Contoh lokal bukan izin untuk rollout global atau menggantikan native Spectrum styling.
+
 ## 6. Tailwind CSS Integration
 
 Pertahankan konfigurasi pada `src/app/globals.css`:

@@ -7,7 +7,7 @@ Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creati
 Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.md](README.md). Gunakan versi terbaru pada branch yang sedang dikerjakan.
 
 - Gunakan documentation map untuk memuat System standards yang relevan, lalu [Feature Index](docs/features/README.md) jika tugas menyangkut fitur tertentu. Jangan memuat seluruh folder dokumentasi secara default.
-- Baca [Component Registry](docs/system/COMPONENT_REGISTRY.md) sebelum membuat atau mengubah modul komponen.
+- Baca [Component Registry](docs/system/COMPONENT_REGISTRY.md) dan [Component Guidelines](docs/system/COMPONENT_GUIDELINES.md) sebelum membuat atau mengubah modul komponen. Untuk pengembangan atau refactor yang sebanding, pelajari reference implementation yang ditetapkan pada guidelines; jangan menyalin struktur atau pengecualian feature secara mekanis.
 - Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
 - Jika Project Owner menyebut keyword yang terdaftar pada Keyword Index, baca decision record yang ditautkan sebelum implementasi. Ikuti scope dan statusnya; keyword bukan izin rollout global.
 - Periksa source code, public exports, dan konfigurasi aktual sebelum melakukan perubahan.
@@ -26,7 +26,7 @@ Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.
 
 - Ikuti Spectrum-first Hybrid Styling Architecture dan guidelines terkait.
 - Gunakan native Spectrum 2 terlebih dahulu, Spectrum AI untuk AI interface, dan React Aria untuk custom accessible components sesuai kebutuhan.
-- Gunakan kembali komponen yang tersedia. Pertahankan Atomic Design, parent-child ownership, component colocation, semantic naming, dan readable code.
+- Gunakan kembali komponen yang tersedia. Pertahankan Atomic Design, parent-child ownership, component colocation, semantic naming, dan readable code. Terapkan kualitas penamaan komponen, folder, class, API, dan style ownership sesuai Component Guidelines serta Design System.
 - Pertahankan konfigurasi build dan styling yang disetujui. Jangan menambah dependency, mengganti design system, atau melakukan refactor di luar scope tanpa persetujuan.
 - Sebelum mengedit, periksa perubahan yang sudah ada. Jangan menimpa atau menghapus pekerjaan pengguna yang tidak berkaitan dengan tugas.
 
