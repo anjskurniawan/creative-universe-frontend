@@ -11,12 +11,13 @@ interface CreaPromptProps {
   submitted: boolean;
   compact?: boolean;
   animateResize?: boolean;
+  resizeAnimationRef: RefObject<Animation | null>;
   onSubmit: (prompt: PromptFieldValue) => void;
   onChange: (value: PromptFieldValue) => void;
 }
 
-export default function CreaPrompt({ contexts, promptRef, value, submitted, compact = false, animateResize = false, onSubmit, onChange }: CreaPromptProps) {
-  const { regionRef, contentRef } = usePromptResizeTransition(animateResize, compact);
+export default function CreaPrompt({ contexts, promptRef, value, submitted, compact = false, animateResize = false, resizeAnimationRef, onSubmit, onChange }: CreaPromptProps) {
+  const { regionRef, contentRef } = usePromptResizeTransition(animateResize, compact, resizeAnimationRef);
   const toolbar = (
     <PromptFieldToolbar>
       <span aria-hidden="true" />

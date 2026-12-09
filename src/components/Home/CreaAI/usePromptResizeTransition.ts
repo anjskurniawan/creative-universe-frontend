@@ -1,10 +1,9 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function usePromptResizeTransition(enabled: boolean, compact: boolean) {
+export function usePromptResizeTransition(enabled: boolean, compact: boolean, animationRef: RefObject<Animation | null>) {
   const regionRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const animationRef = useRef<Animation | null>(null);
   const previous = useRef<boolean | null>(null);
   const reducedMotion = useReducedMotion();
 
@@ -41,13 +40,13 @@ export function usePromptResizeTransition(enabled: boolean, compact: boolean) {
       ],
       { duration: 380, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
     );
-  }, [enabled, compact, reducedMotion]);
+  }, [enabled, compact, reducedMotion, animationRef]);
 
   useLayoutEffect(() => () => {
     animationRef.current?.cancel();
     animationRef.current = null;
     previous.current = null;
-  }, []);
+  }, [animationRef]);
 
   return { regionRef, contentRef };
 }

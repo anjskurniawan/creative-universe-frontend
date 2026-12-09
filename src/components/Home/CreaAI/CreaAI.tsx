@@ -5,7 +5,8 @@ import { AIButton } from "@react-spectrum/ai";
 import { Disclosure, DisclosureTitle, DisclosurePanel } from "@react-spectrum/s2/Disclosure";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import CreaPrompt from "./CreaPrompt";
-import { PromptSuggestions, getPromptConfig } from "@/components/PromptContext";
+import { getPromptConfig } from "@/components/PromptContext";
+import HomePromptSuggestions from "./HomePromptSuggestions";
 import { useCreaPrompt } from "./useCreaPrompt";
 import type { HomeRole } from "../home.types";
 
@@ -20,6 +21,7 @@ export default function CreaAI({ role = "creative", isCollapsible = true, isExpa
   const config = getPromptConfig(role);
   const { submitted, active, value, promptRef, selectSuggestion, onSubmit, onChange, onFocus, onBlur } = useCreaPrompt();
   const triggerRef = useRef<HTMLDivElement>(null);
+  const resizeAnimationRef = useRef<Animation | null>(null);
 
   useEffect(() => {
     if (isCollapsible && isExpanded) promptRef.current?.focus();
@@ -42,8 +44,8 @@ export default function CreaAI({ role = "creative", isCollapsible = true, isExpa
 
   const content = (
     <div className="flex min-w-0 flex-col gap-3">
-      {active && !submitted && <PromptSuggestions suggestions={config.suggestions} onSelect={selectSuggestion} />}
-      <CreaPrompt animateResize={!isCollapsible} compact={compact} contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
+      {active && !submitted && <HomePromptSuggestions resizeAnimationRef={resizeAnimationRef} suggestions={config.suggestions} onSelect={selectSuggestion} />}
+      <CreaPrompt resizeAnimationRef={resizeAnimationRef} animateResize={!isCollapsible} compact={compact} contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
     </div>
   );
 
