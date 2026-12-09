@@ -17,7 +17,8 @@ export default function NotificationPreview({project, isPreview, isCompact = fal
     const images = (referenceImages ?? project.images).slice(0, 4);
     const title = referenceTitle ?? project.title;
     return (
-      <div className="multiple-icons-wrapper" id={id} hidden={hidden}>
+      <div className="multiple-icons-wrapper" id={id} hidden={hidden}
+        tabIndex={hidden ? undefined : 0} role="group" aria-label={`Project preview: ${title}`}>
         {!hidden && (
           <div className="comment-wrapper">
             <div className="comment-container">
