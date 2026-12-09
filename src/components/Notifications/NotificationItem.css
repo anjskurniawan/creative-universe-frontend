@@ -1,0 +1,103 @@
+/* Mobile notification preview: measured Adobe proportions.
+   Native controls, state colors and full-page/desktop styling stay intact. */
+.notification-container .notification-item {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 8px 8px 18px;
+  border: 1.6px solid transparent;
+  border-radius: 0;
+  font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.notification-container .notification-header-box {
+  display: flex;
+  align-items: flex-start;
+  min-height: 45px;
+}
+
+.notification-container .notification-avatar {
+  box-sizing: border-box;
+  width: 44px;
+  min-height: 45px;
+  flex: 0 0 44px;
+  padding: 1.6px;
+  margin-inline-end: 8px;
+}
+
+.notification-container .notification-avatar img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.notification-container .notification-body {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notification-container .notification-content {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+  color: light-dark(#4b4b4b, currentColor);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notification-container .notification-actor {
+  font-weight: 700;
+}
+
+.notification-container .time-string {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 0.9375rem;
+  color: light-dark(#6e6e6e, currentColor);
+  margin: 0;
+}
+
+.notification-container .notification-item-actions {
+  flex: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline-start: 5px;
+  /* Keep both controls within the row without overlapping hit targets. */
+  margin-block: -3px -8px;
+}
+
+.notification-container .notification-item-actions > button {
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 32px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0;
+}
+
+.notification-container .notification-item-actions > button:first-child {
+  /* The Adobe reference is 19px high; retain a 24px minimum hit target. */
+  height: 24px;
+}
+
+.notification-container .notification-item-actions > button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+  color: light-dark(#6e6e6e, currentColor);
+}
+
+@media (forced-colors: active) {
+  .notification-container .notification-content,
+  .notification-container .time-string,
+  .notification-container .notification-item-actions > button {
+    color: CanvasText;
+  }
+}

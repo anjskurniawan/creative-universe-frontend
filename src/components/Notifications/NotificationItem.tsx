@@ -8,6 +8,7 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import NotificationActions from "./NotificationActions";
 import NotificationPreview from "./NotificationPreview";
 import type { Notification } from "./notifications.types";
+import "./NotificationItem.css";
 
 interface NotificationItemProps {
   item: Notification;
@@ -36,8 +37,6 @@ function getServerSnapshot() {
   return false;
 }
 
-const compactRowStyle = style({paddingStart: 20, paddingEnd: 16, paddingY: 8});
-
 export default function NotificationItem({item, isPreview, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
@@ -48,35 +47,35 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const stateStyle = item.isRead
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
-  const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
+  const unreadEmphasis = isCompact ? "notification-actor" : item.isRead ? undefined : style({ fontWeight: "bold" });
 
   return (
-    <article className={`${isCompact ? compactRowStyle : rowStyle} ${stateStyle}`}>
+    <article className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}>
       <div className={isCompact
-        ? style({display: "flex", alignItems: "start", gap: 8})
+        ? "notification-header-box"
         : style({display: "flex", alignItems: "start", gap: 12})}>
-        <div className={isCompact ? style({width: 44, flexShrink: 0}) : style({width: 40, flexShrink: 0})}>
+        <div className={isCompact ? "notification-avatar image-container" : style({width: 40, flexShrink: 0})}>
           {item.imageType === "avatar" ? (
-            <Avatar src={item.image} size={isCompact ? 44 : 40} alt="" />
+            <Avatar src={item.image} size={40} alt="" />
           ) : (
             <Image src={item.image} alt="" width={160} height={160}
-              styles={isCompact ? style({width: 44, borderRadius: "default"}) : style({width: 40, borderRadius: "default"})} />
+              styles={style({width: 40, borderRadius: "default"})} />
           )}
         </div>
         <div className={isCompact
-          ? style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2})
+          ? "notification-body"
           : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
-          <p className={isPreview
+          <p className={isCompact ? "notification-content" : isPreview
             ? style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})
             : style({font: "ui", margin: 0})}>
             <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
           </p>
-          <p className={isPreview
+          <p className={isCompact ? "time-string" : isPreview
             ? style({font: "detail-sm", margin: 0})
             : style({font: "detail", margin: 0})}>{item.time}</p>
           <span role="status" className="sr-only">{item.name}: {readStatus}</span>
         </div>
-        <div className={style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
+        <div className={isCompact ? "notification-item-actions" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           <NotificationActions name={item.name} isRead={item.isRead} size={actionSize}
             onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
           {item.project && (
