@@ -12,7 +12,7 @@ interface NotificationListProps {
 export default function NotificationList({items, onToggleRead, onDismiss, isPreview = true}: NotificationListProps) {
   if (!items.length) return <NotificationEmptyState />;
   return (
-    <div className={`pb-2 ${isPreview ? "min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto" : ""}`}>
+    <div className={isPreview ? "min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto pb-3" : "pb-2"}>
       {(["Today", "Earlier"] as const).map(group => (
         <NotificationGroup key={group} title={group}
           items={items.filter(item => item.group === group)} isPreview={isPreview}
