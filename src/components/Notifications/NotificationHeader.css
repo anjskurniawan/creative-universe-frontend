@@ -1,0 +1,30 @@
+/* Local notification header layout. Typography remains inherited from Spectrum. */
+.notifications-container-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.notifications-container-header > .notification-string {
+  font: inherit;
+  font-family: adobe-clean-spectrum-vf, system-ui, sans-serif;
+  margin: 0;
+}
+
+[data-notification-preview="true"] > .notifications-container-header {
+  padding-bottom: 12px;
+}
+
+@media (width < 768px) {
+  [data-notification-preview="true"] > .notifications-container-header {
+    padding: 16px 16px 12px 18px;
+  }
+
+  [data-notification-preview="true"] > .notifications-container-header > .notification-string {
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+    padding-right: 32px;
+  }
+}
