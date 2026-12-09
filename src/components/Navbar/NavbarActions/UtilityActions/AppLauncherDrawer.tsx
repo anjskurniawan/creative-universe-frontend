@@ -1,21 +1,20 @@
-import { Button } from "react-aria-components";
-import { ToastQueue } from "@react-spectrum/s2/Toast";
+import { Link } from "react-aria-components";
 import Home from "@react-spectrum/s2/icons/Home";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
 import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro" };
 // Temporary Adobe reference fixtures for visual QA only.
 const referenceApps = [
-  ["Adobe Firefly", "firefly_appicon_noshadow_v2_128.png"],
-  ["Acrobat", "acrobat_reader_appicon_noshadow_128.png"],
-  ["Adobe Express", "adobeexpress_appicon_noshadow_128.png"],
-  ["Photoshop", "ps_appicon_noshadow_128.png"],
-  ["Lightroom", "lr_appicon_noshadow_128.png"],
-  ["Stock", "st_appicon_noshadow_128.png"],
-  ["Acrobat Sign", "adobe_sign_appicon_noshadow_128.png"],
-  ["Fonts", "adobe_fonts_appicons_noshadow_128.png"],
-  ["Behance", "be_appicon_128.png"],
-  ["Frame.io", "frameio_appicon_128.png"],
-  ["Experience Cloud", "ec_appicon_noshadow_128.png"],
+  ["Adobe Firefly", "firefly_appicon_noshadow_v2_128.png", "https://firefly.adobe.com/"],
+  ["Acrobat", "acrobat_reader_appicon_noshadow_128.png", "https://acrobat.adobe.com/"],
+  ["Adobe Express", "adobeexpress_appicon_noshadow_128.png", "https://new.express.adobe.com/"],
+  ["Photoshop", "ps_appicon_noshadow_128.png", "https://photoshop.adobe.com/"],
+  ["Lightroom", "lr_appicon_noshadow_128.png", "https://lightroom.adobe.com/"],
+  ["Stock", "st_appicon_noshadow_128.png", "https://stock.adobe.com/"],
+  ["Acrobat Sign", "adobe_sign_appicon_noshadow_128.png", "https://adobe.na1.adobesign.com/account/homeJS"],
+  ["Fonts", "adobe_fonts_appicons_noshadow_128.png", "https://fonts.adobe.com/"],
+  ["Behance", "be_appicon_128.png", "https://www.behance.net/"],
+  ["Frame.io", "frameio_appicon_128.png", "https://accounts.frame.io/adobe-login"],
+  ["Experience Cloud", "ec_appicon_noshadow_128.png", "https://experience.adobe.com/"],
 ] as const;
 
 const artworkBase = "https://prod.adobeccstatic.com/unav/assets/";
@@ -27,11 +26,7 @@ const tileStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible
   disableTapHighlight: true,
 });
 
-export default function AppLauncherDrawer({ onClose }: { onClose: () => void }) {
-  function unavailable(name: string) {
-    onClose();
-    ToastQueue.info(`${name} is a visual reference only.`, { timeout: 5000 });
-  }
+export default function AppLauncherDrawer() {
 
   return (
     <>
@@ -39,15 +34,15 @@ export default function AppLauncherDrawer({ onClose }: { onClose: () => void }) 
         <h2 id="app-launcher-title">Web Apps</h2>
       </header>
       <ul className="app-launcher-grid" aria-labelledby="app-launcher-title">
-        {referenceApps.map(([name, artwork]) => (
+        {referenceApps.map(([name, artwork, href]) => (
           <li key={name}>
-            <Button className={state => `app-launcher-tile ${tileStyle(state)}`}
-              aria-label={name} onPress={() => unavailable(name)}>
+            <Link className={state => `app-launcher-tile ${tileStyle(state)}`}
+              aria-label={name} href={href} target="_blank" rel="noopener noreferrer">
               {/* Original reference artwork from the supplied Adobe markup. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="app-launcher-artwork" src={`${artworkBase}${artwork}`} alt="" width={48} height={48} />
               <span className="app-launcher-label">{name}</span>
-            </Button>
+            </Link>
           </li>
         ))}
         <li role="presentation" aria-hidden="true" className="app-launcher-hidden-tile" />
@@ -55,14 +50,14 @@ export default function AppLauncherDrawer({ onClose }: { onClose: () => void }) 
       <footer className="app-launcher-footer">
         <h2>My Adobe</h2>
         <div className="app-launcher-footer-items">
-          <Button className={state => `app-launcher-footer-item ${tileStyle(state)}`} onPress={() => unavailable("Home")}>
+          <Link className={state => `app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">
             <Home aria-hidden="true" />
             <span>Home</span>
-          </Button>
-          <Button className={state => `app-launcher-footer-item ${tileStyle(state)}`} onPress={() => unavailable("All apps")}>
+          </Link>
+          <Link className={state => `app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/apps" target="_blank" rel="noopener noreferrer">
             <AppsAll aria-hidden="true" />
             <span>All apps</span>
-          </Button>
+          </Link>
         </div>
       </footer>
     </>

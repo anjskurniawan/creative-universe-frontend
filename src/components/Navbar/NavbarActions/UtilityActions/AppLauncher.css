@@ -80,6 +80,7 @@
 }
 
 .app-launcher-tile {
+  text-decoration: none;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -143,6 +144,7 @@
 }
 
 .app-launcher-footer-item {
+  text-decoration: none;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;

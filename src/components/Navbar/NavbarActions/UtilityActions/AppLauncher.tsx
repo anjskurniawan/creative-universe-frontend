@@ -58,7 +58,7 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
         <ModalOverlay isDismissable className="app-launcher-overlay">
           <Modal className={`app-launcher-drawer ${drawerSurface({ colorScheme: isDarkMode ? "dark" : "light" })}`}>
             <Dialog aria-label="Apps launcher" className="app-launcher-content">
-              {({ close }) => <AppLauncherDrawer onClose={close} />}
+              <AppLauncherDrawer />
             </Dialog>
           </Modal>
         </ModalOverlay>
