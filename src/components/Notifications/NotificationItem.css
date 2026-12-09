@@ -144,8 +144,7 @@
   height: 18px;
 }
 
-/* ActionMenu already supplies the official Spectrum 2 More icon (20px).
-   Preserve its native artwork size instead of shrinking it to the legacy 18px viewport. */
+/* Preserve the official Spectrum 2 More artwork used by the ActionButton. */
 .notification-container .notification-item-actions .morebutton button svg {
   width: 20px;
   height: 20px;

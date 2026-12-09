@@ -62,7 +62,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       styles={style({width: 40, borderRadius: "default"})} />
   );
   const actions = (
-    <NotificationActions name={item.name} isRead={item.isRead} size={actionSize}
+    <NotificationActions name={item.name} isRead={item.isRead} size={actionSize} isCompact={isCompact}
       onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
   );
 
