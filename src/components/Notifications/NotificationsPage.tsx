@@ -1,7 +1,6 @@
 "use client";
 
 import { AppShell, Container } from "@/components/Layout";
-import { Link } from "@react-spectrum/s2/Link";
 import { Divider } from "@react-spectrum/s2/Divider";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import NotificationList from "./NotificationList";
@@ -13,8 +12,7 @@ export default function NotificationsPage() {
   return (
     <AppShell>
       <Container variant="compact" className="flex flex-1 flex-col gap-4 py-6 md:py-8">
-        <header className="flex min-w-0 flex-col items-start gap-3">
-          <Link href="/" variant="secondary">Back to Home</Link>
+        <header className="min-w-0">
           <h1 id="notifications-page-heading" className={style({ font: "heading-lg", color: "neutral" })}>
             Notifications
           </h1>
