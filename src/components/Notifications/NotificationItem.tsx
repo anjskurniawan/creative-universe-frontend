@@ -139,7 +139,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
                 : style({font: "detail", margin: 0})}>{item.time}</p>
             </>
           )}
-          <span role="status" className="sr-only">{displayName}: {readStatus}</span>
+          {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
         </div>
         <div className={isCompact ? "morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           {isCompact ? <div role="none"><div>{actions}</div></div> : actions}
