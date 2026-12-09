@@ -32,6 +32,10 @@ Owner approved the account drawer content and requested Dark theme as an ordinar
 
 At the owner's request, replace the mobile identity's My profile action with plain division text, using the existing role-based getPrototypeIdentity mapping. Match the email typography (14px/21px and neutral-subdued); remove the obsolete link-like styles and mobile profile action. Preserve desktop Account Menu and its existing profile action, all other mobile actions, and drawer geometry.
 
+## Mobile drawer color scheme
+
+The owner reported that Dark theme appeared not to work. The existing controlled Switch is wired to the application ThemeProvider, but the custom React Aria modal lacks the explicit color scheme propagation used by native Spectrum Popover. Apply the Spectrum setColorScheme macro and layer-2 container background token to the mobile account modal using the active application theme. Keep the existing Switch callbacks, desktop popover and drawer geometry unchanged. Other overlays and global theme persistence are outside this change. Actual toggle behavior requires browser verification.
+
 ## Validation
 
 Source-only implementation. Owner visual QA, lint, TypeScript, build, touch and keyboard interaction, focus restoration, switch-role modal handoff and viewport transition remain pending. Performance optimization is deferred per owner request.

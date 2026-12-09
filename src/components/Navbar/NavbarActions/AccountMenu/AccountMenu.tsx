@@ -12,7 +12,7 @@ import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
@@ -21,6 +21,16 @@ import AccountDrawer from "./AccountDrawer";
 import "./AccountMenu.css";
 
 const mobileQuery = "(width < 768px)";
+
+// Match native Spectrum Popover's theme propagation across the portal.
+const drawerSurface = style({
+  ...setColorScheme(),
+  "--s2-container-bg": {
+    type: "backgroundColor",
+    value: { default: "layer-2", forcedColors: "Background" },
+  },
+  backgroundColor: "--s2-container-bg",
+});
 
 function subscribeMobile(listener: () => void) {
   const media = window.matchMedia(mobileQuery);
@@ -89,7 +99,7 @@ export default function AccountMenu({
       <DialogTrigger onOpenChange={open => { if (open) onPress?.(); }}>
         {trigger}
         <ModalOverlay isDismissable className="account-drawer-overlay">
-          <Modal className={`account-drawer ${style({ backgroundColor: "layer-2" })}`}>
+          <Modal className={`account-drawer ${drawerSurface({ colorScheme: theme.isDarkMode ? "dark" : "light" })}`}>
             <Dialog aria-label="Account" className="account-drawer-content">
               {({ close }) => (
                 <AccountDrawer
