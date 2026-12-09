@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import MobileDrawer from "@/components/MobileDrawer";
+import MobileDrawer, { ViewAllFooter } from "@/components/MobileDrawer";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
@@ -42,7 +42,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
           label="Notifications"
           title="Notifications"
           bodyClassName="notification-drawer-body"
-          footer={({close}) => <NotificationFooter isCompact onNavigate={close} />}
+          footer={({close}) => <ViewAllFooter href="/notifications" label="View all notifications" onNavigate={close} />}
           overlayClassName="notification-drawer-overlay"
           modalClassName="notification-drawer"
           dialogClassName="notification-menu-container notification-drawer-content"

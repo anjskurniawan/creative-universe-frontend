@@ -21,6 +21,7 @@ interface MobileDrawerProps {
   title?: string;
   headerBehavior?: "fixed" | "scroll";
   footer?: ComponentProps<typeof Dialog>["children"];
+  footerBehavior?: "fixed" | "scroll";
   bodyClassName?: string;
   children: ComponentProps<typeof Dialog>["children"];
   variant?: "full" | "content";
@@ -35,6 +36,7 @@ export default function MobileDrawer({
   title,
   headerBehavior = "fixed",
   footer,
+  footerBehavior = "fixed",
   bodyClassName = "",
   children,
   variant = "full",
@@ -62,16 +64,20 @@ export default function MobileDrawer({
           aria-label={label}
           className={`${dialogClassName} ${styles.dialog}`}
         >
-          {dialogProps => (
-            <>
-              {headerBehavior === "fixed" && header}
-              <div className={`mobile-drawer-body ${styles.body} ${bodyClassName}`}>
-                {headerBehavior === "scroll" && header}
-                {typeof children === "function" ? children(dialogProps) : children}
-              </div>
-              {typeof footer === "function" ? footer(dialogProps) : footer}
-            </>
-          )}
+          {dialogProps => {
+            const footerContent = typeof footer === "function" ? footer(dialogProps) : footer;
+            return (
+              <>
+                {headerBehavior === "fixed" && header}
+                <div className={`mobile-drawer-body ${styles.body} ${bodyClassName}`}>
+                  {headerBehavior === "scroll" && header}
+                  {typeof children === "function" ? children(dialogProps) : children}
+                  {footerBehavior === "scroll" && footerContent}
+                </div>
+                {footerBehavior === "fixed" && footerContent}
+              </>
+            );
+          }}
         </Dialog>
       </Modal>
     </ModalOverlay>

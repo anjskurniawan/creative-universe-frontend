@@ -160,55 +160,9 @@
   padding: 0;
 }
 
-.messages-menu-container .messages-footer-actions {
-  display: flex;
-  justify-content: flex-end;
-  padding: 12px;
-}
-
-.messages-menu-container .messages-view-all {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-height: 40px;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 18px;
-  color: light-dark(#4b4b4b, #e3e3e3);
-  background: transparent;
-  border: 0;
-  border-radius: 4px;
-}
-
-.messages-menu-container .messages-view-all-label {
-  display: block;
-  align-self: center;
-  padding: 0;
-  font: inherit;
-}
-
-.messages-menu-container .messages-view-all[data-hovered],
-.messages-menu-container .messages-view-all[data-pressed] {
-  background: light-dark(#f5f5f5, #323232);
-}
-
-.messages-menu-container .messages-view-all[data-focus-visible] {
-  outline: 2px solid #2680eb;
-  outline-offset: 2px;
-}
-
 @media (forced-colors: active) {
   .messages-menu-container .message-container[data-focus-visible] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
-  }
-  .messages-menu-container .messages-view-all {
-    color: LinkText;
-    background: Canvas;
-  }
-  .messages-menu-container .messages-view-all[data-focus-visible] {
-    outline-color: Highlight;
   }
 }

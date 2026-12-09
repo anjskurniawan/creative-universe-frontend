@@ -6,6 +6,7 @@ import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import styles from "./AppLauncher.module.css";
+import AppLauncherFooter from "./AppLauncherFooter";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
@@ -36,6 +37,8 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           label="Apps launcher"
           title="Web Apps"
           headerBehavior="scroll"
+          footer={<AppLauncherFooter />}
+          footerBehavior="scroll"
           overlayClassName="cu-app-launcher-overlay"
           modalClassName={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]}`}
           dialogClassName={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}
