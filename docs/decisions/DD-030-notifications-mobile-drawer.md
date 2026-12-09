@@ -74,6 +74,10 @@ The owner's paired DevTools screenshots verify a 359.6 × 28px Adobe comment-foo
 
 The owner's latest visual comparison supersedes the earlier full-row expanded background decision. Pixel samples in the supplied screenshot confirm CU's expanded row is #f8f8f8 while the Adobe expanded row is #ffffff and only the project card is #f5f5f5. Keep the expanded row at its resting background even under row hover/active; preserve collapsed hover/pressed feedback, keyboard focus, and native button feedback. Dark-mode equivalents remain local. The direct footer capture confirms flex row nowrap, normal justification and gap, centered items, 14px regular inherited Adobe Clean with 17px line-height, transparent surface, and 8px bottom padding. Left SVG is 18px with 11px start margin, text wrapper is a non-growing flex row, title span is 14px bold with 10px start margin and nowrap/ellipsis, and the right SVG is 18px with 10px end margin and auto start margin inferred from its measured 256.1px free-space offset. SVG computed fill inherits #4b4b4b while the individual paths are black; mirror that distinction and keep dark-mode path contrast. Retain the existing CU static bold font face and 28px footer minimum height as implementation choices, and keep decorative SVGs noninteractive. The screenshot's row surfaces are verified for the shown states only, not every Adobe hover state. No DOM, fixture, thumbnail or desktop changes. Browser/build verification remains pending.
 
+## Mobile footer alignment
+
+At the owner's request, omit the mobile drawer footer divider and align the existing View all notifications LinkButton to the inline end. Preserve footer padding, button size, navigation, drawer dismissal and desktop popover footer.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.

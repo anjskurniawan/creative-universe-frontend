@@ -57,7 +57,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
                   <div className="notification-drawer-body">
                     <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
                   </div>
-                  <NotificationFooter onNavigate={close} />
+                  <NotificationFooter isCompact onNavigate={close} />
                 </>
               )}
             </Dialog>
