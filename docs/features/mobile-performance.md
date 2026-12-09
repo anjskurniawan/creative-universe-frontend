@@ -1,6 +1,6 @@
 # Mobile performance
 
-Status: Source-level optimizations through 4f428f7 compiled and passed TypeScript in Vercel Preview. Baseline and optimized entrypoint bundle measurements completed. Runtime profiling and regression tests pending.
+Status: Source-level optimizations through 4f428f7 compiled and passed TypeScript in Vercel Preview. Baseline and optimized entrypoint bundle measurements and shared-chunk source attribution completed. Runtime profiling and regression tests pending.
 
 ## Scope
 
@@ -51,3 +51,48 @@ Optimized report: [dpl_CrzsqfTnKfwHAY7sEW5x1wyqcRoS](https://vercel.com/anjaskur
 Combined JS + CSS gzip deltas: Home -20636 bytes (-3.89%); Messages +1383 (+0.33%); Notifications +1381 (+0.33%); Crea AI +1385 (+0.26%). Total emitted client JS/CSS gzip: 803576 baseline, 808699 optimized (+0.64%). Dynamic chunks and the full emitted asset inventory are not equivalent to actual first-load network requests. The shared four largest JS chunks remain about 334 KB gzip in the optimized entrypoints.
 
 Interpretation: Home entrypoint is measurably smaller; other entrypoints are essentially unchanged and slightly larger. The source-level reductions in mounted components, image requests, gesture updates and repeated renders require browser measurements to quantify. Next priority is module attribution for the largest shared chunks and mobile cold-load/interaction traces; do not modify global Spectrum CSS or add speculative memoization based on these numbers alone.
+
+
+## Dependency and shared-chunk attribution
+
+Validation source 4f428f7, instrumented commit [3bcf7e3](https://github.com/anjskurniawan/uiux/commit/3bcf7e36fdf404a8acc5a2d59ca5afbbc436e66c), [Vercel preview report](https://vercel.com/anjaskurniawan737-7134s-projects/uiux/dpl_2oP3jdu2bU6TCux7fsUHV9spG8ni). Webpack compilation and the report completed; deployment READY. Instrumentation remains on the validation branch; main build configuration and dependencies are unchanged.
+
+Four largest shared JavaScript chunks present in all four measured route entrypoints:
+
+| Chunk | Emitted gzip bytes | Modules | Main packages by source-module size |
+| --- | ---: | ---: | --- |
+| 5710-edb81c382c2c5866.js | 112320 | 381 | react-aria, @react-spectrum/s2, react-aria-components, react-stately |
+| 6657-8b7cb8f2a806ee2b.js | 89606 | 363 | @react-spectrum/s2, react-aria, react-aria-components, react-stately |
+| 9242-53f96b40fd8e4542.js | 67828 | 157 | next, next/compiled/react-server-dom-webpack, next/compiled/react |
+| 4bd1b696-986f0bdd13cf65d9.js | 64306 | 1 | next/compiled/react-dom |
+
+Together: 334060 emitted gzip bytes. The first two chunks, dominated by Spectrum and React Aria dependencies, account for 201926 bytes (60.45%); the other two, dominated by the Next.js/React runtime, account for 132134 bytes (39.55%). These are mixed-chunk totals, not individual package transfer sizes.
+
+Webpack module.size("javascript") estimates, with concatenated modules expanded and unique module instances counted within these four chunks:
+
+| Package | Source-module bytes | Module count |
+| --- | ---: | ---: |
+| react-aria | 970307 | 400 |
+| next | 966572 | 158 |
+| @react-spectrum/s2 | 827062 | 206 |
+| next/compiled/react-dom | 638323 | 4 |
+| react-aria-components | 310005 | 74 |
+| react-stately | 182616 | 40 |
+| next/compiled/react-server-dom-webpack | 67237 | 2 |
+| next/compiled/react | 19437 | 4 |
+| next/compiled/scheduler | 10375 | 2 |
+| @internationalized/string | 6970 | 2 |
+| @react-spectrum/ai | 4844 | 3 |
+| @internationalized/number | 3490 | 1 |
+| next/compiled/process | 2442 | 1 |
+| use-sync-external-store | 2201 | 2 |
+| @swc/helpers | 1431 | 2 |
+| clsx | 388 | 1 |
+
+The source-module sizes precede minification and compression and cannot be added to emitted JS bytes or converted into package-specific network savings. The shared report contains 902 distinct module instances, 4013700 source-module bytes in total. Largest component modules include React Aria FocusScope and usePress, Spectrum Menu, TagGroup, Button, Tabs and Toast, and React Stately ListLayout. Next's client segment-cache and routing modules are also substantial. Do not remove accessibility or native Spectrum behavior to reduce these sizes.
+
+Lockfile inspection: Next 16.5.0, React/React DOM 19.3.1, Spectrum S2 1.9.0, Spectrum AI 0.6.0, React Aria 3.54.0, React Aria Components 1.23.0, React Stately 3.52.0. No multiple resolved versions of the inspected React/Spectrum/Aria/Stately package families were found. Fluent UI is installed but absent from the four shared chunk package attributions; this is not proof of absence from all emitted assets. Retain it as required by project context.
+
+Source audit identified mixed feature barrel exports at Messages/Notifications, root provider imports and static MessageThread/ComposeDialog dependencies as possible splitting boundaries. Static imports alone do not prove unused modules are shipped, and the existing entrypoint report does not capture all asynchronous requests. The AI package contributes only 4844 source-module bytes in the four shared chunks; route-specific AI code is larger in Home and Crea AI, where it supports approved prompt features.
+
+Next: obtain mobile runtime traces before additional refactors. If bundle optimization is pursued, isolate a single candidate at a time on a validation branch (direct state/route imports, then conditional dynamic thread/dialog loading), remeasure, and validate focus, keyboard, swipe, first-open latency, and responsive states. No global CSS change, dependency removal, framework change, or production promotion is authorized by this analysis.
