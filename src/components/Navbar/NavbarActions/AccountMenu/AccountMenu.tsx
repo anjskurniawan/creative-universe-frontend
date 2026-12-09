@@ -20,7 +20,7 @@ import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
 import AccountActions from "./AccountActions";
 import type { AccountAction } from "./account.types";
-import "./AccountMenu.css";
+import styles from "./AccountMenu.module.css";
 
 const AccountDrawer = dynamic(() => import("./AccountDrawer"), {
   ssr: false,
@@ -105,9 +105,9 @@ export default function AccountMenu({
     return (
       <DialogTrigger onOpenChange={open => { if (open) onPress?.(); }}>
         {trigger}
-        <ModalOverlay isDismissable className="account-drawer-overlay">
-          <Modal className={`account-drawer ${drawerSurface({ colorScheme: theme.isDarkMode ? "dark" : "light" })}`}>
-            <Dialog aria-label="Account" className="account-drawer-content">
+        <ModalOverlay isDismissable className={`account-drawer-overlay ${styles["account-drawer-overlay"]}`}>
+          <Modal className={`account-drawer ${styles["account-drawer"]} ${drawerSurface({ colorScheme: theme.isDarkMode ? "dark" : "light" })}`}>
+            <Dialog aria-label="Account" className={`account-drawer-content ${styles["account-drawer-content"]}`}>
               {({ close }) => (
                 <AccountDrawer
                   name={name}

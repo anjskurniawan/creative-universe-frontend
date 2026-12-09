@@ -25,21 +25,21 @@
     flex-shrink: 0;
   }
 
-  .global-navbar .navbar-actions,
-  .global-navbar .navbar-utility-actions {
+  .global-navbar :global(.navbar-actions),
+  .global-navbar :global(.navbar-utility-actions) {
     gap: 0.25rem;
   }
 
-  .global-navbar .navbar-utility-actions > button,
-  .global-navbar .navbar-actions > button {
+  .global-navbar :global(.navbar-utility-actions) > button,
+  .global-navbar :global(.navbar-actions) > button {
     flex-shrink: 0;
   }
 
-  .global-navbar .navbar-utility-actions > button {
+  .global-navbar :global(.navbar-utility-actions) > button {
     --iconWidth: 1.25rem;
   }
 
-  .global-navbar .navbar-utility-actions > button svg {
+  .global-navbar :global(.navbar-utility-actions) > button svg {
     width: 1.25rem;
     height: 1.25rem;
   }
@@ -47,7 +47,7 @@
   /* Anchor the native numeric badge's center 2px inside the icon's
      upper end corner, rather than offsetting by the badge's own width.
      Reset the native absolute grid placement to use the button box. */
-  .global-navbar .navbar-utility-actions > button > .navbar-unread-badge {
+  .global-navbar :global(.navbar-utility-actions) > button > :global(.navbar-unread-badge) {
     grid-area: auto;
     inset: auto;
     top: calc(50% - 0.5rem);
@@ -57,13 +57,13 @@
     pointer-events: none;
   }
 
-  .global-navbar .navbar-utility-actions > button > .navbar-unread-badge:dir(rtl) {
+  .global-navbar :global(.navbar-utility-actions) > button > :global(.navbar-unread-badge):dir(rtl) {
     transform: translate(50%, -50%);
   }
 
   /* Avatar's native dimensions are inline; constrain only its visual size.
      The native M action target remains 32px. */
-  .global-navbar .navbar-account-avatar {
+  .global-navbar :global(.navbar-account-avatar) {
     max-width: 1.5rem;
     max-height: 1.5rem;
   }

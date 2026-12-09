@@ -7,7 +7,7 @@ import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/providers/ThemeProvider";
-import "./AppLauncher.css";
+import styles from "./AppLauncher.module.css";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
@@ -62,12 +62,12 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           </ActionButton>
           <Tooltip>Apps</Tooltip>
         </TooltipTrigger>
-        <ModalOverlay isDismissable className="cu-app-launcher-overlay">
+        <ModalOverlay isDismissable className={`cu-app-launcher-overlay ${styles["cu-app-launcher-overlay"]}`}>
           <Modal
             data-color-scheme={colorScheme}
-            className={`cu-app-launcher-drawer ${drawerSurface({ colorScheme })}`}
+            className={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]} ${drawerSurface({ colorScheme })}`}
           >
-            <Dialog aria-label="Apps launcher" className="cu-app-launcher-content">
+            <Dialog aria-label="Apps launcher" className={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}>
               <AppLauncherDrawer />
             </Dialog>
           </Modal>
