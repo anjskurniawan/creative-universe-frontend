@@ -21,4 +21,9 @@ export interface AppSideNavProps {
   selectedRoute?: SideNavProps<object>["selectedRoute"];
   defaultExpandedKeys?: SideNavProps<object>["defaultExpandedKeys"];
   styles?: ComponentProps<typeof SideNavPanel>["styles"];
+  /** Initial expanded desktop width in pixels. Omit for native sizing when not resizable. */
+  width?: number;
+  minWidth?: number;
+  maxWidth?: number;
+  isResizable?: boolean;
 }

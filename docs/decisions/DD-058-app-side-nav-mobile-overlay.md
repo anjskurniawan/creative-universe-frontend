@@ -11,7 +11,7 @@ Desktop collapse state and mobile open state are separate. Mobile defaults to cl
 
 Keep the side overlay local to AppSideNav; existing bottom MobileDrawer remains unchanged. Use a leading-edge full-height tray with a backdrop, local motion and reduced-motion support. Initial width is min(280px, viewport minus 48px), a provisional preview dimension pending visual review. Do not activate the slot in existing product pages.
 
-[DD-060](DD-060-app-side-nav-minimized-style.md) subsequently approves full desktop minimize. Resizing, persistent preferences, create action, end section, and item-level interactions remain deferred.
+[DD-060](DD-060-app-side-nav-minimized-style.md) subsequently approves full desktop minimize. [DD-061](DD-061-app-side-nav-width-resizing.md) subsequently approves width and optional resizing. Persistent preferences, create action, end section, and item-level interactions remain deferred.
 
 ## References
 
