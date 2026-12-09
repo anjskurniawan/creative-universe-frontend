@@ -20,6 +20,10 @@ The owner confirmed that the approved Notifications/Messages drawer frame should
 
 The owner's supplied Adobe markup establishes the hierarchy: vertically padded body, identity header with a dedicated avatar wrapper and adjacent text column, a main area containing the panel and local actions, a separate divider, and a sign-out section. Mirror this hierarchy using semantic header, preference section, action list, divider and footer in CU. Apply 24px vertical body padding and section insets, 12px header bottom padding plus 12px preference top margin, 4px preference bottom margin, and 8px spacing before the divider and footer. Preserve the earlier avatar and text measurements, native 40px minimum touch rows and existing CU actions. Use theme-aware heading and subdued email colors. Do not copy Adobe-specific classes, personal account data, hidden loading skeletons, Shadow DOM or subscription mini-apps. Drawer frame and desktop remain unchanged.
 
+## Font inheritance correction
+
+Owner screenshot showed the portaled Account heading resolving to Times New Roman despite the correct 22px/33px dimensions. Establish the local Adobe Clean font stack on the drawer content using the same Spectrum font family variables as Notifications and Messages. Explicitly inherit the family on the identity heading and email/profile text. Keep measured font sizes, weights, line heights, semantic colors, frame and desktop unchanged. Verify actual rendered font in DevTools during visual QA.
+
 ## Validation
 
 Source-only implementation. Owner visual QA, lint, TypeScript, build, touch and keyboard interaction, focus restoration, switch-role modal handoff and viewport transition remain pending. Performance optimization is deferred per owner request.
