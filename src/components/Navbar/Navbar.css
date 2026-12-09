@@ -1,0 +1,13 @@
+/* DD-029: choose the native Spectrum scale by viewport, not input capability.
+   Scoped to the global navbar; portaled menus retain their own sizing policies. */
+.global-navbar {
+  --s2-scale: 1;
+  --s2-font-size-base: 14;
+}
+
+@media (width < 768px) {
+  .global-navbar {
+    --s2-scale: 1.25;
+    --s2-font-size-base: 17;
+  }
+}

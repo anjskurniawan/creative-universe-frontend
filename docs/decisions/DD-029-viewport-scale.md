@@ -3,7 +3,7 @@
 Date: 2026-12-09
 Status: Approved (Feature pilot)
 Keyword: `viewport-scale`
-Scope: Navbar Notification Menu; Messages mobile navbar preview (explicitly authorized in DD-031)
+Scope: Navbar Notification Menu; Messages mobile navbar preview (DD-031); global Navbar shell and trigger controls
 Follow-up: Open for evaluation on other components when explicitly requested.
 
 ## Problem
@@ -37,7 +37,7 @@ Do not set the variables on :root, html, body, the app-wide Provider, or shared 
 
 ## Current Status
 
-Owner confirmed the Notifications menu remains visually stable when inspector input emulation changes. Messages mobile navbar preview is the next explicitly named target (DD-031); its desktop variant and all other components remain unaffected. Full viewport, accessibility, nested-overlay, and build validation has not been independently completed. Broader adoption remains an open follow-up.
+Owner confirmed the Notifications menu remains visually stable when inspector input emulation changes. Messages mobile navbar preview (DD-031) and the global Navbar shell and trigger controls are explicitly authorized targets. Global Navbar uses the same breakpoint values in its local .global-navbar class (Navbar.css). Preserve its 56px height, existing icon and avatar dimensions, spacing and native control sizes. Portaled menu surfaces retain their own sizing policies; desktop Messages menu and all other components remain outside the rollout. Full viewport, accessibility, nested-overlay, and build validation has not been independently completed. Navbar verification across input emulation modes and real touch devices remains pending. Broader adoption remains an open follow-up.
 
 ## References
 

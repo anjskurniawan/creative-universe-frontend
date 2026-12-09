@@ -46,7 +46,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 
 | Keyword | Decision | Scope |
 |---|---|---|
-| `viewport-scale` | [DD-029: Viewport Scale](DD-029-viewport-scale.md) | Notifications pilot and Messages mobile navbar preview; reuse only for an explicitly named target. |
+| `viewport-scale` | [DD-029: Viewport Scale](DD-029-viewport-scale.md) | Notifications, Messages mobile navbar preview, and global Navbar shell/triggers; reuse only for an explicitly named target. |
 
 ## Decision Status
 
