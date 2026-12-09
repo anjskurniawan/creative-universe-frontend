@@ -26,6 +26,10 @@ Owner requested the mobile identity line (name and division/role) use the same p
 
 Owner requested 24px spacing to the mobile greeting. Set the greeting section gap to 1.5rem (24px at the 16px root), between date and heading and between heading and identity. Preserve desktop spacing and all typography and external section spacing.
 
+## Greeting spacing refinement
+
+Owner found the 24px gap too wide and requested 12px instead. Set the mobile greeting section gap to 0.75rem (12px at the 16px root) above and below the heading. This supersedes the preceding 24px spacing decision. Preserve desktop, typography, and external section spacing.
+
 ## Validation
 
 Source-level review only. Browser typography, mobile wrapping, light/dark mode, desktop regression, lint, TypeScript and build pending.
