@@ -16,20 +16,19 @@
 }
 
 @media (width < 768px) {
-  /* Keep the approved 18px title-lg heading using Spectrum's native 14 base. */
-  .notification-container > header[data-notification-preview="true"] {
-    --s2-font-size-base: 14;
-  }
-
   [data-notification-preview="true"] > .notifications-container-header {
     padding: 16px 16px 12px 18px;
   }
 
-  [data-notification-preview="true"] > .notifications-container-header > .notification-string {
+  .notification-container [data-notification-preview="true"] > .notifications-container-header > .notification-string {
     display: flex;
     align-items: center;
     min-height: 35px;
     padding-right: 32px;
+    /* Match the inspected Adobe heading; rem preserves user text scaling. */
+    font-size: 1.125rem;
+    font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+    color: light-dark(#2c2c2c, currentColor);
   }
 }
 
