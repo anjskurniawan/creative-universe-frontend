@@ -53,14 +53,14 @@ export default function HomePromptSuggestions({ resizeAnimationRef, suggestions,
           { height: "0px", marginBlockEnd: `-${gap}px`, overflow: "clip" },
           { height: `${height}px`, marginBlockEnd: "0px", overflow: "clip" },
         ],
-        { duration: 240, easing }
+        { duration: 420, easing }
       ),
       ...elements.map((element, index) => element.animate(
         [
           { opacity: 0, translate: "0 5px", visibility: "hidden" },
           { opacity: 1, translate: "0 0", visibility: "visible" },
         ],
-        { duration: 180, delay: index * 90, easing, fill: "backwards" }
+        { duration: 320, delay: index * 220, easing, fill: "backwards" }
       )),
     ];
 
