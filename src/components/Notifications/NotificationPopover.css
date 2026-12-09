@@ -1,0 +1,5 @@
+/* Keep the Adobe Clean preference local to the navbar notification popover. */
+.notification-container {
+  --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
+  font-family: var(--s2-font-family-sans), sans-serif;
+}
