@@ -1,7 +1,16 @@
 import type { ComponentProps } from "react";
 import type { SideNavPanel, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
 
+export type StateControl = "panel" | "hamburger";
+
+export interface AppSideNavState {
+  stateControl: StateControl;
+  isCollapsed: boolean;
+  onCollapsedChange: (isCollapsed: boolean) => void;
+}
+
 export interface AppSideNavProps {
+  state: AppSideNavState;
   label: string;
   children?: SideNavProps<object>["children"];
   selectedRoute?: SideNavProps<object>["selectedRoute"];

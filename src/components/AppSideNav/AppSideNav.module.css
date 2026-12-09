@@ -1,0 +1,6 @@
+/* Spectrum 2 v1.9.0 has no toggle visibility prop. Its panel root has
+   two direct div children: content and the built-in toggle footer.
+   Hide only that footer when an external trigger owns the state. */
+.externalControl > div:last-child {
+  display: none;
+}

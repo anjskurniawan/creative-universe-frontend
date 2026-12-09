@@ -32,7 +32,7 @@ Kategori registry bukan struktur folder wajib.
 | Module | Responsibility | Public Components |
 |---|---|---|
 | [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |
-| [AppSideNav](../../src/components/AppSideNav/) | Native Spectrum SideNavPanel and SideNav composition for App Frame navigation; built-in panel state control and partial minimize. Custom extensions deferred. | AppSideNav |
+| [AppSideNav](../../src/components/AppSideNav/) | Native Spectrum SideNavPanel and SideNav with mutually exclusive panel or hamburger state control; shared controlled state and mobile hamburger fallback. Partial minimize only; mobile overlay and other extensions deferred. | AppSideNav, AppSideNavTrigger, useAppSideNavState |
 
 ## 4. Feature Components
 
@@ -52,7 +52,7 @@ Kategori registry bukan struktur folder wajib.
 | [TypographyPlayground](../../src/components/TypographyPlayground/) | Official Spectrum 2 font preset inventory, foundation desktop/mobile size reference, standard and compact article comparisons, and computed typography metrics. | TypographyPlayground |
 | [ActionMenuPlayground](../../src/components/ActionMenuPlayground/) | Perbandingan native Spectrum dan custom React Aria action menu. | ActionMenuPlayground |
 | [PickerPlayground](../../src/components/PickerPlayground/) | Perbandingan native Spectrum, raw React Aria, dan custom React Aria picker. | PickerPlayground |
-| [SideNavPlayground](../../src/components/SideNavPlayground/) | Empty native AppSideNav preview, built-in panel control and theme. | SideNavPlayground |
+| [SideNavPlayground](../../src/components/SideNavPlayground/) | Empty native AppSideNav preview with exclusive desktop trigger selection, mobile hamburger fallback and theme. | SideNavPlayground |
 | [ShowcaseCardPlayground](../../src/components/ShowcaseCardPlayground/) | Showcase card preview dan visual testing. | ShowcaseCardPlayground |
 
 Playground bukan komponen produk. Gunakan `/playground` untuk menemukan preview komponen yang tersedia.

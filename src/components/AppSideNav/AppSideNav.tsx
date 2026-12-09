@@ -2,6 +2,7 @@
 
 import { SideNav, SideNavPanel } from "@react-spectrum/s2/SideNavPanel";
 import type { AppSideNavProps } from "./appSideNav.types";
+import css from "./AppSideNav.module.css";
 
 export default function AppSideNav({
   label,
@@ -9,9 +10,15 @@ export default function AppSideNav({
   selectedRoute,
   defaultExpandedKeys,
   styles,
+  state,
 }: AppSideNavProps) {
   return (
-    <SideNavPanel styles={styles}>
+    <SideNavPanel
+      styles={styles}
+      isCollapsed={state.isCollapsed}
+      onCollapsedChange={state.onCollapsedChange}
+      UNSAFE_className={state.stateControl === "hamburger" ? `${css.externalControl} ` : undefined}
+    >
       <SideNav<object>
         aria-label={label}
         selectedRoute={selectedRoute}
