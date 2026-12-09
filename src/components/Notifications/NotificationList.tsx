@@ -18,7 +18,7 @@ export default function NotificationList({items, onToggleRead, onDismiss, isPrev
   return (
     <div className={isPreview
       ? "notification-list notification-list-preview min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto pb-2 md:pb-3"
-      : "notification-list pb-2 md:pb-3"}>
+      : "notification-list notification-list-flush pb-2 md:pb-3"}>
       {groups.length === 0 ? <NotificationEmptyState /> : groups.map(group => (
         <NotificationGroup key={group.title} title={group.title}
           items={group.items} isPreview={isPreview}

@@ -6,7 +6,8 @@
   display: flex;
   flex-direction: row;
   width: 100%;
-  padding: 8px 8px 8px 18px;
+  padding-block: 8px;
+  padding-inline: var(--notification-item-inset-start, 18px) var(--notification-item-inset-end, 8px);
   border: 1.6px solid transparent;
   border-radius: 0;
   font-family: "AdobeClean-Regular", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
@@ -583,4 +584,9 @@
   .notification-list .morediv .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .rotate-chevron-image {
     color: ButtonText;
   }
+}
+
+/* The list owns inline insets; rows keep their shared vertical rhythm. */
+.notification-list .notification-standard-row {
+  padding-inline: var(--notification-item-inset-start, 16px) var(--notification-item-inset-end, 16px);
 }

@@ -18,7 +18,7 @@ interface NotificationItemProps {
 }
 
 const rowStyle = style({
-  paddingX: 16, paddingY: 12,
+  paddingY: 12,
 });
 
 const mobileQuery = "(width < 768px)";
@@ -176,7 +176,7 @@ export default function NotificationItem({item, useReferenceAssets, onToggleRead
     <ItemContainer
       id={isCompact ? containerId : undefined}
       role={isCompact ? "article" : undefined}
-      className={isCompact ? "notification-container" : `${rowStyle} ${stateStyle}`}
+      className={isCompact ? "notification-container" : `notification-standard-row ${rowStyle} ${stateStyle}`}
       data-read={isCompact ? item.isRead : undefined}
       data-expanded={isCompact ? isExpanded : undefined}
       tabIndex={isCompact ? 0 : undefined}

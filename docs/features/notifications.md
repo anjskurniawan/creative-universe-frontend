@@ -10,7 +10,7 @@ List styling is owned by the shared notification-list scope, not by the popover 
 
 ## Full notifications page
 
-The existing `/notifications` route is the destination of View all notifications in the mobile drawer and desktop popover. It composes the shared AppShell and compact Container (maximum 768px, responsive margins), page heading, and shared notification list on the same semantic surface layer as the menu. The document owns vertical scrolling; the preview retains its bounded scroll region. No enclosing card, page-specific row styles, unread indicator or extra group dividers.
+The existing `/notifications` route is the destination of View all notifications in the mobile drawer and desktop popover. It composes the shared AppShell and compact Container (maximum 768px, responsive margins), page heading, and shared notification list on the same semantic surface layer as the menu. The page uses the shared list's flush inline inset configuration because Container already supplies page margins. Row and group vertical spacing and menu insets are unchanged. The document owns vertical scrolling; the preview retains its bounded scroll region. No enclosing card, page-specific row styles, unread indicator or extra group dividers.
 
 All surfaces consume the same NotificationsProvider; read/unread and dismiss actions synchronize with the navbar badge during the current session. No new filters, settings, backend or persistence.
 
