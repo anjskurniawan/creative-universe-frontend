@@ -50,6 +50,10 @@ Following the owner's full HTML reference, rename the compact project timeline t
 
 The owner's paired screenshots identify the Adobe multiple-icons-wrapper as 362.8 × 143.2px and keyboard-focusable. The CU screenshot selects the nested comment-wrapper (356.8 × 121.2px), not the equivalent outer element. Make the outer wrapper full width with zero margin, incorporating the former 10px 3px 12px spacing into its box via transparent border and padding. The 1.6px border and remaining padding are inferred from the screenshot and existing geometry, not captured computed declarations. Keep the inner card, thumbnail and footer styles unchanged for separate QA. Give the expanded wrapper keyboard focus and a descriptive group label; preserve the existing focus ring and forced-colors behavior. Hidden content remains excluded from tab order. Verify actual wrapper size in the browser.
 
+## Expanded wrapper naming QA
+
+The latest paired screenshots confirm both outer wrappers are 362.8 × 143.2px. The Adobe wrapper has no ID, accessible name, explicit role or padding. Match its bare div.multiple-icons-wrapper with tabindex 0 when expanded. Keep the transparent border and move the previous padding to the child card's margins inside a column flex wrapper to preserve the verified outer dimensions and the existing inner card geometry; the exact Adobe inner-card margin is still unverified. Remove the compact-only aria-controls ID reference together with the wrapper ID (aria-controls is optional for a disclosure); retain aria-expanded, contextual control label, keyboard focus styling and hidden behavior. Desktop aria-controls and all other variants remain unchanged. The owner's mobile QA fixture labels are Anjas and Kurniawan, intentionally distinct from the Adobe reference.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.

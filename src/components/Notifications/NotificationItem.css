@@ -388,9 +388,9 @@
   min-width: 0;
   margin: 0;
   border: 1.6px solid transparent;
-  /* Preserve the existing inner card footprint while including the
-     surrounding spacing in the measured wrapper rectangle. */
-  padding: 8.4px 1.4px 10.4px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
 }
 
 .notification-menu-container .multiple-icons-wrapper:focus-visible {
@@ -405,6 +405,7 @@
 
 .notification-menu-container .comment-wrapper {
   box-sizing: border-box;
+  margin: 8.4px 1.4px 10.4px;
   padding: 10px;
   border-radius: 4px;
   background-color: light-dark(#f3f3f3, #292929);

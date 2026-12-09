@@ -144,7 +144,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
         <div className={isCompact ? "morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           {isCompact ? <div role="none"><div>{actions}</div></div> : actions}
           {item.project && (
-            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ` : undefined} aria-expanded={isExpanded} aria-controls={previewId}
+            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ` : undefined} aria-expanded={isExpanded} aria-controls={isCompact ? undefined : previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isCompact
@@ -160,7 +160,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       </div>
       {item.project && (isCompact ? (
         <NotificationPreview project={item.project} isPreview={isPreview} isCompact
-          id={previewId} hidden={!isExpanded}
+          hidden={!isExpanded}
           referenceImages={reference?.stackImages} referenceTitle={reference?.projectTitle} />
       ) : (
         <div id={previewId} hidden={!isExpanded}>

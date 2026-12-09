@@ -4,21 +4,19 @@ import OpenIn from "@react-spectrum/s2/icons/OpenIn";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { ProjectPreview } from "./notifications.types";
 
-export default function NotificationPreview({project, isPreview, isCompact = false, referenceImages, referenceTitle, id, hidden = false}: {
+export default function NotificationPreview({project, isPreview, isCompact = false, referenceImages, referenceTitle, hidden = false}: {
   project: ProjectPreview;
   isPreview: boolean;
   isCompact?: boolean;
   referenceImages?: string[];
   referenceTitle?: string;
-  id?: string;
   hidden?: boolean;
 }) {
   if (isCompact) {
     const images = (referenceImages ?? project.images).slice(0, 4);
     const title = referenceTitle ?? project.title;
     return (
-      <div className="multiple-icons-wrapper" id={id} hidden={hidden}
-        tabIndex={hidden ? undefined : 0} role="group" aria-label={`Project preview: ${title}`}>
+      <div className="multiple-icons-wrapper" hidden={hidden} tabIndex={hidden ? undefined : 0}>
         {!hidden && (
           <div className="comment-wrapper">
             <div className="comment-container">
