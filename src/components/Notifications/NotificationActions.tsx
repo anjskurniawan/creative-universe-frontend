@@ -30,7 +30,7 @@ export default function NotificationActions({isRead, name, size = "M", isCompact
       <MenuTrigger align="end">
         <ActionButton size={size} isQuiet UNSAFE_className="morebutton " aria-label={`More actions for ${name}`}>
           {/* Legacy Spectrum artwork from the owner's inspected Adobe reference. */}
-          <svg className="notification-more-icon" viewBox="0 0 36 36" focusable="false" aria-hidden="true">
+          <svg className="spectrum-Icon spectrum-Icon--sizeS" viewBox="0 0 36 36" focusable="false" aria-hidden="true">
             <circle cx="18" cy="18" r="4.1" />
             <circle cx="30" cy="18" r="4.1" />
             <circle cx="6" cy="18" r="4.1" />

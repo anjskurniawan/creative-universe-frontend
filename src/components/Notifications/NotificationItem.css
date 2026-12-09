@@ -41,7 +41,8 @@
   box-shadow: inset 0 0 0 2px #2680eb;
 }
 
-.notification-menu-container .notification-timeline {
+.notification-menu-container .notification-timeline,
+.notification-menu-container .multiple-icons-timeline.multiple-icons-timeline-on-mobile {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -58,7 +59,7 @@
   padding: 0;
 }
 
-.notification-menu-container .notification-avatar {
+.notification-menu-container .avatar {
   box-sizing: border-box;
   width: 40px;
   height: 40px;
@@ -66,7 +67,7 @@
   margin: 0 12px 5px 0;
 }
 
-.notification-menu-container .notification-avatar > .image-container {
+.notification-menu-container .avatar > .image-container {
   position: relative;
   box-sizing: border-box;
   width: 44px;
@@ -77,7 +78,7 @@
   color: inherit;
 }
 
-.notification-menu-container .notification-avatar img {
+.notification-menu-container .avatar img {
   display: block;
   width: 40px;
   height: 40px;
@@ -86,7 +87,7 @@
 }
 
 /* Match the reference class on the bitmap itself, without an Image wrapper. */
-.notification-menu-container .notification-avatar img.avatar-icon {
+.notification-menu-container .avatar img.avatar-icon {
   display: inline;
   box-sizing: border-box;
   width: 40px;
@@ -97,7 +98,7 @@
 }
 
 /* Temporary reference badge for the supplied Adobe mobile comparison asset. */
-.notification-menu-container .notification-avatar .service-icon {
+.notification-menu-container .avatar .service-icon {
   position: absolute;
   box-sizing: border-box;
   top: -3.2px;
@@ -111,7 +112,7 @@
   pointer-events: none;
 }
 
-.notification-menu-container .notification-avatar .service-icon img {
+.notification-menu-container .avatar .service-icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -119,7 +120,7 @@
 
 /* Project thumbnails: the measured four-image Adobe stack uses a
    capped diagonal offset, with the last thumbnail in front. */
-.notification-menu-container .notification-avatar img.stack-comment-icon {
+.notification-menu-container .avatar img.stack-comment-icon {
   position: absolute;
   display: block;
   box-sizing: border-box;
@@ -159,7 +160,7 @@
   z-index: 4;
 }
 
-.notification-menu-container .notification-avatar img.avatar-icon-on-comment-icon {
+.notification-menu-container .avatar img.avatar-icon-on-comment-icon {
   position: absolute;
   display: block;
   width: 16px;
@@ -173,7 +174,7 @@
   pointer-events: none;
 }
 
-.notification-menu-container .notification-avatar img.service-icon-on-comment-icon {
+.notification-menu-container .avatar img.service-icon-on-comment-icon {
   top: -3.2px;
   left: 27px;
   right: auto;
@@ -181,7 +182,7 @@
   object-fit: fill;
 }
 
-.notification-menu-container .notification-avatar img[hidden] {
+.notification-menu-container .avatar img[hidden] {
   display: none;
 }
 
@@ -199,7 +200,7 @@
   gap: 3px;
 }
 
-.notification-menu-container .notification-content {
+.notification-menu-container .notification-body > .content {
   display: flow-root;
   font-family: inherit;
   font-size: 0.8125rem;
@@ -213,7 +214,7 @@
   overflow: hidden;
 }
 
-.notification-menu-container .notification-content a {
+.notification-menu-container .notification-body > .content a {
   font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
   font-weight: 700;
   color: inherit;
@@ -222,7 +223,7 @@
   font-synthesis: none;
 }
 
-.notification-menu-container .notification-content a:focus-visible {
+.notification-menu-container .notification-body > .content a:focus-visible {
   outline: 2px solid #2680eb;
   outline-offset: 2px;
 }
@@ -236,7 +237,7 @@
   margin: 0;
 }
 
-.notification-menu-container .notification-item-actions {
+.notification-menu-container .morediv {
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: 0;
@@ -244,7 +245,7 @@
   display: block;
 }
 
-.notification-menu-container .notification-item-actions button {
+.notification-menu-container .morediv button {
   box-sizing: border-box;
   width: 32px;
   min-width: 32px;
@@ -256,7 +257,7 @@
     color 130ms ease-out, box-shadow 130ms ease-out;
 }
 
-.notification-menu-container .notification-item-actions button.morebutton {
+.notification-menu-container .morediv button.morebutton {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -283,26 +284,26 @@
     color 130ms ease-out, box-shadow 130ms ease-out;
 }
 
-.notification-menu-container .notification-item-actions button.morebutton:not([data-hovered]):not([data-pressed]):not([aria-expanded="true"]) {
+.notification-menu-container .morediv button.morebutton:not([data-hovered]):not([data-pressed]):not([aria-expanded="true"]) {
   background-color: transparent;
 }
 
 /* Extend the pointer area into the row's top padding without overlapping
    the chevron below or changing the measured 32 × 19px button box. */
-.notification-menu-container .notification-item-actions button.morebutton::after {
+.notification-menu-container .morediv button.morebutton::after {
   content: "";
   position: absolute;
   inset: -5px 0 0;
 }
 
-.notification-menu-container .notification-item-actions .morebutton-wrapper {
+.notification-menu-container .morediv > div[role="none"] > div {
   display: flex;
   width: 32px;
   height: 19px;
   min-height: 19px;
 }
 
-.notification-menu-container .notification-item-actions .chevronbutton {
+.notification-menu-container .morediv .chevronbutton {
   position: relative;
   display: flex;
   align-items: center;
@@ -329,16 +330,16 @@
 
 /* Spectrum ActionButton may retain hover styling from an open overlay.
    Only actual button hover/press should show its interaction surface. */
-.notification-menu-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]) {
+.notification-menu-container .morediv .chevronbutton:not([data-hovered]):not([data-pressed]) {
   background-color: transparent;
 }
 
-.notification-menu-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+.notification-menu-container .morediv .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
   color: light-dark(#4b4b4b, #e3e3e3);
   box-shadow: none;
 }
 
-.notification-menu-container .notification-item-actions .chevronbutton .notification-chevron-icon {
+.notification-menu-container .morediv .chevronbutton .rotate-chevron-image {
   position: absolute;
   display: block;
   inset: 0;
@@ -349,22 +350,22 @@
   transition: transform 30ms ease-in;
 }
 
-.notification-menu-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .notification-chevron-icon {
+.notification-menu-container .morediv .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .rotate-chevron-image {
   color: light-dark(#6e6e6e, #b5b5b5);
 }
 
-.notification-menu-container .notification-item-actions .chevronbutton[aria-expanded="true"] .notification-chevron-icon {
+.notification-menu-container .morediv .chevronbutton[aria-expanded="true"] .rotate-chevron-image {
   transform: rotate(-90deg);
   color: light-dark(#2c2c2c, #e3e3e3);
 }
 
-.notification-menu-container .notification-item-actions .chevronbutton[aria-expanded="true"]:not([data-focus-visible]) {
+.notification-menu-container .morediv .chevronbutton[aria-expanded="true"]:not([data-focus-visible]) {
   background-color: transparent;
   color: light-dark(#2c2c2c, #e3e3e3);
 }
 
 /* Reference legacy Spectrum artwork, centered in the measured icon box. */
-.notification-menu-container .notification-item-actions button.morebutton .notification-more-icon {
+.notification-menu-container .morediv button.morebutton svg {
   position: absolute;
   display: block;
   inset: 0;
@@ -375,31 +376,39 @@
   fill: currentColor;
 }
 
-.notification-menu-container .notification-item-actions button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+.notification-menu-container .morediv button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
   color: light-dark(#6e6e6e, currentColor);
 }
 
 /* Expanded item: measured 188.2px timeline at a 362.8px header width.
    Internal card spacing is estimated from the owner's screenshot. */
-.notification-menu-container .notification-project-preview-wrapper {
+.notification-menu-container .multiple-icons-wrapper {
   margin: 10px 3px 12px;
   min-width: 0;
 }
 
-.notification-menu-container .notification-project-preview {
+.notification-menu-container .multiple-icons-wrapper[hidden] {
+  display: none;
+}
+
+.notification-menu-container .comment-wrapper {
   box-sizing: border-box;
   padding: 10px;
   border-radius: 4px;
   background-color: light-dark(#f3f3f3, #292929);
 }
 
-.notification-menu-container .notification-project-images {
+.notification-menu-container .comment-container {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
-.notification-menu-container .notification-project-images img {
+.notification-menu-container .comment-icon {
+  min-width: 0;
+}
+
+.notification-menu-container .comment-icon img {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -408,7 +417,7 @@
   border-radius: 0;
 }
 
-.notification-menu-container .notification-project-footer {
+.notification-menu-container .comment-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -419,16 +428,15 @@
   line-height: 18px;
 }
 
-.notification-menu-container .notification-project-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.notification-menu-container .footer-content-text {
+  flex: 1;
   min-width: 0;
+  margin-inline-start: 2px;
   font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, sans-serif;
   font-weight: 700;
 }
 
-.notification-menu-container .notification-project-footer svg {
+.notification-menu-container .comment-footer svg {
   display: block;
   width: 18px;
   height: 18px;
@@ -436,21 +444,21 @@
   color: light-dark(#000, #fff);
 }
 
-.notification-menu-container .notification-project-footer a {
+.notification-menu-container .comment-footer a {
   display: block;
   color: inherit;
   text-decoration: none;
 }
 
-.notification-menu-container .notification-project-footer a:focus-visible,
-.notification-menu-container .notification-item-actions button[data-focus-visible] {
+.notification-menu-container .comment-footer a:focus-visible,
+.notification-menu-container .morediv button[data-focus-visible] {
   outline: 2px solid #2680eb;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .notification-menu-container .notification-item-actions button,
-  .notification-menu-container .notification-item-actions .chevronbutton .notification-chevron-icon {
+  .notification-menu-container .morediv button,
+  .notification-menu-container .morediv .chevronbutton .rotate-chevron-image {
     transition: none;
   }
 }
@@ -463,14 +471,14 @@
   }
 
 
-  .notification-menu-container .notification-content,
+  .notification-menu-container .notification-body > .content,
   .notification-menu-container .time-string,
-  .notification-menu-container .notification-item-actions button {
+  .notification-menu-container .morediv button {
     color: CanvasText;
   }
 
-  .notification-menu-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]),
-  .notification-menu-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .notification-chevron-icon {
+  .notification-menu-container .morediv .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]),
+  .notification-menu-container .morediv .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .rotate-chevron-image {
     color: ButtonText;
   }
 }

@@ -4,44 +4,51 @@ import OpenIn from "@react-spectrum/s2/icons/OpenIn";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { ProjectPreview } from "./notifications.types";
 
-export default function NotificationPreview({project, isPreview, isCompact = false, referenceImages, referenceTitle}: {
+export default function NotificationPreview({project, isPreview, isCompact = false, referenceImages, referenceTitle, id, hidden = false}: {
   project: ProjectPreview;
   isPreview: boolean;
   isCompact?: boolean;
   referenceImages?: string[];
   referenceTitle?: string;
+  id?: string;
+  hidden?: boolean;
 }) {
   if (isCompact) {
     const images = (referenceImages ?? project.images).slice(0, 4);
     const title = referenceTitle ?? project.title;
     return (
-      <div className="notification-project-preview">
-        <div className="notification-project-images">
-          {images.map((src, index) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt={`Project preview ${index + 1}`}
-              onError={event => {
-                const fallback = project.images[index];
-                if (fallback && event.currentTarget.getAttribute("src") !== fallback) {
-                  event.currentTarget.src = fallback;
-                }
-              }} />
-          ))}
-        </div>
-        <div className="notification-project-footer">
-          <span className="notification-project-title">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2a5 5 0 0 0-5 5v2a5 5 0 0 0 3 4.6v1.1C5.8 15.3 2 18 2 21v1h20v-1c0-3-3.8-5.7-8-6.3v-1.1A5 5 0 0 0 17 9V7a5 5 0 0 0-5-5Z" />
-            </svg>
-            {title}
-          </span>
-          <a href={project.href ?? "#"} aria-label={`Open ${title}`}
-            onClick={event => {if (!project.href) event.preventDefault();}}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-              <path d="M13 3h8v8M21 3l-10 10M10 3H3v18h18v-7" />
-            </svg>
-          </a>
-        </div>
+      <div className="multiple-icons-wrapper" id={id} hidden={hidden}>
+        {!hidden && (
+          <div className="comment-wrapper">
+            <div className="comment-container">
+              {images.map((src, index) => (
+                <div className="comment-icon" key={index}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="" aria-hidden="true"
+                    onError={event => {
+                      const fallback = project.images[index];
+                      if (fallback && event.currentTarget.getAttribute("src") !== fallback) {
+                        event.currentTarget.src = fallback;
+                      }
+                    }} />
+                </div>
+              ))}
+            </div>
+            <div className="comment-footer">
+              <svg className="spectrum-Icon spectrum-Icon--sizeS left-icon" viewBox="0 0 36 36" focusable="false" aria-hidden="true" fill="currentColor">
+                <path d="M22.325 21.547v-2.224a1.539 1.539 0 0 1 .392-.993A11.746 11.746 0 0 0 25.388 11c0-5.547-2.942-8.647-7.387-8.647s-7.47 3.222-7.47 8.647a11.873 11.873 0 0 0 2.8 7.329 1.54 1.54 0 0 1 .392.993v2.214a1.528 1.528 0 0 1-1.333 1.542c-8.931.777-10.326 6.886-10.326 9.3 0 .268.032 1.321.051 1.585h31.857S34 32.642 34 32.374c0-2.309-1.577-8.4-10.346-9.286a1.535 1.535 0 0 1-1.329-1.541z" />
+              </svg>
+              <div className="footer-content-text"><span>{title}</span></div>
+              <a href={project.href ?? "#"} aria-label={`Open ${title}`}
+                onClick={event => {if (!project.href) event.preventDefault();}}>
+                <svg className="spectrum-Icon spectrum-Icon--sizeS right-icon" viewBox="0 0 36 36" focusable="false" aria-hidden="true" fill="currentColor">
+                  <path d="M30 17.5V30H6V6h12.5a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5H3a1 1 0 0 0-1 1v30a1 1 0 0 0 1 1h30a1 1 0 0 0 1-1V17.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5z" />
+                  <path d="M23.54 2.853l3.389 3.389-9.546 9.546a.5.5 0 0 0 0 .707l2.117 2.122a.5.5 0 0 0 .707 0l9.546-9.546 3.389 3.389a.5.5 0 0 0 .858-.353V2H23.893a.5.5 0 0 0-.353.853z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
