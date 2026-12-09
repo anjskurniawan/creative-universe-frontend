@@ -7,6 +7,9 @@ export const initialNotifications: Notification[] = [
     message: "assigned you a new task.",
     time: "5 minutes ago",
     image: "/notifications/avatar-team.svg",
+    mobileReference: {
+      avatar: "https://i.imgur.com/kJOwAdv.png",
+    },
     imageType: "avatar",
     group: "Today",
     isRead: false,

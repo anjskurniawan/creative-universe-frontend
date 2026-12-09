@@ -15,5 +15,5 @@ export interface Notification {
   isRead: boolean;
   project?: ProjectPreview;
   /** Temporary reference assets for mobile preview comparison only. */
-  mobileReference?: {avatar: string; serviceIcon: string; stackImages?: string[]; projectTitle?: string; name?: string; message?: string};
+  mobileReference?: {avatar: string; serviceIcon?: string; stackImages?: string[]; projectTitle?: string; name?: string; message?: string};
 }

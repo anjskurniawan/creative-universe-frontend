@@ -88,7 +88,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       alt="" aria-hidden="true" width={16} height={16}
       onError={event => {event.currentTarget.hidden = true;}} />
   ) : null;
-  const stackServiceIcon = hasStack && reference ? (
+  const stackServiceIcon = hasStack && reference?.serviceIcon ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img className="service-icon service-icon-on-comment-icon" src={reference.serviceIcon}
       alt="" aria-hidden="true" width={16} height={16}
@@ -110,7 +110,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
               {hasStack ? stack : image}
               {stackAvatar}
               {stackServiceIcon}
-              {reference && !hasStack && (
+              {reference?.serviceIcon && !hasStack && (
                 <Image src={reference.serviceIcon} alt="" width={16} height={16}
                   UNSAFE_className="service-icon " />
               )}
