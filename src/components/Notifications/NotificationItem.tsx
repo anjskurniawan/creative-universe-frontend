@@ -9,7 +9,7 @@ import ListItemAvatar from "@/components/ListItemAvatar";
 import NotificationActions from "./NotificationActions";
 import NotificationPreview from "./NotificationPreview";
 import type { Notification } from "./notifications.types";
-import "./NotificationItem.css";
+import styles from "./NotificationItem.module.css";
 
 interface NotificationItemProps {
   item: Notification;
@@ -60,7 +60,7 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
   const content = (
     <>
       <div className={isCompact
-        ? "notification-header-box"
+        ? `notification-header-box ${styles.header}`
         : style({display: "flex", alignItems: "start", gap: 12})}>
         {isCompact ? (
           usesStack ? (
@@ -81,14 +81,14 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
           <div className={style({width: 40, flexShrink: 0})}>{image}</div>
         )}
         <div className={isCompact
-          ? "notification-body"
+          ? `notification-body ${styles.body}`
           : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
           {isCompact ? (
             <>
-              <div className="content" id={`content_${containerId}`}>
+              <div className={`content ${styles.content}`} id={`content_${containerId}`}>
                 <div><a href="#" onClick={event => event.preventDefault()}>{displayName}</a>{" "}{displayMessage}</div>
               </div>
-              <div className="time-string"><span>{item.time}</span></div>
+              <div className={`time-string ${styles.time}`}><span>{item.time}</span></div>
             </>
           ) : (
             <>
@@ -100,15 +100,15 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
           )}
           {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
         </div>
-        <div className={isCompact ? "morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
+        <div className={isCompact ? `morediv ${styles.actions}` : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           {isCompact ? <div role="none"><div>{actions}</div></div> : actions}
           {isExpandable && (
-            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ` : undefined} aria-expanded={isExpanded} aria-controls={previewId}
+            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ${styles.chevronButton} ` : undefined} aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isCompact
                 ? (
-                  <svg className="spectrum-Icon spectrum-Icon--sizeS rotate-chevron-image" viewBox="0 0 36 36" focusable="false" aria-hidden="true">
+                  <svg className={`spectrum-Icon spectrum-Icon--sizeS rotate-chevron-image ${styles.chevronIcon}`} viewBox="0 0 36 36" focusable="false" aria-hidden="true">
                     <path d="M12 18a1.988 1.988 0 0 0 .585 1.409l7.983 7.98a2 2 0 1 0 2.871-2.772l-.049-.049L16.819 18l6.572-6.57a2 2 0 0 0-2.773-2.87l-.049.049-7.983 7.98A1.988 1.988 0 0 0 12 18z" />
                   </svg>
                 )
@@ -139,14 +139,14 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     <ItemContainer
       id={isCompact ? containerId : undefined}
       role={isCompact ? "article" : undefined}
-      className={isCompact ? "notification-container" : `notification-standard-row ${rowStyle} ${stateStyle}`}
+      className={isCompact ? `notification-container ${styles.container}` : `notification-standard-row ${styles.standardRow} ${rowStyle} ${stateStyle}`}
       data-notification-type={isCompact ? notificationType : undefined}
       data-read={isCompact ? item.isRead : undefined}
       data-expanded={isCompact ? isExpanded : undefined}
       tabIndex={isCompact ? 0 : undefined}
       aria-label={isCompact ? `${displayName} ${displayMessage} ${item.time}, ${readStatus}` : undefined}
     >
-      {isCompact ? <div className={isExpandable ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"}>{content}</div> : content}
+      {isCompact ? <div className={`${isExpandable ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"} ${styles.timeline}`}>{content}</div> : content}
     </ItemContainer>
   );
 }

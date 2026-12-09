@@ -1,0 +1,289 @@
+/* Shared compact notification items: measured Adobe proportions.
+   Used by the mobile menu and full notifications page. */
+.container {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  padding-block: 8px;
+  padding-inline: var(--notification-item-inset-start, 18px) var(--notification-item-inset-end, 18px);
+  border: 1.6px solid transparent;
+  border-radius: 0;
+  font-family: "AdobeClean-Regular", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+  color: light-dark(#4b4b4b, #e3e3e3);
+  overflow-wrap: break-word;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Owner preference: read and unread share the same neutral mobile surface. */
+.container {
+  background-color: light-dark(#ffffff, transparent);
+}
+
+/* Expansion alone must not highlight the whole notification.
+   Keep the project card as the only tinted resting surface. */
+@media (hover: hover) {
+  .container:not([data-expanded="true"]):hover {
+    background-color: light-dark(#f8f8f8, #323232);
+  }
+}
+
+.container:not([data-expanded="true"]):active:not(:has(button:active, a:active, [data-pressed])) {
+  background-color: light-dark(#f8f8f8, #323232);
+}
+
+.container:focus-visible {
+  border-radius: 0;
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2680eb;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  position: relative;
+  align-items: stretch;
+  min-height: 45px;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+
+.body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  /* Reference: 273.913px / 362.8px = 75.5%.
+     Reserve 52px for avatar + gap and at least 36px for the action rail. */
+  width: min(75.5%, calc(100% - 88px));
+  min-width: 0;
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+  gap: 3px;
+}
+
+.body > .content {
+  display: flow-root;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+  max-height: 3.375rem;
+  color: light-dark(#4b4b4b, currentColor);
+  margin: 0;
+  overflow-wrap: break-word;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.body > .content a {
+  font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  /* The existing static bold face is registered as its own family. */
+  font-synthesis: none;
+}
+
+.body > .content a:focus-visible {
+  outline: 2px solid #2680eb;
+  outline-offset: 2px;
+}
+
+.time {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 0.9375rem;
+  color: light-dark(#6e6e6e, currentColor);
+  margin: 0;
+}
+
+.container .actions {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 32px;
+  display: block;
+}
+
+.container .actions button {
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 32px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 130ms ease-out, border-color 130ms ease-out,
+    color 130ms ease-out, box-shadow 130ms ease-out;
+}
+
+.container .actions button:global(.morebutton) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: none;
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  height: 19px;
+  min-height: 0;
+  max-height: 19px;
+  border: 0.8px solid transparent;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.1375rem;
+  /* S2 applies an inline pressScale transform. The reference keeps its
+     measured dimensions during interaction; native press handlers stay. */
+  transform: none !important;
+  transition: background 130ms ease-out, border-color 130ms ease-out,
+    color 130ms ease-out, box-shadow 130ms ease-out;
+}
+
+.container .actions button:global(.morebutton):not([data-hovered]):not([data-pressed]):not([aria-expanded="true"]) {
+  background-color: transparent;
+}
+
+/* Extend the pointer area into the row's top padding without overlapping
+   the chevron below or changing the measured 32 × 19px button box. */
+.container .actions button:global(.morebutton)::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0 0;
+}
+
+.container .actions > div[role="none"] > div {
+  display: flex;
+  width: 32px;
+  height: 19px;
+  min-height: 19px;
+}
+
+.container .actions .chevronButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 32px;
+  max-width: none;
+  height: 32px;
+  min-height: 0;
+  max-height: none;
+  border: 0.8px solid transparent;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin: 0 0 -6px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.1375rem;
+  background-image: none;
+  transition: background 130ms ease-out, border-color 130ms ease-out,
+    color 130ms ease-out, box-shadow 130ms ease-out;
+}
+
+/* Spectrum ActionButton may retain hover styling from an open overlay.
+   Only actual button hover/press should show its interaction surface. */
+.container .actions .chevronButton:not([data-hovered]):not([data-pressed]) {
+  background-color: transparent;
+}
+
+.container .actions .chevronButton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+  color: light-dark(#4b4b4b, #e3e3e3);
+  box-shadow: none;
+}
+
+.container .actions .chevronButton .chevronIcon {
+  position: absolute;
+  display: block;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  transition: transform 30ms ease-in;
+}
+
+.container .actions .chevronButton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .chevronIcon {
+  color: light-dark(#6e6e6e, #b5b5b5);
+}
+
+.container .actions .chevronButton[aria-expanded="true"] .chevronIcon {
+  transform: rotate(-90deg);
+  color: light-dark(#2c2c2c, #e3e3e3);
+}
+
+.container .actions .chevronButton[aria-expanded="true"]:not([data-focus-visible]) {
+  background-color: transparent;
+  color: light-dark(#2c2c2c, #e3e3e3);
+}
+
+/* Reference legacy Spectrum artwork, centered in the measured icon box. */
+.container .actions button:global(.morebutton) svg {
+  position: absolute;
+  display: block;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 17.4px;
+  max-height: 100%;
+  fill: currentColor;
+}
+
+.container .actions button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+  color: light-dark(#6e6e6e, currentColor);
+}
+
+.container .actions button[data-focus-visible] {
+  outline: 2px solid #2680eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container .actions button,
+  .container .actions .chevronButton .chevronIcon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .container:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+
+  .body > .content,
+  .time,
+  .container .actions button {
+    color: CanvasText;
+  }
+
+  .container .actions .chevronButton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]),
+  .container .actions .chevronButton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .chevronIcon {
+    color: ButtonText;
+  }
+}
+
+/* The list owns inline insets; rows keep their shared vertical rhythm. */
+.standardRow {
+  padding-inline: var(--notification-item-inset-start, 16px) var(--notification-item-inset-end, 16px);
+}

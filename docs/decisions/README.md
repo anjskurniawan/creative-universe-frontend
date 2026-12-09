@@ -55,6 +55,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-043 | [Notification Item Types](DD-043-notification-item-types.md) | Feature | Approved |
 | DD-044 | [List Item Avatar Variants and Badges](DD-044-list-item-avatar-variants-and-badges.md) | System | Approved |
 | DD-045 | [Message Item Style Ownership](DD-045-message-item-style-ownership.md) | Feature | Approved |
+| DD-046 | [Notification Item Style Alignment](DD-046-notification-item-style-alignment.md) | Feature | Approved |
 
 ## Keyword Index
 
