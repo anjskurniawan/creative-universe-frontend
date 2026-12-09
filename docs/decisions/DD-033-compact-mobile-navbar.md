@@ -32,6 +32,10 @@ Retain AppIcon, Notifications, Messages, App Launcher, and Account Menu in the e
 
 Owner requested numeric unread badges on the Notifications and Messages triggers instead of indicator-only dots. Use the native Spectrum NotificationBadge value API with the existing positive unread count; hide at zero and retain native overflow formatting and accessible trigger names. This trial applies to the shared navbar triggers on mobile and desktop, without changing drawer list indicators or geometry. Visual approval is pending.
 
+### Mobile badge positioning
+
+After owner feedback, position the center of the native numeric badge 8px above and 8px toward the inline end of the centered icon at a 16px root (2px inside the 20px icon corner). Use the same anchor for single- and multi-digit counts, overriding only the mobile navbar badge placement. Keep native badge dimensions, color, count formatting, and trigger accessibility; avoid changing the native ActionButton icon slot structure. Desktop and drawer indicators are unchanged. Visual QA is pending.
+
 ## Validation
 
 Owner visual QA pending. Compare at the same viewport with touch emulation on/off, measure targets and actual avatar, check light/dark theme, small viewports, keyboard focus, and real touch ergonomics. The compact 32px target is based on the Adobe reference and should be evaluated on touch devices rather than assuming it is equivalent to the larger native touch target. Verify portaled drawers retain global sizing. Lint, TypeScript, build, and browser validation not performed in this source-only change.

@@ -43,6 +43,23 @@
     height: 1.25rem;
   }
 
+  /* Anchor the native numeric badge's center 2px inside the icon's
+     upper end corner, rather than offsetting by the badge's own width.
+     Reset the native absolute grid placement to use the button box. */
+  .global-navbar .navbar-utility-actions > button > .navbar-unread-badge {
+    grid-area: auto;
+    inset: auto;
+    top: calc(50% - 0.5rem);
+    inset-inline-start: calc(50% + 0.5rem);
+    margin: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .global-navbar .navbar-utility-actions > button > .navbar-unread-badge:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+
   /* Avatar's native dimensions are inline; constrain only its visual size.
      The native M action target remains 32px. */
   .global-navbar .navbar-account-avatar {

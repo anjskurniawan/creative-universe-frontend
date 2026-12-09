@@ -43,7 +43,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Notifications, ${unreadCount} unread`}>
           <Bell />
-          {unreadCount > 0 && <NotificationBadge value={unreadCount} />}
+          {unreadCount > 0 && <NotificationBadge value={unreadCount} UNSAFE_className="navbar-unread-badge " />}
         </ActionButton>
         <Tooltip>Notifications</Tooltip>
       </TooltipTrigger>
