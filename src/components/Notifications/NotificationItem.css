@@ -19,11 +19,18 @@
 
 .notification-container .notification-avatar {
   box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  margin: 0 12px 5px 0;
+}
+
+.notification-container .notification-avatar > .image-container {
+  position: relative;
+  box-sizing: border-box;
   width: 44px;
-  min-height: 45px;
-  flex: 0 0 44px;
+  height: 44px;
   padding: 1.6px;
-  margin-inline-end: 8px;
 }
 
 .notification-container .notification-avatar img {
@@ -44,6 +51,7 @@
 }
 
 .notification-container .notification-content {
+  display: flow-root;
   font-family: inherit;
   font-size: 0.8125rem;
   font-weight: 400;
@@ -76,7 +84,7 @@
   margin-block: -3px -8px;
 }
 
-.notification-container .notification-item-actions > button {
+.notification-container .notification-item-actions button {
   box-sizing: border-box;
   width: 32px;
   min-width: 32px;
@@ -85,19 +93,28 @@
   padding: 0;
 }
 
-.notification-container .notification-item-actions > button:first-child {
+.notification-container .notification-item-actions .morebutton button {
   /* The Adobe reference is 19px high; retain a 24px minimum hit target. */
   height: 24px;
 }
 
-.notification-container .notification-item-actions > button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+.notification-container .notification-item-actions .morebutton {
+  width: 32px;
+}
+
+.notification-container .notification-item-actions button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notification-container .notification-item-actions button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
   color: light-dark(#6e6e6e, currentColor);
 }
 
 @media (forced-colors: active) {
   .notification-container .notification-content,
   .notification-container .time-string,
-  .notification-container .notification-item-actions > button {
+  .notification-container .notification-item-actions button {
     color: CanvasText;
   }
 }

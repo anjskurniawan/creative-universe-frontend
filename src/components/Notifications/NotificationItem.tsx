@@ -2,6 +2,7 @@ import { useId, useState, useSyncExternalStore } from "react";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Image } from "@react-spectrum/s2/Image";
+import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import ChevronDown from "@react-spectrum/s2/icons/ChevronDown";
 import ChevronUp from "@react-spectrum/s2/icons/ChevronUp";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -21,7 +22,7 @@ const rowStyle = style({
   paddingX: 16, paddingY: 12,
 });
 
-const mobileQuery = "(max-width: 767px)";
+const mobileQuery = "(width < 768px)";
 
 function subscribeMobile(listener: () => void) {
   const media = window.matchMedia(mobileQuery);
@@ -48,41 +49,58 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
   const unreadEmphasis = isCompact ? "notification-actor" : item.isRead ? undefined : style({ fontWeight: "bold" });
+  const image = item.imageType === "avatar" ? (
+    <Avatar src={item.image} size={40} alt="" />
+  ) : (
+    <Image src={item.image} alt="" width={160} height={160}
+      styles={style({width: 40, borderRadius: "default"})} />
+  );
+  const actions = (
+    <NotificationActions name={item.name} isRead={item.isRead} size={actionSize}
+      onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
+  );
 
   return (
     <article className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}>
       <div className={isCompact
         ? "notification-header-box"
         : style({display: "flex", alignItems: "start", gap: 12})}>
-        <div className={isCompact ? "notification-avatar image-container" : style({width: 40, flexShrink: 0})}>
-          {item.imageType === "avatar" ? (
-            <Avatar src={item.image} size={40} alt="" />
-          ) : (
-            <Image src={item.image} alt="" width={160} height={160}
-              styles={style({width: 40, borderRadius: "default"})} />
-          )}
+        <div className={isCompact ? "notification-avatar avatar" : style({width: 40, flexShrink: 0})}>
+          {isCompact ? <div className="image-container">{image}</div> : image}
         </div>
         <div className={isCompact
           ? "notification-body"
           : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
-          <p className={isCompact ? "notification-content" : isPreview
-            ? style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})
-            : style({font: "ui", margin: 0})}>
-            <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
-          </p>
-          <p className={isCompact ? "time-string" : isPreview
-            ? style({font: "detail-sm", margin: 0})
-            : style({font: "detail", margin: 0})}>{item.time}</p>
+          {isCompact ? (
+            <>
+              <div className="content notification-content">
+                <div><span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}</div>
+              </div>
+              <div className="time-string"><span>{item.time}</span></div>
+            </>
+          ) : (
+            <>
+              <p className={isPreview
+                ? style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})
+                : style({font: "ui", margin: 0})}>
+                <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
+              </p>
+              <p className={isPreview
+                ? style({font: "detail-sm", margin: 0})
+                : style({font: "detail", margin: 0})}>{item.time}</p>
+            </>
+          )}
           <span role="status" className="sr-only">{item.name}: {readStatus}</span>
         </div>
-        <div className={isCompact ? "notification-item-actions" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
-          <NotificationActions name={item.name} isRead={item.isRead} size={actionSize}
-            onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
+        <div className={isCompact ? "notification-item-actions morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
+          {isCompact ? <div className="morebutton">{actions}</div> : actions}
           {item.project && (
-            <ActionButton size={actionSize} isQuiet aria-expanded={isExpanded} aria-controls={previewId}
+            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? "chevron-box chevronbutton " : undefined} aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
-              {isExpanded ? <ChevronUp /> : <ChevronDown />}
+              {isCompact
+                ? (isExpanded ? <ChevronDown /> : <ChevronLeft />)
+                : (isExpanded ? <ChevronUp /> : <ChevronDown />)}
             </ActionButton>
           )}
         </div>
