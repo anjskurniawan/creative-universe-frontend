@@ -15,7 +15,7 @@ import MessageHeader from "./MessageHeader";
 import MessageFooter from "./MessageFooter";
 import { useMessages } from "./messages.state";
 
-import "./MessagesPopover.css";
+import "./MessageMenu.css";
 
 const MessageList = dynamic(() => import("./MessageList"), {
   ssr: false,
@@ -25,11 +25,11 @@ const MessageList = dynamic(() => import("./MessageList"), {
 const PREVIEW_LIMIT = 5;
 const MOBILE_PREVIEW_LIMIT = 15;
 
-interface MessagesPopoverProps {
+interface MessageMenuProps {
   onPress?: () => void;
 }
 
-export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
+export default function MessageMenu({ onPress }: MessageMenuProps) {
   const router = useRouter();
   const isMobile = useMobileViewport();
   const { conversations, markRead } = useMessages();
@@ -50,7 +50,7 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Messages, ${unreadCount} unread`}>
           <Email />
-          {unreadCount > 0 && <NotificationBadge value={unreadCount} UNSAFE_className="navbar-unread-badge " />}
+          {unreadCount > 0 && <NotificationBadge value={unreadCount} UNSAFE_className="navbar-badge" />}
         </ActionButton>
         <Tooltip>Messages</Tooltip>
       </TooltipTrigger>
@@ -58,11 +58,11 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
         <MobileDrawer
           label="Messages"
           title="Messages"
-          bodyClassName="messages-drawer-body"
+          bodyClassName="message-body"
           footer={<ViewAllFooter href="/messages" label="View all messages" onNavigate={() => setOpen(false)} />}
-          overlayClassName="messages-drawer-overlay"
-          modalClassName="messages-drawer"
-          dialogClassName="messages-menu-container messages-drawer-content"
+          overlayClassName="message-overlay"
+          modalClassName="message-drawer"
+          dialogClassName="message-menu message-content"
         >
           <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
         </MobileDrawer>

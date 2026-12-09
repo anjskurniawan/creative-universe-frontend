@@ -1,14 +1,14 @@
 /* Mobile navbar Messages preview only. Baseline: approved Notifications drawer. */
-.messages-menu-container {
+.message-menu {
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: var(--s2-font-family-sans), sans-serif;
 }
 
-.messages-menu-container .messages-list-preview {
+.message-menu .messages-list-preview {
   padding-bottom: 8px;
 }
 
-.messages-menu-container .messages-list {
+.message-menu .messages-list {
   list-style: none;
   margin: 0;
   padding: 0;
