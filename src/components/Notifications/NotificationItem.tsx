@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Image } from "@react-spectrum/s2/Image";
@@ -20,9 +20,30 @@ const rowStyle = style({
   paddingX: 16, paddingY: 12,
 });
 
+const mobileQuery = "(max-width: 767px)";
+
+function subscribeMobile(listener: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(mobileQuery).matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
+const compactRowStyle = style({paddingX: 16, paddingY: 8});
+
 export default function NotificationItem({item, isPreview, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isCompact = isPreview && isMobile;
+  const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
   const stateStyle = item.isRead
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
@@ -30,19 +51,23 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
 
   return (
-    <article className={`${rowStyle} ${stateStyle}`}>
-      <div className={style({display: "flex", alignItems: "start", gap: 12})}>
-        <div className={style({width: 40, flexShrink: 0})}>
+    <article className={`${isCompact ? compactRowStyle : rowStyle} ${stateStyle}`}>
+      <div className={isCompact
+        ? style({display: "flex", alignItems: "start", gap: 8})
+        : style({display: "flex", alignItems: "start", gap: 12})}>
+        <div className={isCompact ? style({width: 32, flexShrink: 0}) : style({width: 40, flexShrink: 0})}>
           {item.imageType === "avatar" ? (
-            <Avatar src={item.image} size={40} alt="" />
+            <Avatar src={item.image} size={isCompact ? 32 : 40} alt="" />
           ) : (
             <Image src={item.image} alt="" width={160} height={160}
-              styles={style({width: 40, borderRadius: "default"})} />
+              styles={isCompact ? style({width: 32, borderRadius: "default"}) : style({width: 40, borderRadius: "default"})} />
           )}
         </div>
-        <div className={style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
+        <div className={isCompact
+          ? style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2})
+          : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
           <p className={isPreview
-            ? style({font: "ui-sm", margin: 0})
+            ? style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})
             : style({font: "ui", margin: 0})}>
             <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
           </p>
@@ -52,10 +77,10 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
           <span role="status" className="sr-only">{item.name}: {readStatus}</span>
         </div>
         <div className={style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
-          <NotificationActions name={item.name} isRead={item.isRead}
+          <NotificationActions name={item.name} isRead={item.isRead} size={actionSize}
             onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
           {item.project && (
-            <ActionButton size="M" isQuiet aria-expanded={isExpanded} aria-controls={previewId}
+            <ActionButton size={actionSize} isQuiet aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isExpanded ? <ChevronUp /> : <ChevronDown />}
