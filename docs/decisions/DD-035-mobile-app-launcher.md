@@ -28,6 +28,10 @@ Owner approved a naming pilot for custom App Launcher classes only: use `cu-app-
 
 Owner confirmed that the reference paints the outer list item on press, not the inner anchor. Move grid hover and pressed background ownership to `cu-app-launcher-grid-item` using scoped :has() selectors on the React Aria Link state attributes. Retain the existing Spectrum gray-100/gray-200 semantic state colors, link focus ring, native link semantics, radius, dimensions, and padding. The supplied pressed reference is approximately #e1e1e1 in light mode; verify the actual token color and state surface in the browser. Footer links remain unchanged. No new interactive wrapper or duplicate press state.
 
+## Footer wrapper semantics
+
+Owner requested the reference's single generic div wrapper for My Adobe and its two navigation links. Replace the semantic footer element with a div of the same custom class, using column flex layout to contain the title and existing link row. Keep the title and link children, shared background, 12px top margin, 8px radius, and 95px target height. No change to link semantics or destinations, other components, or desktop.
+
 ## Validation
 
 Source-only implementation. Lint, TypeScript, build, browser comparison, actual icon visual sizes, keyboard focus restoration, small viewports, touch and both themes pending. Reference is a resting light-mode capture, not verification of all states.

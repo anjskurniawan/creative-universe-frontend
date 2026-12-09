@@ -58,7 +58,7 @@ export default function AppLauncherDrawer() {
         ))}
         <li role="presentation" aria-hidden="true" className="cu-app-launcher-hidden-tile" />
       </ul>
-      <footer className="cu-app-launcher-footer">
+      <div className="cu-app-launcher-footer">
         <h2 className="cu-app-launcher-footer-title">My Adobe</h2>
         <div className="cu-app-launcher-footer-items">
           <Link className={state => `cu-app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">
@@ -70,7 +70,7 @@ export default function AppLauncherDrawer() {
             <span className="cu-app-launcher-footer-label">All apps</span>
           </Link>
         </div>
-      </footer>
+      </div>
     </>
   );
 }
