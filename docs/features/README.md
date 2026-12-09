@@ -7,6 +7,7 @@ Baca hanya dokumentasi fitur yang relevan dengan tugas. Dokumen fitur melengkapi
 | Prototype navigation | [Application routes and role selection](prototype-navigation.md) | [PrototypeRoleProvider](../../src/providers/PrototypeRoleProvider.tsx), [Navbar](../../src/components/Navbar/) |
 | Crea AI | [Initial chat workspace](crea-ai.md) | [CreaAI](../../src/components/CreaAI/) |
 | Home | [Role-based personalization](home-role-personalization.md) | [Home](../../src/components/Home/), [OperationalAttention](../../src/components/OperationalAttention/) |
+| Notifications | [Full notifications page](notifications.md) | [Notifications](../../src/components/Notifications/) |
 | AppShowcase | [Implementation notes](app-showcase.md) | [AppShowcase](../../src/components/Home/AppShowcase/), [ShowcaseCards](../../src/components/ShowcaseCards/) |
 
 Gunakan [Decision Index](../decisions/README.md) untuk keputusan yang berlaku. Periksa source code untuk implementasi aktual.
