@@ -16,12 +16,14 @@ export function usePromptViewportFollow(
     if (!enabled || !section || !editor || !scrollContent) return;
 
     const viewport = window.visualViewport;
+    const mobile = window.matchMedia("(width < 768px)");
     const navbar = document.querySelector<HTMLElement>(".global-navbar");
     const scroller = document.scrollingElement;
     const originalPadding = scrollContent.style.paddingBottom;
     let frame = 0;
     let anchor: number | null = null;
     let paused = false;
+    let appliedPadding = originalPadding;
 
     function schedule() {
       if (!frame) frame = requestAnimationFrame(sync);
@@ -30,7 +32,7 @@ export function usePromptViewportFollow(
     function sync() {
       frame = 0;
       if (!editor || !scrollContent || !scroller ||
-          !window.matchMedia("(width < 768px)").matches ||
+          !mobile.matches ||
           (viewport && Math.abs(viewport.scale - 1) > 0.01)) return;
 
       // Keep enough document scroll range when the virtual keyboard overlays
@@ -38,9 +40,13 @@ export function usePromptViewportFollow(
       const keyboardInset = viewport
         ? Math.max(0, document.documentElement.clientHeight - viewport.height)
         : 0;
-      scrollContent.style.paddingBottom = keyboardInset > 80
+      const nextPadding = keyboardInset > 80
         ? `${Math.ceil(keyboardInset)}px`
         : originalPadding;
+      if (nextPadding !== appliedPadding) {
+        scrollContent.style.paddingBottom = nextPadding;
+        appliedPadding = nextPadding;
+      }
 
       if (paused || !editor.contains(document.activeElement)) return;
 

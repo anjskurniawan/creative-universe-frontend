@@ -83,9 +83,11 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
 
   return (
     <div ref={rowRef} data-swipe-id={item.id} className="group relative overflow-hidden">
-      <div className={`absolute inset-y-0 right-0 flex md:hidden ${style({ backgroundColor: "layer-2" })}`} inert={!isOpen} aria-hidden={!isOpen}>
-        <MessageActions item={item} onAction={activate} />
-      </div>
+      {!isDesktop && (
+        <div className={`absolute inset-y-0 right-0 flex md:hidden ${style({ backgroundColor: "layer-2" })}`} inert={!isOpen} aria-hidden={!isOpen}>
+          <MessageActions item={item} onAction={activate} />
+        </div>
+      )}
       <div
         className={`relative flex min-w-0 items-center max-md:touch-pan-y max-md:select-none max-md:translate-x-[var(--swipe-offset)] ${dragOffset === null ? "motion-safe:transition-transform motion-safe:duration-150" : ""} ${style({ backgroundColor: "layer-2" })}`}
         style={{ "--swipe-offset": `${offset}px` } as CSSProperties}
@@ -110,9 +112,11 @@ export default function SwipeableMessageItem({ item, isSelected, isDesktop, isOp
             else onOpen();
           }} />
         </div>
-        <div data-action-menu className="hidden shrink-0 pr-2 md:block md:pointer-fine:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
-          <MessageActionMenu item={item} onAction={activate} />
-        </div>
+        {isDesktop && (
+          <div data-action-menu className="hidden shrink-0 pr-2 md:block md:pointer-fine:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+            <MessageActionMenu item={item} onAction={activate} />
+          </div>
+        )}
       </div>
     </div>
   );

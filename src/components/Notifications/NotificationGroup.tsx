@@ -6,11 +6,12 @@ interface NotificationGroupProps {
   title: string;
   items: Notification[];
   isPreview: boolean;
+  isCompact: boolean;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
 }
 
-export default function NotificationGroup({title, items, isPreview, onToggleRead, onDismiss}: NotificationGroupProps) {
+export default function NotificationGroup({title, items, isPreview, isCompact, onToggleRead, onDismiss}: NotificationGroupProps) {
   if (!items.length) return null;
   const GroupHeading = isPreview ? "h3" : "h2";
   return (
@@ -21,7 +22,7 @@ export default function NotificationGroup({title, items, isPreview, onToggleRead
         </GroupHeading>
       </div>
       {items.map(item => (
-        <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
+        <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} isCompact={isCompact} onToggleRead={onToggleRead} onDismiss={onDismiss} />
       ))}
     </section>
   );

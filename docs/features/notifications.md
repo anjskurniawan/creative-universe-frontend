@@ -6,7 +6,7 @@ Status: Shared notification list baseline approved by owner; full-page visual QA
 
 The Notification Menu is the visual and interaction source of truth for the full notifications page. Both surfaces compose the same NotificationList, NotificationGroup, NotificationItem, NotificationActions and NotificationPreview. The responsive mobile and desktop presentations already established by the menu apply to both surfaces. Typography, row layout, state treatment, thumbnails, group spacing and project expansion must not fork by surface.
 
-List styling is owned by the shared notification-list scope, not by the popover container. The preview flag controls scroll constraints, heading semantics and temporary reference fixtures only, not visual item variants. The temporary mobile Adobe comparison fixtures remain limited to menu previews; the full page retains original CU fixture content.
+List styling is owned by the shared notification-list scope, not by the popover container. Each mounted list owns one responsive breakpoint subscription and passes the compact presentation flag to its groups and items. The preview flag controls scroll constraints, heading semantics and temporary reference fixtures only, not visual item variants. The temporary mobile Adobe comparison fixtures remain limited to menu previews; the full page retains original CU fixture content.
 
 ## Full notifications page
 

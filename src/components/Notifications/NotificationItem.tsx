@@ -1,4 +1,4 @@
-import { useId, useState, useSyncExternalStore } from "react";
+import { useId, useState } from "react";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Image } from "@react-spectrum/s2/Image";
@@ -13,6 +13,7 @@ import "./NotificationItem.css";
 interface NotificationItemProps {
   item: Notification;
   useReferenceAssets: boolean;
+  isCompact: boolean;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
 }
@@ -21,28 +22,10 @@ const rowStyle = style({
   paddingY: 12,
 });
 
-const mobileQuery = "(width < 768px)";
-
-function subscribeMobile(listener: () => void) {
-  const media = window.matchMedia(mobileQuery);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
-}
-
-function getMobileSnapshot() {
-  return window.matchMedia(mobileQuery).matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
-export default function NotificationItem({item, useReferenceAssets, onToggleRead, onDismiss}: NotificationItemProps) {
+export default function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
   const containerId = `notificationContainer_${item.id}_${previewId}`;
-  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
-  const isCompact = isMobile;
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
   const stateStyle = item.isRead

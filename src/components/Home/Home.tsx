@@ -1,21 +1,39 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 
 import { AppShell, Container, Grid } from "@/components/Layout";
 import OperationalAttention from "@/components/OperationalAttention";
 import Greeting from "./Greeting";
-import AppShowcase from "./AppShowcase";
 import AttentionPanel from "./AttentionPanel";
 import CreaAI from "./CreaAI";
 import { getHomeConfig } from "./home.config";
 import type { HomeRole } from "./home.types";
+
+const AppShowcase = dynamic(() => import("./AppShowcase"), { ssr: false });
+const showcaseQuery = "(min-width: 1024px)";
+
+function subscribeShowcase(listener: () => void) {
+  const media = window.matchMedia(showcaseQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
+function getShowcaseSnapshot() {
+  return window.matchMedia(showcaseQuery).matches;
+}
+
+function getServerShowcaseSnapshot() {
+  return false;
+}
 import { useHomeExpansion } from "./useHomeExpansion";
 
 export default function Home(
   { role = "creative" }: { role?: HomeRole } = {}
 ) {
   const scrollContentRef = useRef<HTMLDivElement>(null);
+  const showShowcase = useSyncExternalStore(subscribeShowcase, getShowcaseSnapshot, getServerShowcaseSnapshot);
   const config = getHomeConfig(role);
   const hasOperational = config.operational.some(item => item.count > 0);
   const { isMobile, expandedSection, setSectionExpanded } = useHomeExpansion(
@@ -55,12 +73,11 @@ export default function Home(
             }
           </div>
 
-          <div className="hidden min-w-0 lg:-my-10 lg:-mr-6 lg:flex lg:items-center xl:-mr-8 lg:col-span-8">
-            <AppShowcase
-              role={role}
-              defaultCard={config.defaultCard}
-            />
-          </div>
+          {showShowcase && (
+            <div className="hidden min-w-0 lg:-my-10 lg:-mr-6 lg:flex lg:items-center xl:-mr-8 lg:col-span-8">
+              <AppShowcase role={role} defaultCard={config.defaultCard} />
+            </div>
+          )}
         </Grid>
       </Container>
     </AppShell>

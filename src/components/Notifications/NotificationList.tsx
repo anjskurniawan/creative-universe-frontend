@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import NotificationGroup from "./NotificationGroup";
 import NotificationEmptyState from "./NotificationEmptyState";
 import type { Notification } from "./notifications.types";
@@ -10,7 +11,24 @@ interface NotificationListProps {
   onDismiss: (id: string) => void;
 }
 
+const mobileQuery = "(width < 768px)";
+
+function subscribeMobile(listener: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(mobileQuery).matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export default function NotificationList({items, onToggleRead, onDismiss, isPreview = true}: NotificationListProps) {
+  const isCompact = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const groups = (["Today", "Earlier"] as const)
     .map(title => ({ title, items: items.filter(item => item.group === title) }))
     .filter(group => group.items.length > 0);
@@ -21,7 +39,7 @@ export default function NotificationList({items, onToggleRead, onDismiss, isPrev
       : "notification-list notification-list-flush pb-2 md:pb-3"}>
       {groups.length === 0 ? <NotificationEmptyState /> : groups.map(group => (
         <NotificationGroup key={group.title} title={group.title}
-          items={group.items} isPreview={isPreview}
+          items={group.items} isPreview={isPreview} isCompact={isCompact}
           onToggleRead={onToggleRead} onDismiss={onDismiss} />
       ))}
     </div>

@@ -44,6 +44,7 @@ export default function MessagesPage() {
   const isDesktop = useSyncExternalStore(subscribeToDesktop, getDesktopSnapshot, getServerSnapshot);
 
   const isMobileThread = Boolean(selected) && !isDesktop;
+  const showThread = isDesktop || Boolean(selected);
   const mobileFrame = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -99,6 +100,7 @@ export default function MessagesPage() {
   const previousSelectedId = useRef<string | undefined>(undefined);
   const previousDesktop = useRef(isDesktop);
   const lastFocused = useRef<HTMLElement | null>(null);
+  const lastFocusWasInThread = useRef(false);
 
   const focusThread = useCallback(() => {
     threadHeading.current?.focus({ preventScroll: true });
@@ -127,7 +129,10 @@ export default function MessagesPage() {
 
   useEffect(() => {
     function rememberFocus(event: FocusEvent) {
-      if (event.target instanceof HTMLElement) lastFocused.current = event.target;
+      if (event.target instanceof HTMLElement) {
+        lastFocused.current = event.target;
+        lastFocusWasInThread.current = Boolean(threadPanel.current?.contains(event.target));
+      }
     }
     document.addEventListener("focusin", rememberFocus);
     return () => document.removeEventListener("focusin", rememberFocus);
@@ -145,7 +150,7 @@ export default function MessagesPage() {
 
     if (listPanel.current?.contains(focused) && selectedId) {
       focusThread();
-    } else if (threadPanel.current?.contains(focused)) {
+    } else if (threadPanel.current?.contains(focused) || (!focused.isConnected && lastFocusWasInThread.current)) {
       if (isDesktop || selectedId) focusThread();
       else restoreListFocus(activeId);
     } else if (!isDesktop && selectedId && focused.closest('nav[aria-label="Global navigation"]')) {
@@ -209,11 +214,11 @@ export default function MessagesPage() {
             <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />
           </div>
           <section ref={threadPanel} aria-label="Conversation workspace" className={`min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:flex ${selected ? "flex" : "hidden"} ${style({ backgroundColor: "layer-2" })}`}>
-            {active ? (
+            {showThread && (active ? (
               <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} />
             ) : (
               <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
-            )}
+            ))}
           </section>
         </Container>
       </AppShell>
