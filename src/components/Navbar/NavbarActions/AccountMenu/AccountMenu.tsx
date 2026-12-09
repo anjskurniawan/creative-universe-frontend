@@ -105,9 +105,9 @@ export default function AccountMenu({
     return (
       <DialogTrigger onOpenChange={open => { if (open) onPress?.(); }}>
         {trigger}
-        <ModalOverlay isDismissable className={`account-drawer-overlay ${styles["account-drawer-overlay"]} ${styles["account-drawer-overlay"]}`}>
+        <ModalOverlay isDismissable className={`account-drawer-overlay ${styles["account-drawer-overlay"]}`}>
           <Modal className={`account-drawer ${styles["account-drawer"]} ${drawerSurface({ colorScheme: theme.isDarkMode ? "dark" : "light" })}`}>
-            <Dialog aria-label="Account" className={`account-drawer-content ${styles["account-drawer-content"]} ${styles["account-drawer-content"]}`}>
+            <Dialog aria-label="Account" className={`account-drawer-content ${styles["account-drawer-content"]}`}>
               {({ close }) => (
                 <AccountDrawer
                   name={name}

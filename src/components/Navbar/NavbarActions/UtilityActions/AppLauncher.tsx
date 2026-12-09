@@ -62,12 +62,12 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           </ActionButton>
           <Tooltip>Apps</Tooltip>
         </TooltipTrigger>
-        <ModalOverlay isDismissable className={`cu-app-launcher-overlay ${styles["cu-app-launcher-overlay"]} ${styles["cu-app-launcher-overlay"]}`}>
+        <ModalOverlay isDismissable className={`cu-app-launcher-overlay ${styles["cu-app-launcher-overlay"]}`}>
           <Modal
             data-color-scheme={colorScheme}
             className={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]} ${drawerSurface({ colorScheme })}`}
           >
-            <Dialog aria-label="Apps launcher" className={`cu-app-launcher-content ${styles["cu-app-launcher-content"]} ${styles["cu-app-launcher-content"]}`}>
+            <Dialog aria-label="Apps launcher" className={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}>
               <AppLauncherDrawer />
             </Dialog>
           </Modal>
