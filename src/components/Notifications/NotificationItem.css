@@ -209,10 +209,10 @@
   box-sizing: border-box;
   width: 32px;
   min-width: 32px;
-  max-width: 32px;
+  max-width: none;
   height: 32px;
-  min-height: 32px;
-  max-height: 32px;
+  min-height: 0;
+  max-height: none;
   border: 0.8px solid transparent;
   border-radius: 4px;
   padding: 0 6px;
@@ -221,6 +221,9 @@
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.1375rem;
+  background-image: none;
+  transition: background 130ms ease-out, border-color 130ms ease-out,
+    color 130ms ease-out, box-shadow 130ms ease-out;
 }
 
 /* Spectrum ActionButton may retain hover styling from an open overlay.
@@ -229,17 +232,27 @@
   background-color: transparent;
 }
 
-.notification-container .notification-item-actions .chevronbutton svg {
+.notification-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
+  color: light-dark(#4b4b4b, #e3e3e3);
+  box-shadow: none;
+}
+
+.notification-container .notification-item-actions .chevronbutton .notification-chevron-icon {
   position: absolute;
   display: block;
   inset: 0;
   margin: auto;
   width: 18px;
   height: 18px;
+  fill: currentColor;
   transition: transform 30ms ease-in;
 }
 
-.notification-container .notification-item-actions .chevronbutton[aria-expanded="true"] svg {
+.notification-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .notification-chevron-icon {
+  color: light-dark(#6e6e6e, #b5b5b5);
+}
+
+.notification-container .notification-item-actions .chevronbutton[aria-expanded="true"] .notification-chevron-icon {
   transform: rotate(-90deg);
 }
 
@@ -261,7 +274,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .notification-container .notification-item-actions button,
-  .notification-container .notification-item-actions .chevronbutton svg {
+  .notification-container .notification-item-actions .chevronbutton .notification-chevron-icon {
     transition: none;
   }
 }
@@ -278,5 +291,10 @@
   .notification-container .time-string,
   .notification-container .notification-item-actions button {
     color: CanvasText;
+  }
+
+  .notification-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]),
+  .notification-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) .notification-chevron-icon {
+    color: ButtonText;
   }
 }

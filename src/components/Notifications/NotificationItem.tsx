@@ -2,7 +2,6 @@ import { useId, useState, useSyncExternalStore } from "react";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Image } from "@react-spectrum/s2/Image";
-import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import ChevronDown from "@react-spectrum/s2/icons/ChevronDown";
 import ChevronUp from "@react-spectrum/s2/icons/ChevronUp";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -115,7 +114,11 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isCompact
-                ? <ChevronLeft />
+                ? (
+                  <svg className="notification-chevron-icon" viewBox="0 0 36 36" focusable="false" aria-hidden="true">
+                    <path d="M12 18a1.988 1.988 0 0 0 .585 1.409l7.983 7.98a2 2 0 1 0 2.871-2.772l-.049-.049L16.819 18l6.572-6.57a2 2 0 0 0-2.773-2.87l-.049.049-7.983 7.98A1.988 1.988 0 0 0 12 18z" />
+                  </svg>
+                )
                 : (isExpanded ? <ChevronUp /> : <ChevronDown />)}
             </ActionButton>
           )}
