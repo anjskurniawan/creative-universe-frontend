@@ -58,6 +58,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-046 | [Notification Item Style Alignment](DD-046-notification-item-style-alignment.md) | Feature | Approved |
 | DD-047 | [Shared List Item Container](DD-047-shared-list-item-container.md) | System | Approved |
 | DD-048 | [App Launcher Item Composition](DD-048-app-launcher-item-composition.md) | Feature | Approved |
+| DD-049 | [Account Drawer Component Composition](DD-049-account-drawer-component-composition.md) | Feature | Approved |
 
 ## Keyword Index
 

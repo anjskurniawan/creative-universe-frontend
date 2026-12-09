@@ -2,12 +2,61 @@ import { Menu, MenuItem, MenuSection, Text } from "@react-spectrum/s2/Menu";
 import User from "@react-spectrum/s2/icons/User";
 import Settings from "@react-spectrum/s2/icons/Settings";
 import type { AccountAction } from "./account.types";
+import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
+import { Divider } from "@react-spectrum/s2/Divider";
+import AccountPreferences from "./AccountPreferences";
+import AccountActionItem from "./AccountActionItem";
+import styles from "./AccountActions.module.css";
 
-interface AccountActionsProps {
-  onAction?: (key: AccountAction) => void;
-}
+type AccountActionsProps =
+  | { variant?: "desktop"; onAction?: (key: AccountAction) => void }
+  | {
+      variant: "mobile";
+      onAction: (key: AccountAction) => void;
+      isDarkMode: boolean;
+      onDarkModeChange: (value: boolean) => void;
+    };
 
-export default function AccountActions({ onAction }: AccountActionsProps) {
+const actions = [
+  { key: "settings", label: "Settings" },
+  { key: "switch-role", label: "Switch Role" },
+  { key: "help", label: "Help & support" },
+] as const satisfies readonly { key: AccountAction; label: string }[];
+
+export default function AccountActions(props: AccountActionsProps) {
+  if (props.variant === "mobile") {
+    const { isDarkMode, onDarkModeChange, onAction } = props;
+    return (
+      <>
+        <div className={`account-drawer-main ${styles["account-drawer-main"]}`}>
+          <ul role="list" aria-label="Account actions" className={`account-drawer-actions ${styles["account-drawer-actions"]}`}>
+            <li>
+              <AccountPreferences variant="mobile" isDarkMode={isDarkMode} onDarkModeChange={onDarkModeChange} />
+            </li>
+            {actions.map(({ key, label }) => (
+              <li key={key}>
+                <AccountActionItem
+                  label={label}
+                  trailingIcon={key === "switch-role" ? <ChevronRight aria-hidden="true" /> : undefined}
+                  onPress={() => onAction(key)}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className={`account-drawer-divider ${styles["account-drawer-divider"]}`}>
+          <Divider size="S" />
+        </div>
+
+        <div className={`account-drawer-sign-out ${styles["account-drawer-sign-out"]}`}>
+          <AccountActionItem label="Sign out" onPress={() => onAction("sign-out")} />
+        </div>
+      </>
+    );
+  }
+
+  const { onAction } = props;
   return (
     // Spectrum exposes a generic Key; this menu owns all of its typed item IDs.
     <Menu aria-label="Account" onAction={(key) => onAction?.(String(key) as AccountAction)}>

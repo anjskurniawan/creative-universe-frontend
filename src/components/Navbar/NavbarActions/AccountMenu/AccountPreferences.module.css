@@ -1,0 +1,20 @@
+/* Spectrum Switch renders a native label containing its track and visible
+   text. Keep the entire row pressable, with the label at the inline start. */
+.account-drawer-theme-switch > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 1.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.account-drawer-theme-label {
+  order: -1;
+}
