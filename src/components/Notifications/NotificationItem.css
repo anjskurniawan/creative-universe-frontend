@@ -41,6 +41,27 @@
   object-fit: cover;
 }
 
+/* Temporary reference badge for the supplied Adobe mobile comparison asset. */
+.notification-container .notification-avatar .service-icon {
+  position: absolute;
+  box-sizing: border-box;
+  top: -1.6px;
+  right: -0.6px;
+  width: 16px;
+  height: 16px;
+  border: 1.6px solid light-dark(#fff, #292929);
+  border-radius: 4px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.notification-container .notification-avatar .service-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .notification-container .notification-body {
   flex: 1 1 0;
   min-width: 0;

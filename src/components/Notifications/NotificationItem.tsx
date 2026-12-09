@@ -49,7 +49,13 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
   const unreadEmphasis = isCompact ? "notification-actor" : item.isRead ? undefined : style({ fontWeight: "bold" });
-  const image = item.imageType === "avatar" ? (
+  const reference = isCompact ? item.mobileReference : undefined;
+  const image = reference ? (
+    <Image src={reference.avatar} alt="" width={138} height={138}
+      UNSAFE_className="avatar-icon "
+      styles={style({width: 40, borderRadius: "full"})}
+      renderError={() => <Avatar src={item.image} size={40} alt="" />} />
+  ) : item.imageType === "avatar" ? (
     <Avatar src={item.image} size={40} alt="" />
   ) : (
     <Image src={item.image} alt="" width={160} height={160}
@@ -66,7 +72,15 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
         ? "notification-header-box"
         : style({display: "flex", alignItems: "start", gap: 12})}>
         <div className={isCompact ? "notification-avatar avatar" : style({width: 40, flexShrink: 0})}>
-          {isCompact ? <div className="image-container">{image}</div> : image}
+          {isCompact ? (
+            <div className="image-container">
+              {image}
+              {reference && (
+                <Image src={reference.serviceIcon} alt="" width={16} height={16}
+                  UNSAFE_className="service-icon " />
+              )}
+            </div>
+          ) : image}
         </div>
         <div className={isCompact
           ? "notification-body"

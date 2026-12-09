@@ -14,4 +14,6 @@ export interface Notification {
   group: "Today" | "Earlier";
   isRead: boolean;
   project?: ProjectPreview;
+  /** Temporary reference assets for mobile preview comparison only. */
+  mobileReference?: {avatar: string; serviceIcon: string};
 }
