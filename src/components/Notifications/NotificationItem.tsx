@@ -46,36 +46,12 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     ? (reference?.stackImages?.length ? reference.stackImages : project.images.length ? project.images : [item.image]).slice(0, 4)
     : [];
   const usesStack = isCompact && isExpandable;
-  const usesBitmapAvatar = isCompact && !usesStack && (Boolean(reference) || item.imageType === "avatar");
   const image = item.imageType === "avatar" ? (
     <Avatar src={item.image} size={40} alt="" />
   ) : (
     <Image src={item.image} alt="" width={160} height={160}
       styles={style({width: 40, borderRadius: "default"})} />
   );
-  const stack = usesStack ? stackImages.map((src, index) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img key={index} className={`stack-comment-icon stack-comment-icon-${index} total-comment-icons-n`}
-      src={src} alt="" aria-hidden="true" width={36} height={36}
-      onError={event => {
-        const fallback = project?.images[index] ?? item.image;
-        if (event.currentTarget.getAttribute("src") !== fallback) {
-          event.currentTarget.src = fallback;
-        }
-      }} />
-  )) : null;
-  const stackAvatar = usesStack && reference ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="avatar-icon avatar-icon-on-comment-icon" src={reference.avatar}
-      alt="" aria-hidden="true" width={16} height={16}
-      onError={event => {event.currentTarget.hidden = true;}} />
-  ) : null;
-  const stackServiceIcon = usesStack && reference?.serviceIcon ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="service-icon service-icon-on-comment-icon" src={reference.serviceIcon}
-      alt="" aria-hidden="true" width={16} height={16}
-      onError={event => {event.currentTarget.hidden = true;}} />
-  ) : null;
   const actions = (
     <NotificationActions name={displayName} isRead={item.isRead} size={actionSize} isCompact={isCompact}
       onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
@@ -87,17 +63,20 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
         ? "notification-header-box"
         : style({display: "flex", alignItems: "start", gap: 12})}>
         {isCompact ? (
-          <ListItemAvatar as="div"
-            src={usesBitmapAvatar ? reference?.avatar ?? item.image : undefined}
-            fallbackSrc={item.image}>
-            {usesStack ? stack : usesBitmapAvatar ? null : image}
-            {stackAvatar}
-            {stackServiceIcon}
-            {reference?.serviceIcon && !usesStack && (
-              <Image src={reference.serviceIcon} alt="" width={16} height={16}
-                UNSAFE_className="service-icon " />
-            )}
-          </ListItemAvatar>
+          usesStack ? (
+            <ListItemAvatar as="div" variant="stack"
+              images={stackImages}
+              fallbackImages={project?.images}
+              fallbackSrc={item.image}
+              profileBadge={reference?.avatar}
+              appBadge={reference?.serviceIcon} />
+          ) : (
+            <ListItemAvatar as="div" variant="default"
+              src={reference?.avatar ?? item.image}
+              fallbackSrc={item.image}
+              shape={reference || item.imageType === "avatar" ? "circle" : "rounded"}
+              appBadge={reference?.serviceIcon} />
+          )
         ) : (
           <div className={style({width: 40, flexShrink: 0})}>{image}</div>
         )}

@@ -53,6 +53,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-041 | [Mobile Grouped List Section](DD-041-mobile-grouped-list-section.md) | System | Approved |
 | DD-042 | [Shared Compact List Avatar](DD-042-shared-compact-list-avatar.md) | System | Approved |
 | DD-043 | [Notification Item Types](DD-043-notification-item-types.md) | Feature | Approved |
+| DD-044 | [List Item Avatar Variants and Badges](DD-044-list-item-avatar-variants-and-badges.md) | System | Approved |
 
 ## Keyword Index
 

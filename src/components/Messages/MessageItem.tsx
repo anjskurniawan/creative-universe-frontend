@@ -65,7 +65,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
         data-conversation-id={item.id}
         data-read={item.isRead}
       >
-        <ListItemAvatar src={item.avatarSrc} />
+        <ListItemAvatar variant="default" src={item.avatarSrc} />
         <span className="message-body">
           <span className="message-content">
             <span className="message-sender">{item.name}</span>
