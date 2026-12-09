@@ -29,7 +29,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; AppLauncher is a private colocated utility module with reusable application tiles and a single footer component. AccountMenu composes identity, preferences and actions; mobile action and switch rows share a private typed AccountActionItem. | Navbar |
+| [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |
 | [SideNav](../../src/components/SideNav/) | Module navigation. | SideNav |
 
 ## 4. Feature Components
@@ -39,8 +39,8 @@ Kategori registry bukan struktur folder wajib.
 | [CreaAI](../../src/components/CreaAI/) | Isolated AI sub-app shell, module navigation and local prototype conversations. | CreaAIPage |
 | [Home](../../src/components/Home/) | Role-based home composition dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
 | [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
-| [Messages](../../src/components/Messages/) | Messaging interface. | MessagesPopover, MessagesPage |
-| [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationPopover, NotificationsPage |
+| [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |
+| [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationMenu, NotificationsPage |
 | [OperationalAttention](../../src/components/OperationalAttention/) | Operational attention dan queue preview. | OperationalAttention, OperationalQueuePreview |
 
 ## 5. Development & Preview
