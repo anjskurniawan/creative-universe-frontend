@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import BrandLink from "./BrandLink";
 import NavbarActions from "./NavbarActions";
@@ -7,12 +8,14 @@ import type { NavbarAction } from "./navbar.types";
 import styles from "./Navbar.module.css";
 
 interface NavbarProps {
+  navigationTrigger?: ReactNode;
   avatarSrc?: string;
   className?: string;
   onAction?: (action: NavbarAction) => void;
 }
 
 export default function Navbar({
+  navigationTrigger,
   avatarSrc,
   className = "",
   onAction,
@@ -23,7 +26,14 @@ export default function Navbar({
         aria-label="Global navigation"
         className="flex h-full w-full items-center justify-between gap-2 px-3 sm:px-6"
       >
-        <BrandLink />
+        {navigationTrigger ? (
+          <div className={`${styles.leading} flex shrink-0 items-center gap-2`}>
+            {navigationTrigger}
+            <BrandLink />
+          </div>
+        ) : (
+          <BrandLink />
+        )}
 
         <NavbarActions avatarSrc={avatarSrc} onAction={onAction} />
       </nav>

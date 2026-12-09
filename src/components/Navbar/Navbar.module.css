@@ -19,7 +19,8 @@
     padding-inline: 1rem;
   }
 
-  .root > nav > a {
+  .root > nav > a,
+  .leading > a {
     display: flex;
     align-items: center;
     flex-shrink: 0;

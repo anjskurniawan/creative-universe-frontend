@@ -66,6 +66,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-054 | [AppSideNav Focus](DD-054-app-side-nav-focus.md) | System | Superseded |
 | DD-055 | [AppSideNav Native Baseline](DD-055-app-side-nav-native-baseline.md) | System | Approved |
 | DD-056 | [AppSideNav State Control](DD-056-app-side-nav-state-control.md) | System | Approved |
+| DD-057 | [Navbar Navigation Trigger](DD-057-navbar-navigation-trigger.md) | System | Approved |
 
 ## Keyword Index
 

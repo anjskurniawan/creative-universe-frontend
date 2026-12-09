@@ -15,7 +15,10 @@ export default function SideNavPlayground() {
   const state = useAppSideNavState(stateControl);
 
   return (
-    <AppShell className="h-dvh overflow-hidden">
+    <AppShell
+      className="h-dvh overflow-hidden"
+      navigationTrigger={state.stateControl === "hamburger" ? <AppSideNavTrigger state={state} /> : undefined}
+    >
       <div className={`flex min-h-0 flex-1 flex-col gap-3 p-3 ${style({ backgroundColor: "layer-1" })}`}>
         <div className="flex shrink-0 flex-wrap items-center gap-3">
           <Link href="/playground">UI Playground</Link>
@@ -27,13 +30,8 @@ export default function SideNavPlayground() {
           {stateControl !== state.stateControl && <span className={style({ font: "body", color: "neutral-subdued" })}>Mobile uses hamburger.</span>}
         </div>
         <section aria-label="Side navigation preview" className={`flex min-h-0 flex-1 flex-col overflow-hidden border border-solid ${style({ borderColor: "gray-200", borderRadius: "lg", backgroundColor: "layer-1" })}`}>
-          <header className={`flex h-14 shrink-0 items-center gap-3 border-0 border-b border-solid px-3 ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
-            <AppSideNavTrigger state={state} />
-            <span className={style({ font: "title" })}>App Frame</span>
-          </header>
           <div className="flex min-h-0 flex-1 gap-2 p-2">
             <AppSideNav label="App frame navigation" state={state} styles={style({ width: 208 })} />
-
             <main className={`flex min-w-0 flex-1 items-center justify-center ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
               <span className={style({ font: "body", color: "neutral-subdued" })}>Content Area</span>
             </main>
