@@ -10,9 +10,9 @@ export default function NotificationHeader({isPreview = false}: {isPreview?: boo
       <div className="notifications-container-header">
         <h2 className="notification-string">Notifications</h2>
       </div>
-      <Divider size="S" styles={isPreview
-        ? style({marginStart: {default: 20, md: 16}, marginEnd: 16})
-        : style({marginX: 16})} />
+      {isPreview
+        ? <div className="heading-content-separator" role="separator" />
+        : <Divider size="S" styles={style({marginX: 16})} />}
     </header>
   );
 }
