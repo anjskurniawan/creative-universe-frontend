@@ -45,7 +45,7 @@ export default function HomePromptSuggestions({ resizeAnimationRef, suggestions,
     const height = region.getBoundingClientRect().height;
     const parent = region.parentElement;
     const gap = parent ? parseFloat(getComputedStyle(parent).rowGap) || 0 : 0;
-    const easing = "cubic-bezier(0.2, 0, 0, 1)";
+    const easing = "cubic-bezier(0.4, 0, 0.2, 1)";
 
     const animations = [
       region.animate(
@@ -53,14 +53,14 @@ export default function HomePromptSuggestions({ resizeAnimationRef, suggestions,
           { height: "0px", marginBlockEnd: `-${gap}px`, overflow: "clip" },
           { height: `${height}px`, marginBlockEnd: "0px", overflow: "clip" },
         ],
-        { duration: 420, easing }
+        { duration: 600, easing }
       ),
       ...elements.map((element, index) => element.animate(
         [
           { opacity: 0, translate: "0 5px", visibility: "hidden" },
           { opacity: 1, translate: "0 0", visibility: "visible" },
         ],
-        { duration: 320, delay: index * 220, easing, fill: "backwards" }
+        { duration: 450, delay: index * 550, easing, fill: "backwards" }
       )),
     ];
 
