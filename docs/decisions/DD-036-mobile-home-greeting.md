@@ -22,6 +22,10 @@ Owner requested the mobile date and clock text match the supplied Adobe paragrap
 
 Owner requested the mobile identity line (name and division/role) use the same paragraph typography as the date and clock: 1rem, weight 400, line-height 1.5, light #717171 and dark #b3b3b3. Share the scoped date and identity rule and let the name inherit the identity typography and color, overriding its desktop-specific emphasis only on mobile. Preserve content, alignment, spacing, heading, desktop, and global typography.
 
+## Greeting spacing
+
+Owner requested 24px spacing to the mobile greeting. Set the greeting section gap to 1.5rem (24px at the 16px root), between date and heading and between heading and identity. Preserve desktop spacing and all typography and external section spacing.
+
 ## Validation
 
 Source-level review only. Browser typography, mobile wrapping, light/dark mode, desktop regression, lint, TypeScript and build pending.

@@ -1,5 +1,9 @@
 /* DD-036: reference-sized Home greeting on mobile only. */
 @media (width < 768px) {
+  .cu-home-greeting {
+    gap: 1.5rem;
+  }
+
   .cu-home-greeting .cu-home-greeting-date,
   .cu-home-greeting .cu-home-greeting-identity {
     font-size: 1rem;
