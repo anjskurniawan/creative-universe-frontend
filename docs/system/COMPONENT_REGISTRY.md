@@ -27,6 +27,8 @@ Kategori registry bukan struktur folder wajib.
 
 ## 3. Navigation
 
+**Reference implementation:** [Navbar](../../src/components/Navbar/) adalah rujukan kualitas component architecture, naming, colocation, composition, reusability, dan code readability. Lihat [Component Guidelines: Reference Implementation](COMPONENT_GUIDELINES.md#8-reference-implementation). Gunakan `/playground/navbar` untuk memeriksa implementasi aktual; status reference bukan sertifikasi QA.
+
 | Module | Responsibility | Public Components |
 |---|---|---|
 | [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |

@@ -1,7 +1,7 @@
 # COMPONENT GUIDELINES
 
-Status: Approved v1.0
-Approved: 2026-12-08
+Status: Approved v1.1
+Approved: 2026-12-09
 
 ## 1. Component Architecture
 
@@ -48,7 +48,8 @@ components/
 
 - Tempatkan child components dan supporting files dekat dengan parent yang memilikinya.
 - Komponen sederhana dapat berupa satu file.
-- Gunakan folder tambahan hanya jika diperlukan.
+- Gunakan folder tambahan hanya jika diperlukan oleh ownership atau kompleksitas modul. Jangan mereplikasi kedalaman hierarki JSX menjadi kedalaman folder.
+- Colocate stylesheet dengan komponen pemiliknya. Letakkan komponen sederhana langsung di folder modul; gunakan subfolder untuk submodul yang memiliki beberapa child dan supporting files.
 - Pindahkan komponen ke shared location apabila digunakan lintas feature.
 - Gunakan index.ts sebagai public entry point modul.
 - Jangan mengekspos private children tanpa kebutuhan.
@@ -62,6 +63,8 @@ Gunakan nama berbahasa Inggris yang singkat, semantik, dan sesuai tanggung jawab
 - Hindari prefix dan suffix yang redundan.
 - Jangan menamai komponen berdasarkan posisi visual atau styling sementara.
 - Gunakan istilah teknis yang konsisten.
+- Nama harus menjelaskan fungsi aktual, bukan implementasi sementara. Komponen yang mendukung popover dan drawer tidak dinamai berdasarkan salah satu presentation saja.
+- Jangan mengulang nama parent apabila konteks folder sudah menjelaskan ownership. Tetap gunakan qualifier jika diperlukan untuk menghindari ambiguitas.
 
 | Recommended | Avoid |
 |---|---|
@@ -71,6 +74,10 @@ Gunakan nama berbahasa Inggris yang singkat, semantik, dan sesuai tanggung jawab
 | MessageList | MessagesListContainerComponent |
 | MessageItem | SingleMessageListItem |
 | AccountMenu | UserProfileAccountDropdownMenu |
+| BrandLink | AppIcon (untuk logo yang berfungsi sebagai link) |
+| NotificationMenu | NotificationPopover (untuk adaptive menu) |
+| AppGrid | AppLauncherDrawer (untuk konten grid) |
+| AppTile | AppLauncherTile (di dalam AppLauncher) |
 
 Supporting files:
 
@@ -91,6 +98,9 @@ Supporting files:
 - Jangan membuat komponen untuk setiap wrapper, icon, atau text element.
 - Hindari circular dependencies dan akses terhadap private internals modul lain.
 - Pisahkan mock data, domain types, dan reusable logic apabila diperlukan.
+- Gunakan data-driven composition untuk item dengan struktur berulang. Penambahan item seharusnya tidak memerlukan duplikasi markup atau styling.
+- Gunakan typed variants dan callbacks untuk perbedaan semantik dan perilaku; optional slots untuk konten tambahan. Jangan membuat variant hanya karena nama fitur berbeda.
+- Jangan menyatukan native control yang berbeda semantik melalui nested interactive elements. Gunakan native Spectrum atau React Aria control yang sesuai untuk setiap variant.
 
 ## 6. Implementation
 
@@ -111,3 +121,23 @@ Verifikasi responsibility, naming, ownership, imports, exports, TypeScript, lint
 - Hindari nesting berlebihan, logic duplikat, dan abstraction yang tidak diperlukan.
 - Gunakan komentar hanya untuk menjelaskan alasan atau logic yang tidak langsung terlihat.
 - Jangan mengorbankan keterbacaan demi mengurangi jumlah baris kode.
+- Kualitas komponen mencakup visual, UX, design system, architecture, dan code craftsmanship. Naming, folder organization, class names, import paths, API, dan style ownership merupakan bagian dari review, bukan pekerjaan kosmetik opsional.
+
+## 8. Reference Implementation
+
+Project Owner menetapkan [Navbar](../../src/components/Navbar/) sebagai reference implementation untuk kualitas dan organisasi komponen Creative Universe ([DD-052](../decisions/DD-052-navbar-component-reference.md)). Gunakan source code terbaru dan [interactive playground](../../src/app/playground/navbar/page.tsx) (`/playground/navbar`) untuk memahami composition dan behavior aktual sebelum membangun atau merestrukturisasi komponen yang sebanding.
+
+| Aspect | Reference pattern |
+|---|---|
+| Organism composition | Navbar mengomposisi BrandLink, NavbarActions, dan UtilityActions melalui satu public entry point. Consumer mengimpor Navbar, bukan merakit ulang private children. |
+| Colocation | AppLauncher dan AccountMenu memiliki folder private masing-masing; action groups sederhana tidak membutuhkan nesting folder tambahan. |
+| Feature ownership | NotificationMenu dan MessageMenu tetap di modul Notifications dan Messages karena keduanya memiliki feature context dan halaman tersendiri. |
+| Shared foundation | MobileDrawer menyediakan shell, title, scroll body, dan footer slots; ListSection, ListItemContainer, dan ListItemAvatar menyediakan fondasi list yang digunakan lintas fitur. |
+| Local reuse | AppTile merender data aplikasi berulang; AccountActionItem menyediakan typed action dan switch variants. Tidak perlu mempromosikan private child ke shared module jika hanya digunakan oleh satu feature. |
+| Proportionate decomposition | LauncherFooter tetap satu komponen; Sign out tetap bagian AccountActions. Divider visual tidak menentukan component ownership. |
+| API design | Data, callbacks, semantic variants, dan optional trailing content memiliki kontrak yang eksplisit; state dan domain logic tetap berada pada owner yang tepat. |
+| Styling | CSS Modules dengan nama lokal ringkas, Spectrum-first styling, dan semantic hooks yang diperlukan lintas komponen. |
+| Preview and verification | Playground mengimpor komponen aktual beserta provider dan prototype interactions, bukan membuat ulang preview terpisah. |
+
+Reference ini menjelaskan standar kualitas, bukan template folder atau desain visual yang harus disalin ke setiap komponen. Gunakan struktur yang proporsional terhadap tanggung jawab dan kompleksitasnya. Standar System tetap menjadi otoritas; pengecualian visual lokal, fixture Adobe, prototype state, dan behavior khusus Navbar bukan standar global. Penetapan reference tidak berarti seluruh build, accessibility, visual, dan interaction QA sudah lulus; validasi tetap mengikuti Section 6 dan AGENTS.md.
+
