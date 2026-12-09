@@ -68,3 +68,19 @@ Need Attention and Operational Attention use the shared native Spectrum 2 quiet 
 Below 768px, all available Home sections render without disclosure triggers or the collapsed AIButton. Attention sections have static headings; Crea AI displays its prompt directly without a visible section heading. The mobile prompt does not receive automatic focus. When empty, unfocused, and without a submitted status, it uses the native single input area without the toolbar. Focus or a non-empty draft restores the full prompt with its submit toolbar; a submitted status also retains the full presentation. Home suggestions are displayed above the prompt after its active resize animation completes, with a heading-first staggered reveal (550ms between elements; 450ms reveal duration). The suggestions region expands progressively to the bottom of each revealed element (or wrapped row), instead of reserving the full list height at the beginning; elements slide upward and fade in, and reduced-motion preferences bypass animation. Desktop keeps its disclosure behavior and uses the same staggered suggestions without waiting for a mobile prompt resize. While the mobile editor is focused, its viewport position is followed during prompt and suggestion growth using ResizeObserver and VisualViewport. Local scroll clearance accounts for the virtual keyboard (padding is updated only when its computed value changes), manual scrolling pauses follow, and blur cleans up the listeners and clearance. Existing role and zero-item visibility rules remain unchanged; standalone attention disclosures retain their existing behavior.
 
 Decision reference: [DD-037 Mobile Home Static Sections](../decisions/DD-037-mobile-home-static-sections.md), superseding DD-007.
+
+
+## Home workspace redesign (review branch)
+
+Status: prototype implemented for visual review; previous approved 4:8 layout and expansion record remain the production baseline until review is complete.
+
+Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan/project-notes/blob/main/Creative%20Universe/Main%20App/Home%20dan%20Navigasi%20Portal.md) and [PRD Creative Universe](https://github.com/anjskurniawan/project-notes/blob/main/Creative%20Universe/PRD%20Creative%20Universe.md).
+
+- Trial desktop 7:5 personal workspace and compact horizontal AppShowcase (5:7 card ratio, existing interaction retained).
+- Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. Desktop workspace owns vertical scrolling; below 1024px the document scrolls and the showcase stays unmounted.
+- Creative Agent: Active Work, Need Attention, Upcoming, Quick Actions and Quick Access. User: Quick Actions, My Requests, Need Attention, Upcoming and Quick Access. Leader/Admin: dashboard access, operational queues, individual actions, quick actions and access; Leader also gets Upcoming.
+- Trial independent desktop disclosures with attention and operational queues initially expanded; Crea AI remains initially collapsed. Mobile retains static sections and prompt viewport behavior.
+- Current prototype has four selectable Home roles. Creative uses Designer example fixtures; Leader uses shared Design-safe scope. Actual SPV/Manager and production specialist content remains dependent on expanded role fixtures and permission contracts.
+- New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
+- The existing AppShowcase fixtures and existing attention-detail routes are retained during the layout trial. Final content catalog, exact priority, spacing, and card sizing require review.
+

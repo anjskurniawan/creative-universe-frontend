@@ -8,8 +8,15 @@ import OperationalAttention from "@/components/OperationalAttention";
 import Greeting from "./Greeting";
 import AttentionPanel from "./AttentionPanel";
 import CreaAI from "./CreaAI";
+import WorkspaceList from "./WorkspaceList";
+import WorkspaceActions from "./WorkspaceActions";
+import DashboardAccess from "./DashboardAccess";
 import { getHomeConfig } from "./home.config";
+import { workspaceByRole } from "./workspace.data";
+import type { WorkspaceConfig } from "./workspace.types";
 import type { HomeRole } from "./home.types";
+import { useHomeExpansion } from "./useHomeExpansion";
+import styles from "./Home.module.css";
 
 const AppShowcase = dynamic(() => import("./AppShowcase"), { ssr: false });
 const showcaseQuery = "(min-width: 1024px)";
@@ -27,54 +34,56 @@ function getShowcaseSnapshot() {
 function getServerShowcaseSnapshot() {
   return false;
 }
-import { useHomeExpansion } from "./useHomeExpansion";
 
-export default function Home(
-  { role = "creative" }: { role?: HomeRole } = {}
-) {
+export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
   const scrollContentRef = useRef<HTMLDivElement>(null);
   const showShowcase = useSyncExternalStore(subscribeShowcase, getShowcaseSnapshot, getServerShowcaseSnapshot);
   const config = getHomeConfig(role);
+  const workspace: WorkspaceConfig = workspaceByRole[role];
+  const hasAttention = config.attention.length > 0;
   const hasOperational = config.operational.some(item => item.count > 0);
-  const { isMobile, expandedSection, setSectionExpanded } = useHomeExpansion(
-    role,
-    config.attention.length > 0,
-    hasOperational
-  );
+  const { isMobile, isExpanded, setSectionExpanded } = useHomeExpansion(role, hasAttention, hasOperational);
+  const section = styles.section;
+  const half = `${section} ${styles.half}`;
 
   return (
     <AppShell className="lg:h-dvh lg:overflow-hidden">
-      <Container className="flex flex-1 flex-col lg:min-h-0 py-8 lg:py-10">
+      <Container className="flex flex-1 flex-col py-8 lg:min-h-0 lg:py-10">
         <Grid className="flex-1 lg:min-h-0">
-          <div ref={scrollContentRef} className="col-span-4 flex min-w-0 flex-col gap-8 lg:overflow-y-auto md:col-span-8 lg:col-span-4">
-            <Greeting {...config.greeting} />
-            <CreaAI
-              scrollContentRef={scrollContentRef}
-              role={role}
-              isCollapsible={!isMobile}
-              isExpanded={isMobile || expandedSection === "crea-ai"}
-              onExpandedChange={next => setSectionExpanded("crea-ai", next)}
-            />
-            <AttentionPanel
-              items={config.attention}
-              role={role}
-              isCollapsible={!isMobile}
-              isExpanded={isMobile || expandedSection === "need-attention"}
-              onExpandedChange={next => setSectionExpanded("need-attention", next)}
-            />
-            {config.operationalRole &&
-              <OperationalAttention
-                role={config.operationalRole}
-                items={config.operational}
-                isCollapsible={!isMobile}
-                isExpanded={isMobile || expandedSection === "operational-attention"}
-                onExpandedChange={next => setSectionExpanded("operational-attention", next)}
-              />
-            }
+          <div ref={scrollContentRef} className={`${styles.workspace} col-span-4 min-w-0 md:col-span-8 lg:col-span-7 lg:overflow-y-auto`}>
+            <div className="grid grid-cols-6 items-start gap-x-6 gap-y-8 pb-1">
+              <div className={section}><Greeting {...config.greeting} /></div>
+              <div className={section}>
+                <CreaAI scrollContentRef={scrollContentRef} role={role} isCollapsible={!isMobile}
+                  isExpanded={isExpanded("crea-ai")} onExpandedChange={next => setSectionExpanded("crea-ai", next)} />
+              </div>
+              {workspace.dashboard && <div className={section}><DashboardAccess action={workspace.dashboard} /></div>}
+              {role === "user" && <div className={section}><WorkspaceActions id="home-quick-actions" title="Quick Actions" actions={workspace.actions} /></div>}
+              {workspace.primary && <div className={section}><WorkspaceList id="home-primary" {...workspace.primary} /></div>}
+              {hasOperational && config.operationalRole && (
+                <div className={hasAttention ? half : section}>
+                  <OperationalAttention role={config.operationalRole} items={config.operational}
+                    isCollapsible={!isMobile} isExpanded={isExpanded("operational-attention")}
+                    onExpandedChange={next => setSectionExpanded("operational-attention", next)} />
+                </div>
+              )}
+              {hasAttention && (
+                <div className={hasOperational || workspace.upcoming?.length ? half : section}>
+                  <AttentionPanel items={config.attention} role={role} isCollapsible={!isMobile}
+                    isExpanded={isExpanded("need-attention")} onExpandedChange={next => setSectionExpanded("need-attention", next)} />
+                </div>
+              )}
+              {workspace.upcoming && workspace.upcoming.length > 0 && (
+                <div className={hasAttention && !hasOperational ? half : section}>
+                  <WorkspaceList id="home-upcoming" title="Upcoming" items={workspace.upcoming} />
+                </div>
+              )}
+              {role !== "user" && <div className={section}><WorkspaceActions id="home-quick-actions" title="Quick Actions" actions={workspace.actions} /></div>}
+              <div className={section}><WorkspaceActions id="home-quick-access" title="Quick Access" actions={workspace.access} /></div>
+            </div>
           </div>
-
           {showShowcase && (
-            <div className="hidden min-w-0 lg:-my-10 lg:-mr-6 lg:flex lg:items-center xl:-mr-8 lg:col-span-8">
+            <div className="hidden min-w-0 lg:col-span-5 lg:flex lg:items-center">
               <AppShowcase role={role} defaultCard={config.defaultCard} />
             </div>
           )}
