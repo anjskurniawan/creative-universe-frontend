@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import { ToggleButton } from "@react-spectrum/s2/ToggleButton";
 import { Link } from "@react-spectrum/s2/Link";
 import { Switch } from "@react-spectrum/s2/Switch";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -24,13 +24,13 @@ export default function SideNavPlayground() {
           <Switch isSelected={isDarkMode} onChange={setDarkMode}>Dark mode</Switch>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2" role="group" aria-label="Navigation pattern">
-          <ActionButton isSelected={variant === "app-frame"} onPress={() => setVariant("app-frame")}>App Frame</ActionButton>
-          <ActionButton isSelected={variant === "standard"} onPress={() => { navigation.onMobileOpenChange(false); setVariant("standard"); }}>Standard</ActionButton>
+          <ToggleButton isSelected={variant === "app-frame"} onChange={selected => { if (selected) setVariant("app-frame"); }}>App Frame</ToggleButton>
+          <ToggleButton isSelected={variant === "standard"} onChange={selected => { if (selected) { navigation.onMobileOpenChange(false); setVariant("standard"); } }}>Standard</ToggleButton>
         </div>
         {variant === "app-frame" && (
           <div className="flex shrink-0 flex-wrap items-center gap-2" role="group" aria-label="Minimized style">
-            <ActionButton isSelected={minimizedStyle === "partial"} onPress={() => setMinimizedStyle("partial")}>Partial</ActionButton>
-            <ActionButton isSelected={minimizedStyle === "full"} onPress={() => setMinimizedStyle("full")}>Full</ActionButton>
+            <ToggleButton isSelected={minimizedStyle === "partial"} onChange={selected => { if (selected) setMinimizedStyle("partial"); }}>Partial</ToggleButton>
+            <ToggleButton isSelected={minimizedStyle === "full"} onChange={selected => { if (selected) setMinimizedStyle("full"); }}>Full</ToggleButton>
           </div>
         )}
         <section aria-label="Side navigation preview" className={`flex min-h-0 flex-1 flex-col overflow-hidden border border-solid ${style({ borderColor: "gray-200", borderRadius: "lg", backgroundColor: "layer-1" })}`}>
