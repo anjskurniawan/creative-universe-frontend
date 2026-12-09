@@ -223,6 +223,12 @@
   line-height: 1.1375rem;
 }
 
+/* Spectrum ActionButton may retain hover styling from an open overlay.
+   Only actual button hover/press should show its interaction surface. */
+.notification-container .notification-item-actions .chevronbutton:not([data-hovered]):not([data-pressed]) {
+  background-color: transparent;
+}
+
 .notification-container .notification-item-actions .chevronbutton svg {
   position: absolute;
   display: block;
