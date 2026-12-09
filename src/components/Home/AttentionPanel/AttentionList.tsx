@@ -8,7 +8,30 @@ import styles from "./AttentionList.module.css";
 
 export default function AttentionList({ items }: { items: readonly AttentionItemData[] }) {
   return (
-    <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "blue-300", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: { default: "blue-subtle", forcedColors: "Background" }, "--attention-foreground": { type: "color", value: "blue-1100" }, "--attention-divider": { type: "borderColor", value: "blue-300" } })}>
+    <div
+      className={style({
+        borderWidth: 1,
+        borderStyle: "solid",
+        borderColor: {
+          default: "[light-dark(#156bff21, #156bff3d)]",
+          forcedColors: "ButtonBorder"
+        },
+        borderRadius: "default",
+        // Match the Spectrum Hub notice's translucent surface treatment.
+        backgroundColor: {
+          default: "[light-dark(#156bff13, #156bff26)]",
+          forcedColors: "Background"
+        },
+        "--attention-foreground": {
+          type: "color",
+          value: "[light-dark(#274dea, #82b4ff)]"
+        },
+        "--attention-divider": {
+          type: "borderColor",
+          value: "[light-dark(#156bff21, #156bff3d)]"
+        }
+      })}
+    >
       <ListView UNSAFE_className={`${styles.list} `} aria-labelledby="attention-heading" selectionMode="none" isQuiet styles={style({ width: "full" })}>
         {items.map(renderAttentionItem)}
       </ListView>
