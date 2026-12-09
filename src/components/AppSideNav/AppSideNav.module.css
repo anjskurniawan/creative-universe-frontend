@@ -82,3 +82,12 @@
     border-inline-end: 1px solid CanvasText;
   }
 }
+
+/* Retain the mounted native panel and its navigation state when fully hidden. */
+.full:not([hidden]) {
+  display: contents;
+}
+
+.full[hidden] {
+  display: none;
+}

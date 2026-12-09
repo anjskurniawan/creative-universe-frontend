@@ -6,13 +6,14 @@ import { Link } from "@react-spectrum/s2/Link";
 import { Switch } from "@react-spectrum/s2/Switch";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { AppShell } from "@/components/Layout";
-import AppSideNav, { AppSideNavTrigger, useAppSideNavState, type StateControl } from "@/components/AppSideNav";
+import AppSideNav, { AppSideNavTrigger, useAppSideNavState, type StateControl, type MinimizedStyle } from "@/components/AppSideNav";
 import { useTheme } from "@/providers/ThemeProvider";
 
 export default function SideNavPlayground() {
   const { isDarkMode, setDarkMode } = useTheme();
   const [stateControl, setStateControl] = useState<StateControl>("panel");
-  const state = useAppSideNavState(stateControl);
+  const [minimizedStyle, setMinimizedStyle] = useState<MinimizedStyle>("partial");
+  const state = useAppSideNavState(stateControl, minimizedStyle);
 
   return (
     <AppShell
@@ -24,9 +25,14 @@ export default function SideNavPlayground() {
           <Link href="/playground">UI Playground</Link>
           <Switch isSelected={isDarkMode} onChange={setDarkMode}>Dark mode</Switch>
         </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2" role="group" aria-label="Desktop minimized style">
+          <ToggleButton isSelected={minimizedStyle === "partial"} onChange={selected => { if (selected) setMinimizedStyle("partial"); }}>Partial</ToggleButton>
+          <ToggleButton isSelected={minimizedStyle === "full"} onChange={selected => { if (selected) setMinimizedStyle("full"); }}>Full</ToggleButton>
+        </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2" role="group" aria-label="Desktop state control">
-          <ToggleButton isSelected={stateControl === "panel"} onChange={selected => { if (selected) setStateControl("panel"); }}>Panel</ToggleButton>
-          <ToggleButton isSelected={stateControl === "hamburger"} onChange={selected => { if (selected) setStateControl("hamburger"); }}>Hamburger</ToggleButton>
+          <ToggleButton isDisabled={minimizedStyle === "full"} isSelected={minimizedStyle === "partial" && stateControl === "panel"} onChange={selected => { if (selected) setStateControl("panel"); }}>Panel</ToggleButton>
+          <ToggleButton isSelected={minimizedStyle === "full" || stateControl === "hamburger"} onChange={selected => { if (selected && minimizedStyle === "partial") setStateControl("hamburger"); }}>Hamburger</ToggleButton>
+          {!state.isMobile && minimizedStyle === "full" && <span className={style({ font: "body", color: "neutral-subdued" })}>Full minimize requires the Navbar hamburger.</span>}
           {state.isMobile && <span className={style({ font: "body", color: "neutral-subdued" })}>Mobile uses the Navbar hamburger to open an overlay.</span>}
         </div>
         <section aria-label="Side navigation preview" className={`flex min-h-0 flex-1 flex-col overflow-hidden border border-solid ${style({ borderColor: "gray-200", borderRadius: "lg", backgroundColor: "layer-1" })}`}>

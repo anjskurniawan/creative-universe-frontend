@@ -14,7 +14,9 @@ export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
   const expanded = state.isMobile ? state.mobileOpen : !state.isCollapsed;
   const label = state.isMobile
     ? (expanded ? "Close side navigation" : "Open side navigation")
-    : (expanded ? "Hide menu labels" : "Show menu labels");
+    : state.minimizedStyle === "full"
+      ? (expanded ? "Hide side navigation" : "Show side navigation")
+      : (expanded ? "Hide menu labels" : "Show menu labels");
 
   return (
     <ActionButton

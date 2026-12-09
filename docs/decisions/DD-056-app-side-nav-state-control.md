@@ -9,7 +9,7 @@ Support two mutually exclusive state controls in one AppSideNav: panel (native i
 
 Preserve native SideNavPanel, SideNav, partial minimize, and animations. Native Spectrum 2 v1.9.0 has no public toggle-visibility API; use a scoped CSS override only for the external-control variant, based on the versioned source, and revalidate after library updates. The hidden native footer is removed from keyboard and accessibility navigation with display none.
 
-Preview both choices in /playground/sidenav with an empty navigation. The initial mobile hamburger controlled the inline native panel. [DD-058](DD-058-app-side-nav-mobile-overlay.md) replaces that temporary behavior with a mobile overlay. Full minimize, resizing, persistence, create action and end section remain deferred. The initial trigger preview used a local header. [DD-057](DD-057-navbar-navigation-trigger.md) approves optional Navbar and AppShell integration; existing product consumers remain unchanged.
+Preview both choices in /playground/sidenav with an empty navigation. The initial mobile hamburger controlled the inline native panel. [DD-058](DD-058-app-side-nav-mobile-overlay.md) replaces that temporary behavior with a mobile overlay. [DD-060](DD-060-app-side-nav-minimized-style.md) subsequently approves full minimize. Resizing, persistence, create action and end section remain deferred. The initial trigger preview used a local header. [DD-057](DD-057-navbar-navigation-trigger.md) approves optional Navbar and AppShell integration; existing product consumers remain unchanged.
 
 ## References
 

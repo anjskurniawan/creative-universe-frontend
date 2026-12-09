@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import type { AppSideNavState, StateControl } from "./appSideNav.types";
+import type { AppSideNavState, MinimizedStyle, StateControl } from "./appSideNav.types";
 
-export function useAppSideNavState(stateControl: StateControl = "panel"): AppSideNavState {
+export function useAppSideNavState(
+  stateControl: StateControl = "panel",
+  minimizedStyle: MinimizedStyle = "partial",
+): AppSideNavState {
   const isMobile = useMobileViewport();
   const [isCollapsed, onCollapsedChange] = useState(false);
   const [mobileOpen, onMobileOpenChange] = useState(false);
@@ -14,7 +17,8 @@ export function useAppSideNavState(stateControl: StateControl = "panel"): AppSid
   }
 
   return {
-    stateControl: isMobile ? "hamburger" : stateControl,
+    stateControl: isMobile || minimizedStyle === "full" ? "hamburger" : stateControl,
+    minimizedStyle,
     isMobile,
     mobileOpen,
     onMobileOpenChange,
