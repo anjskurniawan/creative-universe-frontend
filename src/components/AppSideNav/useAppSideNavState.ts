@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
+import type { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import type { AppSideNavState, MinimizedStyle, StateControl } from "./appSideNav.types";
 
@@ -9,6 +10,7 @@ export function useAppSideNavState(
   minimizedStyle: MinimizedStyle = "partial",
 ): AppSideNavState {
   const isMobile = useMobileViewport();
+  const triggerRef = useRef<ComponentRef<typeof ActionButton>>(null);
   const [isCollapsed, onCollapsedChange] = useState(false);
   const [mobileOpen, onMobileOpenChange] = useState(false);
 
@@ -19,6 +21,7 @@ export function useAppSideNavState(
   return {
     stateControl: isMobile || minimizedStyle === "full" ? "hamburger" : stateControl,
     minimizedStyle,
+    triggerRef,
     isMobile,
     mobileOpen,
     onMobileOpenChange,

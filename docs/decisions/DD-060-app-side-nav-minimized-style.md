@@ -9,7 +9,7 @@ Support one desktop minimized style per AppSideNav instance: partial (default) o
 
 Expose minimizedStyle through the existing shared state hook and public type. Both styles use the same native panel anatomy. Full visibility is controlled by a local hidden wrapper, without replacing Spectrum components. Full transitions are immediate at this stage; native partial animation remains unchanged. Mobile overlay and its independent open state are unchanged by the desktop minimized style.
 
-Provide selectors in /playground/sidenav; navigation remains empty. No existing product-page activation, drag-to-minimize, persistence or additional content. [DD-061](DD-061-app-side-nav-width-resizing.md) subsequently approves width and optional resizing.
+Provide selectors in /playground/sidenav; navigation remains empty. No existing product-page activation, persistence or additional content. [DD-062](DD-062-app-side-nav-drag-to-minimize.md) subsequently approves optional drag-to-minimize. [DD-061](DD-061-app-side-nav-width-resizing.md) subsequently approves width and optional resizing.
 
 ## References
 

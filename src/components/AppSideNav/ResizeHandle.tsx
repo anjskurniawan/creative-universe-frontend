@@ -9,13 +9,14 @@ interface ResizeHandleProps {
   minWidth: number;
   maxWidth: number;
   onResize: (width: number) => void;
+  onMinimize?: (previousWidth: number) => void;
 }
 
 const appearance = style({
   "--resize-line": { type: "backgroundColor", value: "accent-900" },
 });
 
-export default function ResizeHandle({ width, minWidth, maxWidth, onResize }: ResizeHandleProps) {
+export default function ResizeHandle({ width, minWidth, maxWidth, onResize, onMinimize }: ResizeHandleProps) {
   const drag = useRef<{ id: number; x: number; width: number; direction: number } | null>(null);
   const [dragging, setDragging] = useState(false);
   const resize = (value: number) => onResize(Math.min(maxWidth, Math.max(minWidth, Math.round(value))));
@@ -47,6 +48,20 @@ export default function ResizeHandle({ width, minWidth, maxWidth, onResize }: Re
     setDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  function finish(event: PointerEvent<HTMLDivElement>) {
+    const initial = drag.current;
+    if (!initial || initial.id !== event.pointerId) return;
+    const delta = (event.clientX - initial.x) * initial.direction;
+    const requestedWidth = initial.width + delta;
+    end(event);
+
+    if (onMinimize && delta < 0 && requestedWidth <= minWidth) {
+      onMinimize(initial.width);
+    } else {
+      resize(requestedWidth);
     }
   }
 
@@ -86,7 +101,7 @@ export default function ResizeHandle({ width, minWidth, maxWidth, onResize }: Re
       data-dragging={dragging || undefined}
       onPointerDown={start}
       onPointerMove={move}
-      onPointerUp={end}
+      onPointerUp={finish}
       onPointerCancel={end}
       onLostPointerCapture={end}
       onKeyDown={keyDown}

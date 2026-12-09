@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { SideNav, SideNavPanel } from "@react-spectrum/s2/SideNavPanel";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { AppSideNavProps } from "./appSideNav.types";
@@ -21,7 +21,9 @@ export default function AppSideNav({
   minWidth = 160,
   maxWidth = 400,
   isResizable = false,
+  dragToMinimize = false,
 }: AppSideNavProps) {
+  const desktopRef = useRef<HTMLDivElement>(null);
   const [resizedWidth, setResizedWidth] = useState<number | null>(null);
   const minimum = Math.max(160, Number.isFinite(minWidth) ? minWidth : 160);
   const maximum = Math.max(minimum, Number.isFinite(maxWidth) ? maxWidth : 400);
@@ -32,6 +34,18 @@ export default function AppSideNav({
   const full = !state.isMobile && state.minimizedStyle === "full";
   const externalControl = !state.isMobile && state.stateControl === "hamburger";
   const canResize = !state.isMobile && !state.isCollapsed && isResizable && maximum > minimum;
+  function minimizeFromDrag(previousWidth: number) {
+    // Move focus off the handle before minimizing removes it.
+    if (externalControl) {
+      state.triggerRef.current?.focus();
+    } else {
+      // Spectrum 2 v1.9.0 renders its native control in the panel footer.
+      desktopRef.current?.querySelector<HTMLButtonElement>(`.${css.sized} > div:last-child button`)?.focus({ preventScroll: true });
+    }
+    setResizedWidth(clampWidth(previousWidth));
+    state.onCollapsedChange(true);
+  }
+
   const panelClass = [
     externalControl && css.externalControl,
     !state.isMobile && css.sized,
@@ -79,7 +93,7 @@ export default function AppSideNav({
   } as CSSProperties;
 
   return (
-    <div className={css.desktop} style={dimensions} hidden={full && state.isCollapsed}>
+    <div ref={desktopRef} className={css.desktop} style={dimensions} hidden={full && state.isCollapsed}>
       {panel}
       {canResize && currentWidth !== undefined && (
         <ResizeHandle
@@ -87,6 +101,7 @@ export default function AppSideNav({
           minWidth={minimum}
           maxWidth={maximum}
           onResize={value => setResizedWidth(clampWidth(value))}
+          onMinimize={dragToMinimize ? minimizeFromDrag : undefined}
         />
       )}
     </div>
