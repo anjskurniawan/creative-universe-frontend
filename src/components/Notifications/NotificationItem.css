@@ -117,8 +117,8 @@
   flex-direction: column;
   align-items: center;
   margin-inline-start: 5px;
-  /* Keep both controls within the row without overlapping hit targets. */
-  margin-block: -3px -8px;
+  /* Reference rail starts at the item content's top edge. */
+  margin-block: 0 -6px;
 }
 
 .notification-container .notification-item-actions button {
@@ -131,8 +131,32 @@
 }
 
 .notification-container .notification-item-actions .morebutton button {
-  /* The Adobe reference is 19px high; retain a 24px minimum hit target. */
-  height: 24px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-width: 32px;
+  height: 19px;
+  min-height: 19px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  line-height: 1.1375rem;
+}
+
+/* Extend the pointer area into the row's top padding without overlapping
+   the chevron below or changing the measured 32 × 19px button box. */
+.notification-container .notification-item-actions .morebutton button::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0 0;
+}
+
+.notification-container .notification-item-actions .morebutton button [slot="icon"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 17.4px;
 }
 
 .notification-container .notification-item-actions .morebutton {
@@ -144,10 +168,11 @@
   height: 18px;
 }
 
-/* Preserve the official Spectrum 2 More artwork used by the ActionButton. */
+/* Match the inspected icon box; the artwork remains native Spectrum 2. */
 .notification-container .notification-item-actions .morebutton button svg {
-  width: 20px;
-  height: 20px;
+  flex-shrink: 0;
+  width: 18px;
+  height: 17.4px;
 }
 
 .notification-container .notification-item-actions button:not([data-hovered]):not([data-pressed]):not([data-focus-visible]) {
