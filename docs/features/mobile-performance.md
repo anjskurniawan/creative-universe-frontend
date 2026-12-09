@@ -1,6 +1,6 @@
 # Mobile performance
 
-Status: Source-level optimizations through 4f428f7 compiled and passed TypeScript in Vercel Preview. Baseline bundle measurement completed; optimized comparison and runtime regression tests pending.
+Status: Source-level optimizations through 4f428f7 compiled and passed TypeScript in Vercel Preview. Baseline and optimized entrypoint bundle measurements completed. Runtime profiling and regression tests pending.
 
 ## Scope
 
@@ -36,4 +36,18 @@ The initial HTML-based reporter failed because the expected prerendered HTML pat
 
 All emitted client assets: JS 2539592 raw / 730716 gzip bytes; CSS 560049 raw / 72860 gzip bytes. Four largest shared JS chunks contribute 332994 gzip bytes across the four route entrypoints. This identifies a shared-bundle investigation target, not yet a module-level attribution. Preserve the approved Spectrum macro CSS pipeline until a measured, regression-tested alternative exists.
 
-Optimized report: [dpl_CrzsqfTnKfwHAY7sEW5x1wyqcRoS](https://vercel.com/anjaskurniawan737-7134s-projects/uiux/dpl_CrzsqfTnKfwHAY7sEW5x1wyqcRoS), validation commit bcc4e58. Pending when recorded. No production deployment promoted. Local clone remains blocked by DNS; browser runtime metrics and standalone lint remain unverified.
+Optimized report: [dpl_CrzsqfTnKfwHAY7sEW5x1wyqcRoS](https://vercel.com/anjaskurniawan737-7134s-projects/uiux/dpl_CrzsqfTnKfwHAY7sEW5x1wyqcRoS), validation commit bcc4e58. Webpack report completed and compilation succeeded. Deployment state at last check: READY. No production deployment promoted. Local clone remains blocked by DNS; browser runtime metrics and standalone lint remain unverified.
+
+
+### Optimized measurements (4f428f7)
+
+| Route | JS raw | JS gzip | JS Brotli | CSS raw | CSS gzip | CSS Brotli |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| / | 1521205 | 446964 | 405168 | 524320 | 63251 | 47622 |
+| /messages | 1214614 | 363980 | 328013 | 470288 | 50815 | 36135 |
+| /notifications | 1214614 | 363978 | 328012 | 470288 | 50815 | 36135 |
+| /crea-ai | 1548782 | 457489 | 415428 | 538801 | 66553 | 50793 |
+
+Combined JS + CSS gzip deltas: Home -20636 bytes (-3.89%); Messages +1383 (+0.33%); Notifications +1381 (+0.33%); Crea AI +1385 (+0.26%). Total emitted client JS/CSS gzip: 803576 baseline, 808699 optimized (+0.64%). Dynamic chunks and the full emitted asset inventory are not equivalent to actual first-load network requests. The shared four largest JS chunks remain about 334 KB gzip in the optimized entrypoints.
+
+Interpretation: Home entrypoint is measurably smaller; other entrypoints are essentially unchanged and slightly larger. The source-level reductions in mounted components, image requests, gesture updates and repeated renders require browser measurements to quantify. Next priority is module attribution for the largest shared chunks and mobile cold-load/interaction traces; do not modify global Spectrum CSS or add speculative memoization based on these numbers alone.
