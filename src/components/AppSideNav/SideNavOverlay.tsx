@@ -2,8 +2,6 @@
 
 import type { ReactNode } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
-import Close from "@react-spectrum/s2/icons/Close";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/providers/ThemeProvider";
 import styles from "./AppSideNav.module.css";
@@ -46,16 +44,7 @@ export default function SideNavOverlay({
         className={`${styles.panel} ${surface({ colorScheme })}`}
       >
         <Dialog aria-label={label} className={styles.dialog}>
-          {({ close }) => (
-            <>
-              <header className={styles.header}>
-                <ActionButton isQuiet autoFocus aria-label="Close side navigation" onPress={close}>
-                  <Close />
-                </ActionButton>
-              </header>
-              <div className={styles.body}>{children}</div>
-            </>
-          )}
+          {children}
         </Dialog>
       </Modal>
     </ModalOverlay>

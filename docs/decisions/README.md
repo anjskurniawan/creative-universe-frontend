@@ -68,6 +68,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-056 | [AppSideNav State Control](DD-056-app-side-nav-state-control.md) | System | Approved |
 | DD-057 | [Navbar Navigation Trigger](DD-057-navbar-navigation-trigger.md) | System | Approved |
 | DD-058 | [AppSideNav Mobile Overlay](DD-058-app-side-nav-mobile-overlay.md) | System | Approved |
+| DD-059 | [Shared AppSideNav Panel Anatomy](DD-059-shared-app-side-nav-panel.md) | System | Approved |
 
 ## Keyword Index
 

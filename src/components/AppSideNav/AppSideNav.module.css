@@ -41,19 +41,6 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  padding: 8px;
-}
-
-.body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
 
 .overlay[data-entering] {
   animation: backdrop-in 200ms linear both;
