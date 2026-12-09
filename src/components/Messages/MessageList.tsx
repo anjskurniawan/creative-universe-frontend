@@ -1,6 +1,6 @@
 import MessageItem from "./MessageItem";
 import MessageEmptyState from "./MessageEmptyState";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import ListSection from "@/components/ListSection";
 import type { Conversation } from "./messages.types";
 
 interface MessageListProps {
@@ -24,10 +24,7 @@ export default function MessageList({ items, onOpen, isPreview = false, isMobile
     return (
       <div className="messages-list-preview">
         {groups.filter(group => group.items.length > 0).map(group => (
-          <section key={group.title} aria-label={group.title}>
-            <div className={style({font: "title-xs"})}>
-              <h3 className="segment-heading">{group.title}</h3>
-            </div>
+          <ListSection key={group.title} title={group.title}>
             <ul role="list" aria-label={`${group.title} conversations`} className="messages-list">
               {group.items.map(item => (
                 <li key={item.id}>
@@ -35,7 +32,7 @@ export default function MessageList({ items, onOpen, isPreview = false, isMobile
                 </li>
               ))}
             </ul>
-          </section>
+          </ListSection>
         ))}
       </div>
     );

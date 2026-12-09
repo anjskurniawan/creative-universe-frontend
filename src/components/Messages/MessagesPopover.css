@@ -4,17 +4,6 @@
   font-family: var(--s2-font-family-sans), sans-serif;
 }
 
-.messages-menu-container .segment-heading {
-  font: inherit;
-  font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
-  font-size: 0.9375rem;
-  line-height: 1.375rem;
-  margin: 0;
-  padding: 9px 0 9px 20px;
-  color: light-dark(#2c2c2c, currentColor);
-  background-color: light-dark(#ffffff, transparent);
-}
-
 .messages-menu-container .messages-list-preview {
   padding-bottom: 8px;
 }
