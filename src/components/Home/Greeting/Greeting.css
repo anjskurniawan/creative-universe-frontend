@@ -1,0 +1,8 @@
+/* DD-036: reference-sized Home greeting on mobile only. */
+@media (width < 768px) {
+  .cu-home-greeting .cu-home-greeting-title {
+    font-size: 4rem;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+}

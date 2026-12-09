@@ -1,6 +1,7 @@
 "use client";
 
 import { useClock } from "./useClock";
+import "./Greeting.css";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 interface GreetingProps {
@@ -16,22 +17,22 @@ export default function Greeting({ greeting, date, name, division }: GreetingPro
   return (
     <section
       aria-labelledby="home-greeting"
-      className="flex min-w-0 flex-col gap-0.5"
+      className="cu-home-greeting flex min-w-0 flex-col gap-0.5"
     >
       <p
-        className={style({
+        className={`cu-home-greeting-date ${style({
           font: "detail-sm",
           fontSize: { default: "detail-sm", lg: "ui" },
           color: "gray-700",
-        })}
+        })}`}
       >
         {date}
         {" | "}
-        <span className="tabular-nums">{time}</span>
+        <span className="cu-home-greeting-time tabular-nums">{time}</span>
       </p>
       <h1
         id="home-greeting"
-        className={style({
+        className={`cu-home-greeting-title ${style({
           font: "heading-xl",
           fontSize: {
             default: "heading-xl",
@@ -40,18 +41,18 @@ export default function Greeting({ greeting, date, name, division }: GreetingPro
           },
           fontWeight: "bold",
           color: "gray-900",
-        })}
+        })}`}
       >
         {greeting}
       </h1>
       <p
-        className={style({
+        className={`cu-home-greeting-identity ${style({
           font: "ui-sm",
           fontSize: { default: "ui-sm", lg: "ui" },
           color: "gray-700",
-        })}
+        })}`}
       >
-        <span className={style({ fontWeight: "medium", color: "gray-900" })}>
+        <span className={`cu-home-greeting-name ${style({ fontWeight: "medium", color: "gray-900" })}`}>
           {name}
         </span>
         {" - "}
