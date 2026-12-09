@@ -3,7 +3,7 @@ import AccountActions from "./AccountActions";
 import type { AccountAction } from "./account.types";
 import styles from "./AccountMenu.module.css";
 
-interface AccountDrawerProps {
+interface AccountContentProps {
   name: string;
   email: string;
   division: string;
@@ -13,11 +13,11 @@ interface AccountDrawerProps {
   onAction: (key: AccountAction) => void;
 }
 
-export default function AccountDrawer({
+export default function AccountContent({
   name, email, division, avatarSrc, isDarkMode, onDarkModeChange, onAction,
-}: AccountDrawerProps) {
+}: AccountContentProps) {
   return (
-    <div className={`account-drawer-body ${styles["account-drawer-body"]}`}>
+    <div className={`account-body ${styles.body}`}>
       <AccountIdentity variant="mobile" name={name} email={email} division={division} avatarSrc={avatarSrc} />
       <AccountActions variant="mobile" isDarkMode={isDarkMode} onDarkModeChange={onDarkModeChange} onAction={onAction} />
     </div>

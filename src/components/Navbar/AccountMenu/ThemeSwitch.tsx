@@ -2,12 +2,12 @@ import { Switch } from "@react-spectrum/s2/Switch";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import AccountActionItem from "./AccountActionItem";
 
-type AccountPreferencesProps = { isDarkMode: boolean } & (
+type ThemeSwitchProps = { isDarkMode: boolean } & (
   | { variant?: "desktop"; onDarkModeChange?: (value: boolean) => void }
   | { variant: "mobile"; onDarkModeChange: (value: boolean) => void }
 );
 
-export default function AccountPreferences(props: AccountPreferencesProps) {
+export default function ThemeSwitch(props: ThemeSwitchProps) {
   if (props.variant === "mobile") {
     return (
       <AccountActionItem variant="switch"

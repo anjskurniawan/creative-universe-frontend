@@ -20,16 +20,16 @@ export default function AccountIdentity(props: AccountIdentityProps) {
   if (props.variant === "mobile") {
     const { division } = props;
     return (
-      <header className={`account-drawer-header ${styles["account-drawer-header"]}`}>
-        <div className={`account-drawer-identity ${styles["account-drawer-identity"]}`}>
-          <div className={`account-drawer-avatar ${styles["account-drawer-avatar"]}`}>
+      <header className={`account-header ${styles.header}`}>
+        <div className={`account-identity ${styles.identity}`}>
+          <div className={`account-avatar ${styles.avatar}`}>
             <Avatar src={avatarSrc} size={75} alt="" />
           </div>
 
-          <div className={`account-drawer-identity-text ${styles["account-drawer-identity-text"]}`}>
-            <h2 className={`account-drawer-name ${styles["account-drawer-name"]} ${style({ color: "neutral" })}`}>{name}</h2>
-            <p className={`account-drawer-email ${styles["account-drawer-email"]} ${style({ color: "neutral-subdued" })}`}>{email}</p>
-            <p className={`account-drawer-division ${styles["account-drawer-division"]} ${style({ color: "neutral-subdued" })}`}>{division}</p>
+          <div className={`account-details ${styles.details}`}>
+            <h2 className={`account-name ${styles.name} ${style({ color: "neutral" })}`}>{name}</h2>
+            <p className={`account-email ${styles.email} ${style({ color: "neutral-subdued" })}`}>{email}</p>
+            <p className={`account-division ${styles.division} ${style({ color: "neutral-subdued" })}`}>{division}</p>
           </div>
         </div>
       </header>
