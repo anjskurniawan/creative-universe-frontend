@@ -380,17 +380,22 @@
   color: light-dark(#6e6e6e, currentColor);
 }
 
-/* Expanded item: measured 188.2px timeline at a 362.8px header width.
-   Internal card spacing is estimated from the owner's screenshot. */
+/* Wrapper layout follows the owner's measured Adobe computed styles.
+   Child spacing remains provisional until the thumbnail/footer QA. */
 .notification-menu-container .multiple-icons-wrapper {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   margin: 0;
   border: 1.6px solid transparent;
-  display: flex;
-  flex-direction: column;
+  border-radius: 0;
+  display: block;
+  position: static;
+  flex: 0 1 auto;
+  flex-direction: row;
   padding: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 .notification-menu-container .multiple-icons-wrapper:focus-visible {
@@ -405,16 +410,24 @@
 
 .notification-menu-container .comment-wrapper {
   box-sizing: border-box;
-  margin: 8.4px 1.4px 10.4px;
-  padding: 10px;
+  display: block;
+  position: static;
+  width: 100%;
+  margin: 10px 0;
+  padding: 0;
+  border: 0;
   border-radius: 4px;
-  background-color: light-dark(#f3f3f3, #292929);
+  background-color: light-dark(#f5f5f5, #292929);
+  flex: 0 1 auto;
+  flex-direction: row;
+  overflow: visible;
 }
 
 .notification-menu-container .comment-container {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
+  padding: 10px 10px 0;
 }
 
 .notification-menu-container .comment-icon {
@@ -436,6 +449,7 @@
   justify-content: space-between;
   gap: 8px;
   margin-top: 8px;
+  padding: 0 10px 8px;
   min-height: 18px;
   font-size: 14px;
   line-height: 18px;
