@@ -16,6 +16,11 @@
 }
 
 @media (width < 768px) {
+  /* Keep the approved 18px title-lg heading using Spectrum's native 14 base. */
+  .notification-container > header[data-notification-preview="true"] {
+    --s2-font-size-base: 14;
+  }
+
   [data-notification-preview="true"] > .notifications-container-header {
     padding: 16px 16px 12px 18px;
   }
