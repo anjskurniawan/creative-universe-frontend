@@ -1,4 +1,4 @@
-.cu-app-launcher-footer {
+.footer {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -10,7 +10,7 @@
   text-align: center;
 }
 
-.cu-app-launcher-footer-title {
+.title {
   display: flex;
   box-sizing: border-box;
   align-self: center;
@@ -26,13 +26,13 @@
   color: light-dark(#292929, #e3e3e3);
 }
 
-.cu-app-launcher-footer-items {
+.items {
   display: flex;
   align-self: stretch;
   justify-content: center;
 }
 
-.cu-app-launcher-footer-item {
+.item {
   text-decoration: none;
   box-sizing: border-box;
   display: flex;
@@ -53,16 +53,16 @@
 /* The dark footer is already a raised gray surface; use stronger semantic
    state colors to keep feedback distinct from its resting background. */
 @media (forced-colors: none) {
-  :global(.cu-app-launcher-drawer[data-color-scheme="dark"]) .cu-app-launcher-footer-item[data-hovered] {
-    background-color: var(--cu-app-launcher-footer-hover-bg);
+  :global(.app-drawer[data-color-scheme="dark"]) .item[data-hovered] {
+    background-color: var(--footer-hover-bg);
   }
 
-  :global(.cu-app-launcher-drawer[data-color-scheme="dark"]) .cu-app-launcher-footer-item[data-pressed] {
-    background-color: var(--cu-app-launcher-footer-pressed-bg);
+  :global(.app-drawer[data-color-scheme="dark"]) .item[data-pressed] {
+    background-color: var(--footer-pressed-bg);
   }
 }
 
-.cu-app-launcher-footer-item svg {
+.item svg {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
