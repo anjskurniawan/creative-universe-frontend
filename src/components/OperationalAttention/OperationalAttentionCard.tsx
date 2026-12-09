@@ -2,7 +2,7 @@
 
 import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { Card, Text } from "@react-spectrum/s2/Card";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { OperationalItem } from "./operational.types";
 
 export default function OperationalAttentionCard({ item }: { item: OperationalItem }) {
@@ -20,8 +20,8 @@ export default function OperationalAttentionCard({ item }: { item: OperationalIt
           <Text slot="title" styles={style({ font: "ui", fontWeight: "normal" })}>{item.title}</Text>
           <Text slot="description" styles={style({ font: "ui-sm", fontSize: "ui-xs" })}>{item.description}</Text>
         </div>
-        <span aria-hidden="true" className={`flex size-4 shrink-0 items-center justify-center ${style({ color: "gray-700" })}`}>
-          <ChevronRight />
+        <span aria-hidden="true" className={`flex shrink-0 items-center justify-center ${style({ color: "gray-700" })}`}>
+          <ChevronRight styles={iconStyle({ size: "S" })} />
         </span>
       </div>
     </Card>
