@@ -41,36 +41,61 @@ export default function AccountDrawer({
 }: AccountDrawerProps) {
   return (
     <div className="account-drawer-body">
-      <div className="account-drawer-identity">
-        <Avatar src={avatarSrc} size={75} alt="" />
-        <div className="account-drawer-identity-text">
-          <h2 className="account-drawer-name">{name}</h2>
-          <p className="account-drawer-email">{email}</p>
-          <Button className={state => `account-drawer-profile ${profileStyle(state)}`}
-            onPress={() => onAction("profile")}>
-            My profile
-          </Button>
+      <header className="account-drawer-header">
+        <div className="account-drawer-identity">
+          <div className="account-drawer-avatar">
+            <Avatar src={avatarSrc} size={75} alt="" />
+          </div>
+
+          <div className="account-drawer-identity-text">
+            <h2 className={`account-drawer-name ${style({ color: "neutral" })}`}>{name}</h2>
+            <p className={`account-drawer-email ${style({ color: "neutral-subdued" })}`}>{email}</p>
+            <Button
+              className={state => `account-drawer-profile ${profileStyle(state)}`}
+              onPress={() => onAction("profile")}
+            >
+              My profile
+            </Button>
+          </div>
         </div>
+      </header>
+
+      <div className="account-drawer-main">
+        <section aria-label="Preferences" className="account-drawer-preferences">
+          <div className={`account-drawer-preferences-panel ${style({ backgroundColor: "layer-1", borderRadius: "lg" })}`}>
+            <Switch isSelected={isDarkMode} onChange={onDarkModeChange}>
+              Dark theme
+            </Switch>
+          </div>
+        </section>
+
+        <ul aria-label="Account actions" className="account-drawer-actions">
+          {actions.map(({ key, label }) => (
+            <li key={key}>
+              <Button
+                className={state => `account-drawer-action ${rowStyle(state)}`}
+                onPress={() => onAction(key)}
+              >
+                <span>{label}</span>
+                {key === "switch-role" && <ChevronRight aria-hidden="true" />}
+              </Button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className={`account-drawer-preferences ${style({ backgroundColor: "layer-1", borderRadius: "lg" })}`}>
-        <Switch isSelected={isDarkMode} onChange={onDarkModeChange}>Dark theme</Switch>
+      <div className="account-drawer-divider">
+        <Divider size="S" />
       </div>
 
-      <div className="account-drawer-actions">
-        {actions.map(({ key, label }) => (
-          <Button key={key} className={state => `account-drawer-action ${rowStyle(state)}`}
-            onPress={() => onAction(key)}>
-            <span>{label}</span>
-            {key === "switch-role" && <ChevronRight aria-hidden="true" />}
-          </Button>
-        ))}
-        <div className="account-drawer-divider"><Divider size="S" /></div>
-        <Button className={state => `account-drawer-action account-drawer-sign-out ${rowStyle(state)}`}
-          onPress={() => onAction("sign-out")}>
+      <footer className="account-drawer-footer">
+        <Button
+          className={state => `account-drawer-action ${rowStyle(state)}`}
+          onPress={() => onAction("sign-out")}
+        >
           Sign out
         </Button>
-      </div>
+      </footer>
     </div>
   );
 }
