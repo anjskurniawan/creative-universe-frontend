@@ -5,11 +5,9 @@ export default function NotificationHeader({isPreview = false}: {isPreview?: boo
   return (
     <header>
       <div className={isPreview
-        ? style({display: "flex", alignItems: "center", gap: 8, paddingStart: {default: 20, md: 16}, paddingEnd: 16, paddingTop: 16, paddingBottom: 12})
-        : style({display: "flex", alignItems: "center", gap: 8, padding: 16})}>
-        <h2 className={`notification-string ${isPreview
-          ? style({font: {default: "title-lg", md: "title-sm"}, margin: 0})
-          : style({font: "title", margin: 0})}`}>
+        ? style({display: "flex", alignItems: "center", gap: 8, paddingStart: {default: 20, md: 16}, paddingEnd: 16, paddingTop: 16, paddingBottom: 12, font: {default: "title-lg", md: "title-sm"}})
+        : style({display: "flex", alignItems: "center", gap: 8, padding: 16, font: "title"})}>
+        <h2 className="notification-string" style={{font: "inherit", margin: 0}}>
           Notifications
         </h2>
       </div>
