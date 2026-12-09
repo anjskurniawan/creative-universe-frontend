@@ -51,7 +51,11 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const reference = isCompact ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
-  const image = isCompact && (reference || item.imageType === "avatar") ? (
+  const stackImages = isCompact && item.project
+    ? (reference?.stackImages ?? item.project.images).slice(0, 4)
+    : [];
+  const hasStack = stackImages.length > 0;
+  const image = isCompact && !hasStack && (reference || item.imageType === "avatar") ? (
     // Reference comparison uses a fixed-size bitmap with the class on the img itself.
     // eslint-disable-next-line @next/next/no-img-element
     <img className="avatar-icon" src={reference?.avatar ?? item.image} alt="" width={40} height={40}
@@ -66,6 +70,29 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     <Image src={item.image} alt="" width={160} height={160}
       styles={style({width: 40, borderRadius: "default"})} />
   );
+  const stack = hasStack ? stackImages.map((src, index) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img key={index} className={`stack-comment-icon stack-comment-icon-${index} total-comment-icons-n`}
+      src={src} alt="" aria-hidden="true" width={36} height={36}
+      onError={event => {
+        const fallback = item.project?.images[index] ?? item.image;
+        if (event.currentTarget.getAttribute("src") !== fallback) {
+          event.currentTarget.src = fallback;
+        }
+      }} />
+  )) : null;
+  const stackAvatar = hasStack && reference ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="avatar-icon avatar-icon-on-comment-icon" src={reference.avatar}
+      alt="" aria-hidden="true" width={16} height={16}
+      onError={event => {event.currentTarget.hidden = true;}} />
+  ) : null;
+  const stackServiceIcon = hasStack && reference ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="service-icon service-icon-on-comment-icon" src={reference.serviceIcon}
+      alt="" aria-hidden="true" width={16} height={16}
+      onError={event => {event.currentTarget.hidden = true;}} />
+  ) : null;
   const actions = (
     <NotificationActions name={displayName} isRead={item.isRead} size={actionSize} isCompact={isCompact}
       onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
@@ -79,8 +106,10 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
         <div className={isCompact ? "notification-avatar avatar" : style({width: 40, flexShrink: 0})}>
           {isCompact ? (
             <div className="image-container">
-              {image}
-              {reference && (
+              {hasStack ? stack : image}
+              {stackAvatar}
+              {stackServiceIcon}
+              {reference && !hasStack && (
                 <Image src={reference.serviceIcon} alt="" width={16} height={16}
                   UNSAFE_className="service-icon " />
               )}

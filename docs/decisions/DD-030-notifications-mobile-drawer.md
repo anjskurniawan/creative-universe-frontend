@@ -34,6 +34,10 @@ The owner measured the sender's 13px bold text using four available font-family 
 
 At the owner's explicit request, render the compact sender name as a keyboard-focusable native anchor with `href="#"` now, preserving the measured typography and color without underline. Prevent default navigation to avoid changing the fragment or scroll position; the link is a deliberate prototype placeholder until a real profile destination exists. Keep a visible keyboard focus indicator. Match the inspected bare anchor by omitting the notification-actor class; scope its styles to .notification-menu-container .notification-content a. This supersedes the previous no-placeholder-link restriction only for the mobile sender name; desktop and full-page markup remain unchanged.
 
+## Stacked project thumbnail QA
+
+Match the owner's supplied Adobe markup for compact project items: four direct img.stack-comment-icon elements with numbered classes and total-comment-icons-n, followed by img.avatar-icon.avatar-icon-on-comment-icon and img.service-icon.service-icon-on-comment-icon. The earlier DevTools capture measures a 44 × 44px container, 36 × 36px thumbnails with 1.6px light-mode white borders and 4px corner radii, and offsets from the first thumbnail of (0,0), (3,3), (6,6), (6,6). The 16px avatar overlay is at (27,28), and the 16px service badge at (27,-3.2), relative to the first thumbnail. Avatar radius is 50%; badge radius is 4px. All images use absolute positioning and the measured object-fit fill. Front-to-back z-index order is inferred, not measured; verify visually. Use the supplied reference image URLs only in the compact fixture, fall back to local project images on load errors, and preserve original desktop/project-preview data. Decorative images are aria-hidden and not keyboard focusable (do not copy the reference's contradictory tabindex=0). Keep row geometry and other interactions unchanged.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.
