@@ -11,6 +11,7 @@ interface AttentionDisclosureProps {
   count: number;
   countLabel: string;
   preferenceKey: string;
+  isCollapsible?: boolean;
   isExpanded?: boolean;
   onExpandedChange?: (next: boolean) => void;
   children: ReactNode;
@@ -31,7 +32,7 @@ function getServerSnapshot() {
   return true;
 }
 
-export default function AttentionDisclosure({ headingId, title, count, countLabel, preferenceKey, isExpanded, onExpandedChange: onControlledExpandedChange, children }: AttentionDisclosureProps) {
+export default function AttentionDisclosure({ headingId, title, count, countLabel, preferenceKey, isCollapsible = true, isExpanded, onExpandedChange: onControlledExpandedChange, children }: AttentionDisclosureProps) {
   const key = `creative-universe:home:attention:${preferenceKey}`;
   const [fallback, setFallback] = useState(true);
   const getSnapshot = useCallback(() => {
@@ -57,6 +58,17 @@ export default function AttentionDisclosure({ headingId, title, count, countLabe
     } catch {
       // The disclosure remains usable when browser storage is unavailable.
     }
+  }
+
+  if (!isCollapsible) {
+    return (
+      <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-2">
+        <h2 id={headingId} className={style({ font: "title", fontWeight: "medium", color: "heading" })}>
+          {title}
+        </h2>
+        {children}
+      </section>
+    );
   }
 
   return (

@@ -7,11 +7,12 @@ import { attentionItems } from "./attention.data";
 interface AttentionPanelProps {
   items?: readonly AttentionItemData[];
   role?: HomeRole;
+  isCollapsible?: boolean;
   isExpanded?: boolean;
   onExpandedChange?: (next: boolean) => void;
 }
 
-export default function AttentionPanel({ items = attentionItems, role = "creative", isExpanded, onExpandedChange }: AttentionPanelProps = {}) {
+export default function AttentionPanel({ items = attentionItems, role = "creative", isCollapsible = true, isExpanded, onExpandedChange }: AttentionPanelProps = {}) {
   if (items.length === 0) return null;
   return (
     <AttentionDisclosure
@@ -20,6 +21,7 @@ export default function AttentionPanel({ items = attentionItems, role = "creativ
       count={items.length}
       countLabel={items.length === 1 ? "item" : "items"}
       preferenceKey={`personal:${role}`}
+      isCollapsible={isCollapsible}
       isExpanded={isExpanded}
       onExpandedChange={onExpandedChange}
     >

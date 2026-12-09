@@ -18,7 +18,7 @@ Kategori registry bukan struktur folder wajib.
 | Module | Responsibility | Public Components |
 |---|---|---|
 | [PromptContext](../../src/components/PromptContext/) | Shared role-based prompt context, native completions, and suggestions. Public helpers: getPromptConfig, commands, contextToken, createSuggestionValue, renderCompletions; public types: PromptContext, PromptSuggestion. | PromptSuggestions |
-| [AttentionDisclosure](../../src/components/AttentionDisclosure/) | Expand-collapse attention section. | AttentionDisclosure |
+| [AttentionDisclosure](../../src/components/AttentionDisclosure/) | Expand-collapse attention section; optional static presentation via `isCollapsible`. | AttentionDisclosure |
 | [ShowcaseCards](../../src/components/ShowcaseCards/) | Reusable showcase cards. | FullImageCard, ApplicationCard, ProfileCard, ScheduleCard, AnnouncementCard, DashboardCard, ModularMetricCard, EditorialMetricCard |
 
 ## 3. Navigation

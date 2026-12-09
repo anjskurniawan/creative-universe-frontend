@@ -1,7 +1,7 @@
 # DD-007: Home Section Expansion
 
 Date: 2026-12-08
-Status: Approved
+Status: Superseded by [DD-037](DD-037-mobile-home-static-sections.md)
 
 ## Decision
 

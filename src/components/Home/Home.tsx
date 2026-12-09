@@ -15,7 +15,7 @@ export default function Home(
 ) {
   const config = getHomeConfig(role);
   const hasOperational = config.operational.some(item => item.count > 0);
-  const { expandedSection, setSectionExpanded } = useHomeExpansion(
+  const { isMobile, expandedSection, setSectionExpanded } = useHomeExpansion(
     role,
     config.attention.length > 0,
     hasOperational
@@ -30,20 +30,23 @@ export default function Home(
             <AttentionPanel
               items={config.attention}
               role={role}
-              isExpanded={expandedSection === "need-attention"}
+              isCollapsible={!isMobile}
+              isExpanded={isMobile || expandedSection === "need-attention"}
               onExpandedChange={next => setSectionExpanded("need-attention", next)}
             />
             {config.operationalRole &&
               <OperationalAttention
                 role={config.operationalRole}
                 items={config.operational}
-                isExpanded={expandedSection === "operational-attention"}
+                isCollapsible={!isMobile}
+                isExpanded={isMobile || expandedSection === "operational-attention"}
                 onExpandedChange={next => setSectionExpanded("operational-attention", next)}
               />
             }
             <CreaAI
               role={role}
-              isExpanded={expandedSection === "crea-ai"}
+              isCollapsible={!isMobile}
+              isExpanded={isMobile || expandedSection === "crea-ai"}
               onExpandedChange={next => setSectionExpanded("crea-ai", next)}
             />
           </div>

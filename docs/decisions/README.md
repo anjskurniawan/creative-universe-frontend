@@ -16,7 +16,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-004 | [Component Architecture](DD-004-component-architecture.md) | System | Approved |
 | DD-005 | [Role-based Home](DD-005-role-based-home.md) | Feature | Approved |
 | DD-006 | [Operational Attention](DD-006-operational-attention.md) | Feature | Approved |
-| DD-007 | [Home Section Expansion](DD-007-home-expansion.md) | Feature | Approved |
+| DD-007 | [Home Section Expansion](DD-007-home-expansion.md) | Feature | Superseded |
 | DD-008 | [AppShowcase Interaction](DD-008-app-showcase.md) | Feature | Approved |
 | DD-009 | [Prototype Application Navigation](DD-009-prototype-navigation.md) | System | Approved |
 | DD-010 | [Messages Mobile Navigation](DD-010-messages-mobile-navigation.md) | Feature | Approved |
@@ -46,6 +46,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-034 | [Account Mobile Drawer](DD-034-account-mobile-drawer.md) | Feature | Approved |
 | DD-035 | [Mobile App Launcher](DD-035-mobile-app-launcher.md) | Feature | Approved |
 | DD-036 | [Mobile Home Greeting](DD-036-mobile-home-greeting.md) | Feature | Approved |
+| DD-037 | [Mobile Home Static Sections](DD-037-mobile-home-static-sections.md) | Feature | Approved |
 
 ## Keyword Index
 

@@ -5,11 +5,12 @@ import type { OperationalItem, OperationalRole } from "./operational.types";
 interface OperationalAttentionProps {
   role: OperationalRole;
   items: readonly OperationalItem[];
+  isCollapsible?: boolean;
   isExpanded?: boolean;
   onExpandedChange?: (next: boolean) => void;
 }
 
-export default function OperationalAttention({ role, items, isExpanded, onExpandedChange }: OperationalAttentionProps) {
+export default function OperationalAttention({ role, items, isCollapsible = true, isExpanded, onExpandedChange }: OperationalAttentionProps) {
   const pendingItems = items.filter(item => item.role === role && item.count > 0);
   if (pendingItems.length === 0) return null;
 
@@ -20,6 +21,7 @@ export default function OperationalAttention({ role, items, isExpanded, onExpand
       count={pendingItems.length}
       countLabel={pendingItems.length === 1 ? "category" : "categories"}
       preferenceKey={`operational:${role}`}
+      isCollapsible={isCollapsible}
       isExpanded={isExpanded}
       onExpandedChange={onExpandedChange}
     >
