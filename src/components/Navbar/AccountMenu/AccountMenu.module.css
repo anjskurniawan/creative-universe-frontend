@@ -1,10 +1,10 @@
-.account-drawer-content {
+.content {
   /* Preserve the Account-specific font fallback inside the portal. */
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: "Adobe Clean", var(--s2-font-family-sans), "Trebuchet MS", sans-serif;
 }
 
-.account-drawer-body {
+.body {
   box-sizing: border-box;
   padding-block: 1.5rem;
 }

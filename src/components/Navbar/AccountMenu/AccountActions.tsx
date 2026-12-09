@@ -4,7 +4,7 @@ import Settings from "@react-spectrum/s2/icons/Settings";
 import type { AccountAction } from "./account.types";
 import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { Divider } from "@react-spectrum/s2/Divider";
-import AccountPreferences from "./AccountPreferences";
+import ThemeSwitch from "./ThemeSwitch";
 import AccountActionItem from "./AccountActionItem";
 import styles from "./AccountActions.module.css";
 
@@ -28,10 +28,10 @@ export default function AccountActions(props: AccountActionsProps) {
     const { isDarkMode, onDarkModeChange, onAction } = props;
     return (
       <>
-        <div className={`account-drawer-main ${styles["account-drawer-main"]}`}>
-          <ul role="list" aria-label="Account actions" className={`account-drawer-actions ${styles["account-drawer-actions"]}`}>
+        <div className={`account-main ${styles.main}`}>
+          <ul role="list" aria-label="Account actions" className={`account-actions ${styles.actions}`}>
             <li>
-              <AccountPreferences variant="mobile" isDarkMode={isDarkMode} onDarkModeChange={onDarkModeChange} />
+              <ThemeSwitch variant="mobile" isDarkMode={isDarkMode} onDarkModeChange={onDarkModeChange} />
             </li>
             {actions.map(({ key, label }) => (
               <li key={key}>
@@ -47,11 +47,11 @@ export default function AccountActions(props: AccountActionsProps) {
           </ul>
         </div>
 
-        <div className={`account-drawer-divider ${styles["account-drawer-divider"]}`}>
+        <div className={`account-divider ${styles.divider}`}>
           <Divider size="S" />
         </div>
 
-        <div className={`account-drawer-sign-out ${styles["account-drawer-sign-out"]}`}>
+        <div className={`sign-out ${styles.signOut}`}>
           <AccountActionItem variant="action" action="sign-out" label="Sign out" onAction={onAction} />
         </div>
       </>

@@ -1,5 +1,5 @@
 /* DD-035: content-sized mobile app launcher, measured Adobe reference. */
-.cu-app-launcher-drawer {
+.drawer {
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: "Adobe Clean", var(--s2-font-family-sans), "Trebuchet MS", sans-serif;
   font-size: 1rem;
@@ -7,15 +7,15 @@
 }
 
 /* Feature content layout, independent of the shared drawer height variant. */
-.cu-app-launcher-content {
+.content {
   --mobile-drawer-content-bottom-inset: 1rem;
 }
 
-.cu-app-launcher-body {
+.body {
   padding-inline: 1rem;
 }
 
-.cu-app-launcher-grid {
+.grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -26,7 +26,7 @@
   overflow: hidden;
 }
 
-.cu-app-launcher-grid > li {
+.grid > li {
   box-sizing: content-box;
   flex: 0 0 calc(33.33% - 2rem);
   min-width: 0;
@@ -38,13 +38,13 @@
 /* At the reference width the last visible tile's intrinsic 90px content
    width sends the hidden tile onto the next flex line. Keep that behavior
    on narrower screens too without introducing an empty accessible item. */
-.cu-app-launcher-grid > li:nth-last-child(2) {
+.grid > li:nth-last-child(2) {
   flex-basis: calc(33.33% - 2rem + 0.5px);
 }
 
 /* The reference has a zero-height invisible tile on its own final flex line.
    Its vertical padding supplies the 16px inside the list, not list padding. */
-.cu-app-launcher-grid > .cu-app-launcher-hidden-tile {
+.grid > .spacer {
   flex-basis: calc(33.33% - 2rem);
   height: 0;
   visibility: hidden;

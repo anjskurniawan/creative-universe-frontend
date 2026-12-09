@@ -12,18 +12,18 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import NotificationHeader from "./NotificationHeader";
 import { useNotifications } from "./notifications.state";
 import NotificationFooter from "./NotificationFooter";
-import "./NotificationPopover.css";
+import "./NotificationMenu.css";
 
 const NotificationList = dynamic(() => import("./NotificationList"), {
   ssr: false,
   loading: () => <div role="status" className="p-4">Loading notifications…</div>,
 });
 
-interface NotificationPopoverProps {
+interface NotificationMenuProps {
   onPress?: () => void;
 }
 
-export default function NotificationPopover({onPress}: NotificationPopoverProps) {
+export default function NotificationMenu({onPress}: NotificationMenuProps) {
   const isMobile = useMobileViewport();
   const { items, toggleRead, dismiss } = useNotifications();
   const unreadCount = items.filter(item => !item.isRead).length;
@@ -33,7 +33,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Notifications, ${unreadCount} unread`}>
           <Bell />
-          {unreadCount > 0 && <NotificationBadge value={unreadCount} UNSAFE_className="navbar-unread-badge " />}
+          {unreadCount > 0 && <NotificationBadge value={unreadCount} UNSAFE_className="navbar-badge" />}
         </ActionButton>
         <Tooltip>Notifications</Tooltip>
       </TooltipTrigger>
@@ -41,17 +41,17 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
         <MobileDrawer
           label="Notifications"
           title="Notifications"
-          bodyClassName="notification-drawer-body"
+          bodyClassName="notification-body"
           footer={({close}) => <ViewAllFooter href="/notifications" label="View all notifications" onNavigate={close} />}
-          overlayClassName="notification-drawer-overlay"
+          overlayClassName="notification-overlay"
           modalClassName="notification-drawer"
-          dialogClassName="notification-menu-container notification-drawer-content"
+          dialogClassName="notification-menu notification-content"
         >
           <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
         </MobileDrawer>
       ) : (
         <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">
-          <div className={`notification-menu-container ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
+          <div className={`notification-menu ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
             <NotificationHeader isPreview />
             <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
             <NotificationFooter />

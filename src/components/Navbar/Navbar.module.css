@@ -1,6 +1,6 @@
 /* Retain the existing desktop font-base. Mobile inherits DD-032. */
 @media (width >= 768px) {
-  .global-navbar {
+  .root {
     --s2-font-size-base: 14;
   }
 }
@@ -8,38 +8,38 @@
 /* DD-033: compact Adobe-reference navbar, mobile only. Native ActionButton M
    resolves to 32px at scale 1; keep interaction and focus styling native. */
 @media (width < 768px) {
-  .global-navbar {
+  .root {
     --s2-scale: 1;
-    --navbar-app-icon-color: light-dark(#000, #fff);
+    --navbar-brand-color: light-dark(#000, #fff);
     background-color: var(--navbar-mobile-background);
     border-bottom-width: 0;
   }
 
-  .global-navbar > nav {
+  .root > nav {
     padding-inline: 1rem;
   }
 
-  .global-navbar > nav > a {
+  .root > nav > a {
     display: flex;
     align-items: center;
     flex-shrink: 0;
   }
 
-  .global-navbar :global(.navbar-actions),
-  .global-navbar :global(.navbar-utility-actions) {
+  .root :global(.navbar-actions),
+  .root :global(.navbar-utilities) {
     gap: 0.25rem;
   }
 
-  .global-navbar :global(.navbar-utility-actions) > button,
-  .global-navbar :global(.navbar-actions) > button {
+  .root :global(.navbar-utilities) > button,
+  .root :global(.navbar-actions) > button {
     flex-shrink: 0;
   }
 
-  .global-navbar :global(.navbar-utility-actions) > button {
+  .root :global(.navbar-utilities) > button {
     --iconWidth: 1.25rem;
   }
 
-  .global-navbar :global(.navbar-utility-actions) > button svg {
+  .root :global(.navbar-utilities) > button svg {
     width: 1.25rem;
     height: 1.25rem;
   }
@@ -47,7 +47,7 @@
   /* Anchor the native numeric badge's center 2px inside the icon's
      upper end corner, rather than offsetting by the badge's own width.
      Reset the native absolute grid placement to use the button box. */
-  .global-navbar :global(.navbar-utility-actions) > button > :global(.navbar-unread-badge) {
+  .root :global(.navbar-utilities) > button > :global(.navbar-badge) {
     grid-area: auto;
     inset: auto;
     top: calc(50% - 0.5rem);
@@ -57,13 +57,13 @@
     pointer-events: none;
   }
 
-  .global-navbar :global(.navbar-utility-actions) > button > :global(.navbar-unread-badge):dir(rtl) {
+  .root :global(.navbar-utilities) > button > :global(.navbar-badge):dir(rtl) {
     transform: translate(50%, -50%);
   }
 
   /* Avatar's native dimensions are inline; constrain only its visual size.
      The native M action target remains 32px. */
-  .global-navbar :global(.navbar-account-avatar) {
+  .root :global(.navbar-avatar) {
     max-width: 1.5rem;
     max-height: 1.5rem;
   }

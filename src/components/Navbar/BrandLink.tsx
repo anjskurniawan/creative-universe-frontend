@@ -1,16 +1,16 @@
 import Link from "next/link";
 
-interface AppIconProps {
+interface BrandLinkProps {
   color?: string;
   width?: number;
   height?: number;
 }
 
-export default function AppIcon({
-  color = "var(--navbar-app-icon-color, #593DDF)",
+export default function BrandLink({
+  color = "var(--navbar-brand-color, #593DDF)",
   width = 29.1,
   height = 32,
-}: AppIconProps) {
+}: BrandLinkProps) {
   return (
     <Link href="/" aria-label="Creative Universe">
       <svg

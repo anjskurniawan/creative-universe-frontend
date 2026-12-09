@@ -6,13 +6,13 @@ import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import styles from "./AppLauncher.module.css";
-import AppLauncherFooter from "./AppLauncherFooter";
+import LauncherFooter from "./LauncherFooter";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
 
-const AppLauncherDrawer = dynamic(() => import("./AppLauncherDrawer"), {
+const AppGrid = dynamic(() => import("./AppGrid"), {
   ssr: false,
   loading: () => <div role="status" className="p-4">Loading apps…</div>,
 });
@@ -37,14 +37,14 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           label="Apps launcher"
           title="Web Apps"
           headerBehavior="scroll"
-          footer={<AppLauncherFooter />}
+          footer={<LauncherFooter />}
           footerBehavior="scroll"
-          overlayClassName="cu-app-launcher-overlay"
-          modalClassName={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]}`}
-          dialogClassName={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}
+          overlayClassName="app-overlay"
+          modalClassName={`app-drawer ${styles.drawer}`}
+          dialogClassName={`app-content ${styles.content}`}
           variant="content"
         >
-          <AppLauncherDrawer />
+          <AppGrid />
         </MobileDrawer>
       </DialogTrigger>
     );

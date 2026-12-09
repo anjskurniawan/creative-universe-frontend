@@ -1,4 +1,4 @@
-export { default } from "./NotificationPopover";
+export { default } from "./NotificationMenu";
 export type { Notification, ProjectPreview } from "./notifications.types";
 export { default as NotificationsPage } from "./NotificationsPage";
 

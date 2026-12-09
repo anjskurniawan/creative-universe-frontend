@@ -45,17 +45,17 @@ export default function AccountActionItem(props: AccountActionItemProps) {
       <Switch
         isSelected={props.isSelected}
         onChange={props.onChange}
-        UNSAFE_className={`account-drawer-theme-switch ${styles["account-drawer-theme-switch"]}`}
+        UNSAFE_className={`account-switch ${styles.switch}`}
         styles={style({ width: "full" })}
       >
-        <span className={`account-drawer-theme-label ${styles["account-drawer-theme-label"]}`}>{props.label}</span>
+        <span className={`switch-label ${styles.label}`}>{props.label}</span>
       </Switch>
     );
   }
 
   return (
     <Button
-      className={state => `account-drawer-action ${styles["account-drawer-action"]} ${rowStyle(state)}`}
+      className={state => `account-action ${styles.action} ${rowStyle(state)}`}
       data-account-action={props.action}
       onPress={() => props.onAction(props.action)}
     >

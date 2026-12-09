@@ -1,7 +1,6 @@
-import UtilityActions, { type UtilityAction } from "./UtilityActions";
+import UtilityActions from "./UtilityActions";
+import type { NavbarAction } from "./navbar.types";
 import AccountMenu from "./AccountMenu";
-
-export type NavbarAction = UtilityAction | "profile";
 
 interface NavbarActionsProps {
   avatarSrc?: string;

@@ -1,17 +1,17 @@
 /* Keep the Adobe Clean preference local to the navbar notification popover. */
-.notification-menu-container {
+.notification-menu {
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: var(--s2-font-family-sans), sans-serif;
 }
 
 /* Preserve existing desktop typography; mobile inherits DD-032. */
 @media (width >= 768px) {
-  .notification-menu-container {
+  .notification-menu {
     --s2-font-size-base: 14;
   }
 }
 
-.notification-drawer-body .notification-list-preview {
+.notification-body .notification-list-preview {
   max-height: none;
   overflow: visible;
 }

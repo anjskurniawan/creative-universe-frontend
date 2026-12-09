@@ -17,12 +17,12 @@ import { Avatar } from "@react-spectrum/s2/Avatar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 import AccountIdentity from "./AccountIdentity";
-import AccountPreferences from "./AccountPreferences";
+import ThemeSwitch from "./ThemeSwitch";
 import AccountActions from "./AccountActions";
 import type { AccountAction } from "./account.types";
 import styles from "./AccountMenu.module.css";
 
-const AccountDrawer = dynamic(() => import("./AccountDrawer"), {
+const AccountContent = dynamic(() => import("./AccountContent"), {
   ssr: false,
   loading: () => <div role="status" className="p-4">Loading account…</div>,
 });
@@ -71,7 +71,7 @@ export default function AccountMenu({
 
   const trigger = (
     <ActionButton size="M" isQuiet aria-label="Account">
-      <Avatar src={avatarSrc} size={32} UNSAFE_className="navbar-account-avatar" />
+      <Avatar src={avatarSrc} size={32} UNSAFE_className="navbar-avatar" />
     </ActionButton>
   );
 
@@ -81,12 +81,12 @@ export default function AccountMenu({
         {trigger}
         <MobileDrawer
           label="Account"
-          overlayClassName="account-drawer-overlay"
+          overlayClassName="account-overlay"
           modalClassName="account-drawer"
-          dialogClassName={`account-drawer-content ${styles["account-drawer-content"]}`}
+          dialogClassName={`account-content ${styles.content}`}
         >
           {({ close }) => (
-            <AccountDrawer
+            <AccountContent
               name={name}
               email={email}
               division={getPrototypeIdentity(role ?? "creative").division}
@@ -123,7 +123,7 @@ export default function AccountMenu({
           })}
         >
           <AccountIdentity name={name} email={email} avatarSrc={avatarSrc}>
-            <AccountPreferences
+            <ThemeSwitch
               isDarkMode={isDarkMode ?? theme.isDarkMode}
               onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}
             />
