@@ -32,6 +32,10 @@ Owner confirmed that the reference paints the outer list item on press, not the 
 
 Owner requested the reference's single generic div wrapper for My Adobe and its two navigation links. Replace the semantic footer element with a div of the same custom class, using column flex layout to contain the title and existing link row. Keep the title and link children, shared background, 12px top margin, 8px radius, and 95px target height. No change to link semantics or destinations, other components, or desktop.
 
+## Footer title sizing
+
+The owner's inspection showed the footer heading stretched to 361.6 × 26px. Adobe's captured h2 is an intrinsic-width flex item (59.8 × 26px at the reference font), with display flex, border-box, align-self center, justify-content center, 8px top padding, 14px/18px typography, weight 700, and light color #292929. Match that alignment and sizing without a hardcoded text width; preserve the full-width link row, 95px footer target height, existing dark color, icons and link behavior. Actual text width depends on the rendered Adobe Clean font and must be verified in the browser.
+
 ## Validation
 
 Source-only implementation. Lint, TypeScript, build, browser comparison, actual icon visual sizes, keyboard focus restoration, small viewports, touch and both themes pending. Reference is a resting light-mode capture, not verification of all states.
