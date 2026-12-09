@@ -1,8 +1,14 @@
 /* DD-036: reference-sized Home greeting on mobile only. */
 @media (width < 768px) {
   .cu-home-greeting .cu-home-greeting-title {
+    align-self: center;
+    width: auto;
+    max-width: 100%;
     font-size: 4rem;
-    line-height: 1.05;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: light-dark(#000, #fff);
     overflow-wrap: anywhere;
   }
 }
