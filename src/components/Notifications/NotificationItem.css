@@ -381,7 +381,7 @@
 }
 
 /* Wrapper layout follows the owner's measured Adobe computed styles.
-   Child spacing remains provisional until the thumbnail/footer QA. */
+   Thumbnail layout is measured; footer spacing remains provisional. */
 .notification-menu-container .multiple-icons-wrapper {
   box-sizing: border-box;
   width: 100%;
@@ -424,23 +424,57 @@
 }
 
 .notification-menu-container .comment-container {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding: 10px 10px 0;
+  box-sizing: border-box;
+  display: flex;
+  position: static;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  flex: 0 1 auto;
+  flex-flow: row nowrap;
+  justify-content: space-evenly;
+  align-items: normal;
+  gap: normal;
+  overflow: hidden;
 }
 
 .notification-menu-container .comment-icon {
-  min-width: 0;
+  box-sizing: border-box;
+  display: block;
+  position: static;
+  width: min(75px, 23%);
+  aspect-ratio: 1;
+  height: auto;
+  margin: 9px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #8e8e8e;
+  flex: 0 1 auto;
+  overflow: visible;
 }
 
 .notification-menu-container .comment-icon img {
-  display: block;
+  box-sizing: border-box;
+  display: inline;
+  position: static;
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  background-color: #949494;
+  height: auto;
+  max-width: 100%;
+  margin: 10.88% 0;
+  padding: 0;
+  border: 0;
   border-radius: 0;
+  aspect-ratio: auto;
+  object-fit: fill;
+  object-position: 50% 50%;
+  background: transparent;
+  overflow: clip;
 }
 
 .notification-menu-container .comment-footer {
