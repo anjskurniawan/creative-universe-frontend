@@ -18,6 +18,7 @@ const drawerSurface = style({
 
 interface MobileDrawerProps {
   label: string;
+  title?: string;
   children: ComponentProps<typeof Dialog>["children"];
   variant?: "full" | "content";
   overlayClassName?: string;
@@ -28,6 +29,7 @@ interface MobileDrawerProps {
 /** Shared mobile shell. The owning feature provides its DialogTrigger and content. */
 export default function MobileDrawer({
   label,
+  title,
   children,
   variant = "full",
   overlayClassName = "",
@@ -47,7 +49,19 @@ export default function MobileDrawer({
           aria-label={label}
           className={`${dialogClassName} ${styles.dialog}`}
         >
-          {children}
+          {dialogProps => (
+            <>
+              {title && (
+                <header className={`mobile-drawer-header ${style({font: "title-lg"})}`}>
+                  <div className={styles.headerRow}>
+                    <h2 className={`mobile-drawer-title ${styles.title}`}>{title}</h2>
+                  </div>
+                  <div className={`mobile-drawer-separator ${styles.separator}`} role="separator" />
+                </header>
+              )}
+              {typeof children === "function" ? children(dialogProps) : children}
+            </>
+          )}
         </Dialog>
       </Modal>
     </ModalOverlay>

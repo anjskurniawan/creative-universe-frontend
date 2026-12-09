@@ -40,13 +40,13 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
       {isMobile ? (
         <MobileDrawer
           label="Notifications"
+          title="Notifications"
           overlayClassName="notification-drawer-overlay"
           modalClassName="notification-drawer"
           dialogClassName="notification-menu-container notification-drawer-content"
         >
           {({close}) => (
             <>
-              <NotificationHeader isPreview />
               <div className="notification-drawer-body">
                 <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
               </div>

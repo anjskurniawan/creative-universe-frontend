@@ -57,11 +57,11 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
       {isMobile ? (
         <MobileDrawer
           label="Messages"
+          title="Messages"
           overlayClassName="messages-drawer-overlay"
           modalClassName="messages-drawer"
           dialogClassName="messages-menu-container messages-drawer-content"
         >
-          <MessageHeader title="Messages" isMobilePreview />
           <div className="messages-drawer-body">
             <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
           </div>

@@ -6,20 +6,9 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 interface MessageHeaderProps {
   title: string;
   onBack?: () => void;
-  isMobilePreview?: boolean;
 }
 
-export default function MessageHeader({ title, onBack, isMobilePreview = false }: MessageHeaderProps) {
-  if (isMobilePreview) {
-    return (
-      <header className={`messages-header ${style({font: "title-lg"})}`}>
-        <div className="messages-container-header">
-          <h2 className="messages-string">{title}</h2>
-        </div>
-        <div className="heading-content-separator" role="separator" />
-      </header>
-    );
-  }
+export default function MessageHeader({ title, onBack }: MessageHeaderProps) {
   return (
     <header>
       <div className={style({ display: "flex", alignItems: "center", gap: 8, padding: 16 })}>

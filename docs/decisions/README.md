@@ -48,6 +48,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-036 | [Mobile Home Greeting](DD-036-mobile-home-greeting.md) | Feature | Approved |
 | DD-037 | [Mobile Home Static Sections](DD-037-mobile-home-static-sections.md) | Feature | Approved |
 | DD-038 | [Shared Mobile Drawer](DD-038-shared-mobile-drawer.md) | System | Approved |
+| DD-039 | [Shared Mobile Drawer Title](DD-039-shared-mobile-drawer-title.md) | System | Approved |
 
 ## Keyword Index
 

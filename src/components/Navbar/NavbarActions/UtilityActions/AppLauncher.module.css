@@ -9,27 +9,14 @@
 /* Feature content layout, independent of the shared drawer height variant. */
 .cu-app-launcher-content {
   --mobile-drawer-content-bottom-inset: 1rem;
-  padding-top: 1.5rem;
+}
+
+.cu-app-launcher-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding-inline: 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-.cu-app-launcher-content > * {
-  flex-shrink: 0;
-}
-
-.cu-app-launcher-header {
-  padding: 0 0.5rem 1rem;
-}
-
-.cu-app-launcher-title {
-  margin: 0;
-  font: inherit;
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.3;
-  color: light-dark(#292929, #e3e3e3);
 }
 
 .cu-app-launcher-grid {

@@ -11,31 +11,6 @@
   overscroll-behavior: contain;
 }
 
-.messages-menu-container .messages-container-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 16px 12px 18px;
-}
-
-.messages-menu-container .messages-string {
-  display: flex;
-  align-items: center;
-  min-height: 35px;
-  padding-right: 32px;
-  margin: 0;
-  font: inherit;
-  font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
-  font-size: 1.125rem;
-  color: light-dark(#2c2c2c, currentColor);
-}
-
-.messages-menu-container .heading-content-separator {
-  height: 2px;
-  margin-inline: 20px;
-  background-color: light-dark(#e1e1e1, #444);
-}
-
 .messages-menu-container .segment-heading {
   font: inherit;
   font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
@@ -232,10 +207,6 @@
 }
 
 @media (forced-colors: active) {
-  .messages-menu-container .heading-content-separator {
-    background-color: CanvasText;
-    forced-color-adjust: none;
-  }
   .messages-menu-container .message-container[data-focus-visible] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
