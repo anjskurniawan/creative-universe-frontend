@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import { Dialog, Modal, ModalOverlay } from "react-aria-components";
+import MobileDrawer from "@/components/MobileDrawer";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { useTheme } from "@/providers/ThemeProvider";
@@ -14,7 +14,7 @@ import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 
-import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
@@ -25,16 +25,6 @@ import styles from "./AccountMenu.module.css";
 const AccountDrawer = dynamic(() => import("./AccountDrawer"), {
   ssr: false,
   loading: () => <div role="status" className="p-4">Loading account…</div>,
-});
-
-// Match native Spectrum Popover's theme propagation across the portal.
-const drawerSurface = style({
-  ...setColorScheme(),
-  "--s2-container-bg": {
-    type: "backgroundColor",
-    value: { default: "layer-2", forcedColors: "Background" },
-  },
-  backgroundColor: "--s2-container-bg",
 });
 
 const prototypeFeedback: Record<Exclude<AccountAction, "switch-role">, string> = {
@@ -89,23 +79,25 @@ export default function AccountMenu({
     return (
       <DialogTrigger onOpenChange={open => { if (open) onPress?.(); }}>
         {trigger}
-        <ModalOverlay isDismissable className={`account-drawer-overlay ${styles["account-drawer-overlay"]}`}>
-          <Modal className={`account-drawer ${styles["account-drawer"]} ${drawerSurface({ colorScheme: theme.isDarkMode ? "dark" : "light" })}`}>
-            <Dialog aria-label="Account" className={`account-drawer-content ${styles["account-drawer-content"]}`}>
-              {({ close }) => (
-                <AccountDrawer
-                  name={name}
-                  email={email}
-                  division={getPrototypeIdentity(role ?? "creative").division}
-                  avatarSrc={avatarSrc}
-                  isDarkMode={isDarkMode ?? theme.isDarkMode}
-                  onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}
-                  onAction={key => { close(); handleAccountAction(key); }}
-                />
-              )}
-            </Dialog>
-          </Modal>
-        </ModalOverlay>
+        <MobileDrawer
+          label="Account"
+          overlayClassName="account-drawer-overlay"
+          modalClassName="account-drawer"
+          dialogClassName={`account-drawer-content ${styles["account-drawer-content"]}`}
+          inheritTextColor
+        >
+          {({ close }) => (
+            <AccountDrawer
+              name={name}
+              email={email}
+              division={getPrototypeIdentity(role ?? "creative").division}
+              avatarSrc={avatarSrc}
+              isDarkMode={isDarkMode ?? theme.isDarkMode}
+              onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}
+              onAction={key => { close(); handleAccountAction(key); }}
+            />
+          )}
+        </MobileDrawer>
       </DialogTrigger>
     );
   }

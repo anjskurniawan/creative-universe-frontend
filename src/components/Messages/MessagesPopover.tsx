@@ -4,14 +4,13 @@ import dynamic from "next/dynamic";
 
 import { useState } from "react";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import { Dialog, Modal, ModalOverlay } from "react-aria-components";
+import MobileDrawer from "@/components/MobileDrawer";
 import { useRouter } from "next/navigation";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import Email from "@react-spectrum/s2/icons/Email";
-import { useTheme } from "@/providers/ThemeProvider";
-import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageHeader from "./MessageHeader";
 import MessageFooter from "./MessageFooter";
 import { useMessages } from "./messages.state";
@@ -26,24 +25,12 @@ const MessageList = dynamic(() => import("./MessageList"), {
 const PREVIEW_LIMIT = 5;
 const MOBILE_PREVIEW_LIMIT = 15;
 
-// React Aria modals render in a portal; propagate the active Spectrum theme.
-const drawerSurface = style({
-  ...setColorScheme(),
-  "--s2-container-bg": {
-    type: "backgroundColor",
-    value: { default: "layer-2", forcedColors: "Background" },
-  },
-  backgroundColor: "--s2-container-bg",
-  color: "neutral",
-});
-
 interface MessagesPopoverProps {
   onPress?: () => void;
 }
 
 export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
   const router = useRouter();
-  const { isDarkMode } = useTheme();
   const isMobile = useMobileViewport();
   const { conversations, markRead } = useMessages();
   const [isOpen, setOpen] = useState(false);
@@ -68,17 +55,18 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
         <Tooltip>Messages</Tooltip>
       </TooltipTrigger>
       {isMobile ? (
-        <ModalOverlay isDismissable className="messages-drawer-overlay">
-          <Modal className={`messages-drawer ${drawerSurface({ colorScheme: isDarkMode ? "dark" : "light" })}`}>
-            <Dialog aria-label="Messages" className="messages-menu-container messages-drawer-content">
-              <MessageHeader title="Messages" isMobilePreview />
-              <div className="messages-drawer-body">
-                <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
-              </div>
-              <MessageFooter isMobilePreview onNavigate={() => setOpen(false)} />
-            </Dialog>
-          </Modal>
-        </ModalOverlay>
+        <MobileDrawer
+          label="Messages"
+          overlayClassName="messages-drawer-overlay"
+          modalClassName="messages-drawer"
+          dialogClassName="messages-menu-container messages-drawer-content"
+        >
+          <MessageHeader title="Messages" isMobilePreview />
+          <div className="messages-drawer-body">
+            <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
+          </div>
+          <MessageFooter isMobilePreview onNavigate={() => setOpen(false)} />
+        </MobileDrawer>
       ) : (
       <Popover placement="bottom end" aria-label="Messages" hideArrow padding="none">
         <div className={style({ width: 400, maxWidth: "full", display: "flex", flexDirection: "column" })}>

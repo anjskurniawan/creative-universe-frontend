@@ -3,10 +3,8 @@
 import dynamic from "next/dynamic";
 
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import { Dialog, Modal, ModalOverlay } from "react-aria-components";
+import MobileDrawer from "@/components/MobileDrawer";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
-import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { useTheme } from "@/providers/ThemeProvider";
 import styles from "./AppLauncher.module.css";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
@@ -18,24 +16,12 @@ const AppLauncherDrawer = dynamic(() => import("./AppLauncherDrawer"), {
   loading: () => <div role="status" className="p-4">Loading apps…</div>,
 });
 
-const drawerSurface = style({
-  ...setColorScheme(),
-  "--s2-container-bg": {
-    type: "backgroundColor",
-    value: { default: "layer-2", forcedColors: "Background" },
-  },
-  backgroundColor: "--s2-container-bg",
-  color: "neutral",
-});
-
 interface AppLauncherProps {
   onPress?: () => void;
 }
 
 export default function AppLauncher({ onPress }: AppLauncherProps) {
   const isMobile = useMobileViewport();
-  const { isDarkMode } = useTheme();
-  const colorScheme = isDarkMode ? "dark" : "light";
 
   if (isMobile) {
     return (
@@ -46,16 +32,15 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           </ActionButton>
           <Tooltip>Apps</Tooltip>
         </TooltipTrigger>
-        <ModalOverlay isDismissable className={`cu-app-launcher-overlay ${styles["cu-app-launcher-overlay"]}`}>
-          <Modal
-            data-color-scheme={colorScheme}
-            className={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]} ${drawerSurface({ colorScheme })}`}
-          >
-            <Dialog aria-label="Apps launcher" className={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}>
-              <AppLauncherDrawer />
-            </Dialog>
-          </Modal>
-        </ModalOverlay>
+        <MobileDrawer
+          label="Apps launcher"
+          overlayClassName="cu-app-launcher-overlay"
+          modalClassName={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]}`}
+          dialogClassName="cu-app-launcher-content"
+          variant="content"
+        >
+          <AppLauncherDrawer />
+        </MobileDrawer>
       </DialogTrigger>
     );
   }

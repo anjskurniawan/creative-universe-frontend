@@ -1,43 +1,9 @@
 /* DD-035: content-sized mobile app launcher, measured Adobe reference. */
-.cu-app-launcher-overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  isolation: isolate;
-  background-color: rgb(0 0 0 / 40%);
-}
-
 .cu-app-launcher-drawer {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 600px;
-  max-height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
-  border-radius: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1.5rem 1rem max(1rem, env(safe-area-inset-bottom, 0px));
-  --s2-scale: 1;
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: "Adobe Clean", var(--s2-font-family-sans), "Trebuchet MS", sans-serif;
   font-size: 1rem;
   line-height: 1.2;
-}
-
-/* The application theme, not the OS preference, controls portaled content.
-   Keep Spectrum's setColorScheme macro for its token compatibility variables. */
-.cu-app-launcher-drawer[data-color-scheme="light"] {
-  color-scheme: light;
-}
-
-.cu-app-launcher-drawer[data-color-scheme="dark"] {
-  color-scheme: dark;
-}
-
-.cu-app-launcher-content {
-  outline: none;
-  min-width: 0;
 }
 
 .cu-app-launcher-header {
@@ -209,39 +175,4 @@
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
-}
-
-.cu-app-launcher-overlay[data-entering] {
-  animation: cu-app-launcher-fade 200ms linear both;
-}
-
-.cu-app-launcher-overlay[data-exiting] {
-  animation: cu-app-launcher-fade 130ms ease-in-out reverse both;
-}
-
-.cu-app-launcher-drawer[data-entering] {
-  animation: cu-app-launcher-slide 200ms linear both;
-}
-
-.cu-app-launcher-drawer[data-exiting] {
-  animation: cu-app-launcher-slide 130ms ease-in-out reverse both;
-}
-
-@keyframes cu-app-launcher-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes cu-app-launcher-slide {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cu-app-launcher-overlay[data-entering],
-  .cu-app-launcher-overlay[data-exiting],
-  .cu-app-launcher-drawer[data-entering],
-  .cu-app-launcher-drawer[data-exiting] {
-    animation: none;
-  }
 }

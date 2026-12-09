@@ -4,43 +4,6 @@
   font-family: var(--s2-font-family-sans), sans-serif;
 }
 
-.messages-drawer-overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  isolation: isolate;
-  background-color: rgb(0 0 0 / 40%);
-}
-
-.messages-drawer {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 600px;
-  height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
-  max-height: 100%;
-  border-radius: 0;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
-  overflow: hidden;
-}
-
-.messages-drawer-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  outline: none;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-.messages-drawer-content > header,
-.messages-drawer-content > footer {
-  flex-shrink: 0;
-}
-
 .messages-drawer-body {
   flex: 1;
   min-height: 0;
@@ -266,41 +229,6 @@
 .messages-menu-container .messages-view-all[data-focus-visible] {
   outline: 2px solid #2680eb;
   outline-offset: 2px;
-}
-
-.messages-drawer-overlay[data-entering] {
-  animation: messages-backdrop-in 200ms linear both;
-}
-
-.messages-drawer-overlay[data-exiting] {
-  animation: messages-backdrop-in 130ms ease-in-out reverse both;
-}
-
-.messages-drawer[data-entering] {
-  animation: messages-drawer-in 200ms linear both;
-}
-
-.messages-drawer[data-exiting] {
-  animation: messages-drawer-in 130ms ease-in-out reverse both;
-}
-
-@keyframes messages-backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes messages-drawer-in {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .messages-drawer-overlay[data-entering],
-  .messages-drawer-overlay[data-exiting],
-  .messages-drawer[data-entering],
-  .messages-drawer[data-exiting] {
-    animation: none;
-  }
 }
 
 @media (forced-colors: active) {

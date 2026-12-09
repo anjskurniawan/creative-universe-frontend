@@ -11,45 +11,6 @@
   }
 }
 
-/* Mobile drawer: React Aria owns modality, dismissal, and focus restoration. */
-.notification-drawer-overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  isolation: isolate;
-  background-color: rgba(0, 0, 0, 0.4);
-}
-
-.notification-drawer {
-  width: 100%;
-  max-width: 600px;
-  /* 100px top reveal on the reference viewport; shrink it on short screens. */
-  height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
-  border-radius: 0;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
-  max-height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.notification-drawer-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  outline: none;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-.notification-drawer-content > header,
-.notification-drawer-content > footer {
-  flex-shrink: 0;
-}
-
 .notification-drawer-body {
   flex: 1;
   min-height: 0;
@@ -60,41 +21,6 @@
 .notification-drawer-body .notification-list-preview {
   max-height: none;
   overflow: visible;
-}
-
-.notification-drawer-overlay[data-entering] {
-  animation: notification-backdrop-in 200ms linear both;
-}
-
-.notification-drawer-overlay[data-exiting] {
-  animation: notification-backdrop-in 130ms ease-in-out reverse both;
-}
-
-.notification-drawer[data-entering] {
-  animation: notification-drawer-in 200ms linear both;
-}
-
-.notification-drawer[data-exiting] {
-  animation: notification-drawer-in 130ms ease-in-out reverse both;
-}
-
-@keyframes notification-backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes notification-drawer-in {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .notification-drawer-overlay[data-entering],
-  .notification-drawer-overlay[data-exiting],
-  .notification-drawer[data-entering],
-  .notification-drawer[data-exiting] {
-    animation: none;
-  }
 }
 
 /* Quiet mobile navigation action; retain Spectrum's native link and focus behavior. */

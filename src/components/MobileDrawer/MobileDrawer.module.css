@@ -1,0 +1,97 @@
+/* DD-030, DD-031, DD-032, DD-034 and DD-035: approved mobile drawer frames. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  isolation: isolate;
+  background-color: rgb(0 0 0 / 40%);
+}
+
+.drawer {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 0;
+  --mobile-drawer-available-height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
+}
+
+.full {
+  display: flex;
+  flex-direction: column;
+  height: var(--mobile-drawer-available-height);
+  max-height: 100%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+  overflow: hidden;
+}
+
+/* DD-035: content-sized launcher scrolls at the modal and retains scale 1. */
+.contentSized {
+  box-sizing: border-box;
+  max-height: var(--mobile-drawer-available-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem 1rem max(1rem, env(safe-area-inset-bottom, 0px));
+  --s2-scale: 1;
+}
+
+.contentSized[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+.contentSized[data-color-scheme="dark"] {
+  color-scheme: dark;
+}
+
+.dialog {
+  min-width: 0;
+  outline: none;
+}
+
+.fullDialog {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.fullDialog > header,
+.fullDialog > footer {
+  flex-shrink: 0;
+}
+
+.overlay[data-entering] {
+  animation: backdrop-in 200ms linear both;
+}
+
+.overlay[data-exiting] {
+  animation: backdrop-in 130ms ease-in-out reverse both;
+}
+
+.drawer[data-entering] {
+  animation: drawer-in 200ms linear both;
+}
+
+.drawer[data-exiting] {
+  animation: drawer-in 130ms ease-in-out reverse both;
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawer-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[data-entering],
+  .overlay[data-exiting],
+  .drawer[data-entering],
+  .drawer[data-exiting] {
+    animation: none;
+  }
+}
