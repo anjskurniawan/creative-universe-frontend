@@ -1,7 +1,6 @@
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ActionMenu } from "@react-spectrum/s2/ActionMenu";
 import { Menu, MenuItem, MenuTrigger } from "@react-spectrum/s2/Menu";
-import More from "@react-spectrum/s2/icons/More";
 import "./NotificationActions.css";
 
 interface NotificationActionsProps {
@@ -30,7 +29,12 @@ export default function NotificationActions({isRead, name, size = "M", isCompact
     return (
       <MenuTrigger align="end">
         <ActionButton size={size} isQuiet aria-label={label}>
-          <More />
+          {/* Legacy Spectrum artwork from the owner's inspected Adobe reference. */}
+          <svg className="notification-more-icon" viewBox="0 0 36 36" focusable="false" aria-hidden="true">
+            <circle cx="18" cy="18" r="4.1" />
+            <circle cx="30" cy="18" r="4.1" />
+            <circle cx="6" cy="18" r="4.1" />
+          </svg>
         </ActionButton>
         <Menu UNSAFE_className="notification-actions-menu ">{items}</Menu>
       </MenuTrigger>

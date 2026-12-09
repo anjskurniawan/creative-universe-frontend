@@ -50,6 +50,8 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
   const unreadEmphasis = isCompact ? "notification-actor" : item.isRead ? undefined : style({ fontWeight: "bold" });
   const reference = isCompact ? item.mobileReference : undefined;
+  const displayName = reference?.name ?? item.name;
+  const displayMessage = reference?.message ?? item.message;
   const image = reference ? (
     <Image src={reference.avatar} alt="" width={138} height={138}
       UNSAFE_className="avatar-icon "
@@ -62,7 +64,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       styles={style({width: 40, borderRadius: "default"})} />
   );
   const actions = (
-    <NotificationActions name={item.name} isRead={item.isRead} size={actionSize} isCompact={isCompact}
+    <NotificationActions name={displayName} isRead={item.isRead} size={actionSize} isCompact={isCompact}
       onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
   );
 
@@ -88,7 +90,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
           {isCompact ? (
             <>
               <div className="content notification-content">
-                <div><span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}</div>
+                <div><span className={unreadEmphasis}>{displayName}</span>{" "}{displayMessage}</div>
               </div>
               <div className="time-string"><span>{item.time}</span></div>
             </>
@@ -104,7 +106,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
                 : style({font: "detail", margin: 0})}>{item.time}</p>
             </>
           )}
-          <span role="status" className="sr-only">{item.name}: {readStatus}</span>
+          <span role="status" className="sr-only">{displayName}: {readStatus}</span>
         </div>
         <div className={isCompact ? "notification-item-actions morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           {isCompact ? <div className="morebutton">{actions}</div> : actions}

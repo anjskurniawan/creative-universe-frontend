@@ -33,6 +33,8 @@ export const initialNotifications: Notification[] = [
     image: "/notifications/avatar-jordan.svg",
     // Temporary visual comparison only; keep the original prototype asset as fallback.
     mobileReference: {
+      name: "Bagus Chalid A Rahman",
+      message: "followed your work",
       avatar: "https://pps.services.adobe.com/api/profile/CA47514E4FBE2C110A490D45@AdobeID/image/e88380e5-3499-4d14-8c3d-0dfc2b7d7d5b/138",
       serviceIcon: "https://prod.adobeccstatic.com/unc/assets/behance_icon@2x-2UlR8o4.png",
     },
