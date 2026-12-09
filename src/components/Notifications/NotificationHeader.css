@@ -20,7 +20,7 @@
     padding: 16px 16px 12px 18px;
   }
 
-  .notification-container [data-notification-preview="true"] > .notifications-container-header > .notification-string {
+  .notification-menu-container [data-notification-preview="true"] > .notifications-container-header > .notification-string {
     display: flex;
     align-items: center;
     min-height: 35px;
@@ -33,14 +33,14 @@
 }
 
 /* Adobe notification reference: a 2px separator with 20px inline inset. */
-.notification-container .heading-content-separator {
+.notification-menu-container .heading-content-separator {
   height: 2px;
   margin-inline: 20px;
   background-color: light-dark(#e1e1e1, #444);
 }
 
 @media (forced-colors: active) {
-  .notification-container .heading-content-separator {
+  .notification-menu-container .heading-content-separator {
     background-color: CanvasText;
     forced-color-adjust: none;
   }

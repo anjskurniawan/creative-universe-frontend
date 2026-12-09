@@ -29,7 +29,7 @@
   display: none;
 }
 
-/* The nested Spectrum menu is portaled outside notification-container.
+/* The nested Spectrum menu is portaled outside notification-menu-container.
    Apply the measured mobile reference only to its explicit local class. */
 .notification-actions-menu {
   box-sizing: border-box;

@@ -136,14 +136,18 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
     </>
   );
 
+  const ItemContainer = isCompact ? "div" : "article";
+
   return (
-    <article
-      className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}
+    <ItemContainer
+      id={isCompact ? `notificationContainer_${item.id}_${previewId}` : undefined}
+      role={isCompact ? "article" : undefined}
+      className={`${isCompact ? "notification-container" : rowStyle} ${stateStyle}`}
       data-read={isCompact ? item.isRead : undefined}
       tabIndex={isCompact ? 0 : undefined}
       aria-label={isCompact ? `${displayName} ${displayMessage} ${item.time}, ${readStatus}` : undefined}
     >
       {isCompact ? <div className="notification-timeline">{content}</div> : content}
-    </article>
+    </ItemContainer>
   );
 }

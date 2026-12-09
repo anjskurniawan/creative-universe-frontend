@@ -19,7 +19,7 @@ Use viewport-based selection of the existing Spectrum 2 scales in an explicitly 
 | Below 768px | 1.25 | 17 |
 | 768px and above | 1 | 14 |
 
-Reference implementation: [NotificationPopover.css](../../src/components/Notifications/NotificationPopover.css), selector `.notification-container`, commit `3f5d0f1`. The local CSS custom properties are `--s2-scale` and `--s2-font-size-base`. The existing Adobe Clean font preference is separate from the scaling fix.
+Reference implementation: [NotificationPopover.css](../../src/components/Notifications/NotificationPopover.css), selector `.notification-menu-container` (renamed from `.notification-container`; original implementation commit `3f5d0f1`). The local CSS custom properties are `--s2-scale` and `--s2-font-size-base`. The existing Adobe Clean font preference is separate from the scaling fix.
 
 ## Keyword Workflow
 

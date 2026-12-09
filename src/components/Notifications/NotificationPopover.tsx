@@ -50,7 +50,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
       {isMobile ? (
         <ModalOverlay isDismissable className="notification-drawer-overlay">
           <Modal className={`notification-drawer ${style({backgroundColor: "layer-2"})}`}>
-            <Dialog aria-label="Notifications" className="notification-container notification-drawer-content">
+            <Dialog aria-label="Notifications" className="notification-menu-container notification-drawer-content">
               {({close}) => (
                 <>
                   <NotificationHeader isPreview />
@@ -65,7 +65,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
         </ModalOverlay>
       ) : (
         <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">
-          <div className={`notification-container ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
+          <div className={`notification-menu-container ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
             <NotificationHeader isPreview />
             <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
             <NotificationFooter />
