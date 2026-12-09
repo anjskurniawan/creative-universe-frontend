@@ -1,0 +1,8 @@
+/* Keep the personal attention trigger visually quiet during pointer interaction.
+   Retain native keyboard focus, pressed behavior, and forced-colors styling. */
+@media (forced-colors: none) {
+  .personal :global(#attention-heading > button:is([data-hovered], [data-pressed]):not([data-focus-visible])) {
+    background-color: transparent;
+    color: inherit;
+  }
+}

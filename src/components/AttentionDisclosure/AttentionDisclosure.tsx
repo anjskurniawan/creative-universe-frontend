@@ -3,6 +3,7 @@
 import { useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Disclosure, DisclosureTitle, DisclosurePanel } from "@react-spectrum/s2/Disclosure";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import styles from "./AttentionDisclosure.module.css";
 
 interface AttentionDisclosureProps {
   headingId: string;
@@ -59,7 +60,7 @@ export default function AttentionDisclosure({ headingId, title, count, countLabe
   }
 
   return (
-    <section aria-labelledby={headingId} className="min-w-0">
+    <section aria-labelledby={headingId} className={`min-w-0${headingId === "attention-heading" ? ` ${styles.personal}` : ""}`}>
       <Disclosure
         isQuiet
         size="M"

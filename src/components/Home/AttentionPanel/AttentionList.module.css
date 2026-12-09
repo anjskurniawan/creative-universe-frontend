@@ -19,3 +19,11 @@
     color: var(--attention-foreground);
   }
 }
+
+/* The first child of Spectrum's row wrapper is the native background layer.
+   Suppress pointer feedback without touching the separate keyboard focus ring. */
+@media (forced-colors: none) {
+  .list :global([role="row"]:is([data-hovered], [data-pressed]) > [role="gridcell"] > div > div:first-child) {
+    background-color: transparent;
+  }
+}
