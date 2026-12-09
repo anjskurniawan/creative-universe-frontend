@@ -42,25 +42,62 @@ export default function HomePromptSuggestions({ resizeAnimationRef, suggestions,
     const title = region.querySelector("h3");
     const buttons = Array.from(region.querySelectorAll("button"));
     const elements = title ? [title, ...buttons] : buttons;
-    const height = region.getBoundingClientRect().height;
+    if (elements.length === 0) return;
+
+    const bounds = region.getBoundingClientRect();
     const parent = region.parentElement;
     const gap = parent ? parseFloat(getComputedStyle(parent).rowGap) || 0 : 0;
     const easing = "cubic-bezier(0.4, 0, 0.2, 1)";
+    const revealDuration = 450;
+    const stagger = 550;
+    const totalDuration = (elements.length - 1) * stagger + revealDuration;
+
+    // Measure the native wrapped layout before applying any animations.
+    // Grow only as far as the next visible element, rather than reserving
+    // the entire list height before its individual suggestions appear.
+    const bottoms = elements.map(element => element.getBoundingClientRect().bottom - bounds.top);
+    let visibleHeight = 0;
+    const heightFrames: Keyframe[] = [{
+      offset: 0,
+      height: "0px",
+      marginBlockEnd: `-${gap}px`,
+      overflow: "clip",
+      easing,
+    }];
+
+    elements.forEach((_, index) => {
+      if (index > 0) {
+        heightFrames.push({
+          offset: index * stagger / totalDuration,
+          height: `${visibleHeight}px`,
+          marginBlockEnd: "0px",
+          overflow: "clip",
+          easing,
+        });
+      }
+
+      // Suggestions on the same wrapped row share its height.
+      visibleHeight = index === elements.length - 1
+        ? bounds.height
+        : Math.min(bounds.height, Math.max(visibleHeight, bottoms[index]));
+
+      heightFrames.push({
+        offset: (index * stagger + revealDuration) / totalDuration,
+        height: `${visibleHeight}px`,
+        marginBlockEnd: "0px",
+        overflow: "clip",
+        easing,
+      });
+    });
 
     const animations = [
-      region.animate(
-        [
-          { height: "0px", marginBlockEnd: `-${gap}px`, overflow: "clip" },
-          { height: `${height}px`, marginBlockEnd: "0px", overflow: "clip" },
-        ],
-        { duration: 600, easing }
-      ),
+      region.animate(heightFrames, { duration: totalDuration, easing: "linear" }),
       ...elements.map((element, index) => element.animate(
         [
           { opacity: 0, translate: element === title ? "0 32px" : "0 24px", visibility: "hidden" },
           { opacity: 1, translate: "0 0", visibility: "visible" },
         ],
-        { duration: 450, delay: index * 550, easing, fill: "backwards" }
+        { duration: revealDuration, delay: index * stagger, easing, fill: "backwards" }
       )),
     ];
 
