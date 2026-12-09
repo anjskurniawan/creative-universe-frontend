@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { AppShell } from "@/components/Layout";
+import { AppShell, Container } from "@/components/Layout";
 import ConversationPanel from "./ConversationPanel";
 import MessageThread from "./MessageThread";
 import { useMessages } from "./messages.state";
@@ -204,7 +204,7 @@ export default function MessagesPage() {
       className={selected ? "flex h-dvh min-h-0 w-full flex-col overflow-hidden max-md:fixed max-md:inset-x-0 max-md:top-0" : "contents"}
     >
       <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? "h-full max-h-full min-h-0! overflow-hidden" : "md:h-dvh md:max-h-dvh md:overflow-hidden"}>
-        <main className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
+        <Container variant="full" className={`flex min-h-0 min-w-0 flex-1 flex-col md:flex-row md:overflow-hidden ${selected ? "overflow-hidden" : ""} ${style({ backgroundColor: "layer-1" })}`}>
           <div ref={listPanel} className={`min-h-0 min-w-0 flex-1 flex-col md:flex md:w-[320px] md:flex-none md:overflow-hidden md:border-r md:border-solid ${selected ? "hidden" : "flex"} ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
             <ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />
           </div>
@@ -215,7 +215,7 @@ export default function MessagesPage() {
               <div className={`flex flex-1 items-center justify-center p-6 ${style({ font: "body", color: "gray-700" })}`}>Select a conversation to get started.</div>
             )}
           </section>
-        </main>
+        </Container>
       </AppShell>
     </div>
   );
