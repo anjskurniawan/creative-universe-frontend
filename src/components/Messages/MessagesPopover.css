@@ -111,12 +111,44 @@
   box-shadow: inset 0 0 0 2px #2680eb;
 }
 
-.messages-menu-container .message-avatar {
+.messages-menu-container .avatar {
   display: block;
+  box-sizing: border-box;
   width: 40px;
   height: 40px;
   flex: 0 0 40px;
   margin: 0 12px 5px 0;
+}
+
+.messages-menu-container .avatar > .image-container {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 1.6px solid transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.messages-menu-container .avatar img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Match the reference class on the bitmap itself, without an Image wrapper. */
+.messages-menu-container .avatar img.avatar-icon {
+  display: inline;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: top;
 }
 
 .messages-menu-container .message-body {

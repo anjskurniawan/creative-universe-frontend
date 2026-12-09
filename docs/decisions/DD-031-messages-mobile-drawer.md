@@ -7,7 +7,11 @@ Status: Approved (design direction; implementation awaiting owner QA)
 
 Use the owner-approved Notifications mobile drawer (DD-030) as the visual and interaction baseline for the navbar Messages menu below 768px. Match the drawer proportions, backdrop, motion, viewport-based native Spectrum scale, header geometry, edge-to-edge item density, 40px avatar, neutral state surfaces, focus indication and quiet right-aligned footer without a divider.
 
-Keep a single conversation list, the existing five-item preview limit, original message data, native unread badge, row-button semantics, markRead and navigation to the actual conversation route. Adapt sender and preview to separate lines, timestamp below, and unread indicator at the end; these are initial Messages-specific layout choices for owner QA, not measured Adobe message reference styles. Retain the native Spectrum Avatar and LinkButton, React Aria modality and press behavior, and semantic local DOM classes.
+Keep a single conversation list, the existing five-item preview limit, original message data, native unread badge, row-button semantics, markRead and navigation to the actual conversation route. Adapt sender and preview to separate lines, timestamp below, and unread indicator at the end; these are initial Messages-specific layout choices for owner QA, not measured Adobe message reference styles. Retain the native Spectrum LinkButton, React Aria modality and press behavior, and semantic local DOM classes.
+
+## Mobile avatar structure
+
+At the owner's request, use the approved Notifications avatar structure and measured local styles for the mobile Messages preview: avatar > image-container > img.avatar-icon. Use span wrappers instead of divs because the conversation row is a native button and must contain phrasing content. Match the 40px avatar footprint, 44px image-container, 1.6px transparent border, 40px circular image, object-fit cover and 12px end/5px bottom margins. The direct img retains the conversation's existing avatarSrc and empty alternative text because the row already has an accessible conversation name. No notification service badge or stacked project imagery is added. Desktop and full-page Spectrum Avatar usage stays unchanged. No change to the approved Notifications implementation.
 
 ## Scope
 

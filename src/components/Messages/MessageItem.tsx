@@ -64,8 +64,11 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
         data-conversation-id={item.id}
         data-read={item.isRead}
       >
-        <span className="message-avatar">
-          <Avatar src={item.avatarSrc} size={40} alt="" />
+        <span className="avatar">
+          <span className="image-container">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="avatar-icon" src={item.avatarSrc} alt="" width={40} height={40} />
+          </span>
         </span>
         <span className="message-body">
           <span className="message-content">
