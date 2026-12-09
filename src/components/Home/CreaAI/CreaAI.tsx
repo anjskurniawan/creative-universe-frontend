@@ -47,8 +47,7 @@ export default function CreaAI({ role = "creative", isCollapsible = true, isExpa
 
   if (!isCollapsible) {
     return (
-      <section aria-labelledby="crea-ai-heading" className="flex min-w-0 flex-col gap-2" onFocusCapture={onFocus} onBlurCapture={onBlur}>
-        <h2 id="crea-ai-heading" className={style({ font: "title", fontWeight: "medium", color: "heading" })}>Crea AI</h2>
+      <section aria-label="Crea AI" className="min-w-0" onFocusCapture={onFocus} onBlurCapture={onBlur}>
         {content}
       </section>
     );
