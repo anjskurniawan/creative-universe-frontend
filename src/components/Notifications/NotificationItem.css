@@ -16,6 +16,22 @@
   font-weight: 400;
 }
 
+/* Only apply states verified in the Adobe capture. Keep native unread and
+   hover colors until their reference states can be measured separately. */
+.notification-container .notification-item[data-read="true"]:not(:hover) {
+  background-color: light-dark(#ffffff, transparent);
+}
+
+.notification-container .notification-item[data-read="true"]:active:not(:has(button:active, a:active, [data-pressed])) {
+  background-color: light-dark(#f8f8f8, #323232);
+}
+
+.notification-container .notification-item:focus-visible {
+  border-radius: 4px;
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2680eb;
+}
+
 .notification-container .notification-timeline {
   display: flex;
   flex-direction: column;
@@ -151,6 +167,9 @@
   flex-shrink: 0;
   height: 32px;
   padding: 0;
+  cursor: pointer;
+  transition: background-color 130ms ease-out, border-color 130ms ease-out,
+    color 130ms ease-out, box-shadow 130ms ease-out;
 }
 
 .notification-container .notification-item-actions .morebutton button {
@@ -183,9 +202,21 @@
   width: 32px;
 }
 
+.notification-container .notification-item-actions .chevronbutton {
+  border: 0.8px solid transparent;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-block-end: -6px;
+}
+
 .notification-container .notification-item-actions .chevronbutton svg {
   width: 18px;
   height: 18px;
+  transition: transform 30ms ease-in;
+}
+
+.notification-container .notification-item-actions .chevronbutton[aria-expanded="true"] svg {
+  transform: rotate(-90deg);
 }
 
 /* Reference legacy Spectrum artwork, centered in the measured icon box. */
@@ -204,7 +235,21 @@
   color: light-dark(#6e6e6e, currentColor);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .notification-container .notification-item-actions button,
+  .notification-container .notification-item-actions .chevronbutton svg {
+    transition: none;
+  }
+}
+
 @media (forced-colors: active) {
+  .notification-container .notification-item:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+
   .notification-container .notification-content,
   .notification-container .time-string,
   .notification-container .notification-item-actions button {

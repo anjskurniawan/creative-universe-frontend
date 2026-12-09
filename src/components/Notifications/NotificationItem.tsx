@@ -115,7 +115,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isCompact
-                ? (isExpanded ? <ChevronDown /> : <ChevronLeft />)
+                ? <ChevronLeft />
                 : (isExpanded ? <ChevronUp /> : <ChevronDown />)}
             </ActionButton>
           )}
@@ -134,7 +134,12 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   );
 
   return (
-    <article className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}>
+    <article
+      className={`${isCompact ? "notification-item" : rowStyle} ${stateStyle}`}
+      data-read={isCompact ? item.isRead : undefined}
+      tabIndex={isCompact ? 0 : undefined}
+      aria-label={isCompact ? `${displayName} ${displayMessage} ${item.time}, ${readStatus}` : undefined}
+    >
       {isCompact ? <div className="notification-timeline">{content}</div> : content}
     </article>
   );
