@@ -4,7 +4,7 @@ import OpenIn from "@react-spectrum/s2/icons/OpenIn";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { ProjectPreview } from "./notifications.types";
 
-export default function NotificationPreview({project}: {project: ProjectPreview}) {
+export default function NotificationPreview({project, isPreview}: {project: ProjectPreview; isPreview: boolean}) {
   return (
     <div className={style({backgroundColor: "layer-2", borderRadius: "default", padding: 8, display: "flex", flexDirection: "column", gap: 8})}>
       <div className={style({display: "flex", gap: 8})}>
@@ -16,13 +16,15 @@ export default function NotificationPreview({project}: {project: ProjectPreview}
         ))}
       </div>
       <div className={style({display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8})}>
-        <span className={style({font: "title-sm"})}>{project.title}</span>
+        <span className={isPreview ? style({font: "title-xs"}) : style({font: "title-sm"})}>{project.title}</span>
         {project.href ? (
           <LinkButton size="S" variant="secondary" href={project.href} aria-label={`Open ${project.title}`}>
             <OpenIn />
           </LinkButton>
         ) : (
-          <span className={style({ font: "detail", color: "gray-700" })}>Preview only</span>
+          <span className={isPreview
+            ? style({font: "detail-sm", color: "gray-700"})
+            : style({font: "detail", color: "gray-700"})}>Preview only</span>
         )}
       </div>
     </div>
