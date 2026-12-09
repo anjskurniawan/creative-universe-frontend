@@ -8,8 +8,8 @@ interface AppIconProps {
 
 export default function AppIcon({
   color = "#593DDF",
-  width = 20,
-  height = 22,
+  width = 29,
+  height = 32,
 }: AppIconProps) {
   return (
     <Link href="/" aria-label="Creative Universe">
