@@ -1,8 +1,7 @@
 "use client";
 
-import { SideNavPanel } from "@react-spectrum/s2/SideNavPanel";
+import { SideNav as SpectrumSideNav, SideNavPanel } from "@react-spectrum/s2/SideNavPanel";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import SideNav from "@/components/SideNav";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import SideNavOverlay from "./SideNavOverlay";
 import type { AppSideNavProps } from "./appSideNav.types";
@@ -18,9 +17,9 @@ export default function AppSideNav({
     <>
       {createAction && <div className="shrink-0">{createAction}</div>}
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <SideNav label={label} selectedRoute={selectedRoute} defaultExpandedKeys={defaultExpandedKeys}>
-          {children}
-        </SideNav>
+        <SpectrumSideNav<object> aria-label={label} selectedRoute={selectedRoute} defaultExpandedKeys={defaultExpandedKeys}>
+          {children ?? <></>}
+        </SpectrumSideNav>
       </div>
       {endContent && <div className="shrink-0">{endContent}</div>}
     </>

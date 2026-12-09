@@ -1,7 +1,8 @@
 # DD-053: Side Navigation Foundations
 
 Date: 2026-12-09
-Status: Approved
+Status: Superseded
+Superseded by: [DD-054](DD-054-app-side-nav-focus.md)
 
 ## Decision
 
