@@ -2,9 +2,11 @@ import type { ComponentProps } from "react";
 import type { SideNavPanel, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
 
 export type StateControl = "panel" | "hamburger";
+export type MinimizedStyle = "partial" | "full";
 
 export interface AppSideNavState {
   stateControl: StateControl;
+  minimizedStyle: MinimizedStyle;
   isMobile: boolean;
   mobileOpen: boolean;
   onMobileOpenChange: (open: boolean) => void;

@@ -16,10 +16,12 @@ export default function AppSideNav({
   styles,
   state,
 }: AppSideNavProps) {
+  const full = !state.isMobile && state.minimizedStyle === "full";
+  const externalControl = !state.isMobile && state.stateControl === "hamburger";
   const panel = (
     <SideNavPanel
       styles={state.isMobile ? mobilePanel : styles}
-      isCollapsed={state.isMobile ? false : state.isCollapsed}
+      isCollapsed={state.isMobile || full ? false : state.isCollapsed}
       onCollapsedChange={collapsed => {
         if (state.isMobile) {
           if (collapsed) state.onMobileOpenChange(false);
@@ -27,7 +29,7 @@ export default function AppSideNav({
           state.onCollapsedChange(collapsed);
         }
       }}
-      UNSAFE_className={!state.isMobile && state.stateControl === "hamburger" ? `${css.externalControl} ` : undefined}
+      UNSAFE_className={externalControl ? `${css.externalControl} ` : undefined}
     >
       <SideNav<object>
         aria-label={label}
@@ -49,6 +51,10 @@ export default function AppSideNav({
         {panel}
       </SideNavOverlay>
     );
+  }
+
+  if (full) {
+    return <div className={css.full} hidden={state.isCollapsed}>{panel}</div>;
   }
 
   return panel;
