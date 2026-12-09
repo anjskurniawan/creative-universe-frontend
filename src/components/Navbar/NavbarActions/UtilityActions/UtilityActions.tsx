@@ -1,6 +1,6 @@
 import AppLauncher from "./AppLauncher";
-import Messages from "@/components/Messages";
-import NotificationCenter from "@/components/Notifications";
+import MessagesPopover from "@/components/Messages";
+import NotificationPopover from "@/components/Notifications";
 
 export type UtilityAction = "apps" | "messages" | "notifications";
 
@@ -11,8 +11,8 @@ interface UtilityActionsProps {
 export default function UtilityActions({ onAction }: UtilityActionsProps) {
   return (
     <div className="navbar-utility-actions flex items-center gap-0.5">
-      <NotificationCenter onPress={() => onAction?.("notifications")} />
-      <Messages onPress={() => onAction?.("messages")} />
+      <NotificationPopover onPress={() => onAction?.("notifications")} />
+      <MessagesPopover onPress={() => onAction?.("messages")} />
       <AppLauncher onPress={() => onAction?.("apps")} />
     </div>
   );
