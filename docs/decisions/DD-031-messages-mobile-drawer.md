@@ -25,6 +25,10 @@ At the owner's request, group the mobile navbar preview into Today and Earlier u
 
 Navbar Messages mobile preview only. Desktop popover, Notifications approved baseline, full Messages page, conversation list density (DD-012/DD-013), thread, composer, state and backend scope remain unchanged. Keep the mobile CSS local; do not refactor the approved Notifications implementation during this pass.
 
+## Mobile color scheme propagation
+
+At the owner's request, apply the active application theme to the portaled mobile Messages modal using Spectrum's setColorScheme macro, layer-2 container background and semantic neutral text color. This follows the Account drawer correction in DD-034. Existing light-dark() styles for rows, headings, separators and state surfaces now resolve against the explicit modal color scheme. Preserve the measured light-mode geometry, typography, existing dark-mode color values, global scale, desktop popover and interaction behavior. Browser verification of both themes remains pending.
+
 ## Validation
 
 Source changes only. Owner visual QA, lint, TypeScript, build, touch emulation stability, focus restoration, route navigation and breakpoint transitions remain pending.

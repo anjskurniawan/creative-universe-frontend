@@ -82,6 +82,10 @@ At the owner's request, omit the mobile drawer footer divider and align the exis
 
 At the owner's request, use semantic local class names notification-footer, notification-footer-actions, notification-view-all and notification-view-all-label for the mobile footer. Replace the filled gray pill with a transparent quiet-style native Spectrum LinkButton, using scoped CSS because LinkButton has no isQuiet prop in S2 1.9.0. Use 14px medium text, a minimum 40px target, 12px horizontal button padding, 4px radius, neutral hover/pressed feedback and a visible focus ring. Retain generated Spectrum classes, actual link navigation, drawer dismissal, right alignment and 12px footer padding; desktop unchanged. These visual values are CU design choices rather than measured Adobe footer values.
 
+## Mobile color scheme propagation
+
+At the owner's request, apply the active application theme to the portaled mobile Notifications modal using Spectrum's setColorScheme macro, layer-2 container background and semantic neutral text color. This follows the Account drawer correction in DD-034. Existing light-dark() styles for rows, headings, separators and state surfaces now resolve against the explicit modal color scheme. Preserve the measured light-mode geometry, typography, existing dark-mode color values, global scale, desktop popover and interaction behavior. Browser verification of both themes remains pending.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.

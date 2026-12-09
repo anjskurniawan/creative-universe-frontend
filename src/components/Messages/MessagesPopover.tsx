@@ -7,7 +7,8 @@ import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import Email from "@react-spectrum/s2/icons/Email";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { useTheme } from "@/providers/ThemeProvider";
+import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageHeader from "./MessageHeader";
 import MessageList from "./MessageList";
 import MessageFooter from "./MessageFooter";
@@ -18,6 +19,18 @@ import "./MessagesPopover.css";
 const PREVIEW_LIMIT = 5;
 const MOBILE_PREVIEW_LIMIT = 15;
 const mobileQuery = "(width < 768px)";
+
+// React Aria modals render in a portal; propagate the active Spectrum theme.
+const drawerSurface = style({
+  ...setColorScheme(),
+  "--s2-container-bg": {
+    type: "backgroundColor",
+    value: { default: "layer-2", forcedColors: "Background" },
+  },
+  backgroundColor: "--s2-container-bg",
+  color: "neutral",
+});
+
 
 function subscribeMobile(listener: () => void) {
   const media = window.matchMedia(mobileQuery);
@@ -39,6 +52,7 @@ interface MessagesPopoverProps {
 
 export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
   const router = useRouter();
+  const { isDarkMode } = useTheme();
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const { conversations, markRead } = useMessages();
   const [isOpen, setOpen] = useState(false);
@@ -64,7 +78,7 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
       </TooltipTrigger>
       {isMobile ? (
         <ModalOverlay isDismissable className="messages-drawer-overlay">
-          <Modal className={`messages-drawer ${style({backgroundColor: "layer-2"})}`}>
+          <Modal className={`messages-drawer ${drawerSurface({ colorScheme: isDarkMode ? "dark" : "light" })}`}>
             <Dialog aria-label="Messages" className="messages-menu-container messages-drawer-content">
               <MessageHeader title="Messages" isMobilePreview />
               <div className="messages-drawer-body">
