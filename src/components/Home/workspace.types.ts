@@ -12,7 +12,6 @@ export interface WorkspaceAction {
   id: string;
   title: string;
   description: string;
-  href?: "/messages" | "/notifications" | "/crea-ai";
 }
 
 export interface WorkspaceConfig {

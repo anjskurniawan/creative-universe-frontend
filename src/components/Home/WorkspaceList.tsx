@@ -1,5 +1,5 @@
 import { Button as AriaButton } from "react-aria-components";
-import { Dialog, DialogTrigger, Button, ButtonGroup, Heading, Content } from "@react-spectrum/s2/Dialog";
+import WorkspacePreview from "./WorkspacePreview";
 import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { WorkspaceItem } from "./workspace.types";
@@ -29,31 +29,16 @@ export default function WorkspaceList({ id, title, items }: WorkspaceListProps) 
       <ul className="m-0 list-none p-0">
         {items.map(item => (
           <li key={item.id}>
-            <DialogTrigger>
+            <WorkspacePreview title={item.title} description={item.status ? `${item.description} · ${item.status}` : item.description} detail={item.detail}>
               <AriaButton className={state => `flex min-h-14 w-full min-w-0 items-center gap-2 px-2 py-2 text-left ${rowStyle(state)}`}>
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className={style({ font: "ui", fontWeight: "medium" })}>{item.title}</span>
                   <span className={detailStyle}>{item.description}</span>
                   {item.status && <span className={style({ font: "detail", color: "neutral-subdued" })}>{item.status}</span>}
-                </div>
+                </span>
                 <ChevronRight styles={iconStyle({ size: "S", color: "neutral" })} />
               </AriaButton>
-              <Dialog size="S">
-                {({ close }) => (
-                  <>
-                    <Heading slot="title">{item.title}</Heading>
-                    <Content>
-                      <div className="flex flex-col gap-3">
-                        <p className={detailStyle}>{item.description}{item.status ? ` · ${item.status}` : ""}</p>
-                        <p>{item.detail}</p>
-                        <p className={detailStyle}>Prototype fixture. The source workspace is not connected yet.</p>
-                      </div>
-                    </Content>
-                    <ButtonGroup><Button variant="primary" onPress={close}>Close</Button></ButtonGroup>
-                  </>
-                )}
-              </Dialog>
-            </DialogTrigger>
+            </WorkspacePreview>
           </li>
         ))}
       </ul>
