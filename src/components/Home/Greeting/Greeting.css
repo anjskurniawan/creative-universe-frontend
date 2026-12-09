@@ -18,13 +18,13 @@
   }
 
   .cu-home-greeting .cu-home-greeting-title {
-    align-self: center;
+    align-self: stretch;
     width: auto;
     max-width: 100%;
     font-size: 4rem;
     font-weight: 700;
     line-height: 1;
-    text-align: center;
+    text-align: start;
     color: light-dark(#000, #fff);
     overflow-wrap: anywhere;
   }

@@ -30,6 +30,10 @@ Owner requested 24px spacing to the mobile greeting. Set the greeting section ga
 
 Owner found the 24px gap too wide and requested 12px instead. Set the mobile greeting section gap to 0.75rem (12px at the 16px root) above and below the heading. This supersedes the preceding 24px spacing decision. Preserve desktop, typography, and external section spacing.
 
+## Greeting alignment refinement
+
+Owner requested left alignment of the mobile greeting heading. Align the heading to the start of the existing content column and allow it to stretch to the available width. This supersedes the earlier centered intrinsic-width alignment. Preserve the 12px gap, 64px heading typography, theme colors, date and identity, and desktop layout.
+
 ## Validation
 
 Source-level review only. Browser typography, mobile wrapping, light/dark mode, desktop regression, lint, TypeScript and build pending.
