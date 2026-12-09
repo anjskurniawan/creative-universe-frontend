@@ -90,6 +90,30 @@ const groups = [
   },
 ];
 
+// Reference values from Adobe Spectrum design data, not runtime CSS overrides.
+const foundationSizes = [
+  { token: "font-size-25", desktop: 10, mobile: 12 },
+  { token: "font-size-50", desktop: 11, mobile: 13 },
+  { token: "font-size-75", desktop: 12, mobile: 15 },
+  { token: "font-size-100", desktop: 14, mobile: 17 },
+  { token: "font-size-200", desktop: 16, mobile: 19 },
+  { token: "font-size-300", desktop: 18, mobile: 22 },
+  { token: "font-size-400", desktop: 20, mobile: 24 },
+  { token: "font-size-500", desktop: 22, mobile: 27 },
+  { token: "font-size-600", desktop: 25, mobile: 31 },
+  { token: "font-size-700", desktop: 28, mobile: 34 },
+  { token: "font-size-800", desktop: 32, mobile: 39 },
+  { token: "font-size-900", desktop: 36, mobile: 44 },
+  { token: "font-size-1000", desktop: 40, mobile: 49 },
+  { token: "font-size-1100", desktop: 45, mobile: 55 },
+  { token: "font-size-1200", desktop: 51, mobile: 62 },
+  { token: "font-size-1300", desktop: 58, mobile: 70 },
+  { token: "font-size-1400", desktop: 65, mobile: 79 },
+  { token: "font-size-1500", desktop: 73, mobile: 88 },
+];
+
+const specimenCount = groups.reduce((total, group) => total + group.specimens.length, 0);
+
 const metadataStyle = style({ font: "ui-sm", color: "neutral-subdued" });
 const dividerStyle = style({ borderBottomWidth: 1, borderStyle: "solid", borderColor: "gray-300" });
 const panelStyle = style({ backgroundColor: "layer-1", borderRadius: "lg" });
@@ -123,6 +147,7 @@ export default function TypographyPlayground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [metrics, setMetrics] = useState<Record<string, FontMetrics>>({});
   const [viewport, setViewport] = useState<number | null>(null);
+  const [pointerType, setPointerType] = useState<"coarse" | "other" | null>(null);
   const [customText, setCustomText] = useState("");
 
   useEffect(() => {
@@ -146,6 +171,7 @@ export default function TypographyPlayground() {
         });
         setMetrics(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
         setViewport(window.innerWidth);
+        setPointerType(window.matchMedia("(pointer: coarse)").matches ? "coarse" : "other");
       });
     };
 
@@ -170,12 +196,25 @@ export default function TypographyPlayground() {
         <Link href="/playground">Back to Playground</Link>
         <h1 className={style({ font: "title-xl" })}>Typography Playground</h1>
         <p className={style({ font: "body", color: "neutral-subdued" })}>
-          Compare native Spectrum 2 type scales at your actual viewport.
+          Complete reference for the documented React Spectrum 2 font presets and Adobe's foundation font-size tokens.
         </p>
         <p className={metadataStyle}>
           Viewport: {viewport === null ? "Measuring..." : `${viewport}px`}
-          {" · "}Font size / line height / weight
+          {" · "}Primary pointer: {pointerType === null ? "Measuring..." : pointerType === "coarse" ? "Coarse" : "Other"}
+          {" · "}{specimenCount} native presets
         </p>
+        <nav aria-label="Typography sections" className="flex flex-wrap gap-x-4 gap-y-2">
+          <a className={style({ font: "ui-sm", color: "accent" })} href="#font-size-reference">Size reference</a>
+          {groups.map(group => (
+            <a key={group.name} className={style({ font: "ui-sm", color: "accent" })} href={`#scale-${group.name}`}>{group.name}</a>
+          ))}
+          <a className={style({ font: "ui-sm", color: "accent" })} href="#article-preview">Article comparison</a>
+        </nav>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link href="https://react-spectrum.adobe.com/style-macro">React Spectrum Style Macro</Link>
+          <Link href="https://spectrum.adobe.com/foundations/typography/typography-system">Adobe typography system</Link>
+          <Link href="https://opensource.adobe.com/spectrum-design-data/tokens/typography/">Adobe design tokens</Link>
+        </div>
       </header>
 
       <section className={`mt-6 flex flex-col gap-3 p-4 ${panelStyle}`} aria-labelledby="preview-controls">
@@ -191,6 +230,61 @@ export default function TypographyPlayground() {
       </section>
 
       <div ref={containerRef} className="mt-8 flex min-w-0 flex-col gap-8">
+        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="font-size-reference">
+          <header className="flex flex-col gap-1">
+            <h2 id="font-size-reference" className={style({ font: "title-lg" })}>Foundation font sizes</h2>
+            <p className={metadataStyle}>
+              Adobe design-data reference values for desktop and mobile. These are documentation values, not CSS overrides.
+              Actual React Spectrum font sizes can differ according to device and browser settings.
+            </p>
+          </header>
+          <div className={`overflow-hidden px-4 ${panelStyle}`}>
+            <table className={`w-full border-collapse text-left ${style({ font: "ui-sm" })}`}>
+              <thead>
+                <tr className={dividerStyle}>
+                  <th scope="col" className="py-3 font-medium">Token</th>
+                  <th scope="col" className="py-3 text-right font-medium">Desktop</th>
+                  <th scope="col" className="py-3 text-right font-medium">Mobile</th>
+                </tr>
+              </thead>
+              <tbody>
+                {foundationSizes.map(size => (
+                  <tr key={size.token} className={dividerStyle}>
+                    <th scope="row" className="py-2 font-normal"><code>{size.token}</code></th>
+                    <td className="py-2 text-right tabular-nums">{size.desktop} px</td>
+                    <td className="py-2 text-right tabular-nums">{size.mobile} px</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {groups.map(group => (
+          <section key={group.name} aria-labelledby={`scale-${group.name}`} className="flex min-w-0 flex-col gap-3">
+            <header className="flex flex-col gap-1">
+              <h2 id={`scale-${group.name}`} className={style({ font: "title-lg" })}>{group.name} ({group.specimens.length})</h2>
+              <p className={metadataStyle}>{group.description}</p>
+            </header>
+            <div className={`px-4 ${panelStyle}`}>
+              {group.specimens.map(specimen => {
+                const measured = metrics[specimen.token];
+                return (
+                  <div key={specimen.token} className={`flex min-w-0 flex-col gap-2 py-4 ${dividerStyle}`}>
+                    <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 ${metadataStyle}`}>
+                      <code>{specimen.token}</code>
+                      <span>{measured ? `Size ${measured.size} · Line ${measured.lineHeight} · Weight ${measured.weight}` : "Measuring..."}</span>
+                    </div>
+                    <p data-font-token={specimen.token} className={`min-w-0 wrap-anywhere ${specimen.className}`}>
+                      {customText || group.sample}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+
         <section className="flex flex-col gap-3" aria-labelledby="article-preview">
           <header className="flex flex-col gap-1">
             <h2 id="article-preview" className={style({ font: "title-lg" })}>Article comparison</h2>
@@ -234,31 +328,6 @@ export default function TypographyPlayground() {
             </section>
           ))}
         </section>
-
-        {groups.map(group => (
-          <section key={group.name} aria-labelledby={`scale-${group.name}`} className="flex min-w-0 flex-col gap-3">
-            <header className="flex flex-col gap-1">
-              <h2 id={`scale-${group.name}`} className={style({ font: "title-lg" })}>{group.name}</h2>
-              <p className={metadataStyle}>{group.description}</p>
-            </header>
-            <div className={`px-4 ${panelStyle}`}>
-              {group.specimens.map(specimen => {
-                const measured = metrics[specimen.token];
-                return (
-                  <div key={specimen.token} className={`flex min-w-0 flex-col gap-2 py-4 ${dividerStyle}`}>
-                    <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 ${metadataStyle}`}>
-                      <code>{specimen.token}</code>
-                      <span>{measured ? `${measured.size} / ${measured.lineHeight} / ${measured.weight}` : "Measuring..."}</span>
-                    </div>
-                    <p data-font-token={specimen.token} className={`min-w-0 wrap-anywhere ${specimen.className}`}>
-                      {customText || group.sample}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ))}
       </div>
     </Container>
   );
