@@ -93,7 +93,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
           {isCompact ? (
             <>
               <div className="content notification-content">
-                <div><span className={unreadEmphasis}>{displayName}</span>{" "}{displayMessage}</div>
+                <div><a className={unreadEmphasis} href="#" onClick={event => event.preventDefault()}>{displayName}</a>{" "}{displayMessage}</div>
               </div>
               <div className="time-string"><span>{item.time}</span></div>
             </>

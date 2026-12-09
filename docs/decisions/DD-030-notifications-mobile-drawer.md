@@ -30,6 +30,10 @@ The owner's paired DevTools screenshots confirm 362.8 × 45px header, 44 × 44px
 
 The owner measured the sender's 13px bold text using four available font-family choices. AdobeClean-Bold matches the reference width (130.2625px for the identical sample), while its bounding height is 16px rather than 15.2px. Keep that face and the measured 18px line-height; do not distort glyph geometry to force the bounding rectangle. Actual font metric parity remains unverified. Keep the actual Spectrum 2 ActionButton and MenuTrigger: S2 uses React Aria internally, so its generated react-aria IDs are expected and are not an indication of a custom React Aria button. Do not add legacy Spectrum dependencies or forge generated IDs. Put the local morebutton class directly on the native trigger and give its wrapper a separate name. Match 32 × 19px and padding 0 10px, with fixed local sizing and no S2 inline pressScale transform (the reference transition does not scale the button). Keep native focus, press, menu-open feedback and contextual accessible naming. The owner reported a 30.4 × 22.4px CU rectangle; the exact active state and computed cause require browser verification. No changes to the desktop variant.
 
+## Sender anchor
+
+At the owner's explicit request, render the compact sender name as a keyboard-focusable native anchor with `href="#"` now, preserving the measured typography and color without underline. Prevent default navigation to avoid changing the fragment or scroll position; the link is a deliberate prototype placeholder until a real profile destination exists. Keep a visible keyboard focus indicator. This supersedes the previous no-placeholder-link restriction only for the mobile sender name; desktop and full-page markup remain unchanged.
+
 ## Validation
 
 Implementation in NotificationPopover and its local CSS. Source changes only; local lint, TypeScript, production build, breakpoint transitions, focus restoration, nested menus, real-device safe areas and visual verification are pending.
