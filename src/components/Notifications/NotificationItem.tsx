@@ -6,6 +6,7 @@ import ChevronDown from "@react-spectrum/s2/icons/ChevronDown";
 import ChevronUp from "@react-spectrum/s2/icons/ChevronUp";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import ListItemAvatar from "@/components/ListItemAvatar";
+import ListItemContainer from "@/components/ListItemContainer";
 import NotificationActions from "./NotificationActions";
 import NotificationPreview from "./NotificationPreview";
 import type { Notification } from "./notifications.types";
@@ -133,21 +134,27 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     </>
   );
 
-  const ItemContainer = isCompact ? "div" : "article";
+  if (isCompact) {
+    return (
+      <ListItemContainer as="article"
+        id={containerId}
+        className={`notification-container ${styles.container}`}
+        data-notification-type={notificationType}
+        data-read={item.isRead}
+        data-expanded={isExpanded}
+        tabIndex={0}
+        aria-label={`${displayName} ${displayMessage} ${item.time}, ${readStatus}`}>
+        <div className={`${isExpandable ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"} ${styles.timeline}`}>
+          {content}
+        </div>
+      </ListItemContainer>
+    );
+  }
 
   return (
-    <ItemContainer
-      id={isCompact ? containerId : undefined}
-      role={isCompact ? "article" : undefined}
-      className={isCompact ? `notification-container ${styles.container}` : `notification-standard-row ${styles.standardRow} ${rowStyle} ${stateStyle}`}
-      data-notification-type={isCompact ? notificationType : undefined}
-      data-read={isCompact ? item.isRead : undefined}
-      data-expanded={isCompact ? isExpanded : undefined}
-      tabIndex={isCompact ? 0 : undefined}
-      aria-label={isCompact ? `${displayName} ${displayMessage} ${item.time}, ${readStatus}` : undefined}
-    >
-      {isCompact ? <div className={`${isExpandable ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"} ${styles.timeline}`}>{content}</div> : content}
-    </ItemContainer>
+    <article className={`notification-standard-row ${styles.standardRow} ${rowStyle} ${stateStyle}`}>
+      {content}
+    </article>
   );
 }
 

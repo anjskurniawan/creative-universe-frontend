@@ -2,6 +2,7 @@ import { NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import ListItemAvatar from "@/components/ListItemAvatar";
+import ListItemContainer from "@/components/ListItemContainer";
 import PinOn from "@react-spectrum/s2/icons/PinOn";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
@@ -59,7 +60,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
 
   if (isMobilePreview) {
     return (
-      <Button
+      <ListItemContainer as="button"
         className={`message-container ${styles.container}`}
         aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
         onPress={onOpen}
@@ -79,7 +80,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
             </span>
           )}
         </span>
-      </Button>
+      </ListItemContainer>
     );
   }
 

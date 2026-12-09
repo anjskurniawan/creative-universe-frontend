@@ -1,43 +1,9 @@
-/* Shared compact notification items: measured Adobe proportions.
-   Used by the mobile menu and full notifications page. */
+/* Feature-owned compact notification content and action rail. */
 .container {
-  box-sizing: border-box;
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  padding-block: 8px;
-  padding-inline: var(--notification-item-inset-start, 18px) var(--notification-item-inset-end, 18px);
-  border: 1.6px solid transparent;
-  border-radius: 0;
-  font-family: "AdobeClean-Regular", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
-  color: light-dark(#4b4b4b, #e3e3e3);
+  --list-item-inset-start: var(--notification-item-inset-start, 18px);
+  --list-item-inset-end: var(--notification-item-inset-end, 18px);
   overflow-wrap: break-word;
   font-size: 0.875rem;
-  font-weight: 400;
-}
-
-/* Owner preference: read and unread share the same neutral mobile surface. */
-.container {
-  background-color: light-dark(#ffffff, transparent);
-}
-
-/* Expansion alone must not highlight the whole notification.
-   Keep the project card as the only tinted resting surface. */
-@media (hover: hover) {
-  .container:not([data-expanded="true"]):hover {
-    background-color: light-dark(#f8f8f8, #323232);
-  }
-}
-
-.container:not([data-expanded="true"]):active:not(:has(button:active, a:active, [data-pressed])) {
-  background-color: light-dark(#f8f8f8, #323232);
-}
-
-.container:focus-visible {
-  border-radius: 0;
-  outline: none;
-  box-shadow: inset 0 0 0 2px #2680eb;
 }
 
 .timeline {
@@ -264,13 +230,6 @@
 }
 
 @media (forced-colors: active) {
-  .container:focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
-    box-shadow: none;
-  }
-
-
   .body > .content,
   .time,
   .container .actions button {
