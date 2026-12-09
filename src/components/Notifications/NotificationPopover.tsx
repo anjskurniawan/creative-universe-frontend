@@ -9,6 +9,7 @@ import NotificationHeader from "./NotificationHeader";
 import NotificationList from "./NotificationList";
 import { useNotifications } from "./notifications.state";
 import NotificationFooter from "./NotificationFooter";
+import "./NotificationPopover.css";
 
 interface NotificationPopoverProps {
   onPress?: () => void;
@@ -28,7 +29,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
         <Tooltip>Notifications</Tooltip>
       </TooltipTrigger>
       <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">
-        <div className={style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}>
+        <div className={`notification-container ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
           <NotificationHeader isPreview />
           <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
           <NotificationFooter />
