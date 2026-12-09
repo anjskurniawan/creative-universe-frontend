@@ -5,7 +5,7 @@ export default function NotificationHeader({isPreview = false}: {isPreview?: boo
   return (
     <header>
       <div className={isPreview
-        ? style({display: "flex", alignItems: "center", gap: 8, paddingX: 16, paddingTop: 16, paddingBottom: 12})
+        ? style({display: "flex", alignItems: "center", gap: 8, paddingStart: {default: 20, md: 16}, paddingEnd: 16, paddingTop: 16, paddingBottom: 12})
         : style({display: "flex", alignItems: "center", gap: 8, padding: 16})}>
         <h2 className={isPreview
           ? style({font: "title-sm", margin: 0})
@@ -13,7 +13,9 @@ export default function NotificationHeader({isPreview = false}: {isPreview?: boo
           Notifications
         </h2>
       </div>
-      <Divider size="S" styles={style({marginX: 16})} />
+      <Divider size="S" styles={isPreview
+        ? style({marginStart: {default: 20, md: 16}, marginEnd: 16})
+        : style({marginX: 16})} />
     </header>
   );
 }
