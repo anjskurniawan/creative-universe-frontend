@@ -47,6 +47,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-035 | [Mobile App Launcher](DD-035-mobile-app-launcher.md) | Feature | Approved |
 | DD-036 | [Mobile Home Greeting](DD-036-mobile-home-greeting.md) | Feature | Approved |
 | DD-037 | [Mobile Home Static Sections](DD-037-mobile-home-static-sections.md) | Feature | Approved |
+| DD-038 | [Shared Mobile Drawer](DD-038-shared-mobile-drawer.md) | System | Approved |
 
 ## Keyword Index
 

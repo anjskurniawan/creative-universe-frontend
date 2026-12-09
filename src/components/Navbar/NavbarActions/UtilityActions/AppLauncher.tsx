@@ -36,7 +36,7 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           label="Apps launcher"
           overlayClassName="cu-app-launcher-overlay"
           modalClassName={`cu-app-launcher-drawer ${styles["cu-app-launcher-drawer"]}`}
-          dialogClassName="cu-app-launcher-content"
+          dialogClassName={`cu-app-launcher-content ${styles["cu-app-launcher-content"]}`}
           variant="content"
         >
           <AppLauncherDrawer />

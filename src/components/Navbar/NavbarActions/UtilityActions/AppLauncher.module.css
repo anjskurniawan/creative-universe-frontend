@@ -6,6 +6,19 @@
   line-height: 1.2;
 }
 
+/* Feature content layout, independent of the shared drawer height variant. */
+.cu-app-launcher-content {
+  --mobile-drawer-content-bottom-inset: 1rem;
+  padding-top: 1.5rem;
+  padding-inline: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cu-app-launcher-content > * {
+  flex-shrink: 0;
+}
+
 .cu-app-launcher-header {
   padding: 0 0.5rem 1rem;
 }

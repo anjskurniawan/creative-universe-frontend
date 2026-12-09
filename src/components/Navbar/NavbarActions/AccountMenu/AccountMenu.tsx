@@ -84,7 +84,6 @@ export default function AccountMenu({
           overlayClassName="account-drawer-overlay"
           modalClassName="account-drawer"
           dialogClassName={`account-drawer-content ${styles["account-drawer-content"]}`}
-          inheritTextColor
         >
           {({ close }) => (
             <AccountDrawer

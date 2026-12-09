@@ -10,54 +10,47 @@
 }
 
 .drawer {
-  width: 100%;
-  max-width: 600px;
-  border-radius: 0;
   --mobile-drawer-available-height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
-}
-
-.full {
   display: flex;
   flex-direction: column;
-  height: var(--mobile-drawer-available-height);
-  max-height: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  max-height: min(100%, var(--mobile-drawer-available-height));
+  border-radius: 0;
   box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
   overflow: hidden;
 }
 
-/* DD-035: content-sized launcher scrolls at the modal and retains scale 1. */
-.contentSized {
-  box-sizing: border-box;
-  max-height: var(--mobile-drawer-available-height);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1.5rem 1rem max(1rem, env(safe-area-inset-bottom, 0px));
-  --s2-scale: 1;
+/* DD-038: variants differ only in height. */
+.full {
+  height: var(--mobile-drawer-available-height);
 }
 
-.contentSized[data-color-scheme="light"] {
+.content {
+  height: auto;
+}
+
+.drawer[data-color-scheme="light"] {
   color-scheme: light;
 }
 
-.contentSized[data-color-scheme="dark"] {
+.drawer[data-color-scheme="dark"] {
   color-scheme: dark;
 }
 
 .dialog {
-  min-width: 0;
-  outline: none;
-}
-
-.fullDialog {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   min-height: 0;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  outline: none;
+  padding-bottom: max(var(--mobile-drawer-content-bottom-inset, 0px), env(safe-area-inset-bottom, 0px));
 }
 
-.fullDialog > header,
-.fullDialog > footer {
+.dialog > header,
+.dialog > footer {
   flex-shrink: 0;
 }
 

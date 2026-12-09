@@ -4,6 +4,8 @@ Date: 2026-12-09
 Status: Approved (reference direction; visual QA pending)
 Level: Feature
 
+Scope update: [DD-038: Shared Mobile Drawer](DD-038-shared-mobile-drawer.md) supersedes the launcher-only scale 1, shadowless frame, modal padding/scroll ownership and theme shell exceptions. Retain content-sized height and all feature-specific content design decisions. Original reference decisions below are preserved for history.
+
 ## Decision
 
 Match the owner-provided Adobe App Switcher HTML and computed style on mobile only. Use a content-sized React Aria bottom drawer, max-width 600px, max-height viewport minus 100px at the reference viewport (responsive safe-area limit), no radius or shadow, 24px top / 16px inline / 16px bottom padding, 40% backdrop and existing drawer motion. The reference at 394 × 852 measures 393.6 × 626.4px for 11 apps. Do not force that height with a different app count.

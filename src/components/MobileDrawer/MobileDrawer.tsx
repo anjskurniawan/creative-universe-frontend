@@ -13,9 +13,8 @@ const drawerSurface = style({
     value: { default: "layer-2", forcedColors: "Background" },
   },
   backgroundColor: "--s2-container-bg",
+  color: "neutral",
 });
-
-const neutralText = style({ color: "neutral" });
 
 interface MobileDrawerProps {
   label: string;
@@ -24,7 +23,6 @@ interface MobileDrawerProps {
   overlayClassName?: string;
   modalClassName?: string;
   dialogClassName?: string;
-  inheritTextColor?: boolean;
 }
 
 /** Shared mobile shell. The owning feature provides its DialogTrigger and content. */
@@ -35,21 +33,19 @@ export default function MobileDrawer({
   overlayClassName = "",
   modalClassName = "",
   dialogClassName = "",
-  inheritTextColor = false,
 }: MobileDrawerProps) {
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
-  const isContentSized = variant === "content";
 
   return (
     <ModalOverlay isDismissable className={`${overlayClassName} ${styles.overlay}`}>
       <Modal
-        data-color-scheme={isContentSized ? colorScheme : undefined}
-        className={`${modalClassName} ${styles.drawer} ${isContentSized ? styles.contentSized : styles.full} ${drawerSurface({ colorScheme })} ${inheritTextColor ? "" : neutralText}`}
+        data-color-scheme={colorScheme}
+        className={`${modalClassName} ${styles.drawer} ${variant === "full" ? styles.full : styles.content} ${drawerSurface({ colorScheme })}`}
       >
         <Dialog
           aria-label={label}
-          className={`${dialogClassName} ${styles.dialog} ${isContentSized ? "" : styles.fullDialog}`}
+          className={`${dialogClassName} ${styles.dialog}`}
         >
           {children}
         </Dialog>
