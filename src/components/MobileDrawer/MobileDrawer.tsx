@@ -18,6 +18,11 @@ const drawerSurface = style({
 
 interface MobileDrawerProps {
   label: string;
+  title?: string;
+  headerBehavior?: "fixed" | "scroll";
+  footer?: ComponentProps<typeof Dialog>["children"];
+  footerBehavior?: "fixed" | "scroll";
+  bodyClassName?: string;
   children: ComponentProps<typeof Dialog>["children"];
   variant?: "full" | "content";
   overlayClassName?: string;
@@ -28,6 +33,11 @@ interface MobileDrawerProps {
 /** Shared mobile shell. The owning feature provides its DialogTrigger and content. */
 export default function MobileDrawer({
   label,
+  title,
+  headerBehavior = "fixed",
+  footer,
+  footerBehavior = "fixed",
+  bodyClassName = "",
   children,
   variant = "full",
   overlayClassName = "",
@@ -36,6 +46,13 @@ export default function MobileDrawer({
 }: MobileDrawerProps) {
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
+  const header = title ? (
+    <header className={`mobile-drawer-header ${style({font: "title-lg"})}`}>
+      <div className={styles.headerRow}>
+        <h2 className={`mobile-drawer-title ${styles.title}`}>{title}</h2>
+      </div>
+    </header>
+  ) : null;
 
   return (
     <ModalOverlay isDismissable className={`${overlayClassName} ${styles.overlay}`}>
@@ -47,7 +64,20 @@ export default function MobileDrawer({
           aria-label={label}
           className={`${dialogClassName} ${styles.dialog}`}
         >
-          {children}
+          {dialogProps => {
+            const footerContent = typeof footer === "function" ? footer(dialogProps) : footer;
+            return (
+              <>
+                {headerBehavior === "fixed" && header}
+                <div className={`mobile-drawer-body ${styles.body} ${bodyClassName}`}>
+                  {headerBehavior === "scroll" && header}
+                  {typeof children === "function" ? children(dialogProps) : children}
+                  {footerBehavior === "scroll" && footerContent}
+                </div>
+                {footerBehavior === "fixed" && footerContent}
+              </>
+            );
+          }}
         </Dialog>
       </Modal>
     </ModalOverlay>

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 
 import { useState } from "react";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import MobileDrawer from "@/components/MobileDrawer";
+import MobileDrawer, { ViewAllFooter } from "@/components/MobileDrawer";
 import { useRouter } from "next/navigation";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
@@ -57,15 +57,14 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
       {isMobile ? (
         <MobileDrawer
           label="Messages"
+          title="Messages"
+          bodyClassName="messages-drawer-body"
+          footer={<ViewAllFooter href="/messages" label="View all messages" onNavigate={() => setOpen(false)} />}
           overlayClassName="messages-drawer-overlay"
           modalClassName="messages-drawer"
           dialogClassName="messages-menu-container messages-drawer-content"
         >
-          <MessageHeader title="Messages" isMobilePreview />
-          <div className="messages-drawer-body">
-            <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
-          </div>
-          <MessageFooter isMobilePreview onNavigate={() => setOpen(false)} />
+          <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
         </MobileDrawer>
       ) : (
       <Popover placement="bottom end" aria-label="Messages" hideArrow padding="none">

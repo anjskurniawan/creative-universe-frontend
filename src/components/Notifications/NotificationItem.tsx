@@ -5,10 +5,12 @@ import { Image } from "@react-spectrum/s2/Image";
 import ChevronDown from "@react-spectrum/s2/icons/ChevronDown";
 import ChevronUp from "@react-spectrum/s2/icons/ChevronUp";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import ListItemAvatar from "@/components/ListItemAvatar";
+import ListItemContainer from "@/components/ListItemContainer";
 import NotificationActions from "./NotificationActions";
 import NotificationPreview from "./NotificationPreview";
 import type { Notification } from "./notifications.types";
-import "./NotificationItem.css";
+import styles from "./NotificationItem.module.css";
 
 interface NotificationItemProps {
   item: Notification;
@@ -23,7 +25,11 @@ const rowStyle = style({
 });
 
 function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, onDismiss}: NotificationItemProps) {
-  const [isExpanded, setExpanded] = useState(false);
+  const project = item.project;
+  const isExpandable = project !== undefined;
+  const notificationType = isExpandable ? "expandable" : "standard";
+  const [expanded, setExpanded] = useState(false);
+  const isExpanded = isExpandable && expanded;
   const previewId = useId();
   const containerId = `notificationContainer_${item.id}_${previewId}`;
   const actionSize = isCompact ? "S" : "M";
@@ -35,48 +41,18 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
   const reference = isCompact && useReferenceAssets ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
-  const stackImages = isCompact && item.project
-    ? (reference?.stackImages ?? item.project.images).slice(0, 4)
+  // In compact rows, expandable notifications always use project artwork.
+  // The stack and expanded preview share one image selection, including fallbacks.
+  const stackImages = isCompact && project
+    ? (reference?.stackImages?.length ? reference.stackImages : project.images.length ? project.images : [item.image]).slice(0, 4)
     : [];
-  const hasStack = stackImages.length > 0;
-  const image = isCompact && !hasStack && (reference || item.imageType === "avatar") ? (
-    // Reference comparison uses a fixed-size bitmap with the class on the img itself.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="avatar-icon" src={reference?.avatar ?? item.image} alt="" width={40} height={40}
-      onError={event => {
-        if (event.currentTarget.getAttribute("src") !== item.image) {
-          event.currentTarget.src = item.image;
-        }
-      }} />
-  ) : item.imageType === "avatar" ? (
+  const usesStack = isCompact && isExpandable;
+  const image = item.imageType === "avatar" ? (
     <Avatar src={item.image} size={40} alt="" />
   ) : (
     <Image src={item.image} alt="" width={160} height={160}
       styles={style({width: 40, borderRadius: "default"})} />
   );
-  const stack = hasStack ? stackImages.map((src, index) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img key={index} className={`stack-comment-icon stack-comment-icon-${index} total-comment-icons-n`}
-      src={src} alt="" aria-hidden="true" width={36} height={36}
-      onError={event => {
-        const fallback = item.project?.images[index] ?? item.image;
-        if (event.currentTarget.getAttribute("src") !== fallback) {
-          event.currentTarget.src = fallback;
-        }
-      }} />
-  )) : null;
-  const stackAvatar = hasStack && reference ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="avatar-icon avatar-icon-on-comment-icon" src={reference.avatar}
-      alt="" aria-hidden="true" width={16} height={16}
-      onError={event => {event.currentTarget.hidden = true;}} />
-  ) : null;
-  const stackServiceIcon = hasStack && reference?.serviceIcon ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="service-icon service-icon-on-comment-icon" src={reference.serviceIcon}
-      alt="" aria-hidden="true" width={16} height={16}
-      onError={event => {event.currentTarget.hidden = true;}} />
-  ) : null;
   const actions = (
     <NotificationActions name={displayName} isRead={item.isRead} size={actionSize} isCompact={isCompact}
       onToggleRead={() => onToggleRead(item.id)} onDismiss={() => onDismiss(item.id)} />
@@ -85,30 +61,35 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
   const content = (
     <>
       <div className={isCompact
-        ? "notification-header-box"
+        ? `notification-header-box ${styles.header}`
         : style({display: "flex", alignItems: "start", gap: 12})}>
-        <div className={isCompact ? "avatar" : style({width: 40, flexShrink: 0})}>
-          {isCompact ? (
-            <div className="image-container">
-              {hasStack ? stack : image}
-              {stackAvatar}
-              {stackServiceIcon}
-              {reference?.serviceIcon && !hasStack && (
-                <Image src={reference.serviceIcon} alt="" width={16} height={16}
-                  UNSAFE_className="service-icon " />
-              )}
-            </div>
-          ) : image}
-        </div>
+        {isCompact ? (
+          usesStack ? (
+            <ListItemAvatar as="div" variant="stack"
+              images={stackImages}
+              fallbackImages={project?.images}
+              fallbackSrc={item.image}
+              profileBadge={reference?.avatar}
+              appBadge={reference?.serviceIcon} />
+          ) : (
+            <ListItemAvatar as="div" variant="default"
+              src={reference?.avatar ?? item.image}
+              fallbackSrc={item.image}
+              shape={reference || item.imageType === "avatar" ? "circle" : "rounded"}
+              appBadge={reference?.serviceIcon} />
+          )
+        ) : (
+          <div className={style({width: 40, flexShrink: 0})}>{image}</div>
+        )}
         <div className={isCompact
-          ? "notification-body"
+          ? `notification-body ${styles.body}`
           : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
           {isCompact ? (
             <>
-              <div className="content" id={`content_${containerId}`}>
+              <div className={`content ${styles.content}`} id={`content_${containerId}`}>
                 <div><a href="#" onClick={event => event.preventDefault()}>{displayName}</a>{" "}{displayMessage}</div>
               </div>
-              <div className="time-string"><span>{item.time}</span></div>
+              <div className={`time-string ${styles.time}`}><span>{item.time}</span></div>
             </>
           ) : (
             <>
@@ -120,15 +101,15 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
           )}
           {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
         </div>
-        <div className={isCompact ? "morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
+        <div className={isCompact ? `morediv ${styles.actions}` : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
           {isCompact ? <div role="none"><div>{actions}</div></div> : actions}
-          {item.project && (
-            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ` : undefined} aria-expanded={isExpanded} aria-controls={isCompact ? undefined : previewId}
+          {isExpandable && (
+            <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ${styles.chevronButton} ` : undefined} aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}
               onPress={() => setExpanded(value => !value)}>
               {isCompact
                 ? (
-                  <svg className="spectrum-Icon spectrum-Icon--sizeS rotate-chevron-image" viewBox="0 0 36 36" focusable="false" aria-hidden="true">
+                  <svg className={`spectrum-Icon spectrum-Icon--sizeS rotate-chevron-image ${styles.chevronIcon}`} viewBox="0 0 36 36" focusable="false" aria-hidden="true">
                     <path d="M12 18a1.988 1.988 0 0 0 .585 1.409l7.983 7.98a2 2 0 1 0 2.871-2.772l-.049-.049L16.819 18l6.572-6.57a2 2 0 0 0-2.773-2.87l-.049.049-7.983 7.98A1.988 1.988 0 0 0 12 18z" />
                   </svg>
                 )
@@ -137,15 +118,15 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
           )}
         </div>
       </div>
-      {item.project && (isCompact ? (
-        <NotificationPreview project={item.project} isCompact
+      {project && (isCompact ? (
+        <NotificationPreview id={previewId} project={project} isCompact
           hidden={!isExpanded}
-          referenceImages={reference?.stackImages} referenceTitle={reference?.projectTitle} />
+          referenceImages={stackImages} referenceTitle={reference?.projectTitle} />
       ) : (
         <div id={previewId} hidden={!isExpanded}>
           {isExpanded && (
             <div className={style({marginTop: 12})}>
-              <NotificationPreview project={item.project} />
+              <NotificationPreview project={project} />
             </div>
           )}
         </div>
@@ -153,20 +134,27 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     </>
   );
 
-  const ItemContainer = isCompact ? "div" : "article";
+  if (isCompact) {
+    return (
+      <ListItemContainer as="article"
+        id={containerId}
+        className={`notification-container ${styles.container}`}
+        data-notification-type={notificationType}
+        data-read={item.isRead}
+        data-expanded={isExpanded}
+        tabIndex={0}
+        aria-label={`${displayName} ${displayMessage} ${item.time}, ${readStatus}`}>
+        <div className={`${isExpandable ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"} ${styles.timeline}`}>
+          {content}
+        </div>
+      </ListItemContainer>
+    );
+  }
 
   return (
-    <ItemContainer
-      id={isCompact ? containerId : undefined}
-      role={isCompact ? "article" : undefined}
-      className={isCompact ? "notification-container" : `notification-standard-row ${rowStyle} ${stateStyle}`}
-      data-read={isCompact ? item.isRead : undefined}
-      data-expanded={isCompact ? isExpanded : undefined}
-      tabIndex={isCompact ? 0 : undefined}
-      aria-label={isCompact ? `${displayName} ${displayMessage} ${item.time}, ${readStatus}` : undefined}
-    >
-      {isCompact ? <div className={item.project ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"}>{content}</div> : content}
-    </ItemContainer>
+    <article className={`notification-standard-row ${styles.standardRow} ${rowStyle} ${stateStyle}`}>
+      {content}
+    </article>
   );
 }
 

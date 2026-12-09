@@ -1,0 +1,180 @@
+/* Wrapper layout follows the owner's measured Adobe computed styles.
+   Wrapper, thumbnails and footer follow the measured reference. */
+.wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1.6px solid transparent;
+  border-radius: 0;
+  display: block;
+  position: static;
+  flex: 0 1 auto;
+  flex-direction: row;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.wrapper:focus-visible {
+  outline: 2px solid #2680eb;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.wrapper[hidden] {
+  display: none;
+}
+
+.wrapper .card {
+  box-sizing: border-box;
+  display: block;
+  position: static;
+  width: 100%;
+  margin: 10px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: light-dark(#f5f5f5, #292929);
+  flex: 0 1 auto;
+  flex-direction: row;
+  overflow: visible;
+}
+
+.wrapper .images {
+  box-sizing: border-box;
+  display: flex;
+  position: static;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  flex: 0 1 auto;
+  flex-flow: row nowrap;
+  justify-content: space-evenly;
+  align-items: normal;
+  gap: normal;
+  overflow: hidden;
+}
+
+.wrapper .thumbnail {
+  box-sizing: border-box;
+  display: block;
+  position: static;
+  width: min(75px, 23%);
+  aspect-ratio: 1;
+  height: auto;
+  margin: 9px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #8e8e8e;
+  flex: 0 1 auto;
+  overflow: visible;
+}
+
+.wrapper .thumbnail img {
+  box-sizing: border-box;
+  display: inline;
+  position: static;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 10.88% 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  object-fit: fill;
+  object-position: 50% 50%;
+  background: transparent;
+  overflow: clip;
+}
+
+.wrapper .footer {
+  box-sizing: border-box;
+  display: flex;
+  position: static;
+  flex: 0 1 auto;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: normal;
+  gap: normal;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 8px;
+  min-height: 28px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.wrapper .footerText {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper .footerText > span {
+  display: block;
+  margin-inline-start: 10px;
+  font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wrapper .footer svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: inherit;
+  fill: currentColor;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wrapper .footer svg path {
+  fill: light-dark(#000, #fff);
+}
+
+.wrapper .footer > .leftIcon {
+  margin-inline-start: 11px;
+}
+
+.wrapper .footer > .rightIcon,
+.wrapper .footer > a {
+  margin-inline-start: auto;
+  margin-inline-end: 10px;
+}
+
+.wrapper .footer a {
+  display: block;
+  flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrapper .footer a:focus-visible {
+  outline: 2px solid #2680eb;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .wrapper:focus-visible {
+    outline-color: Highlight;
+  }
+}

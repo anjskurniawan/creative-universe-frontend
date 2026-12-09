@@ -1,0 +1,92 @@
+/* Shared compact leading artwork: Notifications baseline. */
+.avatar {
+  display: block;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  margin: 0 12px 5px 0;
+}
+
+.imageContainer {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 1.6px solid transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.bitmap {
+  display: inline;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+.bitmap.rounded {
+  border-radius: 4px;
+}
+
+.stackImage {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1.6px solid light-dark(#fff, #292929);
+  border-radius: 4px;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.stackImage:nth-child(1) { top: 0; left: 0; z-index: 1; }
+.stackImage:nth-child(2) { top: 3px; left: 3px; z-index: 2; }
+.stackImage:nth-child(3) { top: 6px; left: 6px; z-index: 3; }
+.stackImage:nth-child(4) { top: 6px; left: 6px; z-index: 4; }
+
+.profileBadge,
+.appBadge {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  z-index: 5;
+  border: 1.6px solid light-dark(#fff, #292929);
+  pointer-events: none;
+}
+
+.profileBadge {
+  top: 28px;
+  left: 27px;
+  border-radius: 50%;
+  object-fit: fill;
+}
+
+.appBadge {
+  top: -3.2px;
+  right: -2.2px;
+  border-radius: 4px;
+  background: transparent;
+  object-fit: contain;
+}
+
+.stackAppBadge {
+  left: 27px;
+  right: auto;
+  object-fit: fill;
+}
+
+.imageContainer img[hidden] {
+  display: none;
+}

@@ -6,10 +6,6 @@
 
 .account-drawer-body {
   box-sizing: border-box;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   padding-block: 1.5rem;
 }
 
@@ -119,6 +115,6 @@
   margin-top: 0.5rem;
 }
 
-.account-drawer-footer {
+.account-drawer-sign-out {
   margin-top: 0.5rem;
 }

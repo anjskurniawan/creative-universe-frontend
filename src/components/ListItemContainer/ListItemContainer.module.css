@@ -1,0 +1,55 @@
+/* Shared compact row surface for mobile list items. */
+.container {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  padding-block: 8px;
+  padding-inline: var(--list-item-inset-start, 18px) var(--list-item-inset-end, 18px);
+  border: 1.6px solid transparent;
+  border-radius: 0;
+  font-family: "AdobeClean-Regular", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  color: light-dark(#4b4b4b, #e3e3e3);
+  background-color: light-dark(#ffffff, transparent);
+}
+
+.pressable {
+  align-items: flex-start;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.article {
+  flex-direction: row;
+}
+
+/* A notification's independent controls and expanded content retain their behavior. */
+@media (hover: hover) {
+  .article:not([data-expanded="true"]):hover {
+    background-color: light-dark(#f8f8f8, #323232);
+  }
+}
+
+.pressable[data-hovered],
+.pressable[data-pressed],
+.article:not([data-expanded="true"]):active:not(:has(button:active, a:active, [data-pressed])) {
+  background-color: light-dark(#f8f8f8, #323232);
+}
+
+.container:focus-visible,
+.pressable[data-focus-visible] {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2680eb;
+}
+
+@media (forced-colors: active) {
+  .container:focus-visible,
+  .pressable[data-focus-visible] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+}

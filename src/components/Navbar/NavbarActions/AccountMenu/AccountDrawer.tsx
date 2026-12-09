@@ -87,14 +87,14 @@ export default function AccountDrawer({
         <Divider size="S" />
       </div>
 
-      <footer className={`account-drawer-footer ${styles["account-drawer-footer"]}`}>
+      <div className={`account-drawer-sign-out ${styles["account-drawer-sign-out"]}`}>
         <Button
           className={state => `account-drawer-action ${styles["account-drawer-action"]} ${rowStyle(state)}`}
           onPress={() => onAction("sign-out")}
         >
           Sign out
         </Button>
-      </footer>
+      </div>
     </div>
   );
 }
