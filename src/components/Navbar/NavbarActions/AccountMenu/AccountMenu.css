@@ -43,41 +43,87 @@
 .account-drawer-identity {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
 }
 
 .account-drawer-identity-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: 4px;
+  gap: 0;
   overflow-wrap: anywhere;
+}
+
+.account-drawer-name {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.account-drawer-email,
+.account-drawer-profile {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.account-drawer-profile {
+  align-self: flex-start;
+  max-width: 100%;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  text-decoration: underline;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .account-drawer-preferences {
   display: flex;
   align-items: center;
   min-height: 40px;
+  padding: 12px;
   margin-bottom: 8px;
 }
 
 .account-drawer-actions {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
 }
 
 .account-drawer-action {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   box-sizing: border-box;
   width: 100%;
   min-height: 40px;
   padding: 8px 0;
   border: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
   text-align: start;
   cursor: pointer;
+}
+
+.account-drawer-action svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.account-drawer-divider {
+  margin-block: 8px;
+}
+
+.account-drawer-sign-out {
+  min-height: 40px;
 }
 
 .account-drawer-overlay[data-entering] {

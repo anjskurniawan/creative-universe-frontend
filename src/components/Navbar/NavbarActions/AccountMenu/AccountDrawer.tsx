@@ -1,6 +1,6 @@
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { ActionButton } from "@react-spectrum/s2/ActionButton";
+import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { Divider } from "@react-spectrum/s2/Divider";
 import { Switch } from "@react-spectrum/s2/Switch";
 import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -23,6 +23,13 @@ const rowStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible:
   disableTapHighlight: true,
 });
 
+const profileStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
+  ...focusRing(),
+  color: { default: "accent", isHovered: "accent-900", isPressed: "accent-1000" },
+  backgroundColor: "transparent",
+  disableTapHighlight: true,
+});
+
 const actions = [
   { key: "settings", label: "Settings" },
   { key: "switch-role", label: "Switch Role" },
@@ -35,18 +42,18 @@ export default function AccountDrawer({
   return (
     <div className="account-drawer-body">
       <div className="account-drawer-identity">
-        <Avatar src={avatarSrc} size={80} alt="" />
+        <Avatar src={avatarSrc} size={75} alt="" />
         <div className="account-drawer-identity-text">
-          <h2 className={style({ font: "title-lg", margin: 0 })}>{name}</h2>
-          <p className={style({ font: "ui", margin: 0 })}>{email}</p>
-          <ActionButton size="S" isQuiet onPress={() => onAction("profile")}
-            styles={style({ alignSelf: "start" })}>
+          <h2 className="account-drawer-name">{name}</h2>
+          <p className="account-drawer-email">{email}</p>
+          <Button className={state => `account-drawer-profile ${profileStyle(state)}`}
+            onPress={() => onAction("profile")}>
             My profile
-          </ActionButton>
+          </Button>
         </div>
       </div>
 
-      <div className="account-drawer-preferences">
+      <div className={`account-drawer-preferences ${style({ backgroundColor: "layer-1", borderRadius: "lg" })}`}>
         <Switch isSelected={isDarkMode} onChange={onDarkModeChange}>Dark theme</Switch>
       </div>
 
@@ -54,11 +61,12 @@ export default function AccountDrawer({
         {actions.map(({ key, label }) => (
           <Button key={key} className={state => `account-drawer-action ${rowStyle(state)}`}
             onPress={() => onAction(key)}>
-            {label}
+            <span>{label}</span>
+            {key === "switch-role" && <ChevronRight aria-hidden="true" />}
           </Button>
         ))}
-        <Divider size="S" />
-        <Button className={state => `account-drawer-action ${rowStyle(state)}`}
+        <div className="account-drawer-divider"><Divider size="S" /></div>
+        <Button className={state => `account-drawer-action account-drawer-sign-out ${rowStyle(state)}`}
           onPress={() => onAction("sign-out")}>
           Sign out
         </Button>

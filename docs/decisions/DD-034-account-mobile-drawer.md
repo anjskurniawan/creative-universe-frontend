@@ -12,6 +12,10 @@ Use the owner-provided Adobe account screenshot as the identity and content arra
 
 Use a React Aria modal dialog with dismissible backdrop, native ActionButton trigger, native Switch and accessible row buttons. Keep the existing prototype callbacks and feedback; action selection closes the drawer, while theme changes retain it. Drawer is 100% width, max 600px, same height and 40% backdrop as the other navbar drawers. Retain reduced-motion behavior. Do not change Notifications, Messages, desktop or full-page navigation.
 
+## Reference-based content refinement
+
+The owner confirmed that the approved Notifications/Messages drawer frame should remain unchanged. Refine only the Account content using the supplied Adobe DOM inspection at 394 × 852: 75px avatar, 14px avatar gap, 22px/33px name (weight 800), 14px/21px email and profile action, no added vertical gap, 24px identity-to-next-section spacing, and 16px/24px menu labels. Use local rem sizing to match measured content at a 16px root. Keep the existing 40px minimum row height rather than the reference's 32px menu rows for touch comfort, preserve native focus and pressed/hover states, and retain the native global viewport scale for the drawer. The profile action uses underlined accent text with button semantics (prototype feedback, not navigation). Present the existing theme switch in a semantic layer-1 panel; show a chevron only for Switch Role, which opens a real follow-up dialog. No new menu destinations or Adobe account features. Frame, shadow, backdrop, motion, safe areas and desktop remain unchanged. These content refinements await visual QA.
+
 ## Validation
 
 Source-only implementation. Owner visual QA, lint, TypeScript, build, touch and keyboard interaction, focus restoration, switch-role modal handoff and viewport transition remain pending. Performance optimization is deferred per owner request.
