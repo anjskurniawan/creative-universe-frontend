@@ -53,7 +53,7 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
             <Dialog aria-label="Notifications" className="notification-container notification-drawer-content">
               {({close}) => (
                 <>
-                  <NotificationHeader isPreview onClose={close} />
+                  <NotificationHeader isPreview />
                   <div className="notification-drawer-body">
                     <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
                   </div>

@@ -73,10 +73,6 @@
   flex-shrink: 0;
 }
 
-.notification-drawer-content .notifications-container-header {
-  justify-content: space-between;
-}
-
 .notification-drawer-body {
   flex: 1;
   min-height: 0;
