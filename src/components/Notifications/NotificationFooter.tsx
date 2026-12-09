@@ -6,7 +6,7 @@ export default function NotificationFooter() {
   return (
     <footer>
       <Divider size="S" styles={style({ marginX: 16 })} />
-      <div className={style({ display: "flex", justifyContent: "center", padding: 16 })}>
+      <div className={style({ display: "flex", justifyContent: "center", padding: {default: 12, md: 16} })}>
         <LinkButton href="/notifications" variant="secondary" size="M">
           View all notifications
         </LinkButton>
