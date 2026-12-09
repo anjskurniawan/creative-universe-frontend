@@ -5,6 +5,7 @@ import ListItemAvatar from "@/components/ListItemAvatar";
 import PinOn from "@react-spectrum/s2/icons/PinOn";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
+import styles from "./MessageItem.module.css";
 
 interface MessageItemProps {
   item: Conversation;
@@ -59,24 +60,22 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
   if (isMobilePreview) {
     return (
       <Button
-        className="message-container"
+        className={`message-container ${styles.container}`}
         aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
         onPress={onOpen}
         data-conversation-id={item.id}
         data-read={item.isRead}
       >
         <ListItemAvatar variant="default" src={item.avatarSrc} />
-        <span className="message-body">
-          <span className="message-content">
-            <span className="message-sender">{item.name}</span>
-            <span className="message-preview">{item.preview}</span>
-          </span>
+        <span className={`message-body ${styles.body}`}>
+          <span className={`message-sender ${styles.sender}`}>{item.name}</span>
+          <span className={`message-preview ${styles.preview}`}>{item.preview}</span>
         </span>
-        <span className="message-meta">
-          <span className="message-time">{item.time}</span>
+        <span className={`message-meta ${styles.meta}`}>
+          <span className={`message-time ${styles.time}`}>{item.time}</span>
           {!item.isRead && (
-            <span className="message-unread-indicator" aria-hidden="true">
-              <NotificationBadge UNSAFE_className="message-unread-dot " />
+            <span className={`message-unread-indicator ${styles.unreadIndicator}`} aria-hidden="true">
+              <NotificationBadge UNSAFE_className={`message-unread-dot ${styles.unreadDot}`} />
             </span>
           )}
         </span>

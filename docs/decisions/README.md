@@ -54,6 +54,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-042 | [Shared Compact List Avatar](DD-042-shared-compact-list-avatar.md) | System | Approved |
 | DD-043 | [Notification Item Types](DD-043-notification-item-types.md) | Feature | Approved |
 | DD-044 | [List Item Avatar Variants and Badges](DD-044-list-item-avatar-variants-and-badges.md) | System | Approved |
+| DD-045 | [Message Item Style Ownership](DD-045-message-item-style-ownership.md) | Feature | Approved |
 
 ## Keyword Index
 
