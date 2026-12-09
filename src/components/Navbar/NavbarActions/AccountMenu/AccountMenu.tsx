@@ -19,6 +19,7 @@ import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "m
 import AccountIdentity from "./AccountIdentity";
 import AccountPreferences from "./AccountPreferences";
 import AccountActions from "./AccountActions";
+import type { AccountAction } from "./account.types";
 import "./AccountMenu.css";
 
 const AccountDrawer = dynamic(() => import("./AccountDrawer"), {
@@ -52,7 +53,7 @@ function getServerSnapshot() {
   return false;
 }
 
-const prototypeFeedback: Record<string, string> = {
+const prototypeFeedback: Record<Exclude<AccountAction, "switch-role">, string> = {
   profile: "Profile editing is not available in this prototype.",
   settings: "Account settings are not available in this prototype.",
   help: "Help and support are not connected in this prototype.",
@@ -64,7 +65,7 @@ interface AccountMenuProps {
   email?: string;
   avatarSrc?: string;
   onPress?: () => void;
-  onAccountAction?: (key: string) => void;
+  onAccountAction?: (key: AccountAction) => void;
   isDarkMode?: boolean;
   onDarkModeChange?: (value: boolean) => void;
 }
@@ -82,7 +83,7 @@ export default function AccountMenu({
   const theme = useTheme();
   const { role, openRoleSelection } = usePrototypeRole();
 
-  function handleAccountAction(key: string) {
+  function handleAccountAction(key: AccountAction) {
     if (key === "switch-role") {
       openRoleSelection();
       return;
