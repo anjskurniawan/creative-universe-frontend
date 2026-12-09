@@ -1,8 +1,8 @@
-import { Link } from "react-aria-components";
 import Home from "@react-spectrum/s2/icons/Home";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
+import { Link } from "react-aria-components";
 import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro" };
-import styles from "./AppLauncher.module.css";
+import styles from "./AppLauncherFooter.module.css";
 
 const footerLinkStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
   ...focusRing(),

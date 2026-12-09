@@ -57,6 +57,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-045 | [Message Item Style Ownership](DD-045-message-item-style-ownership.md) | Feature | Approved |
 | DD-046 | [Notification Item Style Alignment](DD-046-notification-item-style-alignment.md) | Feature | Approved |
 | DD-047 | [Shared List Item Container](DD-047-shared-list-item-container.md) | System | Approved |
+| DD-048 | [App Launcher Item Composition](DD-048-app-launcher-item-composition.md) | Feature | Approved |
 
 ## Keyword Index
 
