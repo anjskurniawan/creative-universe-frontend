@@ -7,7 +7,7 @@ Status: Approved (design direction; implementation awaiting owner QA)
 
 Use the owner-approved Notifications mobile drawer (DD-030) as the visual and interaction baseline for the navbar Messages menu below 768px. Match the drawer proportions, backdrop, motion, viewport-based native Spectrum scale, header geometry, edge-to-edge item density, 40px avatar, neutral state surfaces, focus indication and quiet right-aligned footer without a divider.
 
-Keep a single conversation list, the existing five-item preview limit, original message data, native unread badge, row-button semantics, markRead and navigation to the actual conversation route. Keep sender and preview on separate lines in the central text block. At the owner's request, place the timestamp at the upper inline end, with the unread indicator beneath it in a separate metadata column. Keep the timestamp on one line and let the central text truncate. These are Messages-specific layout choices for owner QA, not measured Adobe message reference styles. Retain the native Spectrum LinkButton, React Aria modality and press behavior, and semantic local DOM classes.
+Keep the existing five-item preview limit, original message data, native unread badge, row-button semantics, markRead and navigation to the actual conversation route. Keep sender and preview on separate lines in the central text block. At the owner's request, place the timestamp at the upper inline end, with the unread indicator beneath it in a separate metadata column. Keep the timestamp on one line and let the central text truncate. These are Messages-specific layout choices for owner QA, not measured Adobe message reference styles. Retain the native Spectrum LinkButton, React Aria modality and press behavior, and semantic local DOM classes.
 
 ## Mobile avatar structure
 
@@ -16,6 +16,10 @@ At the owner's request, use the approved Notifications avatar structure and meas
 ## Unread emphasis
 
 At the owner's request, use regular sender and preview text for read conversations, and bold sender and preview for unread conversations. Keep timestamp typography unchanged. Reduce the native Spectrum notification badge to a 6px dot through a local semantic class, preserving its theme color, forced-color treatment and existing metadata alignment. Apply only to the mobile navbar Messages preview.
+
+## Mobile section headings
+
+At the owner's request, group the mobile navbar preview into Today and Earlier using the same section heading styling as Notifications (15px font, 22px line height, padding 9px 0 9px 20px). Use the existing relative prototype age labels (Now, Just now, Today, minute/hour abbreviations) to identify Today; all other labels belong to Earlier. This is relative-age presentation, not calendar-day classification, because the conversation preview model has display labels rather than a canonical last-activity timestamp. Hide empty groups and preserve the incoming order within each group and the five-item preview limit. Read/unread state does not change group membership. Desktop and the full Messages page retain their existing list structure.
 
 ## Scope
 
