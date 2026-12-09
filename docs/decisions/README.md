@@ -39,6 +39,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-027 | [Creative Universe Responsive Typography](DD-027-responsive-typography.md) | System | Superseded |
 | DD-028 | [Native Spectrum Typography](DD-028-native-spectrum-typography.md) | System | Approved |
 | DD-029 | [Viewport Scale](DD-029-viewport-scale.md) | Feature | Approved |
+| DD-030 | [Notifications Mobile Drawer](DD-030-notifications-mobile-drawer.md) | Feature | Approved |
 
 ## Keyword Index
 

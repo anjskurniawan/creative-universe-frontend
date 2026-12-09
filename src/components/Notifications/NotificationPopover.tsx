@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
@@ -46,13 +47,31 @@ export default function NotificationPopover({onPress}: NotificationPopoverProps)
         </ActionButton>
         <Tooltip>Notifications</Tooltip>
       </TooltipTrigger>
-      <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none" containerPadding={isMobile ? 0 : undefined}>
-        <div className={`notification-container ${style({width: {default: "100vw", md: 400}, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
-          <NotificationHeader isPreview />
-          <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
-          <NotificationFooter />
-        </div>
-      </Popover>
+      {isMobile ? (
+        <ModalOverlay isDismissable className={`notification-drawer-overlay ${style({backgroundColor: "transparent-black-500"})}`}>
+          <Modal className={`notification-drawer ${style({backgroundColor: "layer-2"})}`}>
+            <Dialog aria-label="Notifications" className="notification-container notification-drawer-content">
+              {({close}) => (
+                <>
+                  <NotificationHeader isPreview onClose={close} />
+                  <div className="notification-drawer-body">
+                    <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
+                  </div>
+                  <NotificationFooter onNavigate={close} />
+                </>
+              )}
+            </Dialog>
+          </Modal>
+        </ModalOverlay>
+      ) : (
+        <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">
+          <div className={`notification-container ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
+            <NotificationHeader isPreview />
+            <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
+            <NotificationFooter />
+          </div>
+        </Popover>
+      )}
     </DialogTrigger>
   );
 }

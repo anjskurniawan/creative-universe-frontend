@@ -16,14 +16,6 @@
   }
 }
 
-/* The Adobe mobile reference spans the viewport rather than using the
-   default Spectrum popover's 12px outer inset on either side. */
-@media (width < 768px) {
-  [data-placement]:has(> div > .notification-container) {
-    max-width: 100vw;
-  }
-}
-
 /* Notification group headings follow the inspected Adobe mobile reference. */
 .notification-container .segment-heading {
   font: inherit;
@@ -39,5 +31,90 @@
     padding: 9px 0 9px 20px;
     color: light-dark(#2c2c2c, currentColor);
     background-color: light-dark(#ffffff, transparent);
+  }
+}
+
+/* Mobile drawer: React Aria owns modality, dismissal, and focus restoration. */
+.notification-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.notification-drawer {
+  width: 100%;
+  height: calc(100dvh - max(24px, env(safe-area-inset-top, 0px)));
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.notification-drawer-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  outline: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.notification-drawer-content > header,
+.notification-drawer-content > footer {
+  flex-shrink: 0;
+}
+
+.notification-drawer-content .notifications-container-header {
+  justify-content: space-between;
+}
+
+.notification-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notification-drawer-body .notification-list-preview {
+  max-height: none;
+  overflow: visible;
+}
+
+.notification-drawer-overlay[data-entering] {
+  animation: notification-backdrop-in 200ms ease-out both;
+}
+
+.notification-drawer-overlay[data-exiting] {
+  animation: notification-backdrop-in 160ms ease-in reverse both;
+}
+
+.notification-drawer[data-entering] {
+  animation: notification-drawer-in 250ms ease-out both;
+}
+
+.notification-drawer[data-exiting] {
+  animation: notification-drawer-in 180ms ease-in reverse both;
+}
+
+@keyframes notification-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes notification-drawer-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-drawer-overlay[data-entering],
+  .notification-drawer-overlay[data-exiting],
+  .notification-drawer[data-entering],
+  .notification-drawer[data-exiting] {
+    animation: none;
   }
 }
