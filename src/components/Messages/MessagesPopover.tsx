@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { useRouter } from "next/navigation";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
@@ -24,7 +25,6 @@ const MessageList = dynamic(() => import("./MessageList"), {
 
 const PREVIEW_LIMIT = 5;
 const MOBILE_PREVIEW_LIMIT = 15;
-const mobileQuery = "(width < 768px)";
 
 // React Aria modals render in a portal; propagate the active Spectrum theme.
 const drawerSurface = style({
@@ -37,21 +37,6 @@ const drawerSurface = style({
   color: "neutral",
 });
 
-
-function subscribeMobile(listener: () => void) {
-  const media = window.matchMedia(mobileQuery);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
-}
-
-function getMobileSnapshot() {
-  return window.matchMedia(mobileQuery).matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
 interface MessagesPopoverProps {
   onPress?: () => void;
 }
@@ -59,7 +44,7 @@ interface MessagesPopoverProps {
 export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
   const router = useRouter();
   const { isDarkMode } = useTheme();
-  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isMobile = useMobileViewport();
   const { conversations, markRead } = useMessages();
   const [isOpen, setOpen] = useState(false);
   const unreadCount = conversations.filter(item => !item.isRead).length;

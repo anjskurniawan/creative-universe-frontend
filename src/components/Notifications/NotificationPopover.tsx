@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-import { useSyncExternalStore } from "react";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
@@ -20,8 +20,6 @@ const NotificationList = dynamic(() => import("./NotificationList"), {
   loading: () => <div role="status" className="p-4">Loading notifications…</div>,
 });
 
-const mobileQuery = "(width < 768px)";
-
 // React Aria modals render in a portal; propagate the active Spectrum theme.
 const drawerSurface = style({
   ...setColorScheme(),
@@ -33,28 +31,13 @@ const drawerSurface = style({
   color: "neutral",
 });
 
-
-function subscribeMobile(listener: () => void) {
-  const media = window.matchMedia(mobileQuery);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
-}
-
-function getMobileSnapshot() {
-  return window.matchMedia(mobileQuery).matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
 interface NotificationPopoverProps {
   onPress?: () => void;
 }
 
 export default function NotificationPopover({onPress}: NotificationPopoverProps) {
   const { isDarkMode } = useTheme();
-  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isMobile = useMobileViewport();
   const { items, toggleRead, dismiss } = useNotifications();
   const unreadCount = items.filter(item => !item.isRead).length;
 

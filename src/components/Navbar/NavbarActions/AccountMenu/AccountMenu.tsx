@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-import { useSyncExternalStore } from "react";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
@@ -27,8 +27,6 @@ const AccountDrawer = dynamic(() => import("./AccountDrawer"), {
   loading: () => <div role="status" className="p-4">Loading account…</div>,
 });
 
-const mobileQuery = "(width < 768px)";
-
 // Match native Spectrum Popover's theme propagation across the portal.
 const drawerSurface = style({
   ...setColorScheme(),
@@ -38,20 +36,6 @@ const drawerSurface = style({
   },
   backgroundColor: "--s2-container-bg",
 });
-
-function subscribeMobile(listener: () => void) {
-  const media = window.matchMedia(mobileQuery);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
-}
-
-function getMobileSnapshot() {
-  return window.matchMedia(mobileQuery).matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
 
 const prototypeFeedback: Record<Exclude<AccountAction, "switch-role">, string> = {
   profile: "Profile editing is not available in this prototype.",
@@ -79,7 +63,7 @@ export default function AccountMenu({
   isDarkMode,
   onDarkModeChange,
 }: AccountMenuProps) {
-  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isMobile = useMobileViewport();
   const theme = useTheme();
   const { role, openRoleSelection } = usePrototypeRole();
 

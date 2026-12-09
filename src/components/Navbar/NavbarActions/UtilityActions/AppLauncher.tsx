@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-import { useSyncExternalStore } from "react";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -17,22 +17,6 @@ const AppLauncherDrawer = dynamic(() => import("./AppLauncherDrawer"), {
   ssr: false,
   loading: () => <div role="status" className="p-4">Loading apps…</div>,
 });
-
-const mobileQuery = "(width < 768px)";
-
-function subscribeMobile(listener: () => void) {
-  const media = window.matchMedia(mobileQuery);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
-}
-
-function getMobileSnapshot() {
-  return window.matchMedia(mobileQuery).matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
 
 const drawerSurface = style({
   ...setColorScheme(),
@@ -49,7 +33,7 @@ interface AppLauncherProps {
 }
 
 export default function AppLauncher({ onPress }: AppLauncherProps) {
-  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isMobile = useMobileViewport();
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
 
