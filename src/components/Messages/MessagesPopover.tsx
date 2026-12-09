@@ -58,7 +58,7 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Messages, ${unreadCount} unread`}>
           <Email />
-          {unreadCount > 0 && <NotificationBadge />}
+          {unreadCount > 0 && <NotificationBadge value={unreadCount} />}
         </ActionButton>
         <Tooltip>Messages</Tooltip>
       </TooltipTrigger>

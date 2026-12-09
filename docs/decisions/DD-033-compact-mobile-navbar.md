@@ -28,6 +28,10 @@ Adobe reference at 392 × 720: nav height 55px, no border, transparent nav surfa
 
 Retain AppIcon, Notifications, Messages, App Launcher, and Account Menu in the existing order. Keep the native ActionButton and Avatar, including keyboard/focus behavior. The avatar constraint applies to its visual wrapper only. Do not introduce changes to the approved Notifications or Messages drawer design. The mobile navbar scale exception is scoped to the header DOM, not the application root.
 
+## Numeric badge trial
+
+Owner requested numeric unread badges on the Notifications and Messages triggers instead of indicator-only dots. Use the native Spectrum NotificationBadge value API with the existing positive unread count; hide at zero and retain native overflow formatting and accessible trigger names. This trial applies to the shared navbar triggers on mobile and desktop, without changing drawer list indicators or geometry. Visual approval is pending.
+
 ## Validation
 
 Owner visual QA pending. Compare at the same viewport with touch emulation on/off, measure targets and actual avatar, check light/dark theme, small viewports, keyboard focus, and real touch ergonomics. The compact 32px target is based on the Adobe reference and should be evaluated on touch devices rather than assuming it is equivalent to the larger native touch target. Verify portaled drawers retain global sizing. Lint, TypeScript, build, and browser validation not performed in this source-only change.
