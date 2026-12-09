@@ -47,7 +47,7 @@ export default function AppLauncherDrawer() {
       <header className={`cu-app-launcher-header ${styles["cu-app-launcher-header"]}`}>
         <h2 id="cu-app-launcher-title" className={`cu-app-launcher-title ${styles["cu-app-launcher-title"]}`}>Web Apps</h2>
       </header>
-      <ul className={`cu-app-launcher-grid ${styles["cu-app-launcher-grid"]}`} aria-labelledby="cu-app-launcher-title">
+      <ul role="list" className={`cu-app-launcher-grid ${styles["cu-app-launcher-grid"]}`} aria-labelledby="cu-app-launcher-title">
         {referenceApps.map(([name, artwork, href]) => (
           <li key={name} className={`cu-app-launcher-grid-item ${styles["cu-app-launcher-grid-item"]} ${gridItemStyle}`}>
             <Link className={state => `cu-app-launcher-tile ${styles["cu-app-launcher-tile"]} ${gridLinkStyle(state)}`}

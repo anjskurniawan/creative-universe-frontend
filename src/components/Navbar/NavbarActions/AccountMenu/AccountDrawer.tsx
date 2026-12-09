@@ -58,7 +58,7 @@ export default function AccountDrawer({
       </header>
 
       <div className={`account-drawer-main ${styles["account-drawer-main"]}`}>
-        <ul aria-label="Account actions" className={`account-drawer-actions ${styles["account-drawer-actions"]}`}>
+        <ul role="list" aria-label="Account actions" className={`account-drawer-actions ${styles["account-drawer-actions"]}`}>
           <li>
             <Switch
               isSelected={isDarkMode}

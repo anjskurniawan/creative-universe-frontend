@@ -108,22 +108,22 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       {isCompact ? (
         <Avatar src={item.avatarSrc} size={48} alt="" />
       ) : (
-        <div className={style({ width: 40, flexShrink: 0 })}>
+        <span className={style({ display: "block", width: 40, flexShrink: 0 })}>
           <Avatar src={item.avatarSrc} size={40} alt="" />
-        </div>
+        </span>
       )}
-      <div className={isCompact ? compactTextStyle : regularTextStyle}>
+      <span className={isCompact ? compactTextStyle : regularTextStyle}>
         <span className={`truncate ${isCompact ? (item.isRead ? style({ font: "ui-sm", fontWeight: "medium" }) : style({ font: "ui-sm", fontWeight: "bold" })) : `${style({ font: "ui" })} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
         <span className={`truncate ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : `${style({ font: "detail" })} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
-      </div>
-      <div className={isCompact ? compactMetaStyle : regularMetaStyle}>
+      </span>
+      <span className={isCompact ? compactMetaStyle : regularMetaStyle}>
         <span className={isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : style({ font: "detail" })}>{item.time}</span>
         <span className={`flex items-center justify-end gap-1 ${isCompact ? "min-h-4" : "min-h-3"}`}>
           {isPinned && <PinOn aria-hidden="true" styles={isCompact ? iconStyle({ size: "S", color: "neutral" }) : undefined} />}
           {!item.isRead && <span className="flex h-3 w-3 items-center justify-center"><NotificationBadge /></span>}
           {!item.isRead || isPinned ? null : <span className="h-3 w-3" />}
         </span>
-      </div>
+      </span>
     </Button>
   );
 }
