@@ -8,6 +8,7 @@ import { focusRing, style } from "@react-spectrum/s2/style" with { type: "macro"
 interface AccountDrawerProps {
   name: string;
   email: string;
+  division: string;
   avatarSrc: string;
   isDarkMode: boolean;
   onDarkModeChange: (value: boolean) => void;
@@ -23,13 +24,6 @@ const rowStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible:
   disableTapHighlight: true,
 });
 
-const profileStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
-  ...focusRing(),
-  color: { default: "accent", isHovered: "accent-900", isPressed: "accent-1000" },
-  backgroundColor: "transparent",
-  disableTapHighlight: true,
-});
-
 const actions = [
   { key: "settings", label: "Settings" },
   { key: "switch-role", label: "Switch Role" },
@@ -37,7 +31,7 @@ const actions = [
 ] as const;
 
 export default function AccountDrawer({
-  name, email, avatarSrc, isDarkMode, onDarkModeChange, onAction,
+  name, email, division, avatarSrc, isDarkMode, onDarkModeChange, onAction,
 }: AccountDrawerProps) {
   return (
     <div className="account-drawer-body">
@@ -50,12 +44,7 @@ export default function AccountDrawer({
           <div className="account-drawer-identity-text">
             <h2 className={`account-drawer-name ${style({ color: "neutral" })}`}>{name}</h2>
             <p className={`account-drawer-email ${style({ color: "neutral-subdued" })}`}>{email}</p>
-            <Button
-              className={state => `account-drawer-profile ${profileStyle(state)}`}
-              onPress={() => onAction("profile")}
-            >
-              My profile
-            </Button>
+            <p className={`account-drawer-division ${style({ color: "neutral-subdued" })}`}>{division}</p>
           </div>
         </div>
       </header>

@@ -28,6 +28,10 @@ Owner screenshot showed the portaled Account heading resolving to Times New Roma
 
 Owner approved the account drawer content and requested Dark theme as an ordinary menu row rather than a separate surface panel. Place the native Spectrum Switch as the first item of the action list, with its visible label at the inline start and switch track at the inline end. Match the 40px minimum row height and 16px/24px typography of the other actions. Preserve the native switch label, input, keyboard interaction and theme callback; the full row toggles the setting without closing the drawer. Remove the obsolete preference panel styles. No other layout or desktop changes.
 
+## Division identity
+
+At the owner's request, replace the mobile identity's My profile action with plain division text, using the existing role-based getPrototypeIdentity mapping. Match the email typography (14px/21px and neutral-subdued); remove the obsolete link-like styles and mobile profile action. Preserve desktop Account Menu and its existing profile action, all other mobile actions, and drawer geometry.
+
 ## Validation
 
 Source-only implementation. Owner visual QA, lint, TypeScript, build, touch and keyboard interaction, focus restoration, switch-role modal handoff and viewport transition remain pending. Performance optimization is deferred per owner request.

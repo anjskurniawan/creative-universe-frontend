@@ -83,23 +83,12 @@
 }
 
 .account-drawer-email,
-.account-drawer-profile {
+.account-drawer-division {
   margin: 0;
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
-}
-
-.account-drawer-profile {
-  align-self: flex-start;
-  max-width: 100%;
-  border: 0;
-  padding: 0;
-  text-align: start;
-  text-decoration: underline;
-  font-family: inherit;
-  cursor: pointer;
 }
 
 .account-drawer-main {

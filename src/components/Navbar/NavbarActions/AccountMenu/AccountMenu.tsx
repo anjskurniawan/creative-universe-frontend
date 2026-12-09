@@ -64,7 +64,7 @@ export default function AccountMenu({
 }: AccountMenuProps) {
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const theme = useTheme();
-  const { openRoleSelection } = usePrototypeRole();
+  const { role, openRoleSelection } = usePrototypeRole();
 
   function handleAccountAction(key: string) {
     if (key === "switch-role") {
@@ -95,6 +95,7 @@ export default function AccountMenu({
                 <AccountDrawer
                   name={name}
                   email={email}
+                  division={getPrototypeIdentity(role ?? "creative").division}
                   avatarSrc={avatarSrc}
                   isDarkMode={isDarkMode ?? theme.isDarkMode}
                   onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}
