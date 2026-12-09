@@ -38,9 +38,11 @@ export default function CreaAI({ role = "creative", isCollapsible = true, isExpa
     if (!next) requestAnimationFrame(() => triggerRef.current?.querySelector("button")?.focus());
   }
 
+  const compact = !isCollapsible && !active && !submitted && value.toString().length === 0;
+
   const content = (
     <div className="flex min-w-0 flex-col gap-3">
-      <CreaPrompt contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
+      <CreaPrompt compact={compact} contexts={config.contexts} promptRef={promptRef} value={value} submitted={submitted} onSubmit={onSubmit} onChange={onChange} />
       {active && !submitted && <PromptSuggestions suggestions={config.suggestions} onSelect={selectSuggestion} />}
     </div>
   );

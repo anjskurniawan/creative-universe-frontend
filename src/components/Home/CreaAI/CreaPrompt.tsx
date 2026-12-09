@@ -8,11 +8,12 @@ interface CreaPromptProps {
   promptRef: RefObject<ComponentRef<typeof PromptField> | null>;
   value: PromptFieldValue;
   submitted: boolean;
+  compact?: boolean;
   onSubmit: (prompt: PromptFieldValue) => void;
   onChange: (value: PromptFieldValue) => void;
 }
 
-export default function CreaPrompt({ contexts, promptRef, value, submitted, onSubmit, onChange }: CreaPromptProps) {
+export default function CreaPrompt({ contexts, promptRef, value, submitted, compact = false, onSubmit, onChange }: CreaPromptProps) {
   return (
     <PromptField
       ref={promptRef}
@@ -30,10 +31,12 @@ export default function CreaPrompt({ contexts, promptRef, value, submitted, onSu
       >
         {token => <PromptToken token={token}>{token.text}</PromptToken>}
       </PromptTokenField>
-      <PromptFieldToolbar>
-        <span aria-hidden="true" />
-        <PromptFieldSubmitButton />
-      </PromptFieldToolbar>
+      {!compact && (
+        <PromptFieldToolbar>
+          <span aria-hidden="true" />
+          <PromptFieldSubmitButton />
+        </PromptFieldToolbar>
+      )}
     </PromptField>
   );
 }
