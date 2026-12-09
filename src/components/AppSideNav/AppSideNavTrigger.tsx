@@ -20,6 +20,7 @@ export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
 
   return (
     <ActionButton
+      ref={state.triggerRef}
       isQuiet
       aria-label={label}
       aria-expanded={expanded}

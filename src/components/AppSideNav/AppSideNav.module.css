@@ -83,11 +83,66 @@
   }
 }
 
-/* Retain the mounted native panel and its navigation state when fully hidden. */
-.full:not([hidden]) {
-  display: contents;
+/* The wrapper preserves mounted content and native partial collapse width. */
+.desktop {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
 }
 
-.full[hidden] {
+.desktop[hidden] {
   display: none;
+}
+
+.sized {
+  flex-shrink: 0;
+  max-width: var(--app-sidenav-max);
+}
+
+.sized:not(.fixedWidth):not([data-side-panel-collapsed]) {
+  min-width: var(--app-sidenav-min);
+}
+
+.fixedWidth {
+  width: var(--app-sidenav-width);
+}
+
+/* Keep the native collapse transition, but track pointer movement directly. */
+.desktop:has(.resizeHandle[data-dragging]) > .sized {
+  transition: none;
+}
+
+.resizeHandle {
+  position: relative;
+  flex: 0 0 8px;
+  align-self: stretch;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.resizeHandle::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 3px;
+  width: 2px;
+  background-color: var(--resize-line);
+  opacity: 0;
+}
+
+.resizeHandle:hover::after,
+.resizeHandle:focus-visible::after,
+.resizeHandle[data-dragging]::after {
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  .resizeHandle:focus-visible::after,
+  .resizeHandle[data-dragging]::after {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
 }

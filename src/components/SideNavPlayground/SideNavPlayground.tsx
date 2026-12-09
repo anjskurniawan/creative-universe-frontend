@@ -14,6 +14,8 @@ export default function SideNavPlayground() {
   const [stateControl, setStateControl] = useState<StateControl>("panel");
   const [minimizedStyle, setMinimizedStyle] = useState<MinimizedStyle>("partial");
   const state = useAppSideNavState(stateControl, minimizedStyle);
+  const [isResizable, setResizable] = useState(false);
+  const [dragToMinimize, setDragToMinimize] = useState(false);
 
   return (
     <AppShell
@@ -35,9 +37,14 @@ export default function SideNavPlayground() {
           {!state.isMobile && minimizedStyle === "full" && <span className={style({ font: "body", color: "neutral-subdued" })}>Full minimize requires the Navbar hamburger.</span>}
           {state.isMobile && <span className={style({ font: "body", color: "neutral-subdued" })}>Mobile uses the Navbar hamburger to open an overlay.</span>}
         </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <Switch isSelected={isResizable} onChange={setResizable} isDisabled={state.isMobile}>Resizable</Switch>
+          <Switch isSelected={dragToMinimize} onChange={setDragToMinimize} isDisabled={state.isMobile || !isResizable}>Drag to minimize</Switch>
+          {!state.isMobile && isResizable && <span className={style({ font: "body", color: "neutral-subdued" })}>{dragToMinimize ? "Drag inward and release at 160 px to minimize." : "Drag the panel edge or use its arrow keys (160–400 px)."}</span>}
+        </div>
         <section aria-label="Side navigation preview" className={`flex min-h-0 flex-1 flex-col overflow-hidden border border-solid ${style({ borderColor: "gray-200", borderRadius: "lg", backgroundColor: "layer-1" })}`}>
           <div className="flex min-h-0 flex-1 gap-2 p-2">
-            <AppSideNav label="App frame navigation" state={state} styles={style({ width: 208 })} />
+            <AppSideNav label="App frame navigation" state={state} width={208} minWidth={160} maxWidth={400} isResizable={isResizable} dragToMinimize={dragToMinimize} />
             <main className={`flex min-w-0 flex-1 items-center justify-center ${style({ backgroundColor: "layer-2", borderRadius: "lg" })}`}>
               <span className={style({ font: "body", color: "neutral-subdued" })}>Content Area</span>
             </main>

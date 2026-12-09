@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentRef, RefObject } from "react";
+import type { ActionButton } from "@react-spectrum/s2/ActionButton";
 import type { SideNavPanel, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
 
 export type StateControl = "panel" | "hamburger";
@@ -6,6 +7,7 @@ export type MinimizedStyle = "partial" | "full";
 
 export interface AppSideNavState {
   stateControl: StateControl;
+  triggerRef: RefObject<ComponentRef<typeof ActionButton> | null>;
   minimizedStyle: MinimizedStyle;
   isMobile: boolean;
   mobileOpen: boolean;
@@ -21,4 +23,11 @@ export interface AppSideNavProps {
   selectedRoute?: SideNavProps<object>["selectedRoute"];
   defaultExpandedKeys?: SideNavProps<object>["defaultExpandedKeys"];
   styles?: ComponentProps<typeof SideNavPanel>["styles"];
+  /** Initial expanded desktop width in pixels. Omit for native sizing when not resizable. */
+  width?: number;
+  minWidth?: number;
+  maxWidth?: number;
+  isResizable?: boolean;
+  /** Minimize when an inward desktop drag is released at the minimum width. */
+  dragToMinimize?: boolean;
 }

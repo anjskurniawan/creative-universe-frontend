@@ -70,6 +70,8 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-058 | [AppSideNav Mobile Overlay](DD-058-app-side-nav-mobile-overlay.md) | System | Approved |
 | DD-059 | [Shared AppSideNav Panel Anatomy](DD-059-shared-app-side-nav-panel.md) | System | Approved |
 | DD-060 | [AppSideNav Minimized Style](DD-060-app-side-nav-minimized-style.md) | System | Approved |
+| DD-061 | [AppSideNav Width and Resizing](DD-061-app-side-nav-width-resizing.md) | System | Approved |
+| DD-062 | [AppSideNav Drag to Minimize](DD-062-app-side-nav-drag-to-minimize.md) | System | Approved |
 
 ## Keyword Index
 
