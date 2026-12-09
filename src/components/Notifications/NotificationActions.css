@@ -34,7 +34,24 @@
 }
 
 .notification-actions-menu [role="menuitem"] [data-rsp-slot="text"] {
+  display: block;
+  width: 100%;
   margin: 0;
   font: inherit;
+  font-weight: 400;
   overflow-wrap: anywhere;
+}
+
+.notification-actions-menu [role="menuitem"]:not([aria-disabled="true"]) {
+  color: light-dark(#4b4b4b, currentColor);
+}
+
+@media (forced-colors: active) {
+  .notification-actions-menu [role="menuitem"]:not([aria-disabled="true"]) {
+    color: ButtonText;
+  }
+
+  .notification-actions-menu [role="menuitem"][data-focused]:not([aria-disabled="true"]) {
+    color: HighlightText;
+  }
 }
