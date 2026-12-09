@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
 import macros from "unplugin-parcel-macros";
+import bundleReport from "./scripts/report-bundle.cjs";
 
 const plugin = macros.webpack();
 
 const nextConfig: NextConfig = {
-  webpack(config) {
+  webpack(config, { isServer, dev }) {
+    if (!isServer && !dev) config.plugins.push(bundleReport);
     // Generated macro CSS modules are virtual and must be recreated on each build.
     config.cache = { type: "memory" };
     config.plugins.push(plugin);
