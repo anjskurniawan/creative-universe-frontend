@@ -1,6 +1,7 @@
 import { NotificationBadge } from "@react-spectrum/s2/ActionButton";
 import { Button } from "react-aria-components";
 import { Avatar } from "@react-spectrum/s2/Avatar";
+import ListItemAvatar from "@/components/ListItemAvatar";
 import PinOn from "@react-spectrum/s2/icons/PinOn";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { Conversation } from "./messages.types";
@@ -64,12 +65,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
         data-conversation-id={item.id}
         data-read={item.isRead}
       >
-        <span className="avatar">
-          <span className="image-container">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="avatar-icon" src={item.avatarSrc} alt="" width={40} height={40} />
-          </span>
-        </span>
+        <ListItemAvatar src={item.avatarSrc} />
         <span className="message-body">
           <span className="message-content">
             <span className="message-sender">{item.name}</span>

@@ -5,6 +5,7 @@ import { Image } from "@react-spectrum/s2/Image";
 import ChevronDown from "@react-spectrum/s2/icons/ChevronDown";
 import ChevronUp from "@react-spectrum/s2/icons/ChevronUp";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import ListItemAvatar from "@/components/ListItemAvatar";
 import NotificationActions from "./NotificationActions";
 import NotificationPreview from "./NotificationPreview";
 import type { Notification } from "./notifications.types";
@@ -39,16 +40,8 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     ? (reference?.stackImages ?? item.project.images).slice(0, 4)
     : [];
   const hasStack = stackImages.length > 0;
-  const image = isCompact && !hasStack && (reference || item.imageType === "avatar") ? (
-    // Reference comparison uses a fixed-size bitmap with the class on the img itself.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="avatar-icon" src={reference?.avatar ?? item.image} alt="" width={40} height={40}
-      onError={event => {
-        if (event.currentTarget.getAttribute("src") !== item.image) {
-          event.currentTarget.src = item.image;
-        }
-      }} />
-  ) : item.imageType === "avatar" ? (
+  const usesBitmapAvatar = isCompact && !hasStack && (Boolean(reference) || item.imageType === "avatar");
+  const image = item.imageType === "avatar" ? (
     <Avatar src={item.image} size={40} alt="" />
   ) : (
     <Image src={item.image} alt="" width={160} height={160}
@@ -87,19 +80,21 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
       <div className={isCompact
         ? "notification-header-box"
         : style({display: "flex", alignItems: "start", gap: 12})}>
-        <div className={isCompact ? "avatar" : style({width: 40, flexShrink: 0})}>
-          {isCompact ? (
-            <div className="image-container">
-              {hasStack ? stack : image}
-              {stackAvatar}
-              {stackServiceIcon}
-              {reference?.serviceIcon && !hasStack && (
-                <Image src={reference.serviceIcon} alt="" width={16} height={16}
-                  UNSAFE_className="service-icon " />
-              )}
-            </div>
-          ) : image}
-        </div>
+        {isCompact ? (
+          <ListItemAvatar as="div"
+            src={usesBitmapAvatar ? reference?.avatar ?? item.image : undefined}
+            fallbackSrc={item.image}>
+            {hasStack ? stack : usesBitmapAvatar ? null : image}
+            {stackAvatar}
+            {stackServiceIcon}
+            {reference?.serviceIcon && !hasStack && (
+              <Image src={reference.serviceIcon} alt="" width={16} height={16}
+                UNSAFE_className="service-icon " />
+            )}
+          </ListItemAvatar>
+        ) : (
+          <div className={style({width: 40, flexShrink: 0})}>{image}</div>
+        )}
         <div className={isCompact
           ? "notification-body"
           : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>

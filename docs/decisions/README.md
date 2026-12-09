@@ -51,6 +51,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-039 | [Shared Mobile Drawer Title](DD-039-shared-mobile-drawer-title.md) | System | Approved |
 | DD-040 | [Mobile Drawer Footer Composition](DD-040-mobile-drawer-footer-composition.md) | System | Approved |
 | DD-041 | [Mobile Grouped List Section](DD-041-mobile-grouped-list-section.md) | System | Approved |
+| DD-042 | [Shared Compact List Avatar](DD-042-shared-compact-list-avatar.md) | System | Approved |
 
 ## Keyword Index
 
