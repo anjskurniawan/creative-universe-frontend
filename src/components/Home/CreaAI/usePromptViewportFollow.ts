@@ -17,7 +17,7 @@ export function usePromptViewportFollow(
 
     const viewport = window.visualViewport;
     const mobile = window.matchMedia("(width < 768px)");
-    const navbar = document.querySelector<HTMLElement>(".global-navbar");
+    const navbar = document.querySelector<HTMLElement>(".navbar");
     const scroller = document.scrollingElement;
     const originalPadding = scrollContent.style.paddingBottom;
     let frame = 0;
