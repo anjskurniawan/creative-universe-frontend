@@ -10,6 +10,7 @@
 }
 
 .app-launcher-drawer {
+  box-sizing: border-box;
   width: 100%;
   max-width: 600px;
   max-height: calc(100dvh - max(min(100px, 25dvh), env(safe-area-inset-top, 0px)));
@@ -61,6 +62,7 @@
 }
 
 .app-launcher-tile {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -76,13 +78,13 @@
 }
 
 .app-launcher-artwork {
+  box-sizing: border-box;
   display: block;
   width: 3rem;
   height: 3rem;
   max-width: 100%;
   flex-shrink: 0;
-  border-radius: 0.5rem;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .app-launcher-label {
@@ -108,6 +110,7 @@
 }
 
 .app-launcher-footer h2 {
+  font-family: inherit;
   margin: 0;
   padding-top: 0.5rem;
   font-size: 0.875rem;
@@ -122,6 +125,7 @@
 }
 
 .app-launcher-footer-item {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
