@@ -36,7 +36,7 @@ function getServerSnapshot() {
   return false;
 }
 
-const compactRowStyle = style({paddingX: 16, paddingY: 8});
+const compactRowStyle = style({paddingStart: 20, paddingEnd: 16, paddingY: 8});
 
 export default function NotificationItem({item, isPreview, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
@@ -55,12 +55,12 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
       <div className={isCompact
         ? style({display: "flex", alignItems: "start", gap: 8})
         : style({display: "flex", alignItems: "start", gap: 12})}>
-        <div className={isCompact ? style({width: 32, flexShrink: 0}) : style({width: 40, flexShrink: 0})}>
+        <div className={isCompact ? style({width: 44, flexShrink: 0}) : style({width: 40, flexShrink: 0})}>
           {item.imageType === "avatar" ? (
-            <Avatar src={item.image} size={isCompact ? 32 : 40} alt="" />
+            <Avatar src={item.image} size={isCompact ? 44 : 40} alt="" />
           ) : (
             <Image src={item.image} alt="" width={160} height={160}
-              styles={isCompact ? style({width: 32, borderRadius: "default"}) : style({width: 40, borderRadius: "default"})} />
+              styles={isCompact ? style({width: 44, borderRadius: "default"}) : style({width: 40, borderRadius: "default"})} />
           )}
         </div>
         <div className={isCompact
