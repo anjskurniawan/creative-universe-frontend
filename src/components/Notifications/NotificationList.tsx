@@ -15,7 +15,7 @@ export default function NotificationList({items, onToggleRead, onDismiss, isPrev
     <div className={`pb-2 ${isPreview ? "min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto" : ""}`}>
       {(["Today", "Earlier"] as const).map(group => (
         <NotificationGroup key={group} title={group}
-          items={items.filter(item => item.group === group)}
+          items={items.filter(item => item.group === group)} isPreview={isPreview}
           onToggleRead={onToggleRead} onDismiss={onDismiss} />
       ))}
     </div>

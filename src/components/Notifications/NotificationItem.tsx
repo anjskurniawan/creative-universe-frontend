@@ -11,6 +11,7 @@ import type { Notification } from "./notifications.types";
 
 interface NotificationItemProps {
   item: Notification;
+  isPreview: boolean;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
 }
@@ -19,7 +20,7 @@ const rowStyle = style({
   paddingX: 16, paddingY: 12,
 });
 
-export default function NotificationItem({item, onToggleRead, onDismiss}: NotificationItemProps) {
+export default function NotificationItem({item, isPreview, onToggleRead, onDismiss}: NotificationItemProps) {
   const [isExpanded, setExpanded] = useState(false);
   const previewId = useId();
   const readStatus = item.isRead ? "Read" : "Unread";
@@ -40,10 +41,14 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Notifi
           )}
         </div>
         <div className={style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
-          <p className={style({font: "ui", margin: 0})}>
+          <p className={isPreview
+            ? style({font: "ui-sm", margin: 0})
+            : style({font: "ui", margin: 0})}>
             <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
           </p>
-          <p className={style({font: "detail", margin: 0})}>{item.time}</p>
+          <p className={isPreview
+            ? style({font: "detail-sm", margin: 0})
+            : style({font: "detail", margin: 0})}>{item.time}</p>
           <span role="status" className="sr-only">{item.name}: {readStatus}</span>
         </div>
         <div className={style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
@@ -62,7 +67,7 @@ export default function NotificationItem({item, onToggleRead, onDismiss}: Notifi
         <div id={previewId} hidden={!isExpanded}>
           {isExpanded && (
             <div className={style({marginTop: 12})}>
-              <NotificationPreview project={item.project} />
+              <NotificationPreview project={item.project} isPreview={isPreview} />
             </div>
           )}
         </div>
