@@ -79,7 +79,18 @@
   pointer-events: none;
 }
 
+/* Let the list item paint the entire tile, including its padding.
+   React Aria Link owns the hover/pressed state and accessible interaction. */
+.cu-app-launcher-grid-item:has(> .cu-app-launcher-tile[data-hovered]) {
+  background-color: var(--cu-app-launcher-hover-bg);
+}
+
+.cu-app-launcher-grid-item:has(> .cu-app-launcher-tile[data-pressed]) {
+  background-color: var(--cu-app-launcher-pressed-bg);
+}
+
 .cu-app-launcher-tile {
+  background-color: transparent;
   text-decoration: none;
   box-sizing: border-box;
   display: flex;

@@ -24,6 +24,10 @@ Owner requested that the inner app tile match the reference anchor element rathe
 
 Owner approved a naming pilot for custom App Launcher classes only: use `cu-app-launcher-[section]-[element]` (omit unnecessary segments). Rename the existing custom selectors, heading ID and its aria-labelledby reference, and local animation names consistently. Add descriptive classes to the heading, grid item and footer text without introducing extra DOM wrappers or changing computed styles. Retain generated Spectrum macro classes and native component styling. This is not a global naming standard or permission to refactor other components.
 
+## App tile state surface
+
+Owner confirmed that the reference paints the outer list item on press, not the inner anchor. Move grid hover and pressed background ownership to `cu-app-launcher-grid-item` using scoped :has() selectors on the React Aria Link state attributes. Retain the existing Spectrum gray-100/gray-200 semantic state colors, link focus ring, native link semantics, radius, dimensions, and padding. The supplied pressed reference is approximately #e1e1e1 in light mode; verify the actual token color and state surface in the browser. Footer links remain unchanged. No new interactive wrapper or duplicate press state.
+
 ## Validation
 
 Source-only implementation. Lint, TypeScript, build, browser comparison, actual icon visual sizes, keyboard focus restoration, small viewports, touch and both themes pending. Reference is a resting light-mode capture, not verification of all states.

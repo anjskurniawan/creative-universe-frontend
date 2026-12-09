@@ -26,6 +26,17 @@ const tileStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible
   disableTapHighlight: true,
 });
 
+const gridItemStyle = style({
+  "--cu-app-launcher-hover-bg": { type: "backgroundColor", value: "gray-100" },
+  "--cu-app-launcher-pressed-bg": { type: "backgroundColor", value: "gray-200" },
+});
+
+const gridLinkStyle = style({
+  ...focusRing(),
+  color: "neutral",
+  disableTapHighlight: true,
+});
+
 export default function AppLauncherDrawer() {
 
   return (
@@ -35,8 +46,8 @@ export default function AppLauncherDrawer() {
       </header>
       <ul className="cu-app-launcher-grid" aria-labelledby="cu-app-launcher-title">
         {referenceApps.map(([name, artwork, href]) => (
-          <li key={name} className="cu-app-launcher-grid-item">
-            <Link className={state => `cu-app-launcher-tile ${tileStyle(state)}`}
+          <li key={name} className={`cu-app-launcher-grid-item ${gridItemStyle}`}>
+            <Link className={state => `cu-app-launcher-tile ${gridLinkStyle(state)}`}
               aria-label={name} href={href} target="_blank" rel="noopener noreferrer">
               {/* Original reference artwork from the supplied Adobe markup. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
