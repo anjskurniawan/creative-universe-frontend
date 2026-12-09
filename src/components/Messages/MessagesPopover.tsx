@@ -16,6 +16,7 @@ import { useMessages } from "./messages.state";
 import "./MessagesPopover.css";
 
 const PREVIEW_LIMIT = 5;
+const MOBILE_PREVIEW_LIMIT = 15;
 const mobileQuery = "(width < 768px)";
 
 function subscribeMobile(listener: () => void) {
@@ -67,7 +68,7 @@ export default function MessagesPopover({ onPress }: MessagesPopoverProps) {
             <Dialog aria-label="Messages" className="messages-menu-container messages-drawer-content">
               <MessageHeader title="Messages" isMobilePreview />
               <div className="messages-drawer-body">
-                <MessageList items={conversations.slice(0, PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
+                <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
               </div>
               <MessageFooter isMobilePreview onNavigate={() => setOpen(false)} />
             </Dialog>
