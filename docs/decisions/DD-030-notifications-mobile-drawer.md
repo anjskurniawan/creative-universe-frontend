@@ -32,7 +32,7 @@ The owner measured the sender's 13px bold text using four available font-family 
 
 ## Sender anchor
 
-At the owner's explicit request, render the compact sender name as a keyboard-focusable native anchor with `href="#"` now, preserving the measured typography and color without underline. Prevent default navigation to avoid changing the fragment or scroll position; the link is a deliberate prototype placeholder until a real profile destination exists. Keep a visible keyboard focus indicator. This supersedes the previous no-placeholder-link restriction only for the mobile sender name; desktop and full-page markup remain unchanged.
+At the owner's explicit request, render the compact sender name as a keyboard-focusable native anchor with `href="#"` now, preserving the measured typography and color without underline. Prevent default navigation to avoid changing the fragment or scroll position; the link is a deliberate prototype placeholder until a real profile destination exists. Keep a visible keyboard focus indicator. Match the inspected bare anchor by omitting the notification-actor class; scope its styles to .notification-menu-container .notification-content a. This supersedes the previous no-placeholder-link restriction only for the mobile sender name; desktop and full-page markup remain unchanged.
 
 ## Validation
 

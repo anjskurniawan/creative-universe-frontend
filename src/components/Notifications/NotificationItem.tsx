@@ -47,7 +47,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
   const stateStyle = isCompact || item.isRead
     ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
     : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
-  const unreadEmphasis = isCompact ? "notification-actor" : item.isRead ? undefined : style({ fontWeight: "bold" });
+  const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
   const reference = isCompact ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
@@ -93,7 +93,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
           {isCompact ? (
             <>
               <div className="content notification-content">
-                <div><a className={unreadEmphasis} href="#" onClick={event => event.preventDefault()}>{displayName}</a>{" "}{displayMessage}</div>
+                <div><a href="#" onClick={event => event.preventDefault()}>{displayName}</a>{" "}{displayMessage}</div>
               </div>
               <div className="time-string"><span>{item.time}</span></div>
             </>

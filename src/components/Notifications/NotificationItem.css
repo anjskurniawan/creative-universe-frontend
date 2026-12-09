@@ -135,7 +135,7 @@
   overflow: hidden;
 }
 
-.notification-menu-container .notification-actor {
+.notification-menu-container .notification-content a {
   font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
   font-weight: 700;
   color: inherit;
@@ -144,7 +144,7 @@
   font-synthesis: none;
 }
 
-.notification-menu-container .notification-actor:focus-visible {
+.notification-menu-container .notification-content a:focus-visible {
   outline: 2px solid #2680eb;
   outline-offset: 2px;
 }
