@@ -1,0 +1,40 @@
+/* The nested Spectrum menu is portaled outside notification-container.
+   Apply the measured mobile reference only to its explicit local class. */
+.notification-actions-menu {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  --s2-scale: 1;
+  --s2-font-size-base: 14;
+  --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
+}
+
+.notification-actions-menu [role="menu"] {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(9.88125rem, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 0;
+  font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.1375rem;
+}
+
+.notification-actions-menu [role="menuitem"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 7px 12px 7px 10px;
+  border-radius: 0;
+  font: inherit;
+}
+
+.notification-actions-menu [role="menuitem"] [data-rsp-slot="text"] {
+  margin: 0;
+  font: inherit;
+  overflow-wrap: anywhere;
+}

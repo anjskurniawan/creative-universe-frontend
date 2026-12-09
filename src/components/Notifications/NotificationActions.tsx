@@ -2,6 +2,7 @@ import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { ActionMenu } from "@react-spectrum/s2/ActionMenu";
 import { Menu, MenuItem, MenuTrigger } from "@react-spectrum/s2/Menu";
 import More from "@react-spectrum/s2/icons/More";
+import "./NotificationActions.css";
 
 interface NotificationActionsProps {
   isRead: boolean;
@@ -19,7 +20,9 @@ export default function NotificationActions({isRead, name, size = "M", isCompact
       <MenuItem id="read" onAction={onToggleRead}>
         {isRead ? "Mark as unread" : "Mark as read"}
       </MenuItem>
-      <MenuItem id="dismiss" onAction={onDismiss}>Dismiss</MenuItem>
+      <MenuItem id="dismiss" onAction={onDismiss}>
+        {isCompact ? "Dismiss this notification" : "Dismiss"}
+      </MenuItem>
     </>
   );
 
@@ -29,7 +32,7 @@ export default function NotificationActions({isRead, name, size = "M", isCompact
         <ActionButton size={size} isQuiet aria-label={label}>
           <More />
         </ActionButton>
-        <Menu>{items}</Menu>
+        <Menu UNSAFE_className="notification-actions-menu ">{items}</Menu>
       </MenuTrigger>
     );
   }
