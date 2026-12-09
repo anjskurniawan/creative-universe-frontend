@@ -61,6 +61,8 @@ Operational Attention refinement: native Card size M, compact density (12px nati
 
 ## Attention disclosure
 
+Home section order on all viewports: Greeting, Crea AI, Need Attention, then Operational Attention when available. The order does not change default expansion or role visibility.
+
 Need Attention and Operational Attention use the shared native Spectrum 2 quiet Disclosure (size M, compact density). In Home at viewport widths of 768px and above, Need Attention, Operational Attention, and Crea AI use mutually exclusive expansion; Need Attention opens by default when available. If no personal attention exists, all sections initially remain collapsed. Crea AI uses Spectrum AIButton when collapsed and reveals the section heading and prompt when opened. Home expansion is controlled by `useHomeExpansion`, not persisted in local storage. Standalone uncontrolled AttentionDisclosure can still persist preferences. Collapsed attention sections display the active item or category count. Zero actionable items hide their attention section. Native disclosure keyboard behavior, chevron, focus, and animation are retained.
 
 Below 768px, all available Home sections render fully expanded with static headings, without disclosure triggers or the collapsed AIButton. The Crea AI prompt does not receive automatic focus on mobile. Existing role and zero-item visibility rules remain unchanged; standalone attention disclosures retain their existing behavior.
