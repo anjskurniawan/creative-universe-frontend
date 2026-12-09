@@ -5,6 +5,9 @@ export type StateControl = "panel" | "hamburger";
 
 export interface AppSideNavState {
   stateControl: StateControl;
+  isMobile: boolean;
+  mobileOpen: boolean;
+  onMobileOpenChange: (open: boolean) => void;
   isCollapsed: boolean;
   onCollapsedChange: (isCollapsed: boolean) => void;
 }

@@ -27,7 +27,7 @@ export default function SideNavPlayground() {
         <div className="flex shrink-0 flex-wrap items-center gap-2" role="group" aria-label="Desktop state control">
           <ToggleButton isSelected={stateControl === "panel"} onChange={selected => { if (selected) setStateControl("panel"); }}>Panel</ToggleButton>
           <ToggleButton isSelected={stateControl === "hamburger"} onChange={selected => { if (selected) setStateControl("hamburger"); }}>Hamburger</ToggleButton>
-          {stateControl !== state.stateControl && <span className={style({ font: "body", color: "neutral-subdued" })}>Mobile uses hamburger.</span>}
+          {state.isMobile && <span className={style({ font: "body", color: "neutral-subdued" })}>Mobile uses the Navbar hamburger to open an overlay.</span>}
         </div>
         <section aria-label="Side navigation preview" className={`flex min-h-0 flex-1 flex-col overflow-hidden border border-solid ${style({ borderColor: "gray-200", borderRadius: "lg", backgroundColor: "layer-1" })}`}>
           <div className="flex min-h-0 flex-1 gap-2 p-2">

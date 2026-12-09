@@ -11,12 +11,21 @@ interface AppSideNavTriggerProps {
 export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
   if (state.stateControl !== "hamburger") return null;
 
+  const expanded = state.isMobile ? state.mobileOpen : !state.isCollapsed;
+  const label = state.isMobile
+    ? (expanded ? "Close side navigation" : "Open side navigation")
+    : (expanded ? "Hide menu labels" : "Show menu labels");
+
   return (
     <ActionButton
       isQuiet
-      aria-label={state.isCollapsed ? "Show menu labels" : "Hide menu labels"}
-      aria-expanded={!state.isCollapsed}
-      onPress={() => state.onCollapsedChange(!state.isCollapsed)}
+      aria-label={label}
+      aria-expanded={expanded}
+      aria-haspopup={state.isMobile ? "dialog" : undefined}
+      onPress={() => {
+        if (state.isMobile) state.onMobileOpenChange(!state.mobileOpen);
+        else state.onCollapsedChange(!state.isCollapsed);
+      }}
     >
       <MenuHamburger />
     </ActionButton>

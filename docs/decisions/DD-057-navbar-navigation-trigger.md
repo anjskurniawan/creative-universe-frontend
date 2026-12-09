@@ -7,7 +7,7 @@ Status: Approved
 
 Expose an optional ReactNode navigationTrigger slot in Navbar before BrandLink. AppShell forwards the slot without owning navigation state. The trigger is not a utility action and remains owned by the navigation consumer. When the slot is omitted, preserve the original Navbar structure, spacing, and behavior.
 
-Use AppSideNavTrigger and the same shared state as AppSideNav in /playground/sidenav. Supply the slot only when the resolved state control is hamburger. Remove the duplicate preview header. Panel mode retains the native internal trigger on desktop; mobile resolves to hamburger. Preserve DD-056 partial minimize behavior. Mobile overlay and other extensions remain deferred. Do not activate the slot in existing product pages.
+Use AppSideNavTrigger and the same shared state as AppSideNav in /playground/sidenav. Supply the slot only when the resolved state control is hamburger. Remove the duplicate preview header. Panel mode retains the native internal trigger on desktop; mobile resolves to hamburger. Preserve DD-056 partial minimize behavior. [DD-058](DD-058-app-side-nav-mobile-overlay.md) approves the subsequent mobile overlay; other extensions remain deferred. Do not activate the slot in existing product pages.
 
 ## Rationale
 
