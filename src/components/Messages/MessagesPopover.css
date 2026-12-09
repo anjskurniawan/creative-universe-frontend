@@ -1,6 +1,6 @@
 /* Mobile navbar Messages preview only. Baseline: approved Notifications drawer. */
 .messages-menu-container {
-  --s2-scale: 1.25;
+  /* Component scale inherits DD-032; preserve approved preview typography. */
   --s2-font-size-base: 17;
   --s2-font-family-sans: adobe-clean, adobe-clean-spectrum-vf;
   font-family: var(--s2-font-family-sans), sans-serif;

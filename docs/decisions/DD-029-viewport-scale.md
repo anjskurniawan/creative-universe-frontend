@@ -1,10 +1,14 @@
 # DD-029: Viewport Scale
 
 Date: 2026-12-09
-Status: Approved (Feature pilot)
+Status: Superseded by [DD-032: Global Viewport Scale](DD-032-global-viewport-scale.md)
 Keyword: `viewport-scale`
 Scope: Navbar Notification Menu; Messages mobile navbar preview (DD-031); global Navbar shell and trigger controls
 Follow-up: Open for evaluation on other components when explicitly requested.
+
+## Historical record
+
+DD-032 supersedes the local-only component-scale policy below. Existing approved local font-base settings and the compact NotificationActions menu exception remain in effect. The following records the original pilot, not the current system standard.
 
 ## Problem
 

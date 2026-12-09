@@ -38,15 +38,16 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-026 | [Crea AI Isolated Sub-app](DD-026-crea-ai-isolated-sub-app.md) | Feature | Approved |
 | DD-027 | [Creative Universe Responsive Typography](DD-027-responsive-typography.md) | System | Superseded |
 | DD-028 | [Native Spectrum Typography](DD-028-native-spectrum-typography.md) | System | Approved |
-| DD-029 | [Viewport Scale](DD-029-viewport-scale.md) | Feature | Approved |
+| DD-029 | [Viewport Scale](DD-029-viewport-scale.md) | Feature | Superseded |
 | DD-030 | [Notifications Mobile Drawer](DD-030-notifications-mobile-drawer.md) | Feature | Approved |
 | DD-031 | [Messages Mobile Drawer](DD-031-messages-mobile-drawer.md) | Feature | Approved |
+| DD-032 | [Global Viewport Scale](DD-032-global-viewport-scale.md) | System | Approved |
 
 ## Keyword Index
 
 | Keyword | Decision | Scope |
 |---|---|---|
-| `viewport-scale` | [DD-029: Viewport Scale](DD-029-viewport-scale.md) | Notifications, Messages mobile navbar preview, and global Navbar shell/triggers; reuse only for an explicitly named target. |
+| `viewport-scale` | [DD-032: Global Viewport Scale](DD-032-global-viewport-scale.md) | Application-wide component scale; native font-base with existing approved local exceptions. |
 
 ## Decision Status
 
