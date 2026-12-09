@@ -61,15 +61,17 @@ export default function AccountDrawer({
       </header>
 
       <div className="account-drawer-main">
-        <section aria-label="Preferences" className="account-drawer-preferences">
-          <div className={`account-drawer-preferences-panel ${style({ backgroundColor: "layer-1", borderRadius: "lg" })}`}>
-            <Switch isSelected={isDarkMode} onChange={onDarkModeChange}>
-              Dark theme
-            </Switch>
-          </div>
-        </section>
-
         <ul aria-label="Account actions" className="account-drawer-actions">
+          <li>
+            <Switch
+              isSelected={isDarkMode}
+              onChange={onDarkModeChange}
+              UNSAFE_className="account-drawer-theme-switch "
+              styles={style({ width: "full" })}
+            >
+              <span className="account-drawer-theme-label">Dark theme</span>
+            </Switch>
+          </li>
           {actions.map(({ key, label }) => (
             <li key={key}>
               <Button

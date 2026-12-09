@@ -24,6 +24,10 @@ The owner's supplied Adobe markup establishes the hierarchy: vertically padded b
 
 Owner screenshot showed the portaled Account heading resolving to Times New Roman despite the correct 22px/33px dimensions. Establish the local Adobe Clean font stack on the drawer content using the same Spectrum font family variables as Notifications and Messages. Explicitly inherit the family on the identity heading and email/profile text. Keep measured font sizes, weights, line heights, semantic colors, frame and desktop unchanged. Verify actual rendered font in DevTools during visual QA.
 
+## Flat theme row
+
+Owner approved the account drawer content and requested Dark theme as an ordinary menu row rather than a separate surface panel. Place the native Spectrum Switch as the first item of the action list, with its visible label at the inline start and switch track at the inline end. Match the 40px minimum row height and 16px/24px typography of the other actions. Preserve the native switch label, input, keyboard interaction and theme callback; the full row toggles the setting without closing the drawer. Remove the obsolete preference panel styles. No other layout or desktop changes.
+
 ## Validation
 
 Source-only implementation. Owner visual QA, lint, TypeScript, build, touch and keyboard interaction, focus restoration, switch-role modal handoff and viewport transition remain pending. Performance optimization is deferred per owner request.
