@@ -14,11 +14,13 @@ export default function NotificationGroup({title, items, isPreview, onToggleRead
   if (!items.length) return null;
   return (
     <section aria-label={title}>
-      <h3 className={isPreview
-        ? style({font: "title-xs", margin: 0, paddingStart: {default: 20, md: 16}, paddingEnd: 16, paddingTop: {default: 8, md: 16}, paddingBottom: 8})
-        : style({font: "title-sm", margin: 0, paddingX: 16, paddingTop: 12, paddingBottom: 4})}>
-        {title}
-      </h3>
+      <div className={isPreview ? style({font: "title-xs"}) : undefined}>
+        <h3 className={isPreview
+          ? "segment-heading"
+          : style({font: "title-sm", margin: 0, paddingX: 16, paddingTop: 12, paddingBottom: 4})}>
+          {title}
+        </h3>
+      </div>
       {items.map(item => (
         <NotificationItem key={item.id} item={item} isPreview={isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
       ))}

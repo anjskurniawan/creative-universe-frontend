@@ -23,3 +23,21 @@
     max-width: 100vw;
   }
 }
+
+/* Notification group headings follow the inspected Adobe mobile reference. */
+.notification-container .segment-heading {
+  font: inherit;
+  margin: 0;
+  padding: 16px 16px 8px;
+}
+
+@media (width < 768px) {
+  .notification-container .segment-heading {
+    font-family: "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    padding: 9px 0 9px 20px;
+    color: light-dark(#2c2c2c, currentColor);
+    background-color: light-dark(#ffffff, transparent);
+  }
+}
