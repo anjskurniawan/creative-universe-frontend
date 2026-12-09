@@ -20,6 +20,7 @@ Use an unlayered root rule to take precedence over Spectrum's low-specificity `:
 
 - Remove redundant local `--s2-scale` declarations and mobile font-base overrides from Navbar, Notifications preview, and Messages mobile preview so they inherit the root trial. Preserve existing desktop font-base overrides and font-family rules.
 - Keep the intentionally compact NotificationActions menu at scale 1 and font-base 14, as established during Adobe reference QA. This is a visual exception, not a second system standard.
+- The owner approved a compact mobile Global Navbar exception (DD-033): scale 1, inheriting mobile font-base 14. Portaled Notifications and Messages drawer content retain the global scale 1.25.
 - Do not add further local scaling overrides without owner approval.
 
 ## Rationale

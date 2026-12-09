@@ -68,7 +68,7 @@ export default function AccountMenu({
       {/* Profile Trigger */}
 
       <ActionButton size="M" isQuiet aria-label="Account">
-        <Avatar src={avatarSrc} size={32} />
+        <Avatar src={avatarSrc} size={32} UNSAFE_className="navbar-account-avatar" />
       </ActionButton>
 
       {/* Account Popover */}

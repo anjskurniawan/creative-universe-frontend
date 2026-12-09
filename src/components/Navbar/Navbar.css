@@ -4,3 +4,49 @@
     --s2-font-size-base: 14;
   }
 }
+
+/* DD-033: compact Adobe-reference navbar, mobile only. Native ActionButton M
+   resolves to 32px at scale 1; keep interaction and focus styling native. */
+@media (width < 768px) {
+  .global-navbar {
+    --s2-scale: 1;
+    background-color: var(--navbar-mobile-background);
+    border-bottom-width: 0;
+  }
+
+  .global-navbar > nav {
+    padding-inline: 1rem;
+  }
+
+  .global-navbar > nav > a {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .global-navbar .navbar-actions,
+  .global-navbar .navbar-utility-actions {
+    gap: 0.25rem;
+  }
+
+  .global-navbar .navbar-utility-actions > button,
+  .global-navbar .navbar-actions > button {
+    flex-shrink: 0;
+  }
+
+  .global-navbar .navbar-utility-actions > button {
+    --iconWidth: 1.25rem;
+  }
+
+  .global-navbar .navbar-utility-actions > button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Avatar's native dimensions are inline; constrain only its visual size.
+     The native M action target remains 32px. */
+  .global-navbar .navbar-account-avatar {
+    max-width: 1.5rem;
+    max-height: 1.5rem;
+  }
+}

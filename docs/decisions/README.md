@@ -42,6 +42,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-030 | [Notifications Mobile Drawer](DD-030-notifications-mobile-drawer.md) | Feature | Approved |
 | DD-031 | [Messages Mobile Drawer](DD-031-messages-mobile-drawer.md) | Feature | Approved |
 | DD-032 | [Global Viewport Scale](DD-032-global-viewport-scale.md) | System | Approved |
+| DD-033 | [Compact Mobile Global Navbar](DD-033-compact-mobile-navbar.md) | Feature | Approved |
 
 ## Keyword Index
 

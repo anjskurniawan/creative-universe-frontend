@@ -13,7 +13,7 @@ export default function NavbarActions({
   onAction,
 }: NavbarActionsProps) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="navbar-actions flex items-center gap-3">
       <UtilityActions onAction={onAction} />
       <AccountMenu
         avatarSrc={avatarSrc}

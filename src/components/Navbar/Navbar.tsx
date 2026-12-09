@@ -17,7 +17,7 @@ export default function Navbar({
   onAction,
 }: NavbarProps) {
   return (
-    <header className={`global-navbar sticky top-0 z-40 m-0 h-14 w-full shrink-0 border-0 border-b border-solid ${className} ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
+    <header className={`global-navbar sticky top-0 z-40 m-0 h-14 w-full shrink-0 border-0 border-b border-solid ${className} ${style({ backgroundColor: "layer-2", "--navbar-mobile-background": { type: "backgroundColor", value: "layer-1" }, borderColor: "gray-200" })}`}>
       <nav
         aria-label="Global navigation"
         className="flex h-full w-full items-center justify-between gap-2 px-3 sm:px-6"
