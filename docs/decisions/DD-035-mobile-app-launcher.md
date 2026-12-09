@@ -20,6 +20,10 @@ Owner comparison confirmed the grid box model differed: CU used CSS Grid with 16
 
 Owner requested that the inner app tile match the reference anchor element rather than a button. Use React Aria Link with href, native anchor semantics, accessible names and existing Spectrum interaction styling. Apply the same semantics to both footer navigation items. Links use the destinations from the supplied Adobe markup without tracking parameters and open in a new tab with noopener/noreferrer. This is reference navigation only, not CU feature integration. Keep list-item padding separate from the 94px tall anchor, which has no padding, and remove default link decoration. Desktop and drawer dimensions are unchanged.
 
+## Scoped class naming pilot
+
+Owner approved a naming pilot for custom App Launcher classes only: use `cu-app-launcher-[section]-[element]` (omit unnecessary segments). Rename the existing custom selectors, heading ID and its aria-labelledby reference, and local animation names consistently. Add descriptive classes to the heading, grid item and footer text without introducing extra DOM wrappers or changing computed styles. Retain generated Spectrum macro classes and native component styling. This is not a global naming standard or permission to refactor other components.
+
 ## Validation
 
 Source-only implementation. Lint, TypeScript, build, browser comparison, actual icon visual sizes, keyboard focus restoration, small viewports, touch and both themes pending. Reference is a resting light-mode capture, not verification of all states.

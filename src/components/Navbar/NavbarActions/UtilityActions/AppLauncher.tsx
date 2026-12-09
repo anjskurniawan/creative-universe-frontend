@@ -55,9 +55,9 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
           </ActionButton>
           <Tooltip>Apps</Tooltip>
         </TooltipTrigger>
-        <ModalOverlay isDismissable className="app-launcher-overlay">
-          <Modal className={`app-launcher-drawer ${drawerSurface({ colorScheme: isDarkMode ? "dark" : "light" })}`}>
-            <Dialog aria-label="Apps launcher" className="app-launcher-content">
+        <ModalOverlay isDismissable className="cu-app-launcher-overlay">
+          <Modal className={`cu-app-launcher-drawer ${drawerSurface({ colorScheme: isDarkMode ? "dark" : "light" })}`}>
+            <Dialog aria-label="Apps launcher" className="cu-app-launcher-content">
               <AppLauncherDrawer />
             </Dialog>
           </Modal>

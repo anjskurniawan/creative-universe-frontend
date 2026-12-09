@@ -30,33 +30,33 @@ export default function AppLauncherDrawer() {
 
   return (
     <>
-      <header className="app-launcher-header">
-        <h2 id="app-launcher-title">Web Apps</h2>
+      <header className="cu-app-launcher-header">
+        <h2 id="cu-app-launcher-title" className="cu-app-launcher-title">Web Apps</h2>
       </header>
-      <ul className="app-launcher-grid" aria-labelledby="app-launcher-title">
+      <ul className="cu-app-launcher-grid" aria-labelledby="cu-app-launcher-title">
         {referenceApps.map(([name, artwork, href]) => (
-          <li key={name}>
-            <Link className={state => `app-launcher-tile ${tileStyle(state)}`}
+          <li key={name} className="cu-app-launcher-grid-item">
+            <Link className={state => `cu-app-launcher-tile ${tileStyle(state)}`}
               aria-label={name} href={href} target="_blank" rel="noopener noreferrer">
               {/* Original reference artwork from the supplied Adobe markup. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="app-launcher-artwork" src={`${artworkBase}${artwork}`} alt="" width={48} height={48} />
-              <span className="app-launcher-label">{name}</span>
+              <img className="cu-app-launcher-tile-icon" src={`${artworkBase}${artwork}`} alt="" width={48} height={48} />
+              <span className="cu-app-launcher-tile-label">{name}</span>
             </Link>
           </li>
         ))}
-        <li role="presentation" aria-hidden="true" className="app-launcher-hidden-tile" />
+        <li role="presentation" aria-hidden="true" className="cu-app-launcher-hidden-tile" />
       </ul>
-      <footer className="app-launcher-footer">
-        <h2>My Adobe</h2>
-        <div className="app-launcher-footer-items">
-          <Link className={state => `app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">
+      <footer className="cu-app-launcher-footer">
+        <h2 className="cu-app-launcher-footer-title">My Adobe</h2>
+        <div className="cu-app-launcher-footer-items">
+          <Link className={state => `cu-app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/home" target="_blank" rel="noopener noreferrer">
             <Home aria-hidden="true" />
-            <span>Home</span>
+            <span className="cu-app-launcher-footer-label">Home</span>
           </Link>
-          <Link className={state => `app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/apps" target="_blank" rel="noopener noreferrer">
+          <Link className={state => `cu-app-launcher-footer-item ${tileStyle(state)}`} href="https://www.adobe.com/apps" target="_blank" rel="noopener noreferrer">
             <AppsAll aria-hidden="true" />
-            <span>All apps</span>
+            <span className="cu-app-launcher-footer-label">All apps</span>
           </Link>
         </div>
       </footer>
