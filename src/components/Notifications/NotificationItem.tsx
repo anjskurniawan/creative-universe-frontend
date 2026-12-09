@@ -112,7 +112,7 @@ export default function NotificationItem({item, isPreview, onToggleRead, onDismi
           <span role="status" className="sr-only">{displayName}: {readStatus}</span>
         </div>
         <div className={isCompact ? "notification-item-actions morediv" : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
-          {isCompact ? <div className="morebutton">{actions}</div> : actions}
+          {isCompact ? <div className="morebutton-wrapper">{actions}</div> : actions}
           {item.project && (
             <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? "chevron-box chevronbutton " : undefined} aria-expanded={isExpanded} aria-controls={previewId}
               aria-label={isExpanded ? "Collapse project preview" : "Expand project preview"}

@@ -167,15 +167,19 @@
     color 130ms ease-out, box-shadow 130ms ease-out;
 }
 
-.notification-menu-container .notification-item-actions .morebutton button {
+.notification-menu-container .notification-item-actions button.morebutton {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  flex: none;
   width: 32px;
   min-width: 32px;
+  max-width: 32px;
   height: 19px;
   min-height: 0;
+  max-height: 19px;
   border: 0.8px solid transparent;
   padding: 0 10px;
   border-radius: 4px;
@@ -183,20 +187,30 @@
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.1375rem;
+  /* S2 applies an inline pressScale transform. The reference keeps its
+     measured dimensions during interaction; native press handlers stay. */
+  transform: none !important;
+  transition: background 130ms ease-out, border-color 130ms ease-out,
+    color 130ms ease-out, box-shadow 130ms ease-out;
+}
+
+.notification-menu-container .notification-item-actions button.morebutton:not([data-hovered]):not([data-pressed]):not([aria-expanded="true"]) {
+  background-color: transparent;
 }
 
 /* Extend the pointer area into the row's top padding without overlapping
    the chevron below or changing the measured 32 × 19px button box. */
-.notification-menu-container .notification-item-actions .morebutton button::after {
+.notification-menu-container .notification-item-actions button.morebutton::after {
   content: "";
   position: absolute;
   inset: -5px 0 0;
 }
 
-.notification-menu-container .notification-item-actions .morebutton {
+.notification-menu-container .notification-item-actions .morebutton-wrapper {
   display: flex;
   width: 32px;
   height: 19px;
+  min-height: 19px;
 }
 
 .notification-menu-container .notification-item-actions .chevronbutton {
@@ -255,7 +269,7 @@
 }
 
 /* Reference legacy Spectrum artwork, centered in the measured icon box. */
-.notification-menu-container .notification-item-actions .morebutton button .notification-more-icon {
+.notification-menu-container .notification-item-actions button.morebutton .notification-more-icon {
   position: absolute;
   display: block;
   inset: 0;
