@@ -1,2 +1,2 @@
 export { default } from "./SideNav";
-export type { SideNavEntry, SideNavProps } from "./sidenav.types";
+export type { SideNavProps } from "./SideNav";

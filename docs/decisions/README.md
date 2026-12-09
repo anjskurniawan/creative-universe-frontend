@@ -62,6 +62,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-050 | [Account Action Item Contract](DD-050-account-action-item-contract.md) | Feature | Approved |
 | DD-051 | [Navbar Naming and Colocation](DD-051-navbar-naming-and-colocation.md) | Feature | Approved |
 | DD-052 | [Navbar Component Reference](DD-052-navbar-component-reference.md) | System | Approved |
+| DD-053 | [Side Navigation Foundations](DD-053-side-navigation-foundations.md) | System | Approved |
 
 ## Keyword Index
 
