@@ -45,8 +45,24 @@ const roleSchedules = {
   admin: [{ id: "account-onboarding", time: "10:00", title: "Account onboarding" }, { id: "access-review", time: "14:00", title: "Access review" }],
 };
 
+// The Home catalogue follows the product modules; artwork is illustrative until module artwork is approved.
+const portalModules: CarouselApp[] = [
+  { id: "requests", name: "ODCS Design", description: "Request design work, follow progress and review results.", kind: "application", artwork: "/images/sub-apps/requests-poster.png" },
+  { id: "production", name: "ODCS Video & Photo", description: "Video and photography requests and production workflow.", kind: "application", artwork: "/images/sub-apps/studio-poster.png" },
+  { id: "creative-space", name: "Creative Space", description: "Creative member directory and authorized reports.", kind: "application", artwork: "/images/sub-apps/library-poster.png" },
+  { id: "retail", name: "Retail Store", description: "KV work and authorized store opening information.", kind: "application", artwork: "/images/sub-apps/board-poster.png" },
+  { id: "form", name: "Form", description: "Create, publish and manage forms within your permissions.", kind: "application", artwork: "/images/sub-apps/brand-poster.png" },
+];
+
+function portalCards(ids: readonly string[]) {
+  return portalModules.filter(item => ids.includes(item.id));
+}
+
 export function getShowcaseCards(role: HomeRole): readonly CarouselApp[] {
-  if (role === "creative") return carouselApps;
+  if (role === "creative") return [
+    ...portalCards(["requests", "creative-space", "retail"]),
+    ...carouselApps.filter(item => ["profile", "workflow", "schedule", "announcement"].includes(item.id)),
+  ];
   const identity = roleProfiles[role];
   const shared = [
     { ...informationCard("profile", identity.name, identity.role), identity },
@@ -54,19 +70,19 @@ export function getShowcaseCards(role: HomeRole): readonly CarouselApp[] {
     informationCard("announcement", announcement.title, announcement.description),
   ];
   if (role === "user") return [
-    ...apps.filter(app => ["requests", "review", "brand"].includes(app.id)),
+    ...portalCards(["requests", "production"]),
     ...shared,
   ];
   if (role === "leader") return [
     { ...informationCard("team-workflow", "Team workflow", "Today's team task completion"), workflow: { total: 32, completed: 26, inProgress: 4, pending: 2 } },
     { ...informationCard("dashboard", "Leadership Dashboard", "Monitor team workflow and resources."), id: "leadership-dashboard" },
-    ...apps,
+    ...portalCards(["requests", "creative-space", "retail", "form"]),
     ...shared,
   ];
   return [
     { ...informationCard("dashboard", "Admin Dashboard", "Manage accounts and access."), id: "admin-dashboard" },
     { ...informationCard("admin-overview", "Administrative overview", "Today's administrative queue progress"), workflow: { total: 16, completed: 10, inProgress: 4, pending: 2 } },
-    ...apps.filter(app => ["studio", "requests"].includes(app.id)),
+    ...portalCards(["form"]),
     ...shared,
   ];
 }

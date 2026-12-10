@@ -39,7 +39,7 @@ Kategori registry bukan struktur folder wajib.
 | Module | Responsibility | Public Components |
 |---|---|---|
 | [CreaAI](../../src/components/CreaAI/) | Isolated AI sub-app shell, module navigation and local prototype conversations. | CreaAIPage |
-| [Home](../../src/components/Home/) | Role-based home composition dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
+| [Home](../../src/components/Home/) | Role-based Home composition, modular workspace sections, compact showcase dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
 | [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |
 | [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationMenu, NotificationsPage |

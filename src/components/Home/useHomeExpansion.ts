@@ -19,28 +19,21 @@ function getServerSnapshot() {
 
 export function useHomeExpansion(role: HomeRole, hasAttention: boolean, hasOperational: boolean) {
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
-  const defaultSection: HomeSection | null = hasAttention ? "need-attention" : null;
-  const [selection, setSelection] = useState<{ role: HomeRole; section: HomeSection | null }>(() => ({
-    role,
-    section: defaultSection,
+  const [expanded, setExpanded] = useState<Record<HomeSection, boolean>>(() => ({
+    "crea-ai": false,
+    "need-attention": hasAttention,
+    "operational-attention": hasOperational && (role === "leader" || role === "admin"),
   }));
 
-  function isAvailable(section: HomeSection | null) {
-    return section === "need-attention" ? hasAttention : section === "operational-attention" ? hasOperational : true;
+  function isExpanded(section: HomeSection) {
+    if (section === "need-attention" && !hasAttention) return false;
+    if (section === "operational-attention" && !hasOperational) return false;
+    return isMobile || expanded[section];
   }
-
-  const expandedSection = selection.role === role && isAvailable(selection.section)
-    ? selection.section
-    : defaultSection;
 
   function setSectionExpanded(section: HomeSection, next: boolean) {
-    if (next && !isAvailable(section)) return;
-    setSelection(current => {
-      const active = current.role === role && isAvailable(current.section) ? current.section : defaultSection;
-      if (!next && active !== section) return current;
-      return { role, section: next ? section : null };
-    });
+    setExpanded(current => ({ ...current, [section]: next }));
   }
 
-  return { isMobile, expandedSection, setSectionExpanded };
+  return { isMobile, isExpanded, setSectionExpanded };
 }
