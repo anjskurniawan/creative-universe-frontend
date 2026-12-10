@@ -86,4 +86,4 @@ Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan
 
 ### Workspace-only review
 
-Temporarily disable AppShowcase for all prototype roles while reviewing Home content, starting with User. The workspace spans the full desktop grid; the carousel implementation and data remain intact and can be restored by enabling the Home showcase flag. This is a review-only state, not a final design decision.
+Temporarily disable AppShowcase for all prototype roles while reviewing Home content, starting with User. The workspace retains its seven-column desktop span, leaving the five-column showcase area empty; the carousel implementation and data remain intact and can be restored by enabling the Home showcase flag. This is a review-only state, not a final design decision.
