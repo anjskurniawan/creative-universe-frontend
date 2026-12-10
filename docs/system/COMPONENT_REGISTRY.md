@@ -32,7 +32,7 @@ Kategori registry bukan struktur folder wajib.
 | Module | Responsibility | Public Components |
 |---|---|---|
 | [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; optional `navigationTrigger` appears before BrandLink and remains consumer-owned; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |
-| [Account](../../src/components/Account/) | Read-only profile, account settings, and shared AppShell composition for both routes. Profile, security, and preference sections are private to the module. | AccountLayout, MyProfile, AccountSettings |
+| [Account](../../src/components/Account/) | Read-only profile, account settings, and shared content composition for both routes; the Header only route layout owns AppShell. Profile, security, and preference sections are private to the module. | AccountLayout, MyProfile, AccountSettings |
 | [AppSideNav](../../src/components/AppSideNav/) | Native Spectrum SideNavPanel and SideNav with mutually exclusive panel or hamburger state control; shared desktop collapse state and independent mobile open state. Desktop and mobile share native SideNavPanel and SideNav. Mobile uses a React Aria modal container; native bottom control closes it. Desktop supports native partial minimize or full hide with a persistent Navbar hamburger. Optional desktop width bounds, resizing and drag-to-minimize through a private keyboard/pointer handle; other extensions deferred. | AppSideNav, AppSideNavTrigger, useAppSideNavState |
 
 ## 4. Feature Components

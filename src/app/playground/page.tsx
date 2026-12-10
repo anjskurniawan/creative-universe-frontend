@@ -8,6 +8,7 @@ const pages = [
   { label: "Typography", href: "/playground/typography" },
   { label: "Navbar", href: "/playground/navbar" },
   { label: "SideNav", href: "/playground/sidenav" },
+  { label: "App Frame", href: "/playground/app-frame" },
   { label: "Action Menu", href: "/playground/action-menu" },
   { label: "Picker", href: "/playground/picker" },
   { label: "Showcase Card", href: "/playground/showcase-card" },

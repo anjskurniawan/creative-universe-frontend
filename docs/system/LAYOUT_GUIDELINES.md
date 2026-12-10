@@ -26,6 +26,14 @@ Navbar memiliki tinggi 56px dan menggunakan lebar penuh.
 
 SideNav dan contextual panel dapat ditampilkan, diperkecil, atau disembunyikan sesuai kebutuhan halaman dan perangkat.
 
+### Route layouts
+
+App Frame browsing context memiliki dua struktur dasar: Header only (Navbar + Content Area) dan Header + Side (Navbar + AppSideNav + Content Area). Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout tambahan. Content Area tetap fleksibel.
+
+Gunakan Next.js route groups `(main)/(header-only)` dan `(main)/(header-side)` untuk menentukan struktur tanpa mengubah URL. Keduanya menggunakan AppShell yang sama; layout Header + Side memiliki state dan trigger AppSideNav. Root layout tetap memiliki shared providers. Page dan feature components dalam route group hanya mengomposisi konten. Jangan menambah Navbar kedua atau menentukan varian berdasarkan pathname.
+
+Pada tahap ini Header only mencakup Home, Account, Notifications, dan personal Attention detail. Gate role awal Home tetap berlaku. Header + Side tersedia di `/playground/app-frame`; navigasinya kosong dan belum diaktifkan pada product routes. Messages mempertahankan focused mobile thread dan viewport handling pada AppShell miliknya; Login, Crea AI, operational queue preview, dan playground lain tidak berubah. Navbar tetap mounted selama navigasi dalam satu route group; berpindah antarvarian dapat remount Navbar. Lihat [DD-064](../decisions/DD-064-app-frame-route-layouts.md).
+
 ## 3. Responsive Grid
 
 Gunakan default breakpoint Tailwind CSS.

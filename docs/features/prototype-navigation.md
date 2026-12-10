@@ -16,6 +16,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground` | Development preview index |
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Side navigation preview |
+| `/playground/app-frame` | Header + Side route layout preview |
 | `/playground/action-menu` | Action menu preview |
 | `/playground/picker` | Picker preview |
 | `/playground/showcase-card` | Showcase card preview |
@@ -30,3 +31,5 @@ Pada mobile (di bawah `md`), global Navbar tetap tampil pada conversation list d
 Notifications, Messages, dan App Launcher memakai isi drawer mobile yang sama di desktop. Desktop memakai Spectrum Popover yang ditambatkan ke trigger, dengan tinggi terbatas dan area isi yang dapat discroll. Account Menu menggunakan popover desktop dan drawer mobile. Keduanya menyediakan My Profile dan Settings. [DD-063](../decisions/DD-063-navbar-utility-popovers.md)
 
 Decisions: [DD-009](../decisions/DD-009-prototype-navigation.md), [DD-010](../decisions/DD-010-messages-mobile-navigation.md).
+
+Main App Frame route groups share the existing AppShell implementation and preserve URLs. See [DD-064](../decisions/DD-064-app-frame-route-layouts.md) and the [Layout Guidelines](../system/LAYOUT_GUIDELINES.md) for scope and focused-context exceptions.
