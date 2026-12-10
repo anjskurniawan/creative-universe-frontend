@@ -1,56 +1,58 @@
-# Creative Universe | Frontend
+# Creative Universe Frontend
 
-Repository frontend Creative Universe untuk pengembangan UI/UX, design system, dan antarmuka aplikasi. Implementasi saat ini merupakan prototipe frontend fungsional.
+Frontend application for Creative Universe, an internal platform that connects creative operations, services, and workflows at PT Doran Sukses Indonesia.
 
-Project Owner: Anjas Kurniawan.
-
-## Getting Started
-
-```bash
-npm ci
-npm run dev
-```
-
-Access: [localhost:3000](http://localhost:3000).
+This repository contains the application interface, reusable components, and design system implementation. The current development stage focuses on functional prototyping and interface validation.
 
 ## Technology Stack
 
-Next.js, React, TypeScript, Spectrum 2, Spectrum AI, React Aria, Tailwind CSS, CSS Modules, Webpack, dan Vercel.
+| Layer | Technology |
+| --- | --- |
+| Application | Next.js, React, TypeScript |
+| Design system | Adobe Spectrum 2, Spectrum AI |
+| Accessibility | React Aria |
+| Styling | Spectrum Style Macros, Tailwind CSS, CSS Modules |
+| Build tooling | Webpack, Parcel Macros |
+| Preview | Vercel |
+
+## Development
+
+| Command | Description |
+| --- | --- |
+| `npm ci` | Install dependencies |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Check TypeScript types |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
 
 ## Repository Structure
 
 ```text
 frontend/
-├── docs/
-├── public/
-├── scripts/
+├── docs/           # Project, system, and feature documentation
+├── public/         # Static assets
+├── scripts/        # Build utilities
 ├── src/
-│   ├── app/
-│   ├── components/
-│   └── providers/
-├── AGENTS.md
+│   ├── app/        # Routes, layouts, and application entry points
+│   ├── components/ # Reusable interface components
+│   └── providers/  # Shared application providers
+├── AGENTS.md       # AI agent instructions
 └── README.md
 ```
 
 ## Documentation
 
-- [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md): Project scope, architecture, dan documentation map.
-- [AGENTS.md](AGENTS.md): AI Agent instructions.
-- [docs/](docs/): System standards dan feature documentation.
+| Document | Description |
+| --- | --- |
+| [Project Context](docs/PROJECT_CONTEXT.md) | Scope, architecture, and repository ecosystem |
+| [System Documentation](docs/system/) | Design and engineering standards |
+| [Feature Documentation](docs/features/README.md) | Feature specifications and implementation context |
+| [Decision Records](docs/decisions/README.md) | Approved design decisions and their history |
+| [Agent Instructions](AGENTS.md) | Guidelines for AI-assisted development |
 
-## Development Commands
-
-| Command | Purpose |
-|---|---|
-| `npm ci` | Install dependencies |
-| `npm run dev` | Development server |
-| `npm run lint` | ESLint validation |
-| `npx tsc --noEmit` | TypeScript validation |
-| `npm run build` | Production build |
-| `npm run start` | Production server |
+Read the project context and relevant system documentation before contributing.
 
 ## Deployment
 
-Deployment prototipe dan preview menggunakan Vercel. Target production adalah Static Export melalui release repository `creative-universe-production` ke cPanel; konfigurasi dan kompatibilitas deployment production belum diverifikasi.
-
-Configuration: [vercel.json](vercel.json).
+Preview deployments use Vercel. Production release and deployment planning is documented in [Project Context](docs/PROJECT_CONTEXT.md).
