@@ -32,6 +32,7 @@ Kategori registry bukan struktur folder wajib.
 | Module | Responsibility | Public Components |
 |---|---|---|
 | [Navbar](../../src/components/Navbar/) | Global navigation dan utility actions; optional `navigationTrigger` appears before BrandLink and remains consumer-owned; AppLauncher and AccountMenu are private colocated modules. BrandLink, NavbarActions and UtilityActions live directly in Navbar; AppGrid, AppTile and LauncherFooter compose AppLauncher; AccountContent, AccountIdentity, ThemeSwitch and AccountActions compose AccountMenu. | Navbar |
+| [Account](../../src/components/Account/) | Read-only profile, account settings, and shared AppShell composition for both routes. Profile, security, and preference sections are private to the module. | AccountLayout, MyProfile, AccountSettings |
 | [AppSideNav](../../src/components/AppSideNav/) | Native Spectrum SideNavPanel and SideNav with mutually exclusive panel or hamburger state control; shared desktop collapse state and independent mobile open state. Desktop and mobile share native SideNavPanel and SideNav. Mobile uses a React Aria modal container; native bottom control closes it. Desktop supports native partial minimize or full hide with a persistent Navbar hamburger. Optional desktop width bounds, resizing and drag-to-minimize through a private keyboard/pointer handle; other extensions deferred. | AppSideNav, AppSideNavTrigger, useAppSideNavState |
 
 ## 4. Feature Components
@@ -64,7 +65,8 @@ Playground bukan komponen produk. Gunakan `/playground` untuk menemukan preview 
 | Messages | MessagesProvider | useMessages (active and archived conversations, markRead, sendMessage (text, optional attachments and reply reference), editMessage, togglePin, setArchived, deleteConversation, createDirectConversation (text and optional attachments), createGroupConversation) |
 | Notifications | NotificationsProvider | useNotifications |
 | [PrototypeRoleProvider](../../src/providers/PrototypeRoleProvider.tsx) | PrototypeRoleProvider | usePrototypeRole |
-| [ThemeProvider](../../src/providers/ThemeProvider.tsx) | ThemeProvider | useTheme |
+| [ThemeProvider](../../src/providers/ThemeProvider.tsx) | ThemeProvider | useTheme (effective color scheme, Auto/Light/Dark preference, legacy binary toggle) |
+| [PrototypeAccountProvider](../../src/providers/PrototypeAccountProvider.tsx) | PrototypeAccountProvider | usePrototypeAccount (role-based mock identity, editable values, device sessions, and local password simulation) |
 
 ## 7. Ownership & Reusability
 

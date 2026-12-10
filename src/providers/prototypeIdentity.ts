@@ -2,7 +2,7 @@ import type { HomeRole } from "@/components/Home";
 
 const account = {
   name: "Anjas Kurniawan",
-  avatarSrc: "https://i.imgur.com/xIe7Wlb.png",
+  avatarSrc: "/images/account/prototype-avatar.png",
 } as const;
 
 const divisions: Record<HomeRole, string> = {

@@ -1,11 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
+import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
+import { getAccountAvatar } from "@/providers/prototypeAccount";
 import { useTheme } from "@/providers/ThemeProvider";
 import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
 import { MenuTrigger } from "@react-spectrum/s2/Menu";
@@ -27,9 +30,7 @@ const AccountContent = dynamic(() => import("./AccountContent"), {
   loading: () => <div role="status" className="p-4">Loading account…</div>,
 });
 
-const prototypeFeedback: Record<Exclude<AccountAction, "switch-role">, string> = {
-  profile: "Profile editing is not available in this prototype.",
-  settings: "Account settings are not available in this prototype.",
+const prototypeFeedback: Record<Exclude<AccountAction, "switch-role" | "profile" | "settings">, string> = {
   help: "Help and support are not connected in this prototype.",
   "sign-out": "Sign out is not available in this prototype. Your session is unchanged.",
 };
@@ -45,9 +46,9 @@ interface AccountMenuProps {
 }
 
 export default function AccountMenu({
-  name = getPrototypeIdentity().name,
-  email = "user@example.com",
-  avatarSrc = getPrototypeIdentity().avatarSrc,
+  name: nameOverride,
+  email: emailOverride,
+  avatarSrc: avatarOverride,
   onPress,
   onAccountAction,
   isDarkMode,
@@ -55,6 +56,11 @@ export default function AccountMenu({
 }: AccountMenuProps) {
   const isMobile = useMobileViewport();
   const theme = useTheme();
+  const router = useRouter();
+  const { account } = usePrototypeAccount();
+  const name = nameOverride ?? account.name;
+  const email = emailOverride ?? account.email ?? account.username;
+  const avatarSrc = avatarOverride ?? getAccountAvatar(name, account.avatarSrc);
   const { role, openRoleSelection } = usePrototypeRole();
 
   function handleAccountAction(key: AccountAction) {
@@ -66,7 +72,11 @@ export default function AccountMenu({
       onAccountAction(key);
       return;
     }
-    ToastQueue.info(prototypeFeedback[key] ?? "This action is not available in this prototype.", { timeout: 5000 });
+    if (key === "profile" || key === "settings") {
+      router.push(key === "profile" ? "/account" : "/account/settings");
+      return;
+    }
+    ToastQueue.info(prototypeFeedback[key], { timeout: 5000 });
   }
 
   const trigger = (
@@ -89,7 +99,9 @@ export default function AccountMenu({
             <AccountContent
               name={name}
               email={email}
-              division={getPrototypeIdentity(role ?? "creative").division}
+              division={role === "user" && account.division !== "Marketing"
+                ? `${account.division} Division · User`
+                : getPrototypeIdentity(role ?? "creative").division}
               avatarSrc={avatarSrc}
               isDarkMode={isDarkMode ?? theme.isDarkMode}
               onDarkModeChange={onDarkModeChange ?? theme.setDarkMode}

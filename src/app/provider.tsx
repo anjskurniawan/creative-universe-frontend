@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider, useTheme } from "@/providers/ThemeProvider";
+import { PrototypeAccountProvider } from "@/providers/PrototypeAccountProvider";
 import { PrototypeRoleProvider } from "@/providers/PrototypeRoleProvider";
 import { MessagesProvider } from "@/components/Messages";
 import { NotificationsProvider } from "@/components/Notifications";
@@ -36,7 +37,9 @@ function ProviderContent({
     >
       <NotificationsProvider>
         <MessagesProvider>
-          <PrototypeRoleProvider>{children}</PrototypeRoleProvider>
+          <PrototypeRoleProvider>
+            <PrototypeAccountProvider>{children}</PrototypeAccountProvider>
+          </PrototypeRoleProvider>
         </MessagesProvider>
       </NotificationsProvider>
       <ToastContainer />

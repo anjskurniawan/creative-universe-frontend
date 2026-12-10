@@ -6,6 +6,8 @@ Status: Approved, 2026-12-08. Prototype only.
 |---|---|
 | `/` | Shared role-based Home and initial role selection |
 | `/login` | Login interface simulation |
+| `/account` | My Profile, read-only identity and account information |
+| `/account/settings` | Profile editing, division, security, device sessions, and preferences |
 | `/crea-ai` | Isolated Crea AI sub-app without Global Navbar (local prototype state) |
 | `/messages` | Messages workspace and conversation selection |
 | `/notifications` | Notifications |
@@ -25,6 +27,6 @@ No authentication, permissions, role-specific data authorization, or production 
 
 Pada mobile (di bawah `md`), global Navbar tetap tampil pada conversation list dan disembunyikan ketika conversation thread aktif. Back action mengembalikan pengguna ke conversation list dan memulihkan Navbar. Pada `md` dan di atasnya, Navbar tetap tampil.
 
-Notifications, Messages, dan App Launcher memakai isi drawer mobile yang sama di desktop. Desktop memakai Spectrum Popover yang ditambatkan ke trigger, dengan tinggi terbatas dan area isi yang dapat discroll. Account Menu tetap mengikuti desain profile yang telah disetujui. [DD-063](../decisions/DD-063-navbar-utility-popovers.md)
+Notifications, Messages, dan App Launcher memakai isi drawer mobile yang sama di desktop. Desktop memakai Spectrum Popover yang ditambatkan ke trigger, dengan tinggi terbatas dan area isi yang dapat discroll. Account Menu menggunakan popover desktop dan drawer mobile. Keduanya menyediakan My Profile dan Settings. [DD-063](../decisions/DD-063-navbar-utility-popovers.md)
 
 Decisions: [DD-009](../decisions/DD-009-prototype-navigation.md), [DD-010](../decisions/DD-010-messages-mobile-navigation.md).

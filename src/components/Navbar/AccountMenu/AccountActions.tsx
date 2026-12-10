@@ -18,6 +18,7 @@ type AccountActionsProps =
     };
 
 const actions = [
+  { key: "profile", label: "My profile" },
   { key: "settings", label: "Settings" },
   { key: "switch-role", label: "Switch Role" },
   { key: "help", label: "Help & support" },
