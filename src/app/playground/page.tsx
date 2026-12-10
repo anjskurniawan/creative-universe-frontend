@@ -12,6 +12,7 @@ const pages = [
   { label: "Picker", href: "/playground/picker" },
   { label: "Showcase Card", href: "/playground/showcase-card" },
   { label: "Operational Attention", href: "/playground/operational-attention" },
+  { label: "Quick Actions", href: "/playground/quick-actions" },
 ];
 
 export default function PlaygroundPage() {

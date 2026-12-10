@@ -1,0 +1,56 @@
+.tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-inline-size: 576px;
+}
+
+@container (min-width: 480px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 279px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Review-only alternatives. The Home continues to use .tiles. */
+.horizontal {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 768px;
+}
+
+.centered {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-inline-size: 432px;
+}
+
+.compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.descriptive {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 576px;
+}
+
+@container (min-width: 360px) {
+  .centered {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 620px) {
+  .horizontal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 279px) {
+  .centered {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

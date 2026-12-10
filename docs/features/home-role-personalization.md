@@ -84,3 +84,16 @@ Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan
 - New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
 - The Home showcase uses product module names (ODCS Design, ODCS Video & Photo, Creative Space, Retail Store, Form), with existing illustrative artwork and role-default summary cards. Module visibility is a mock preview, not an authorization policy. Existing attention-detail routes remain stable; onboarding and support queue fixtures are added. Final content catalog, artwork, exact priority, spacing, and card sizing require review.
 
+### Workspace-only review
+
+Temporarily disable AppShowcase for all prototype roles while reviewing Home content, starting with User. The workspace retains its seven-column desktop span, leaving the five-column showcase area empty; the carousel implementation and data remain intact and can be restored by enabling the Home showcase flag. This is a review-only state, not a final design decision.
+
+### User Quick Actions review
+
+Use three equal-width action tiles for Design, Video and Photo requests when the workspace container is at least 480px wide; use two columns on smaller containers, with a single column below 280px. Each tile has a Spectrum icon, label, and trailing directional icon. Existing preview dialogs remain; only User Quick Actions use this presentation. Other sections and the 7:5 review layout are unchanged. Pending visual review.
+
+Quick Actions layout review: `/playground/quick-actions` compares the current capped 576px vertical tiles with horizontal tiles, centered tiles, compact controls, and a descriptive list using the same User action fixtures and preview dialogs. The playground retains the 7:5 desktop proportions. Alternatives are exploratory; the Home presentation is unchanged until the owner selects a direction.
+
+### Spectrum alignment of Quick Actions alternatives
+
+Playground only: retain all five variants. Use native Spectrum tertiary Card (size M, compact density) for the four card compositions, native ActionButton size M for compact controls, native workflow icons and UI text tokens. Use Card press events and native DialogContainer for preview interactions; keep the existing Home implementation unchanged until the Project Owner selects a variant. Centered tiles are a custom composition of the native Card, not a named Spectrum component. Sources: [Card](https://react-spectrum.adobe.com/Card), [ActionButton](https://react-spectrum.adobe.com/ActionButton), [Component spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/component-spacing), [Using icons](https://spectrum.adobe.com/foundations/icons-and-illustrations/using-icons). Build and browser review pending.

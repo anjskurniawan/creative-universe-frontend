@@ -2,6 +2,7 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 import { AppShell, Container, Grid } from "@/components/Layout";
 import OperationalAttention from "@/components/OperationalAttention";
@@ -37,7 +38,10 @@ function getServerShowcaseSnapshot() {
 
 export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
   const scrollContentRef = useRef<HTMLDivElement>(null);
-  const showShowcase = useSyncExternalStore(subscribeShowcase, getShowcaseSnapshot, getServerShowcaseSnapshot);
+  const isShowcaseViewport = useSyncExternalStore(subscribeShowcase, getShowcaseSnapshot, getServerShowcaseSnapshot);
+  // Temporarily suspend the showcase while reviewing the workspace content.
+  const showcaseEnabled = false;
+  const showShowcase = showcaseEnabled && isShowcaseViewport;
   const config = getHomeConfig(role);
   const workspace: WorkspaceConfig = workspaceByRole[role];
   const hasAttention = config.attention.length > 0;
@@ -58,7 +62,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
                   isExpanded={isExpanded("crea-ai")} onExpandedChange={next => setSectionExpanded("crea-ai", next)} />
               </div>
               {workspace.dashboard && <div className={section}><DashboardAccess action={workspace.dashboard} /></div>}
-              {role === "user" && <div className={section}><WorkspaceActions id="home-quick-actions" title="Quick Actions" actions={workspace.actions} /></div>}
+              {role === "user" && <div className={section}><WorkspaceActions id="home-quick-actions" title="Quick Actions" variant="tiles" actions={workspace.actions} /></div>}
               {workspace.primary && <div className={section}><WorkspaceList id="home-primary" {...workspace.primary} /></div>}
               {hasOperational && config.operationalRole && (
                 <div className={hasAttention ? half : section}>
@@ -82,11 +86,10 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
               <div className={section}><WorkspaceActions id="home-quick-access" title="Quick Access" actions={workspace.access} /></div>
             </div>
           </div>
-          {showShowcase && (
-            <div className="hidden min-w-0 lg:col-span-5 lg:flex lg:items-center">
-              <AppShowcase role={role} defaultCard={config.defaultCard} />
-            </div>
-          )}
+          <div className="relative isolate hidden min-w-0 lg:col-span-5 lg:flex lg:items-center">
+            <div aria-hidden="true" className={`pointer-events-none absolute -inset-y-10 -right-6 left-0 -z-10 xl:-right-8 ${style({ backgroundColor: "gray-100" })}`} />
+            {showShowcase && <AppShowcase role={role} defaultCard={config.defaultCard} />}
+          </div>
         </Grid>
       </Container>
     </AppShell>
