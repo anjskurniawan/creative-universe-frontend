@@ -3,8 +3,8 @@ import "./globals.css";
 import { ClientProvider } from "./provider";
 
 export const metadata: Metadata = {
-  title: "Creative Universe | UI/UX",
-  description: "Functional frontend prototype for Creative Universe UI/UX design, development, and validation.",
+  title: "Creative Universe | Frontend",
+  description: "Frontend application for Creative Universe, currently a functional UI/UX prototype.",
   icons: {
     icon: { url: "/brand/logo.svg", type: "image/svg+xml" },
   },

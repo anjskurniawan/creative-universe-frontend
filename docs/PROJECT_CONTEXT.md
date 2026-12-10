@@ -7,7 +7,7 @@ Approved: 2026-12-08
 
 Creative Universe merupakan portal internal PT Doran Sukses Indonesia yang mengintegrasikan aktivitas, layanan, dan workflow operasional Creative.
 
-Repository `uiux` merupakan lingkungan perancangan, pengembangan, dan validasi UI/UX melalui prototipe frontend fungsional sebelum diintegrasikan ke aplikasi produk.
+Repository `creative-universe-frontend` bertanggung jawab atas frontend Creative Universe, termasuk perancangan, pengembangan, dan validasi UI/UX. Implementasi saat ini merupakan prototipe frontend fungsional.
 
 Project Owner: Anjas Kurniawan.
 
@@ -31,15 +31,26 @@ Mock data dan simulasi diperbolehkan untuk kebutuhan validasi UI/UX.
 
 | Repository | Responsibility |
 |---|---|
-| [uiux](https://github.com/anjskurniawan/uiux) | UI/UX dan prototipe frontend. |
+| [creative-universe-frontend](https://github.com/anjskurniawan/creative-universe-frontend) | Frontend application, UI/UX, dan design system. |
 | [project-notes/Creative Universe](https://github.com/anjskurniawan/project-notes/tree/main/Creative%20Universe) | Product requirements, business logic, workflow, role, permission, dan data model. |
 | [creative-universe-app](https://github.com/anjskurniawan/creative-universe-app) | Software architecture dan implementasi produk. |
 
 Setiap repository memiliki otoritas berdasarkan domain masing-masing.
 
-Repository utama adalah `uiux`. Repository pendukung bersifat read-only kecuali terdapat instruksi eksplisit pengguna.
+Repository utama adalah `creative-universe-frontend`. Repository pendukung bersifat read-only kecuali terdapat instruksi eksplisit pengguna.
 
 Jangan menggunakan repository lain sebagai referensi tanpa persetujuan.
+
+Target repository ecosystem:
+
+| Repository | Responsibility |
+|---|---|
+| `creative-universe-docs` | Master documentation dan product specifications. |
+| `creative-universe-frontend` | Frontend application (repository ini). |
+| `creative-universe-backend` | Laravel backend, API, dan business logic. |
+| `creative-universe-production` | Release assembly dan deployment ke cPanel. |
+
+Nama dan lokasi repository pendukung yang sudah tersedia tetap menjadi referensi aktual sampai migrasi dikonfirmasi. Target production menggunakan Static Export Next.js dan paket Laravel melalui release repository; kesiapan Static Export, CI/CD, serta deployment cPanel belum diverifikasi. Scope implementasi frontend saat ini tetap berlaku.
 
 ## 4. Technology Architecture
 

@@ -1,6 +1,6 @@
-# Creative Universe | UI/UX
+# Creative Universe | Frontend
 
-Repository prototipe frontend fungsional untuk perancangan, pengembangan, dan validasi UI/UX Creative Universe.
+Repository frontend Creative Universe untuk pengembangan UI/UX, design system, dan antarmuka aplikasi. Implementasi saat ini merupakan prototipe frontend fungsional.
 
 Project Owner: Anjas Kurniawan.
 
@@ -20,7 +20,7 @@ Next.js, React, TypeScript, Spectrum 2, Spectrum AI, React Aria, Tailwind CSS, C
 ## Repository Structure
 
 ```text
-uiux/
+frontend/
 ├── docs/
 ├── public/
 ├── scripts/
@@ -51,6 +51,6 @@ uiux/
 
 ## Deployment
 
-Prototype deployment menggunakan Vercel.
+Deployment prototipe dan preview menggunakan Vercel. Target production adalah Static Export melalui release repository `creative-universe-production` ke cPanel; konfigurasi dan kompatibilitas deployment production belum diverifikasi.
 
 Configuration: [vercel.json](vercel.json).
