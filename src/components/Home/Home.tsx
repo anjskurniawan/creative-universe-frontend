@@ -2,6 +2,7 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 import { AppShell, Container, Grid } from "@/components/Layout";
 import OperationalAttention from "@/components/OperationalAttention";
@@ -85,11 +86,10 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
               <div className={section}><WorkspaceActions id="home-quick-access" title="Quick Access" actions={workspace.access} /></div>
             </div>
           </div>
-          {showShowcase && (
-            <div className="hidden min-w-0 lg:col-span-5 lg:flex lg:items-center">
-              <AppShowcase role={role} defaultCard={config.defaultCard} />
-            </div>
-          )}
+          <div className="relative isolate hidden min-w-0 lg:col-span-5 lg:flex lg:items-center">
+            <div aria-hidden="true" className={`pointer-events-none absolute -inset-y-10 -right-6 left-0 -z-10 xl:-right-8 ${style({ backgroundColor: "gray-100" })}`} />
+            {showShowcase && <AppShowcase role={role} defaultCard={config.defaultCard} />}
+          </div>
         </Grid>
       </Container>
     </AppShell>
