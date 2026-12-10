@@ -15,23 +15,12 @@ This repository contains the application interface, reusable components, and des
 | Build tooling | Webpack, Parcel Macros |
 | Preview | Vercel |
 
-## Getting Started
-
-**Prerequisites:** Node.js, npm, and Git.
-
-Install dependencies and start the development server:
-
-```bash
-npm ci
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
 ## Development
 
 | Command | Description |
 | --- | --- |
+| `npm ci` | Install dependencies |
+| `npm run dev` | Start the development server |
 | `npm run lint` | Run ESLint |
 | `npx tsc --noEmit` | Check TypeScript types |
 | `npm run build` | Create a production build |
