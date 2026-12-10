@@ -38,9 +38,9 @@ export const workspaceByRole = {
       { id: "photo-session", title: "Product photography", description: "ODCS Photo · Tomorrow, 10:00", detail: "Scheduled session for your own request." },
     ],
     actions: [
-      { id: "request-design", title: "Request design", description: "Start a Design request in ODCS." },
-      { id: "request-video", title: "Request video", description: "Start a Video request in ODCS." },
-      { id: "request-photo", title: "Request photo", description: "Start a Photo request in ODCS." },
+      { id: "request-design", icon: "design", title: "Request Design", description: "Start a Design request in ODCS." },
+      { id: "request-video", icon: "video", title: "Request Video", description: "Start a Video request in ODCS." },
+      { id: "request-photo", icon: "photo", title: "Request Photo", description: "Start a Photo request in ODCS." },
     ],
     access: [
       { id: "request-history", title: "Request history", description: "Open your own ODCS requests." },

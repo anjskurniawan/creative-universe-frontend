@@ -61,7 +61,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
                   isExpanded={isExpanded("crea-ai")} onExpandedChange={next => setSectionExpanded("crea-ai", next)} />
               </div>
               {workspace.dashboard && <div className={section}><DashboardAccess action={workspace.dashboard} /></div>}
-              {role === "user" && <div className={section}><WorkspaceActions id="home-quick-actions" title="Quick Actions" actions={workspace.actions} /></div>}
+              {role === "user" && <div className={section}><WorkspaceActions id="home-quick-actions" title="Quick Actions" variant="tiles" actions={workspace.actions} /></div>}
               {workspace.primary && <div className={section}><WorkspaceList id="home-primary" {...workspace.primary} /></div>}
               {hasOperational && config.operationalRole && (
                 <div className={hasAttention ? half : section}>

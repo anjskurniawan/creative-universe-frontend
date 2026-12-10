@@ -87,3 +87,7 @@ Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan
 ### Workspace-only review
 
 Temporarily disable AppShowcase for all prototype roles while reviewing Home content, starting with User. The workspace retains its seven-column desktop span, leaving the five-column showcase area empty; the carousel implementation and data remain intact and can be restored by enabling the Home showcase flag. This is a review-only state, not a final design decision.
+
+### User Quick Actions review
+
+Use three equal-width action tiles for Design, Video and Photo requests when the workspace container is at least 480px wide; use two columns on smaller containers, with a single column below 280px. Each tile has a Spectrum icon, label, and trailing directional icon. Existing preview dialogs remain; only User Quick Actions use this presentation. Other sections and the 7:5 review layout are unchanged. Pending visual review.

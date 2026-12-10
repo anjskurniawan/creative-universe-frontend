@@ -9,6 +9,7 @@ export interface WorkspaceItem {
 }
 
 export interface WorkspaceAction {
+  icon?: "design" | "video" | "photo";
   id: string;
   title: string;
   description: string;
