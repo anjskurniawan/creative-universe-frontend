@@ -1,6 +1,6 @@
 # AGENTS
 
-Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creative Universe UI/UX.
+Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creative Universe Frontend.
 
 ## 1. Context Loading
 
