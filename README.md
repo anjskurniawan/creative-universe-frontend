@@ -19,11 +19,9 @@ This repository contains the application interface, reusable components, and des
 
 **Prerequisites:** Node.js, npm, and Git.
 
-Clone the repository and install its dependencies:
+Install dependencies and start the development server:
 
 ```bash
-git clone https://github.com/anjskurniawan/creative-universe-frontend.git frontend
-cd frontend
 npm ci
 npm run dev
 ```
