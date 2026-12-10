@@ -5,16 +5,17 @@ import { Link } from "@react-spectrum/s2/Link";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Switch } from "@react-spectrum/s2/Switch";
 import { useTheme } from "@/providers/ThemeProvider";
-import WorkspaceActions, { type WorkspaceActionVariant } from "./WorkspaceActions";
+import type { WorkspaceActionVariant } from "./WorkspaceActions";
+import QuickActionExamples from "./QuickActionExamples";
 import { workspaceByRole } from "./workspace.data";
 import styles from "./Home.module.css";
 
-const variants: { id: WorkspaceActionVariant; label: string; description: string }[] = [
-  { id: "tiles", label: "A. Current vertical tiles", description: "Current Home baseline, maximum group width 576px." },
-  { id: "horizontal", label: "B. Horizontal tiles", description: "Icon, label and chevron in one row; equal-width tiles when space permits." },
-  { id: "centered", label: "C. Centered tiles", description: "Compact icon-first tiles without directional icons." },
-  { id: "compact", label: "D. Compact actions", description: "Content-sized action controls that wrap naturally." },
-  { id: "descriptive", label: "E. Descriptive list", description: "Full-width stacked tiles with contextual descriptions." },
+const variants: { id: Exclude<WorkspaceActionVariant, "list">; label: string; description: string }[] = [
+  { id: "tiles", label: "A. Vertical tiles", description: "Native tertiary Card, vertical composition, compact density." },
+  { id: "horizontal", label: "B. Horizontal tiles", description: "Native tertiary Card, horizontal composition, compact density." },
+  { id: "centered", label: "C. Centered tiles", description: "Native tertiary Card with centered icon and medium-weight label." },
+  { id: "compact", label: "D. Compact actions", description: "Native Spectrum ActionButton, size M, content-width controls." },
+  { id: "descriptive", label: "E. Descriptive list", description: "Native tertiary Card with title and description slots." },
 ];
 
 export default function QuickActionsPlayground() {
@@ -37,7 +38,7 @@ export default function QuickActionsPlayground() {
                 <h2 id={`preview-${variant.id}`} className={style({ font: "title", fontWeight: "medium", color: "heading" })}>{variant.label}</h2>
                 <p className={style({ font: "ui-sm", color: "gray-700" })}>{variant.description}</p>
               </header>
-              <WorkspaceActions id={`actions-${variant.id}`} title="Quick Actions" actions={workspaceByRole.user.actions} variant={variant.id} />
+              <QuickActionExamples id={`actions-${variant.id}`} actions={workspaceByRole.user.actions} variant={variant.id} />
             </section>
           ))}
         </div>
