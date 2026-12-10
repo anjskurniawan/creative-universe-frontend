@@ -4,7 +4,6 @@ import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import VectorDraw from "@react-spectrum/s2/icons/VectorDraw";
 import Filmstrip from "@react-spectrum/s2/icons/Filmstrip";
 import Camera from "@react-spectrum/s2/icons/Camera";
-import ArrowRight from "@react-spectrum/s2/icons/ArrowRight";
 import styles from "./WorkspaceActions.module.css";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { WorkspaceAction } from "./workspace.types";
@@ -58,7 +57,7 @@ export default function WorkspaceActions({ id, title, actions, variant = "list" 
                   <AriaButton className={state => `flex h-full min-h-28 w-full flex-col items-start justify-between gap-3 p-3 text-left ${tileStyle(state)}`}>
                     {Icon && <Icon aria-hidden="true" styles={iconStyle({ size: "XL", color: "neutral" })} />}
                     <span>{action.title}</span>
-                    <ArrowRight aria-hidden="true" styles={iconStyle({ size: "S", color: "neutral" })} />
+                    <ChevronRight aria-hidden="true" styles={iconStyle({ size: "S", color: "neutral" })} />
                   </AriaButton>
                 ) : (
                   <AriaButton className={state => `flex min-h-11 w-full items-center justify-between gap-2 px-2 py-2 text-left ${actionStyle(state)} ${style({ font: "ui", color: "neutral" })}`}>
