@@ -91,3 +91,5 @@ Temporarily disable AppShowcase for all prototype roles while reviewing Home con
 ### User Quick Actions review
 
 Use three equal-width action tiles for Design, Video and Photo requests when the workspace container is at least 480px wide; use two columns on smaller containers, with a single column below 280px. Each tile has a Spectrum icon, label, and trailing directional icon. Existing preview dialogs remain; only User Quick Actions use this presentation. Other sections and the 7:5 review layout are unchanged. Pending visual review.
+
+Quick Actions layout review: `/playground/quick-actions` compares the current capped 576px vertical tiles with horizontal tiles, centered tiles, compact controls, and a descriptive list using the same User action fixtures and preview dialogs. The playground retains the 7:5 desktop proportions. Alternatives are exploratory; the Home presentation is unchanged until the owner selects a direction.
