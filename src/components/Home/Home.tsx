@@ -53,7 +53,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
     <AppShell className="lg:h-dvh lg:overflow-hidden">
       <Container className="flex flex-1 flex-col py-8 lg:min-h-0 lg:py-10">
         <Grid className="flex-1 lg:min-h-0">
-          <div ref={scrollContentRef} className={`${styles.workspace} col-span-4 min-w-0 md:col-span-8 ${showShowcase ? "lg:col-span-7" : "lg:col-span-12"} lg:overflow-y-auto`}>
+          <div ref={scrollContentRef} className={`${styles.workspace} col-span-4 min-w-0 md:col-span-8 lg:col-span-7 lg:overflow-y-auto`}>
             <div className="grid grid-cols-6 items-start gap-x-6 gap-y-8 pb-1">
               <div className={section}><Greeting {...config.greeting} /></div>
               <div className={section}>
