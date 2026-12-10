@@ -6,10 +6,18 @@ import type { AttentionItemData } from "./attention.types";
 import { renderAttentionItem } from "./renderAttentionItem";
 import styles from "./AttentionList.module.css";
 
-export default function AttentionList({ items }: { items: readonly AttentionItemData[] }) {
+const neutralSurface = style({
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: { default: "gray-200", forcedColors: "ButtonBorder" },
+  borderRadius: "default",
+  backgroundColor: "base",
+});
+
+export default function AttentionList({ items, isNeutral = false }: { items: readonly AttentionItemData[]; isNeutral?: boolean }) {
   return (
     <div
-      className={style({
+      className={isNeutral ? neutralSurface : style({
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: {
@@ -32,7 +40,7 @@ export default function AttentionList({ items }: { items: readonly AttentionItem
         }
       })}
     >
-      <ListView UNSAFE_className={`${styles.list} `} aria-labelledby="attention-heading" selectionMode="none" isQuiet styles={style({ width: "full" })}>
+      <ListView UNSAFE_className={isNeutral ? styles.list : `${styles.list} ${styles.tinted}`} aria-labelledby="attention-heading" selectionMode="none" isQuiet styles={style({ width: "full" })}>
         {items.map(renderAttentionItem)}
       </ListView>
     </div>

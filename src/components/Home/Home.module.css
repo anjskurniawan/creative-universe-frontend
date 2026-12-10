@@ -7,6 +7,31 @@
   min-width: 0;
 }
 
+.showcase {
+  position: sticky;
+  inset-block-start: 96px;
+  display: flex;
+  align-items: center;
+  min-block-size: calc(100dvh - 136px);
+}
+
+@media (width >= 768px) {
+  .upcoming {
+    max-inline-size: 352px;
+  }
+}
+
+@container (min-width: 640px) {
+  .pairedSections:has(> :nth-child(2)) {
+    grid-template-columns: minmax(352px, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .pairedSections:has(> :nth-child(2)) > .upcoming {
+    max-inline-size: none;
+  }
+}
+
 @container (min-width: 600px) {
   .half {
     grid-column: span 3;

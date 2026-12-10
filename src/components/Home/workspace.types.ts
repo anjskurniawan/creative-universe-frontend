@@ -5,13 +5,16 @@ export interface WorkspaceItem {
   title: string;
   description: string;
   status?: string;
-  detail: string;
+  schedule?: { day: string; time: string };
+  detail?: string;
 }
 
 export interface WorkspaceAction {
   icon?: "design" | "video" | "photo";
   id: string;
   title: string;
+  shortLabel?: string;
+  supportingText?: string;
   description: string;
 }
 

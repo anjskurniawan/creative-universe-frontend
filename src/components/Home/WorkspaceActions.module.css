@@ -15,7 +15,6 @@
   }
 }
 
-/* Review-only alternatives. The Home continues to use .tiles. */
 .horizontal {
   grid-template-columns: minmax(0, 1fr);
   max-inline-size: 768px;
@@ -26,18 +25,12 @@
   max-inline-size: 432px;
 }
 
-.compact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-}
-
 .descriptive {
   grid-template-columns: minmax(0, 1fr);
   max-inline-size: 576px;
 }
 
-@container (min-width: 360px) {
+@container (min-width: 344px) {
   .centered {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

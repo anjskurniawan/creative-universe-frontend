@@ -29,23 +29,26 @@ export const workspaceByRole = {
     primary: {
       title: "My Requests",
       items: [
-        { id: "request-campaign", title: "December campaign", description: "ODCS Design · My request", status: "In progress", detail: "Follow the progress of your accepted design request." },
-        { id: "request-video", title: "Product launch video", description: "ODCS Video · My request", status: "Production", detail: "Follow the authorized production timeline and upcoming review." },
-        { id: "request-photo", title: "Product photography", description: "ODCS Photo · My request", status: "Scheduled", detail: "Review the scheduled photo session for your request." },
+        { id: "request-campaign", title: "December campaign", description: "ODCS Design", status: "In progress", detail: "Follow the progress of your accepted design request." },
+        { id: "request-video", title: "Product launch video", description: "ODCS Video", status: "Production", detail: "Follow the authorized production timeline and upcoming review." },
+        { id: "request-photo", title: "Product photography", description: "ODCS Photo", status: "Scheduled", detail: "Review the scheduled photo session for your request." },
+        { id: "request-social", title: "Social media artwork", description: "ODCS Design", status: "In review", detail: "Review the submitted artwork for your campaign." },
+        { id: "request-recap", title: "Event recap video", description: "ODCS Video", status: "Completed", detail: "Review the delivered final video." },
       ],
     },
     upcoming: [
-      { id: "photo-session", title: "Product photography", description: "ODCS Photo · Tomorrow, 10:00", detail: "Scheduled session for your own request." },
+      { id: "photo-session", title: "Product photography", description: "ODCS Photo", schedule: { day: "Tomorrow", time: "10:00" }, detail: "Scheduled photo session for your request." },
+      { id: "packaging-review", title: "Packaging design review", description: "ODCS Design", schedule: { day: "Wed, 9 Dec", time: "14:00" }, detail: "Review the packaging design on the scheduled date." },
+      { id: "video-brief-review", title: "Video brief review", description: "ODCS Video", schedule: { day: "Thu, 10 Dec", time: "09:30" }, detail: "Review the production brief before it is approved." },
     ],
     actions: [
-      { id: "request-design", icon: "design", title: "Request Design", description: "Start a Design request in ODCS." },
-      { id: "request-video", icon: "video", title: "Request Video", description: "Start a Video request in ODCS." },
-      { id: "request-photo", icon: "photo", title: "Request Photo", description: "Start a Photo request in ODCS." },
+      { id: "request-design", icon: "design", title: "Request Design", shortLabel: "Design", supportingText: "Brand & social", description: "Start a Design request in ODCS." },
+      { id: "request-video", icon: "video", title: "Request Video", shortLabel: "Video", supportingText: "Social & internal", description: "Start a Video request in ODCS." },
+      { id: "request-photo", icon: "photo", title: "Request Photo", shortLabel: "Photo", supportingText: "Product & model", description: "Start a Photo request in ODCS." },
     ],
     access: [
-      { id: "request-history", title: "Request history", description: "Open your own ODCS requests." },
-      { id: "support", title: "Help & Support", description: "Find guidance or create an application support ticket." },
-      { id: "my-tickets", title: "My tickets", description: "Follow the status of your support tickets." },
+      { id: "support", title: "Help & Support", description: "Find help or report an issue" },
+      { id: "my-tickets", title: "My tickets", description: "Track open and past tickets" },
     ],
   },
   leader: {

@@ -72,6 +72,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-060 | [AppSideNav Minimized Style](DD-060-app-side-nav-minimized-style.md) | System | Approved |
 | DD-061 | [AppSideNav Width and Resizing](DD-061-app-side-nav-width-resizing.md) | System | Approved |
 | DD-062 | [AppSideNav Drag to Minimize](DD-062-app-side-nav-drag-to-minimize.md) | System | Approved |
+| DD-063 | [Navbar Utility Popovers](DD-063-navbar-utility-popovers.md) | Feature | Approved |
 
 ## Keyword Index
 

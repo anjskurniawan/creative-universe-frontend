@@ -7,13 +7,13 @@ interface MessageListProps {
   items: Conversation[];
   onOpen: (id: string) => void;
   isPreview?: boolean;
-  isMobilePreview?: boolean;
+  isGroupedPreview?: boolean;
 }
 
-export default function MessageList({ items, onOpen, isPreview = false, isMobilePreview = false }: MessageListProps) {
+export default function MessageList({ items, onOpen, isPreview = false, isGroupedPreview = false }: MessageListProps) {
   if (!items.length) return <MessageEmptyState />;
 
-  if (isMobilePreview) {
+  if (isGroupedPreview) {
     // Prototype conversation ages are display labels, not calendar timestamps.
     const isToday = (item: Conversation) => /^(?:now|just now|today|\d+[mh])$/i.test(item.time.trim());
     const groups = [

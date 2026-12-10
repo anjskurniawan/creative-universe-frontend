@@ -28,7 +28,8 @@ function getServerSnapshot() {
 }
 
 export default function NotificationList({items, onToggleRead, onDismiss, isPreview = true}: NotificationListProps) {
-  const isCompact = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
+  const isCompact = isPreview || isMobile;
   const groups = useMemo(() => (["Today", "Earlier"] as const)
     .map(title => ({ title, items: items.filter(item => item.group === title) }))
     .filter(group => group.items.length > 0), [items]);

@@ -20,7 +20,6 @@ function getServerSnapshot() {
 export function useHomeExpansion(role: HomeRole, hasAttention: boolean, hasOperational: boolean) {
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const [expanded, setExpanded] = useState<Record<HomeSection, boolean>>(() => ({
-    "crea-ai": false,
     "need-attention": hasAttention,
     "operational-attention": hasOperational && (role === "leader" || role === "admin"),
   }));

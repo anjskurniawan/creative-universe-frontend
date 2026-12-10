@@ -3,4 +3,6 @@ export interface AttentionItemData {
   title: string;
   description: string;
   detail: string;
+  priority?: number;
+  scheduledAt?: number;
 }

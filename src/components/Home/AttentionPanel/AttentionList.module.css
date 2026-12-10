@@ -10,12 +10,12 @@
 
 /* Local color treatment only. Keep Spectrum's native row states and focus ring. */
 @media (forced-colors: none) {
-  .list :global([role="row"]) {
+  .tinted :global([role="row"]) {
     color: var(--attention-foreground);
     border-color: var(--attention-divider);
   }
 
-  .list :global([role="row"] [slot="description"]) {
+  .tinted :global([role="row"] [slot="description"]) {
     color: var(--attention-foreground);
   }
 }
@@ -23,7 +23,7 @@
 /* The first child of Spectrum's row wrapper is the native background layer.
    Suppress pointer feedback without touching the separate keyboard focus ring. */
 @media (forced-colors: none) {
-  .list :global([role="row"]:is([data-hovered], [data-pressed]) > [role="gridcell"] > div > div:first-child) {
+  .tinted :global([role="row"]:is([data-hovered], [data-pressed]) > [role="gridcell"] > div > div:first-child) {
     background-color: transparent;
   }
 }

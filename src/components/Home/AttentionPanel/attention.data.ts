@@ -10,10 +10,10 @@ export const attentionItems = [
 
 export const roleAttentionItems = {
   user: [
-    { id: "user-review-design", title: "Review submitted design", description: "ODCS · Awaiting your feedback", detail: "Review the submitted design and provide feedback." },
-    { id: "user-complete-brief", title: "Complete request brief", description: "ODCS · Missing information", detail: "Provide the missing information so the creative team can continue." },
-    { id: "user-revision", title: "Review requested revision", description: "ODCS · Revision update", detail: "Review the revision update from the creative team." },
-    { id: "user-confirm-result", title: "Confirm completed work", description: "ODCS · Confirmation required", detail: "Review and confirm the completed work." },
+    { id: "user-review-design", title: "Review the design", description: "December campaign", detail: "Review the submitted design and provide feedback.", priority: 2, scheduledAt: Date.UTC(2026, 11, 8) },
+    { id: "user-complete-brief", title: "Complete the brief", description: "Retail poster", detail: "Provide the missing information so the creative team can continue.", priority: 2, scheduledAt: Date.UTC(2026, 11, 9) },
+    { id: "user-revision", title: "Review the revision", description: "Social media artwork", detail: "Review the revision update from the creative team.", priority: 1, scheduledAt: Date.UTC(2026, 11, 9) },
+    { id: "user-confirm-result", title: "Confirm delivery", description: "Event recap video", detail: "Review and confirm the completed work.", priority: 1, scheduledAt: Date.UTC(2026, 11, 10) },
   ],
   leader: [
     { id: "leader-review-feedback", title: "Review submitted design", description: "ODCS Design · Internal review", detail: "Review the assigned design output within your authorized scope." },
@@ -24,6 +24,15 @@ export const roleAttentionItems = {
     { id: "admin-suspension", title: "Review account suspension", description: "Administration · Decision required", detail: "Review the suspension request and account details." },
   ],
 } as const satisfies Record<string, readonly AttentionItemData[]>;
+
+export function getUserAttentionPreview(items: readonly AttentionItemData[]) {
+  return [...items]
+    .sort((first, second) =>
+      (second.priority ?? 0) - (first.priority ?? 0) ||
+      (first.scheduledAt ?? Infinity) - (second.scheduledAt ?? Infinity)
+    )
+    .slice(0, 4);
+}
 
 const attentionRoleGroups = [
   { items: attentionItems, role: "creative" },

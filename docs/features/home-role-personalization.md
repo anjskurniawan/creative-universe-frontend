@@ -77,23 +77,35 @@ Status: prototype implemented for visual review; previous approved 4:8 layout an
 Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan/project-notes/blob/main/Creative%20Universe/Main%20App/Home%20dan%20Navigasi%20Portal.md) and [PRD Creative Universe](https://github.com/anjskurniawan/project-notes/blob/main/Creative%20Universe/PRD%20Creative%20Universe.md).
 
 - Trial desktop 7:5 personal workspace and compact horizontal AppShowcase (5:7 card ratio, existing interaction retained).
-- Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. Desktop workspace owns vertical scrolling; below 1024px the document scrolls and the showcase stays unmounted.
+- Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. The document owns vertical scrolling. Below 1024px, the showcase stays unmounted.
 - Creative Agent: Active Work, Need Attention, Upcoming, Quick Actions and Quick Access. User: Quick Actions, My Requests, Need Attention, Upcoming and Quick Access. Leader/Admin: dashboard access, operational queues, individual actions, quick actions and access; Leader also gets Upcoming.
 - Trial independent desktop disclosures with attention and operational queues initially expanded; Crea AI remains initially collapsed. Mobile retains static sections and prompt viewport behavior.
 - Current prototype has four selectable Home roles. Creative uses Designer example fixtures; Leader uses shared Design-safe scope. Actual SPV/Manager and production specialist content remains dependent on expanded role fixtures and permission contracts.
 - New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
 - The Home showcase uses product module names (ODCS Design, ODCS Video & Photo, Creative Space, Retail Store, Form), with existing illustrative artwork and role-default summary cards. Module visibility is a mock preview, not an authorization policy. Existing attention-detail routes remain stable; onboarding and support queue fixtures are added. Final content catalog, artwork, exact priority, spacing, and card sizing require review.
 
-### Workspace-only review
+### Shared Home frame review
 
-Temporarily disable AppShowcase for all prototype roles while reviewing Home content, starting with User. The workspace retains its seven-column desktop span, leaving the five-column showcase area empty; the carousel implementation and data remain intact and can be restored by enabling the Home showcase flag. This is a review-only state, not a final design decision.
+The review frame restores AppShowcase in the five-column desktop region on a Spectrum layer-1 surface. Layer 1 distinguishes the showcase from the base workspace in both color schemes. The workspace occupies seven columns. The document owns vertical scrolling, and the showcase stays in view within its region as space allows. Review starts with User, followed by the other prototype roles using the same frame and role-specific default cards. Below 1024px, Home continues to omit the carousel while its small-screen presentation is under review.
 
 ### User Quick Actions review
 
-Use three equal-width action tiles for Design, Video and Photo requests when the workspace container is at least 480px wide; use two columns on smaller containers, with a single column below 280px. Each tile has a Spectrum icon, label, and trailing directional icon. Existing preview dialogs remain; only User Quick Actions use this presentation. Other sections and the 7:5 review layout are unchanged. Pending visual review.
+The Project Owner approved the Quick Actions presentation. Below 1024px, Home User uses a native quiet Spectrum ActionButtonGroup. At desktop widths, three equal-width tiles use Spectrum layer-1 surfaces with an icon at the upper start and a label at the lower start. React Aria Toolbar and Button provide keyboard navigation and full-surface activation. The short labels are Design, Video, and Photo. Each button retains its complete accessible name and opens the corresponding prototype dialog.
 
-Quick Actions layout review: `/playground/quick-actions` compares the current capped 576px vertical tiles with horizontal tiles, centered tiles, compact controls, and a descriptive list using the same User action fixtures and preview dialogs. The playground retains the 7:5 desktop proportions. Alternatives are exploratory; the Home presentation is unchanged until the owner selects a direction.
+The five variants remain available at `/playground/quick-actions`, including Centered Tiles. The playground and Home share the same actions and preview dialog. The tile and list alternatives use React Aria Button for full-surface activation and keyboard focus.
 
-### Spectrum alignment of Quick Actions alternatives
+The approved request layout pairs Quick Actions with My Requests below Greeting. The two request sections sit side by side when the workspace is at least 640px wide, with at least 352px for Quick Actions and a 24px gutter. Below that width, My Requests follows Quick Actions in one column. My Requests shows up to three compact rows with title, source module, and status. If more requests are available, View all requests opens the full fixture list in a dialog. On desktop, each Quick Actions tile includes one short description of the work. When the panels sit side by side, the tiles can grow from 112px up to 132px. The compact toolbar retains icon and label only. AppShowcase remains in the right-hand region on desktop. The other prototype roles retain their regular workspace sections.
 
-Playground only: retain all five variants. Use native Spectrum tertiary Card (size M, compact density) for the four card compositions, native ActionButton size M for compact controls, native workflow icons and UI text tokens. Use Card press events and native DialogContainer for preview interactions; keep the existing Home implementation unchanged until the Project Owner selects a variant. Centered tiles are a custom composition of the native Card, not a named Spectrum component. Sources: [Card](https://react-spectrum.adobe.com/Card), [ActionButton](https://react-spectrum.adobe.com/ActionButton), [Component spacing](https://spectrum.adobe.com/foundations/layout-and-structure/spacing/component-spacing), [Using icons](https://spectrum.adobe.com/foundations/icons-and-illustrations/using-icons). Build and browser review pending.
+### User Need Attention review
+
+Need Attention occupies its own full-width row below Quick Actions and My Requests inside the left workspace. The review uses a neutral native Spectrum ListView with action-first labels and the related request name as context. Existing linked detail pages and the desktop disclosure remain in use. Hide the section when there are no actionable items.
+
+Home User shows at most four actionable items. Higher priority comes first. At the same priority, the earliest scheduled action appears first, followed by unscheduled items. The prototype uses fixture metadata for this ordering.
+
+### User Upcoming review
+
+Upcoming and Quick Access share a review row below Need Attention. They sit side by side when the workspace is at least 640px wide and stack at narrower widths. The two columns align with Quick Actions and My Requests above, with both lists using their full column when paired. Upcoming uses the available width on mobile and is capped at 352px when stacked on medium or larger viewports. Three fixture rows show scheduled work across three days, with the request and module at the start and the time and day aligned at the end. Scheduled rows omit the chevron, and selecting one opens its preview dialog. Quick Access stacks Help & Support and My tickets as two descriptive rows using the same row height as Upcoming. Request history is represented by View all requests in My Requests. When there are no upcoming items, Quick Access uses the row on its own.
+
+### Crea AI entry point
+
+For all four Home roles, the Spectrum AIButton sits directly below Greeting on desktop and mobile. It opens the dedicated `/crea-ai` route for prompts and suggestions. This replaces the earlier inline Home prompt and disclosure.

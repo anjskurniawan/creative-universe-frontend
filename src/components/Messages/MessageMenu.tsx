@@ -3,16 +3,12 @@
 import dynamic from "next/dynamic";
 
 import { useState } from "react";
-import { useMobileViewport } from "@/hooks/useMobileViewport";
-import MobileDrawer, { ViewAllFooter } from "@/components/MobileDrawer";
+import { ResponsiveDrawer, ViewAllFooter } from "@/components/MobileDrawer";
 import { useRouter } from "next/navigation";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
-import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
+import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import Email from "@react-spectrum/s2/icons/Email";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import MessageHeader from "./MessageHeader";
-import MessageFooter from "./MessageFooter";
 import { useMessages } from "./messages.state";
 
 import "./MessageMenu.css";
@@ -22,8 +18,7 @@ const MessageList = dynamic(() => import("./MessageList"), {
   loading: () => <div role="status" className="p-4">Loading messages…</div>,
 });
 
-const PREVIEW_LIMIT = 5;
-const MOBILE_PREVIEW_LIMIT = 15;
+const PREVIEW_LIMIT = 15;
 
 interface MessageMenuProps {
   onPress?: () => void;
@@ -31,7 +26,6 @@ interface MessageMenuProps {
 
 export default function MessageMenu({ onPress }: MessageMenuProps) {
   const router = useRouter();
-  const isMobile = useMobileViewport();
   const { conversations, markRead } = useMessages();
   const [isOpen, setOpen] = useState(false);
   const unreadCount = conversations.filter(item => !item.isRead).length;
@@ -54,27 +48,17 @@ export default function MessageMenu({ onPress }: MessageMenuProps) {
         </ActionButton>
         <Tooltip>Messages</Tooltip>
       </TooltipTrigger>
-      {isMobile ? (
-        <MobileDrawer
-          label="Messages"
-          title="Messages"
-          bodyClassName="message-body"
-          footer={<ViewAllFooter href="/messages" label="View all messages" onNavigate={() => setOpen(false)} />}
-          overlayClassName="message-overlay"
-          modalClassName="message-drawer"
-          dialogClassName="message-menu message-content"
-        >
-          <MessageList items={conversations.slice(0, MOBILE_PREVIEW_LIMIT)} onOpen={openConversation} isPreview isMobilePreview />
-        </MobileDrawer>
-      ) : (
-      <Popover placement="bottom end" aria-label="Messages" hideArrow padding="none">
-        <div className={style({ width: 400, maxWidth: "full", display: "flex", flexDirection: "column" })}>
-          <MessageHeader title="Messages" />
-          <MessageList items={conversations.slice(0, PREVIEW_LIMIT)} onOpen={openConversation} isPreview />
-          <MessageFooter />
-        </div>
-      </Popover>
-      )}
+      <ResponsiveDrawer
+        label="Messages"
+        title="Messages"
+        bodyClassName="message-body"
+        footer={<ViewAllFooter href="/messages" label="View all messages" onNavigate={() => setOpen(false)} />}
+        overlayClassName="message-overlay"
+        modalClassName="message-drawer"
+        dialogClassName="message-menu message-content"
+      >
+        <MessageList items={conversations.slice(0, PREVIEW_LIMIT)} onOpen={openConversation} isGroupedPreview />
+      </ResponsiveDrawer>
     </DialogTrigger>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { setColorScheme, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { useTheme } from "@/providers/ThemeProvider";
@@ -16,7 +16,7 @@ const drawerSurface = style({
   color: "neutral",
 });
 
-interface MobileDrawerProps {
+export interface MobileDrawerProps {
   label: string;
   title?: string;
   headerBehavior?: "fixed" | "scroll";
@@ -28,6 +28,35 @@ interface MobileDrawerProps {
   overlayClassName?: string;
   modalClassName?: string;
   dialogClassName?: string;
+}
+
+type DrawerContentProps = Pick<MobileDrawerProps, "title" | "headerBehavior" | "footerBehavior" | "bodyClassName"> & {
+  children: ReactNode;
+  footer?: ReactNode;
+};
+
+export function DrawerContent({
+  title, headerBehavior = "fixed", footerBehavior = "fixed", bodyClassName = "", children, footer,
+}: DrawerContentProps) {
+  const header = title ? (
+    <header className={`mobile-drawer-header ${style({font: "title-lg"})}`}>
+      <div className={styles.headerRow}>
+        <h2 className={`mobile-drawer-title ${styles.title}`}>{title}</h2>
+      </div>
+    </header>
+  ) : null;
+
+  return (
+    <>
+      {headerBehavior === "fixed" && header}
+      <div className={`mobile-drawer-body ${styles.body} ${bodyClassName}`}>
+        {headerBehavior === "scroll" && header}
+        {children}
+        {footerBehavior === "scroll" && footer}
+      </div>
+      {footerBehavior === "fixed" && footer}
+    </>
+  );
 }
 
 /** Shared mobile shell. The owning feature provides its DialogTrigger and content. */
@@ -46,13 +75,6 @@ export default function MobileDrawer({
 }: MobileDrawerProps) {
   const { isDarkMode } = useTheme();
   const colorScheme = isDarkMode ? "dark" : "light";
-  const header = title ? (
-    <header className={`mobile-drawer-header ${style({font: "title-lg"})}`}>
-      <div className={styles.headerRow}>
-        <h2 className={`mobile-drawer-title ${styles.title}`}>{title}</h2>
-      </div>
-    </header>
-  ) : null;
 
   return (
     <ModalOverlay isDismissable className={`${overlayClassName} ${styles.overlay}`}>
@@ -64,20 +86,17 @@ export default function MobileDrawer({
           aria-label={label}
           className={`${dialogClassName} ${styles.dialog}`}
         >
-          {dialogProps => {
-            const footerContent = typeof footer === "function" ? footer(dialogProps) : footer;
-            return (
-              <>
-                {headerBehavior === "fixed" && header}
-                <div className={`mobile-drawer-body ${styles.body} ${bodyClassName}`}>
-                  {headerBehavior === "scroll" && header}
-                  {typeof children === "function" ? children(dialogProps) : children}
-                  {footerBehavior === "scroll" && footerContent}
-                </div>
-                {footerBehavior === "fixed" && footerContent}
-              </>
-            );
-          }}
+          {dialogProps => (
+            <DrawerContent
+              title={title}
+              headerBehavior={headerBehavior}
+              footerBehavior={footerBehavior}
+              bodyClassName={bodyClassName}
+              footer={typeof footer === "function" ? footer(dialogProps) : footer}
+            >
+              {typeof children === "function" ? children(dialogProps) : children}
+            </DrawerContent>
+          )}
         </Dialog>
       </Modal>
     </ModalOverlay>

@@ -68,7 +68,7 @@ export default function NavbarPlayground() {
           <h2 id="qa-guide" className={style({ font: "heading" })}>Visual and interaction QA</h2>
           <ul className={`m-0 flex list-disc flex-col gap-2 pl-5 ${style({ font: "body" })}`}>
             <li>Resize the browser across 768px to compare desktop popovers and mobile drawers.</li>
-            <li>Open Notifications, Messages, App Launcher and Account. Desktop App Launcher retains prototype feedback.</li>
+            <li>Compare Notifications, Messages, and App Launcher content across desktop popovers and mobile drawers.</li>
             <li>Compare light and dark themes, unread badges, icon sizing and spacing.</li>
             <li>Test keyboard focus, Escape, backdrop dismissal and focus restoration.</li>
           </ul>

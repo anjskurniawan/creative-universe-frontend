@@ -1,17 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useState } from "react";
 
-import { useMobileViewport } from "@/hooks/useMobileViewport";
-import MobileDrawer, { ViewAllFooter } from "@/components/MobileDrawer";
+import { ResponsiveDrawer, ViewAllFooter } from "@/components/MobileDrawer";
 import { ActionButton, NotificationBadge } from "@react-spectrum/s2/ActionButton";
-import { DialogTrigger, Popover } from "@react-spectrum/s2/Popover";
+import { DialogTrigger } from "@react-spectrum/s2/Popover";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import Bell from "@react-spectrum/s2/icons/Bell";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import NotificationHeader from "./NotificationHeader";
 import { useNotifications } from "./notifications.state";
-import NotificationFooter from "./NotificationFooter";
 import "./NotificationMenu.css";
 
 const NotificationList = dynamic(() => import("./NotificationList"), {
@@ -24,12 +21,15 @@ interface NotificationMenuProps {
 }
 
 export default function NotificationMenu({onPress}: NotificationMenuProps) {
-  const isMobile = useMobileViewport();
+  const [isOpen, setOpen] = useState(false);
   const { items, toggleRead, dismiss } = useNotifications();
   const unreadCount = items.filter(item => !item.isRead).length;
 
   return (
-    <DialogTrigger onOpenChange={isOpen => {if (isOpen) onPress?.();}}>
+    <DialogTrigger isOpen={isOpen} onOpenChange={open => {
+      setOpen(open);
+      if (open) onPress?.();
+    }}>
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Notifications, ${unreadCount} unread`}>
           <Bell />
@@ -37,27 +37,17 @@ export default function NotificationMenu({onPress}: NotificationMenuProps) {
         </ActionButton>
         <Tooltip>Notifications</Tooltip>
       </TooltipTrigger>
-      {isMobile ? (
-        <MobileDrawer
-          label="Notifications"
-          title="Notifications"
-          bodyClassName="notification-body"
-          footer={({close}) => <ViewAllFooter href="/notifications" label="View all notifications" onNavigate={close} />}
-          overlayClassName="notification-overlay"
-          modalClassName="notification-drawer"
-          dialogClassName="notification-menu notification-content"
-        >
-          <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
-        </MobileDrawer>
-      ) : (
-        <Popover placement="bottom end" aria-label="Notifications" hideArrow padding="none">
-          <div className={`notification-menu ${style({width: 400, maxWidth: "full", display: "flex", flexDirection: "column"})}`}>
-            <NotificationHeader isPreview />
-            <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
-            <NotificationFooter />
-          </div>
-        </Popover>
-      )}
+      <ResponsiveDrawer
+        label="Notifications"
+        title="Notifications"
+        bodyClassName="notification-body"
+        footer={<ViewAllFooter href="/notifications" label="View all notifications" onNavigate={() => setOpen(false)} />}
+        overlayClassName="notification-overlay"
+        modalClassName="notification-drawer"
+        dialogClassName="notification-menu notification-content"
+      >
+        <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} />
+      </ResponsiveDrawer>
     </DialogTrigger>
   );
 }
