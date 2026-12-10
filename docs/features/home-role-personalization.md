@@ -84,3 +84,6 @@ Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan
 - New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
 - The Home showcase uses product module names (ODCS Design, ODCS Video & Photo, Creative Space, Retail Store, Form), with existing illustrative artwork and role-default summary cards. Module visibility is a mock preview, not an authorization policy. Existing attention-detail routes remain stable; onboarding and support queue fixtures are added. Final content catalog, artwork, exact priority, spacing, and card sizing require review.
 
+### Workspace-only review
+
+Temporarily disable AppShowcase for all prototype roles while reviewing Home content, starting with User. The workspace spans the full desktop grid; the carousel implementation and data remain intact and can be restored by enabling the Home showcase flag. This is a review-only state, not a final design decision.
