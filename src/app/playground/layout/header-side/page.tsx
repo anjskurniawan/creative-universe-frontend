@@ -70,14 +70,12 @@ export default function HeaderSidePlaygroundPage() {
         minimizedStyle,
         surface,
         selectedRoute: currentRoute,
-        defaultExpandedKeys: ["projects"],
         minWidth: 200,
         isResizable,
         dragToMinimize,
-        topContent: <Button variant="accent" aria-label="New" onPress={() => setCreatePreviewCount(count => count + 1)} styles={style({ marginBottom: 12 })}><Add /><span data-create-label>New</span></Button>,
+        topContent: <Button variant="accent" aria-label="New" onPress={() => setCreatePreviewCount(count => count + 1)}><Add /><span data-create-label>New</span></Button>,
         endContent: showItems ? (
-          <SideNavSection>
-            <SideNavHeader>Support</SideNavHeader>
+          <SideNavSection aria-label="Support">
             <SideNavItem id="help" href="#help" textValue="Help">
               <SideNavItemContent><SideNavItemLink><HelpCircle /><Text>Help</Text></SideNavItemLink></SideNavItemContent>
             </SideNavItem>
@@ -85,8 +83,7 @@ export default function HeaderSidePlaygroundPage() {
         ) : undefined,
         children: showItems ? (
           <>
-            <SideNavSection>
-              <SideNavHeader>Navigation</SideNavHeader>
+            <SideNavSection aria-label="Navigation">
               {renderItem(destinations[0])}
               <SideNavItem id="projects" textValue="Projects">
                 <SideNavItemContent><Folder /><Text>Projects</Text></SideNavItemContent>

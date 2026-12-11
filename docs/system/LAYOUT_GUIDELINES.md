@@ -98,7 +98,7 @@ export function HeaderSideExample() {
 
 - `Layout` mengatur komposisi App Frame, struktur responsif, dan koordinasi state serta trigger. `Navbar` merender trigger yang diterimanya tanpa mengelola state SideNav. `AppSideNav` tetap memiliki rendering panel dan perilaku collapse, drawer, serta resize. Jangan menduplikasi implementasinya.
 - Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout variant tambahan.
-- `header-side` memberi padding 16 px di sekitar panel expanded dan mobile. Pada partial collapse desktop, panel selebar 36 px memiliki padding 8 px di semua sisi.
+- `header-side` memberi padding 8 px di sekitar panel desktop pada expanded dan partial collapse. Panel mobile memakai padding 16 px.
 - Pada desktop, partial collapse menggunakan item 36 × 32 px, ikon 24 px, indikator aktif 2 × 24 px di tepi item, dan tombol New 36 px.
 - Content Area tetap fleksibel melalui `children`. Page dan feature components bertanggung jawab atas konten; Container dan Grid tetap opsional.
 - Root layout Next.js `src/app/layout.tsx` tetap menangani document dan shared providers. Route layout boleh digunakan untuk kebutuhan routing atau feature yang independen, bukan sebagai pemilih App Frame variant. Jangan menambah Navbar kedua atau membuat layout component terpisah untuk setiap variant.

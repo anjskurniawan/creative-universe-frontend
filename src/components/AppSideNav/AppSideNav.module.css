@@ -17,12 +17,11 @@
 
 .hasEndSection [role="treegrid"] > [role="rowgroup"]:last-child {
   margin-block-start: auto;
-  padding-block-start: 12px;
+  padding-block-start: 4px;
   border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
 .hasEndSection > div:last-child {
-  border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   padding-block-start: 8px;
 }
 
@@ -117,6 +116,10 @@
   min-height: 0;
 }
 
+.desktop.inset {
+  padding: 8px;
+}
+
 .desktop[hidden] {
   display: none;
 }
@@ -159,20 +162,41 @@
   margin-block-end: 0 !important;
 }
 
+.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) {
+  width: 100%;
+  min-height: 36px;
+  justify-content: flex-start;
+  padding-inline: 12px;
+  gap: 8px;
+}
+
+/* Non-expandable rows reserve a native chevron column; reclaim it for the action menu. */
+.sized:not([data-side-panel-collapsed]) [role="row"]:not([aria-expanded]):has(button[aria-label="More actions"]) [role="gridcell"] > button {
+  display: none;
+}
+
+.sized:not([data-side-panel-collapsed]) [role="row"] button[aria-label="More actions"] svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+
 /* Retain native SideNav rows and states while sizing the reviewed icon and indicator. */
 .desktop.inset > .sized [role="row"] [slot="icon"] > svg {
   width: 24px !important;
   height: 24px !important;
   position: relative;
-  inset-inline-start: 6px;
+  inset-inline-start: -6px;
 }
 
-.desktop.inset > .sized[data-side-panel-collapsed] [role="row"] [slot="icon"] > svg {
-  inset-inline-start: -6px;
+.desktop.inset > .sized button:has([data-create-label]) svg,
+.desktop.inset > .sized > div:last-child button svg {
+  width: 24px;
+  height: 24px;
 }
 
 .desktop.inset > .sized [role="row"] [data-do-not-hide]:not([slot]):not(:has(*)) {
   height: 24px !important;
+  inset-inline-start: 0;
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] {
@@ -180,11 +204,53 @@
   margin-inline: auto;
 }
 
-.desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] [data-do-not-hide]:not([slot]):not(:has(*)) {
-  inset-inline-start: 0;
+/* Preserve the native heading's space when it becomes a divider in the rail. */
+.desktop.inset > .sized[data-side-panel-collapsed] [role="rowgroup"] > [role="row"]:has(> [role="rowheader"]) {
+  display: block !important;
+  visibility: hidden;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="treegrid"] > [role="rowgroup"]:first-child:has(> [role="row"] > [role="rowheader"]) {
+  padding-block-start: 12px;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="rowgroup"]:has(> [role="row"] > [role="rowheader"]) {
+  position: relative;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="rowgroup"]:has(> [role="row"] > [role="rowheader"])::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  top: 8px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: section-divider-fade 160ms ease 100ms forwards;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="treegrid"] > [role="rowgroup"]:first-child:has(> [role="row"] > [role="rowheader"])::before {
+  top: 20px;
+}
+
+@keyframes section-divider-fade {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop.inset > .sized[data-side-panel-collapsed] [role="rowgroup"]:has(> [role="row"] > [role="rowheader"])::before {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] > div:last-child {
+  margin-inline-start: 2px;
+}
+
+/* Align the expanded native toggle with the navigation item icons. */
+.desktop.inset > .sized:not([data-side-panel-collapsed]) > div:last-child {
   margin-inline-start: 2px;
 }
 
