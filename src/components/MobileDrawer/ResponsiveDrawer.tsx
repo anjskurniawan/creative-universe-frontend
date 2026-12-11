@@ -10,9 +10,10 @@ import styles from "./MobileDrawer.module.css";
 type ResponsiveDrawerProps = Omit<MobileDrawerProps, "children" | "footer"> & {
   children: ReactNode;
   footer?: ReactNode;
+  hideDesktopFooter?: boolean;
 };
 
-export default function ResponsiveDrawer(props: ResponsiveDrawerProps) {
+export default function ResponsiveDrawer({ hideDesktopFooter = false, ...props }: ResponsiveDrawerProps) {
   const isMobile = useMobileViewport();
 
   if (isMobile) return <MobileDrawer {...props} />;
@@ -25,7 +26,7 @@ export default function ResponsiveDrawer(props: ResponsiveDrawerProps) {
           headerBehavior={props.headerBehavior}
           footerBehavior={props.footerBehavior}
           bodyClassName={props.bodyClassName}
-          footer={props.footer}
+          footer={hideDesktopFooter ? undefined : props.footer}
         >
           {props.children}
         </DrawerContent>

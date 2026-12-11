@@ -34,6 +34,7 @@ export default function AppLauncher({ onPress }: AppLauncherProps) {
         headerBehavior="scroll"
         footer={<LauncherFooter />}
         footerBehavior="scroll"
+        hideDesktopFooter
         overlayClassName="app-overlay"
         modalClassName="app-drawer"
         dialogClassName={`app-content ${styles.content}`}

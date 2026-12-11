@@ -1,56 +1,76 @@
 "use client";
 
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { Badge } from "@react-spectrum/s2/Badge";
-import { LinkButton } from "@react-spectrum/s2/LinkButton";
+import { Link } from "@react-spectrum/s2/Link";
+
+
+import { LinkButton, Text } from "@react-spectrum/s2/LinkButton";
 import Settings from "@react-spectrum/s2/icons/Settings";
+import InfoCircle from "@react-spectrum/s2/icons/InfoCircle";
+
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
 import { getAccountAvatar } from "@/providers/prototypeAccount";
-import AccountDetails from "./AccountDetails";
-import { mutedText, pageTitle, sectionTitle, surface } from "./account.styles";
+import AccountOverview from "./AccountOverview";
+import styles from "./MyProfile.module.css";
+
+
 
 export default function MyProfile() {
   const { account } = usePrototypeAccount();
+  const actionSize = useMobileViewport() ? "M" : "L";
+  const firstName = account.name.trim().split(/\s+/)[0];
 
   return (
-    <div className="flex flex-col gap-6 md:gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className={pageTitle} lang="en">My Profile</h1>
-          <p className={`mt-1 ${mutedText}`}>Identitas dan informasi akun Creative Universe.</p>
+    <main lang="id" className={`w-full flex-1 ${styles.overview}`}>
+      <header className="text-center">
+        <div className={styles.hero}>
+          <h1 className={`wrap-anywhere ${styles.welcome}`}>
+            {firstName ? `Selamat datang, ${firstName}` : "Selamat datang di Creative Universe"}
+          </h1>
         </div>
-        <LinkButton href="/account/settings" variant="secondary" fillStyle="outline">
-          <Settings />
-          <span>Buka Settings</span>
-        </LinkButton>
+        <div className={styles.heroActions}>
+          <LinkButton href="/account#account-details" variant="accent" size={actionSize}>
+            <InfoCircle />
+            <Text>Lihat detail akun</Text>
+          </LinkButton>
+          <LinkButton href="/account/settings" staticColor="white" size={actionSize}>
+            <Settings />
+            <Text>Buka pengaturan</Text>
+          </LinkButton>
+        </div>
       </header>
 
-      <section aria-labelledby="profile-name" className={`flex items-center gap-4 border border-solid p-5 md:gap-6 md:p-8 ${surface}`}>
-        <Avatar src={getAccountAvatar(account.name, account.avatarSrc)} size={80} />
-        <div className="min-w-0">
-          <h2 id="profile-name" className={`wrap-anywhere ${sectionTitle}`}>{account.name}</h2>
-          <p className={`mt-1 ${mutedText}`}>@{account.username}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Badge variant="positive">Akun aktif</Badge>
-            <Badge variant="neutral">{account.roleLabel}</Badge>
-          </div>
-        </div>
-      </section>
+      <div className={styles.overviewGrid}>
+        <aside aria-labelledby="profile-name" className={styles.profileSummary}>
+          <div className={styles.profileIdentity}>
+            <Avatar src={getAccountAvatar(account.name, account.avatarSrc)} size={102} alt="" />
+            <h2 id="profile-name" className={`wrap-anywhere ${styles.profileName}`}>{account.name}</h2>
+            <LinkButton href="/account/settings" fillStyle="outline">Edit profil</LinkButton>
 
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        <section aria-labelledby="contact-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-          <h2 id="contact-title" className={sectionTitle}>Kontak</h2>
-          <div className="mt-5">
-            <AccountDetails items={[["Email", account.email], ["WhatsApp", account.whatsapp]]} />
           </div>
-        </section>
-        <section aria-labelledby="membership-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-          <h2 id="membership-title" className={sectionTitle}>Keanggotaan</h2>
-          <div className="mt-5">
-            <AccountDetails items={[["Divisi", account.division], ["Onboarding", "Selesai"], ["Sumber akun", account.source]]} />
+
+          <div className={styles.profileDetails}>
+            <div className={styles.profileRow}>
+              <p className="wrap-anywhere">{account.email ?? "Email belum tersedia"}</p>
+              <Link href="/account/settings">Lihat pengaturan profil</Link>
+            </div>
+            <div className={styles.profileRow}>
+              <p>{account.source === "Doran" ? "Kata sandi dikelola oleh Doran" : "Kata sandi akun lokal"}</p>
+              <Link href="/account/settings?section=security">Lihat pengaturan keamanan</Link>
+            </div>
+            <div className={styles.profileRow}>
+              <p className="wrap-anywhere">@{account.username}</p>
+              <p>{account.roleLabel} · {account.division}</p>
+              <p>{account.source === "Doran" ? "Akun Doran" : "Akun lokal"}</p>
+            </div>
           </div>
-        </section>
+        </aside>
+
+        <div className={`min-w-0 ${styles.workspace}`}>
+          <AccountOverview account={account} />
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -122,4 +122,22 @@ Jangan mengubah global styling atau internal styling native components untuk men
 - [React Aria](https://react-aria.adobe.com/)
 - [Tailwind CSS](https://tailwindcss.com/docs)
 
+## 9. Adobe AI Tooling
+
+Gunakan resource Adobe sesuai jenis pertanyaan. Skill memberi panduan kerja dan referensi; MCP menyediakan lookup langsung.
+
+| Kebutuhan | Resource |
+| --- | --- |
+| Memilih dan mengimplementasikan komponen React Spectrum S2 atau React Aria, termasuk styling dan pengujian | Skill `react-spectrum-s2` |
+| Audit kepatuhan Spectrum, styling, aksesibilitas, dan penggunaan komponen | Skill `spectrum-audit`, khusus untuk tugas audit atau review |
+| Mencari design token, skema komponen, dan panduan desain lintas platform | Skill `design-data` untuk lookup lokal yang didukung; Adobe Design Data MCP (`@adobe/design-data-mcp`) untuk data dan panduan yang tersedia melalui server |
+| Mengecek API, contoh, dokumentasi React Spectrum S2 dan React Aria, nilai Style Macros, ikon, atau ilustrasi | React Spectrum S2 MCP (`@react-spectrum/mcp`) |
+
+### Setup dan cara pakai
+
+- Instal skill `react-spectrum-s2` dan `spectrum-audit` dari [React Spectrum: Working with AI](https://react-spectrum.adobe.com/ai), serta `design-data` dari [Spectrum Design Data: AI resources](https://opensource.adobe.com/spectrum-design-data/ai/). Pilih skill tersebut saat instalasi; skill migrasi Spectrum v3 dan Spectrum Web Components bukan bagian dari setup frontend ini.
+- Daftarkan kedua server sebagai MCP lokal (stdio) di klien agent, bukan sebagai dependency aplikasi. Baseline yang sudah dites di Hermes: `npx -y @adobe/design-data-mcp@1.20.8` dan `npx -y @react-spectrum/mcp@1.2.1`. Di Hermes pada Windows, gunakan `npx.cmd` jika diperlukan. Verifikasi dengan lookup skema `button` di Design Data dan halaman `Button` di React Spectrum S2.
+- Sebelum membuat atau mengubah komponen, cek Component Registry dan Component Guidelines terlebih dulu. Setelah itu gunakan resource Adobe untuk menjawab pertanyaan spesifik. Jika MCP tidak tersedia, gunakan referensi skill atau dokumentasi resmi.
+- Untuk API dan contoh kode, cocokkan hasil lookup dengan versi dependency dan implementasi yang terpasang. Untuk keputusan project, ikuti dokumentasi dan keputusan Creative Universe yang sudah disetujui. Jika bertentangan dengan panduan Adobe, laporkan perbedaannya; jangan mengubah standar project diam-diam.
+
 Layout dan responsive standards mengikuti [LAYOUT_GUIDELINES.md](LAYOUT_GUIDELINES.md).

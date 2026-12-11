@@ -2,6 +2,7 @@
 
 import { Tab, TabList, TabPanel, Tabs, Text } from "@react-spectrum/s2/Tabs";
 import { Link } from "@react-spectrum/s2/Link";
+import { useSearchParams } from "next/navigation";
 import User from "@react-spectrum/s2/icons/User";
 import Lock from "@react-spectrum/s2/icons/Lock";
 import Settings from "@react-spectrum/s2/icons/Settings";
@@ -17,6 +18,7 @@ const panelLayout = "min-w-0 pt-3 md:pl-3 md:pt-0 ";
 export default function AccountSettings() {
   const isMobile = useMobileViewport();
   const { role } = usePrototypeAccount();
+  const initialSection = useSearchParams().get("section") === "security" ? "security" : "profile";
 
   return (
     <div className="flex flex-col gap-6 md:gap-8">
@@ -26,7 +28,7 @@ export default function AccountSettings() {
         <p className={`mt-1 ${mutedText}`}>Kelola profil, keamanan akun, dan preferensi portal.</p>
       </header>
 
-      <Tabs aria-label="Pengaturan akun" orientation={isMobile ? "horizontal" : "vertical"} keyboardActivation="manual">
+      <Tabs key={initialSection} defaultSelectedKey={initialSection} aria-label="Pengaturan akun" orientation={isMobile ? "horizontal" : "vertical"} keyboardActivation="manual">
         <TabList>
           <Tab id="profile"><User /><Text>Profil</Text></Tab>
           <Tab id="security"><Lock /><Text>Keamanan</Text></Tab>

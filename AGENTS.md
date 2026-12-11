@@ -7,6 +7,7 @@ Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creati
 Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.md](README.md). Gunakan versi terbaru pada branch yang sedang dikerjakan.
 
 - Gunakan documentation map untuk memuat System standards yang relevan, lalu [Feature Index](docs/features/README.md) jika tugas menyangkut fitur tertentu. Jangan memuat seluruh folder dokumentasi secara default.
+- Untuk pekerjaan Spectrum S2, React Aria, design token, atau audit UI, pilih skill dan MCP Adobe sesuai [Adobe AI Tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling). Jangan gunakan hasil lookup sebagai pengganti keputusan project yang sudah disetujui.
 - Baca [Component Registry](docs/system/COMPONENT_REGISTRY.md) dan [Component Guidelines](docs/system/COMPONENT_GUIDELINES.md) sebelum membuat atau mengubah modul komponen. Untuk pengembangan atau refactor yang sebanding, pelajari reference implementation yang ditetapkan pada guidelines; jangan menyalin struktur atau pengecualian feature secara mekanis.
 - Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
 - Jika Project Owner menyebut keyword yang terdaftar pada Keyword Index, baca decision record yang ditautkan sebelum implementasi. Ikuti scope dan statusnya; keyword bukan izin rollout global.

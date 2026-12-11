@@ -47,6 +47,7 @@ frontend/
 | --- | --- |
 | [Project Context](docs/PROJECT_CONTEXT.md) | Scope, architecture, and repository ecosystem |
 | [System Documentation](docs/system/) | Design and engineering standards |
+| [Adobe AI Tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling) | Setup and usage for Spectrum agent skills and MCP servers |
 | [Feature Documentation](docs/features/README.md) | Feature specifications and implementation context |
 | [Decision Records](docs/decisions/README.md) | Approved design decisions and their history |
 | [Agent Instructions](AGENTS.md) | Guidelines for AI-assisted development |
