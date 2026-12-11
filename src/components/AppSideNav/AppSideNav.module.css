@@ -166,6 +166,10 @@
   padding: 8px;
 }
 
+.desktop .hasEndSection > div:last-child {
+  padding-block-start: 2px;
+}
+
 .desktop[hidden] {
   display: none;
 }
@@ -198,6 +202,10 @@
   padding: 8px;
 }
 
+.desktop.inset > .sized > div:first-child:has(> button [data-create-label]) {
+  row-gap: 16px;
+}
+
 .sized[data-side-panel-collapsed] [data-create-label] {
   display: none;
 }
@@ -210,16 +218,16 @@
   min-height: 36px;
   flex: 0 0 36px;
   border-radius: 50%;
-  margin-block-end: 6px !important;
+  margin-block-end: 0 !important;
 }
 
 .sized:not([data-side-panel-collapsed]) button:has([data-create-label]) {
   width: 100%;
   min-height: 36px;
   justify-content: flex-start;
-  padding-inline: 12px;
+  padding-inline: 6px;
   gap: 8px;
-  margin-block-end: 6px;
+  margin-block-end: 0;
 }
 
 /* Non-expandable rows reserve a native chevron column; reclaim it for the action menu. */
@@ -255,6 +263,11 @@
 .desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] {
   width: 36px;
   margin-inline: auto;
+}
+
+/* Keep titled sections compact in both expanded and collapsed desktop states. */
+.desktop.inset > .sized [role="treegrid"] > [role="rowgroup"]:not(:first-child):has(> [role="row"] > [role="rowheader"]) {
+  margin-block-start: 16px;
 }
 
 /* Preserve the native heading's space when it becomes a divider in the rail. */
