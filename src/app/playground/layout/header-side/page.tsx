@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { RouterProvider } from "react-aria-components";
-import { Button } from "@react-spectrum/s2/Button";
 import { ActionMenu, MenuItem } from "@react-spectrum/s2/ActionMenu";
 import { Link } from "@react-spectrum/s2/Link";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
@@ -17,7 +16,7 @@ import HelpCircle from "@react-spectrum/s2/icons/HelpCircle";
 import Home from "@react-spectrum/s2/icons/Home";
 import Apps from "@react-spectrum/s2/icons/Apps";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import type { MinimizedStyle, SideNavSurface, StateControl } from "@/components/AppSideNav";
+import { ActionItem, type MinimizedStyle, type SideNavSurface, type StateControl } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import "./rail-example.css";
 import contentStyles from "./content-area-preview.module.css";
@@ -81,7 +80,7 @@ export default function HeaderSidePlaygroundPage() {
         minWidth: 200,
         isResizable,
         dragToMinimize,
-        topContent: <Button variant="accent" aria-label="New" onPress={() => setCreatePreviewCount(count => count + 1)}><Add /><span data-create-label>New</span></Button>,
+        topContent: <ActionItem icon={<Add />} label="New" onPress={() => setCreatePreviewCount(count => count + 1)} />,
         endContent: showItems ? (
           <SideNavSection aria-label="Support">
             <SideNavItem id="help" href="#help" textValue="Help">

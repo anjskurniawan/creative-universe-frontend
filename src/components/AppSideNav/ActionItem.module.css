@@ -1,0 +1,41 @@
+/* Preserve the reviewed rectangular action geometry; Spectrum owns all colors and states. */
+.item {
+  --action-size: 32px;
+  width: 100%;
+  height: var(--action-size);
+  min-height: var(--action-size);
+  justify-content: flex-start;
+  padding-inline: 0;
+  gap: 0;
+  border-radius: 8px;
+}
+
+.item [slot="icon"] {
+  width: var(--action-size);
+  height: var(--action-size);
+  justify-content: center;
+  margin: 0;
+}
+
+.item [slot="icon"] > svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (width < 768px) {
+  .item {
+    --action-size: 40px;
+  }
+}
+
+:global([data-side-panel-collapsed]) .item {
+  width: var(--action-size);
+  min-width: var(--action-size);
+  align-self: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:global([data-side-panel-collapsed]) .item [data-rsp-slot="text"] {
+  display: none;
+}

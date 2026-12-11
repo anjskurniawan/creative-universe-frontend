@@ -84,40 +84,10 @@
   margin: 0;
 }
 
-/* Match the expanded navigation layout while retaining Spectrum's touch row height. */
-.panel .dialog button:has([data-create-label]) {
-  width: 100%;
-  min-height: 40px;
-  justify-content: flex-start;
-  padding-inline: 0;
-  gap: 0;
-  margin-block-end: 16px;
-  background: transparent;
-  color: #fff;
+.panel .dialog div:has(> :global(.sidebar-action-item)) {
+  row-gap: 16px;
 }
 
-.panel .dialog button:has([data-create-label]) [slot="icon"] {
-  width: 40px;
-  height: 40px;
-  justify-content: center;
-  margin: 0;
-  border-radius: 8px 0 0 8px;
-  background: #3b63fb;
-  --iconPrimary: #fff;
-}
-
-.panel .dialog button:has([data-create-label]) [data-create-label] {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  height: 40px;
-  text-align: start;
-  border-start-end-radius: 8px;
-  border-end-end-radius: 8px;
-  background: #3b63fb;
-}
-
-.panel .dialog button:has([data-create-label]) svg,
 .panel .dialog [role="row"] [slot="icon"] > svg {
   width: 20px !important;
   height: 20px !important;
@@ -297,78 +267,13 @@
   padding-inline: 4px;
 }
 
-.desktop.inset > .sized > div:first-child:has(> button [data-create-label]) {
+.desktop.inset > .sized > div:first-child:has(> :global(.sidebar-action-item)) {
   row-gap: 16px;
 }
 
-.sized[data-side-panel-collapsed] [data-create-label] {
-  display: none;
-}
-
-.sized[data-side-panel-collapsed] button:has([data-create-label]) {
-  align-self: center;
-  width: 56px;
-  min-width: 56px;
-  height: 32px;
-  min-height: 32px;
-  flex: 0 0 32px;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0;
-  gap: 0;
-  border-radius: 4px;
-  background: transparent;
-  margin-block-end: 0 !important;
-}
-
-.sized[data-side-panel-collapsed] button:has([data-create-label]) [slot="icon"] {
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-  border-radius: 8px;
-  background: #3b63fb;
-  --iconPrimary: #fff;
-}
-
-.desktop.inset > .sized[data-side-panel-collapsed] button:has([data-create-label]) svg {
-  width: 20px;
-  height: 20px;
-}
-
-.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) {
-  width: 100%;
-  height: 32px;
-  min-height: 32px;
-  justify-content: flex-start;
-  padding-inline: 12px 0;
-  gap: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: #fff;
-  margin-block-end: 0;
-}
-
-.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) [slot="icon"] {
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-  margin: 0;
-  border-radius: 8px 0 0 8px;
-  background: #3b63fb;
-  --iconPrimary: #fff;
-}
-
-.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) [data-create-label] {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  height: 32px;
-  text-align: start;
-  font-size: 14px;
-  font-weight: 400;
-  border-start-end-radius: 8px;
-  border-end-end-radius: 8px;
-  background: #3b63fb;
+.desktop.inset > .sized:not([data-side-panel-collapsed]) > div:first-child > :global(.sidebar-action-item) {
+  margin-inline-start: 12px;
+  width: calc(100% - 12px);
 }
 
 /* Non-expandable rows reserve a native chevron column; reclaim it for the action menu. */
@@ -396,7 +301,6 @@
   inset-inline-start: 6px;
 }
 
-.desktop.inset > .sized button:has([data-create-label]) svg,
 .desktop.inset > .sized > div:last-child button svg {
   width: 20px;
   height: 20px;
