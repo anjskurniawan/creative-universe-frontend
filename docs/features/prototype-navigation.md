@@ -16,7 +16,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground` | Development preview index |
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Side navigation preview |
-| `/playground/sidebar-item` | Sidebar item specimen template with a preview area and usage description; placeholder only |
+| `/playground/sidebar-item` | Sidebar item catalog: two RailItem specimens (icon-only and icon-label) with usage descriptions |
 | `/playground/layout` | Header only layout with an empty content area |
 | `/playground/layout/header-side` | Header + Side Navigation layout with configuration controls and dummy navigation |
 | `/playground/action-menu` | Action menu preview |
