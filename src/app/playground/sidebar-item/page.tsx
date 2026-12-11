@@ -2,7 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import Home from "@react-spectrum/s2/icons/Home";
-import { RailItem, type RailItemVariant } from "@/components/AppSideNav";
+import { RouterProvider } from "react-aria-components";
+import AppSideNav, { RailItem, useAppSideNavState, type RailItemVariant } from "@/components/AppSideNav";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 function ItemSpecimen({
@@ -31,38 +32,42 @@ function ItemSpecimen({
   );
 }
 
-export default function SidebarItemPlaygroundPage() {
-  const [selected, setSelected] = useState<RailItemVariant | null>(null);
+function RailPreview({ variant }: { variant: RailItemVariant }) {
+  const state = useAppSideNavState("hamburger", "partial");
+  const href = `#rail-${variant}`;
+  const [selectedRoute, setSelectedRoute] = useState("");
 
+  return (
+    <RouterProvider navigate={route => setSelectedRoute(route)}>
+      <AppSideNav
+        label={variant === "icon-only" ? "Icon only example" : "Icon and label example"}
+        state={{ ...state, isMobile: false, isCollapsed: true, stateControl: "hamburger" }}
+        selectedRoute={selectedRoute}
+        surface="header"
+        inset
+      >
+        <RailItem id="home" icon={<Home />} label="Home" href={href} variant={variant} />
+      </AppSideNav>
+    </RouterProvider>
+  );
+}
+
+export default function SidebarItemPlaygroundPage() {
   return (
     <main className="grid min-w-0 flex-1 grid-cols-1 content-start gap-4 md:grid-cols-8 md:gap-6" aria-label="Sidebar Item">
       <ItemSpecimen
         id="rail-icon-only"
         name="Rail Item: Icon Only"
-        description="Use in a fixed, non-expandable navigation rail when the destination can be identified by its icon. A tooltip provides the label."
+        description="Use in a fixed, non-expandable navigation rail when the destination can be identified by its icon."
       >
-        <RailItem
-          icon={<Home />}
-          label="Home"
-          href="#rail-icon-only"
-          variant="icon-only"
-          isSelected={selected === "icon-only"}
-          onPress={() => setSelected("icon-only")}
-        />
+        <RailPreview variant="icon-only" />
       </ItemSpecimen>
       <ItemSpecimen
         id="rail-icon-label"
         name="Rail Item: Icon + Label"
         description="Use in a fixed, non-expandable navigation rail when a persistent short label is needed to clarify the destination."
       >
-        <RailItem
-          icon={<Home />}
-          label="Home"
-          href="#rail-icon-label"
-          variant="icon-label"
-          isSelected={selected === "icon-label"}
-          onPress={() => setSelected("icon-label")}
-        />
+        <RailPreview variant="icon-label" />
       </ItemSpecimen>
     </main>
   );

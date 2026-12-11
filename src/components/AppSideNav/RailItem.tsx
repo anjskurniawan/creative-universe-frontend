@@ -1,51 +1,32 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Link, type LinkProps } from "react-aria-components";
-import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
-import styles from "./RailItem.module.css";
+import {
+  SideNavItem,
+  SideNavItemContent,
+  SideNavItemLink,
+  Text,
+} from "@react-spectrum/s2/SideNav";
+import "./RailItem.css";
 
 export type RailItemVariant = "icon-only" | "icon-label";
 
 export interface RailItemProps {
+  id: string;
   icon: ReactNode;
   label: string;
   href: string;
   variant: RailItemVariant;
-  isSelected?: boolean;
   isDisabled?: boolean;
-  onPress?: LinkProps["onPress"];
 }
 
-/** Compact destination link for a fixed navigation rail. */
-export function RailItem({
-  icon,
-  label,
-  href,
-  variant,
-  isSelected = false,
-  isDisabled = false,
-  onPress,
-}: RailItemProps) {
-  const item = (
-    <Link
-      href={href}
-      aria-label={label}
-      aria-current={isSelected ? "page" : undefined}
-      isDisabled={isDisabled}
-      onPress={onPress}
-      className={styles.item}
-      data-variant={variant}
-    >
-      <span aria-hidden="true" className={styles.icon}>{icon}</span>
-      {variant === "icon-label" && <span className={styles.label}>{label}</span>}
-    </Link>
+/** Native SideNav item for a fixed rail using the compact panel presentation. */
+export function RailItem({ id, icon, label, href, variant, isDisabled }: RailItemProps) {
+  return (
+    <SideNavItem id={`rail-item-${variant}-${id}`} href={href} textValue={label} isDisabled={isDisabled}>
+      <SideNavItemContent>
+        <SideNavItemLink>{icon}<Text>{label}</Text></SideNavItemLink>
+      </SideNavItemContent>
+    </SideNavItem>
   );
-
-  return variant === "icon-only" ? (
-    <TooltipTrigger>
-      {item}
-      <Tooltip>{label}</Tooltip>
-    </TooltipTrigger>
-  ) : item;
 }
