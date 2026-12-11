@@ -1,19 +1,29 @@
 "use client";
 
 import type { ReactNode } from "react";
-import AppSideNav, { AppSideNavTrigger, useAppSideNavState } from "@/components/AppSideNav";
+import AppSideNav, {
+  AppSideNavTrigger,
+  useAppSideNavState,
+  type AppSideNavProps,
+} from "@/components/AppSideNav";
 import { AppShell } from "./AppShell";
 
-interface LayoutProps {
-  variant: "header-only" | "header-side";
-  children: ReactNode;
-}
+type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label">
+  & Partial<Pick<AppSideNavProps, "label">>
+  & Partial<Pick<AppSideNavProps["state"], "stateControl" | "minimizedStyle">>
+  & { state?: never };
 
-export function Layout({ variant, children }: LayoutProps) {
+type LayoutProps = { children: ReactNode } & (
+  | { variant: "header-only"; sideNav?: never }
+  | { variant: "header-side"; sideNav?: LayoutSideNavProps }
+);
+
+export function Layout({ variant, children, sideNav = {} }: LayoutProps) {
   const hasSideNav = variant === "header-side";
-  const sideNav = useAppSideNavState();
-  const navigationTrigger = hasSideNav && sideNav.stateControl === "hamburger"
-    ? <AppSideNavTrigger state={sideNav} />
+  const { stateControl, minimizedStyle, label = "App frame navigation", ...sideNavProps } = sideNav;
+  const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
+  const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
+    ? <AppSideNavTrigger state={sideNavState} />
     : undefined;
 
   return (
@@ -23,7 +33,7 @@ export function Layout({ variant, children }: LayoutProps) {
     >
       {hasSideNav ? (
         <div className="flex min-h-0 flex-1">
-          <AppSideNav label="App frame navigation" state={sideNav} />
+          <AppSideNav {...sideNavProps} label={label} state={sideNavState} />
           <div className="min-h-0 min-w-0 flex-1 overflow-auto">
             {children}
           </div>

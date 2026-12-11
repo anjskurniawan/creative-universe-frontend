@@ -17,7 +17,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Side navigation preview |
 | `/playground/layout` | Header only layout with an empty content area |
-| `/playground/layout/header-side` | Header + Side Navigation layout with an empty content area |
+| `/playground/layout/header-side` | Header + Side Navigation layout with configuration controls and dummy navigation |
 | `/playground/action-menu` | Action menu preview |
 | `/playground/picker` | Picker preview |
 | `/playground/showcase-card` | Showcase card preview |
@@ -33,4 +33,4 @@ Notifications, Messages, dan App Launcher memakai isi drawer mobile yang sama di
 
 Decisions: [DD-009](../decisions/DD-009-prototype-navigation.md), [DD-010](../decisions/DD-010-messages-mobile-navigation.md).
 
-Both empty layout previews use the reusable `Layout` component with explicit `header-only` and `header-side` variants. They are colocated under `src/app/playground/layout/`. Existing URLs and focused-context exceptions are unchanged. See [DD-065](../decisions/DD-065-app-frame-layout-variants.md) and the [Layout Guidelines](../system/LAYOUT_GUIDELINES.md).
+Both previews use the reusable `Layout` component with explicit `header-only` and `header-side` variants. They are colocated under `src/app/playground/layout/`. Existing URLs and focused-context exceptions are unchanged. See [DD-065](../decisions/DD-065-app-frame-layout-variants.md) and the [Layout Guidelines](../system/LAYOUT_GUIDELINES.md).

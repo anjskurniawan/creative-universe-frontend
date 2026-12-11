@@ -35,35 +35,74 @@ App Frame browsing context memiliki dua struktur dasar. Gunakan satu reusable co
 | `header-only` | Navbar + Content Area |
 | `header-side` | Navbar + AppSideNav + Content Area |
 
-Kontrak dasar yang disetujui:
+### Public API Layout
+
+Impor `Layout` dari `@/components/Layout`. `variant` dan `children: ReactNode` wajib untuk kedua varian. `children` mengisi Content Area, bukan panel navigasi. `sideNav` opsional dan hanya diterima oleh `header-side`; TypeScript menolaknya pada `header-only`.
+
+Konfigurasi `sideNav` diturunkan dari public `AppSideNavProps`. `state` tidak dapat dipasok oleh pemanggil. `stateControl` dan `minimizedStyle` adalah opsi untuk hook yang dikoordinasikan `Layout`, bukan varian App Frame tambahan.
+
+| `sideNav` option | Default | Perilaku |
+| --- | --- | --- |
+| `label` | `App frame navigation` | Label aksesibel untuk navigasi dan overlay mobile. |
+| `children` | Kosong | Konten navigasi native Spectrum 2, terpisah dari `Layout.children`. |
+| `selectedRoute` | Tidak diatur | Pemanggil menentukan rute terpilih; `Layout` tidak membacanya dari pathname. |
+| `defaultExpandedKeys` | Tidak diatur | Key grup yang terbuka saat mount, bukan state expansion terkontrol. |
+| `styles` | Tidak diatur | Style Macro untuk panel desktop; panel mobile memakai style internal. |
+| `stateControl` | `panel` | Toggle pada panel atau `hamburger` pada Navbar. Mobile dan mode `full` selalu memakai hamburger. |
+| `minimizedStyle` | `partial` | `partial` mempertahankan panel dalam ukuran ringkas; `full` menyembunyikannya di desktop. |
+| `width` | Auto | Lebar awal desktop dalam piksel. Jika dihilangkan, gunakan ukuran native, atau 240 px bila `isResizable` aktif. |
+| `minWidth`, `maxWidth` | 160 px, 400 px | Batas lebar desktop. `AppSideNav` menerapkan minimum 160 px dan memastikan maksimum tidak lebih kecil dari minimum. |
+| `isResizable` | `false` | Mengaktifkan resize desktop saat panel terbuka dan batas lebar mengizinkannya. |
+| `dragToMinimize` | `false` | Dengan resize aktif, melepas drag ke dalam pada atau melewati batas minimum meminimalkan panel. |
+
+Tanpa konfigurasi, panel desktop mulai terbuka dan overlay mobile mulai tertutup. Contoh komposisi di playground:
 
 ```tsx
-interface LayoutProps {
-  variant: "header-only" | "header-side";
-  children: ReactNode;
+import { Layout } from "@/components/Layout";
+import {
+  SideNavItem,
+  SideNavItemContent,
+  SideNavItemLink,
+  Text,
+} from "@react-spectrum/s2/SideNav";
+
+export function HeaderOnlyExample() {
+  return <Layout variant="header-only"><main>Overview</main></Layout>;
+}
+
+export function HeaderSideExample() {
+  return (
+    <Layout
+      variant="header-side"
+      sideNav={{
+        label: "Workspace navigation",
+        stateControl: "hamburger",
+        selectedRoute: "#overview",
+        children: (
+          <SideNavItem id="overview" href="#overview" textValue="Overview">
+            <SideNavItemContent>
+              <SideNavItemLink><Text>Overview</Text></SideNavItemLink>
+            </SideNavItemContent>
+          </SideNavItem>
+        ),
+      }}
+    >
+      <main id="overview">Overview</main>
+    </Layout>
+  );
 }
 ```
 
-Contoh penggunaan:
+### Component ownership
 
-```tsx
-<Layout variant="header-only">
-  <HomeContent />
-</Layout>
-
-<Layout variant="header-side">
-  <WorkspaceContent />
-</Layout>
-```
-
-- Layout mengatur App Frame composition, responsive structure, dan koordinasi state/trigger AppSideNav. Navbar dan AppSideNav tetap reusable; jangan menduplikasi implementasinya.
+- `Layout` mengatur komposisi App Frame, struktur responsif, dan koordinasi state serta trigger. `Navbar` merender trigger yang diterimanya tanpa mengelola state SideNav. `AppSideNav` tetap memiliki rendering panel dan perilaku collapse, drawer, serta resize. Jangan menduplikasi implementasinya.
 - Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout variant tambahan.
 - Content Area tetap fleksibel melalui `children`. Page dan feature components bertanggung jawab atas konten; Container dan Grid tetap opsional.
 - Root layout Next.js `src/app/layout.tsx` tetap menangani document dan shared providers. Route layout boleh digunakan untuk kebutuhan routing atau feature yang independen, bukan sebagai pemilih App Frame variant. Jangan menambah Navbar kedua atau membuat layout component terpisah untuk setiap variant.
 - Pertahankan URL, gate role awal Home, dan approved visual/interaction behavior. Verifikasi lifecycle Navbar, state SideNav, scroll ownership, desktop/mobile, dan accessibility saat implementasi. Jangan mengasumsikan Navbar tetap mounted antarhalaman jika Layout ditempatkan pada page.
 - Jangan mengaktifkan Side Navigation pada product routes sebelum navigation content disetujui. Pertahankan focused mobile thread dan viewport handling Messages, isolated Login/Crea AI, operational queue preview, dan playground lain di luar scope.
 
-**Status implementasi:** Kedua variant tersedia. Home, Account, Notifications, personal Attention detail, dan `/playground/layout` memilih `header-only` di page. `header-side` dipakai hanya di `/playground/layout/header-side`. Kedua preview memiliki area konten kosong dan tidak menggunakan route group. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
+**Status implementasi:** Kedua variant tersedia. Home, Account, Notifications, personal Attention detail, dan `/playground/layout` memilih `header-only` di page. `header-side` dipakai hanya di `/playground/layout/header-side`, yang menguji prop opsional `sideNav` lewat kontrol interaktif. `header-only` tidak menerima `sideNav`. Kedua preview tidak menggunakan route group. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
 
 `header-only` tidak menambah scroll container; halaman atau fitur tetap memiliki scroll sesuai kebutuhannya. `header-side` membatasi frame ke tinggi viewport dan memberi Content Area scroll independen dari Navbar dan SideNav. Navbar dibuat sekali per frame dan dapat remount antarhalaman; state yang perlu bertahan tetap berada di shared providers.
 

@@ -11,7 +11,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [Layout](../../src/components/Layout/) | `Layout` mengomposisi App Frame melalui `variant: "header-only" \| "header-side"` dan `children: ReactNode`. Layout mengoordinasikan state dan trigger AppSideNav ([DD-065](../decisions/DD-065-app-frame-layout-variants.md)). AppShell menyediakan fondasi Navbar bersama dan tetap melayani focused Messages serta dedicated SideNav playground. Container variants: `full` (no inline margins), `fluid`, `wide`, `compact`. | Layout, AppShell, Container, Grid |
+| [Layout](../../src/components/Layout/) | `Layout` mengomposisi App Frame melalui `variant: "header-only" \| "header-side"` dan `children: ReactNode` untuk Content Area. Hanya `header-side` menerima `sideNav` opsional untuk konfigurasi dan konten navigasi. State dan koordinasi trigger tetap dimiliki `Layout`; render panel dan interaksi tetap milik AppSideNav. Default: `panel`, `partial`, dan label `App frame navigation`. Lihat [public API, defaults, dan contoh](LAYOUT_GUIDELINES.md#public-api-layout) serta [DD-065](../decisions/DD-065-app-frame-layout-variants.md). AppShell menyediakan fondasi Navbar bersama dan tetap melayani focused Messages serta dedicated SideNav playground. Container variants: `full` (no inline margins), `fluid`, `wide`, `compact`. | Layout, AppShell, Container, Grid |
 
 ## 2. Shared Components
 
