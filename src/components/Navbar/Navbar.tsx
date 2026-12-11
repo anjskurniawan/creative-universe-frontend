@@ -24,7 +24,7 @@ export default function Navbar({
     <header className={`navbar ${styles.root} sticky top-0 z-40 m-0 h-14 w-full shrink-0 ${className} ${style({ backgroundColor: "layer-2", "--navbar-mobile-background": { type: "backgroundColor", value: "layer-1" } })}`}>
       <nav
         aria-label="Global navigation"
-        className="flex h-full w-full items-center justify-between gap-2 px-3 sm:px-6"
+        className="flex h-full w-full items-center justify-between gap-2 px-2"
       >
         {navigationTrigger ? (
           <div className={`${styles.leading} flex shrink-0 items-center gap-2`}>

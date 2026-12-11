@@ -48,6 +48,7 @@ Konfigurasi `sideNav` diturunkan dari public `AppSideNavProps`. `state` tidak da
 | `selectedRoute` | Tidak diatur | Pemanggil menentukan rute terpilih; `Layout` tidak membacanya dari pathname. |
 | `defaultExpandedKeys` | Tidak diatur | Key grup yang terbuka saat mount, bukan state expansion terkontrol. |
 | `styles` | Tidak diatur | Style Macro untuk panel desktop; panel mobile memakai style internal. |
+| `surface` | `header` | `header` menyamakan warna Navbar (`layer-2` desktop, `layer-1` mobile). `independent` memberi sidebar latar tersendiri (`layer-1` desktop, `layer-2` mobile). Warna item tetap native. |
 | `stateControl` | `panel` | Toggle pada panel atau `hamburger` pada Navbar. Mobile dan mode `full` selalu memakai hamburger. |
 | `minimizedStyle` | `partial` | `partial` mempertahankan panel dalam ukuran ringkas; `full` menyembunyikannya di desktop. |
 | `width` | Auto | Lebar awal desktop dalam piksel. Jika dihilangkan, gunakan ukuran native, atau 240 px bila `isResizable` aktif. |
@@ -97,6 +98,8 @@ export function HeaderSideExample() {
 
 - `Layout` mengatur komposisi App Frame, struktur responsif, dan koordinasi state serta trigger. `Navbar` merender trigger yang diterimanya tanpa mengelola state SideNav. `AppSideNav` tetap memiliki rendering panel dan perilaku collapse, drawer, serta resize. Jangan menduplikasi implementasinya.
 - Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout variant tambahan.
+- `header-side` memberi padding 16 px di sekitar panel expanded dan mobile. Pada partial collapse desktop, panel selebar 36 px memiliki padding 8 px di semua sisi.
+- Pada desktop, partial collapse menggunakan item 36 × 32 px, ikon 24 px, indikator aktif 2 × 24 px di tepi item, dan tombol New 36 px.
 - Content Area tetap fleksibel melalui `children`. Page dan feature components bertanggung jawab atas konten; Container dan Grid tetap opsional.
 - Root layout Next.js `src/app/layout.tsx` tetap menangani document dan shared providers. Route layout boleh digunakan untuk kebutuhan routing atau feature yang independen, bukan sebagai pemilih App Frame variant. Jangan menambah Navbar kedua atau membuat layout component terpisah untuk setiap variant.
 - Pertahankan URL, gate role awal Home, dan approved visual/interaction behavior. Verifikasi lifecycle Navbar, state SideNav, scroll ownership, desktop/mobile, dan accessibility saat implementasi. Jangan mengasumsikan Navbar tetap mounted antarhalaman jika Layout ditempatkan pada page.

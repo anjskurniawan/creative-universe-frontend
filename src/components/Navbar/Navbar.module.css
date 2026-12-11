@@ -3,6 +3,10 @@
   .root {
     --s2-font-size-base: 14;
   }
+
+  :global(.app-frame-with-sidebar) .root > nav > a:first-child {
+    margin-inline-start: 2px;
+  }
 }
 
 /* DD-033: compact Adobe-reference navbar, mobile only. Native ActionButton M

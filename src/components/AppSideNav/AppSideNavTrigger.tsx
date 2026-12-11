@@ -2,13 +2,18 @@
 
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import MenuHamburger from "@react-spectrum/s2/icons/MenuHamburger";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { AppSideNavState } from "./appSideNav.types";
+import styles from "./AppSideNav.module.css";
+
+const railWidth = style({ width: 36 });
 
 interface AppSideNavTriggerProps {
   state: AppSideNavState;
+  alignWithInsetRail?: boolean;
 }
 
-export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
+export default function AppSideNavTrigger({ state, alignWithInsetRail = false }: AppSideNavTriggerProps) {
   const { stateControl, isMobile, mobileOpen, isCollapsed, minimizedStyle, triggerRef, onMobileOpenChange, onCollapsedChange } = state;
   if (stateControl !== "hamburger") return null;
 
@@ -20,9 +25,11 @@ export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
       : (expanded ? "Hide menu labels" : "Show menu labels");
 
   return (
+    <span className={styles.triggerIcon}>
     <ActionButton
       ref={triggerRef}
       isQuiet
+      styles={alignWithInsetRail && !isMobile && minimizedStyle === "partial" ? railWidth : undefined}
       aria-label={label}
       aria-expanded={expanded}
       aria-haspopup={isMobile ? "dialog" : undefined}
@@ -33,5 +40,6 @@ export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
     >
       <MenuHamburger />
     </ActionButton>
+    </span>
   );
 }

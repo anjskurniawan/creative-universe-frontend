@@ -5,6 +5,27 @@
   display: none;
 }
 
+/* Keep both sections in the native SideNav scroll container and keyboard tree. */
+.hasEndSection [role="treegrid"] {
+  display: flex;
+  flex-direction: column;
+}
+
+.hasEndSection [role="treegrid"] > [role="rowgroup"] {
+  flex-shrink: 0;
+}
+
+.hasEndSection [role="treegrid"] > [role="rowgroup"]:last-child {
+  margin-block-start: auto;
+  padding-block-start: 12px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.hasEndSection > div:last-child {
+  border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  padding-block-start: 8px;
+}
+
 /* A side overlay covers the app frame, not the inline content layout. */
 .overlay {
   position: fixed;
@@ -29,6 +50,11 @@
 
 .panel:dir(rtl) {
   --slide-start: 100%;
+}
+
+.inset {
+  box-sizing: border-box;
+  padding: 16px;
 }
 
 .dialog {
@@ -98,6 +124,73 @@
 .sized {
   flex-shrink: 0;
   max-width: var(--app-sidenav-max);
+}
+
+.triggerIcon {
+  display: flex;
+}
+
+.triggerIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Spectrum S2 1.9.0 sets the collapsed width inline and has no public rail-size prop. */
+.desktop.inset > .sized[data-side-panel-collapsed] {
+  width: 36px !important;
+}
+
+.desktop.inset:has(> .sized[data-side-panel-collapsed]) {
+  padding: 8px;
+}
+
+.sized[data-side-panel-collapsed] [data-create-label] {
+  display: none;
+}
+
+.sized[data-side-panel-collapsed] button:has([data-create-label]) {
+  align-self: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  margin-block-end: 0 !important;
+}
+
+/* Retain native SideNav rows and states while sizing the reviewed icon and indicator. */
+.desktop.inset > .sized [role="row"] [slot="icon"] > svg {
+  width: 24px !important;
+  height: 24px !important;
+  position: relative;
+  inset-inline-start: 6px;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="row"] [slot="icon"] > svg {
+  inset-inline-start: -6px;
+}
+
+.desktop.inset > .sized [role="row"] [data-do-not-hide]:not([slot]):not(:has(*)) {
+  height: 24px !important;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] {
+  width: 36px;
+  margin-inline: auto;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] [data-do-not-hide]:not([slot]):not(:has(*)) {
+  inset-inline-start: 0;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] > div:last-child {
+  margin-inline-start: 2px;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] > div:last-child button svg {
+  width: 24px;
+  height: 24px;
 }
 
 .sized:not(.fixedWidth):not([data-side-panel-collapsed]) {

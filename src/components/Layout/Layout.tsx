@@ -8,7 +8,7 @@ import AppSideNav, {
 } from "@/components/AppSideNav";
 import { AppShell } from "./AppShell";
 
-type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label">
+type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
   & Partial<Pick<AppSideNavProps, "label">>
   & Partial<Pick<AppSideNavProps["state"], "stateControl" | "minimizedStyle">>
   & { state?: never };
@@ -20,20 +20,20 @@ type LayoutProps = { children: ReactNode } & (
 
 export function Layout({ variant, children, sideNav = {} }: LayoutProps) {
   const hasSideNav = variant === "header-side";
-  const { stateControl, minimizedStyle, label = "App frame navigation", ...sideNavProps } = sideNav;
+  const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
   const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
   const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
-    ? <AppSideNavTrigger state={sideNavState} />
+    ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail />
     : undefined;
 
   return (
     <AppShell
-      className={hasSideNav ? "h-dvh max-h-dvh overflow-hidden" : undefined}
+      className={hasSideNav ? "h-dvh max-h-dvh overflow-hidden app-frame-with-sidebar" : undefined}
       navigationTrigger={navigationTrigger}
     >
       {hasSideNav ? (
         <div className="flex min-h-0 flex-1">
-          <AppSideNav {...sideNavProps} label={label} state={sideNavState} />
+          <AppSideNav {...sideNavProps} label={label} state={sideNavState} surface={surface} inset />
           <div className="min-h-0 min-w-0 flex-1 overflow-auto">
             {children}
           </div>

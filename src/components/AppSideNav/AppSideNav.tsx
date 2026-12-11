@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SideNav, SideNavPanel } from "@react-spectrum/s2/SideNavPanel";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { AppSideNavProps } from "./appSideNav.types";
@@ -9,13 +9,20 @@ import ResizeHandle from "./ResizeHandle";
 import css from "./AppSideNav.module.css";
 
 const mobilePanel = style({ width: "full" });
+const desktopSurface = style({
+  backgroundColor: { surface: { header: "layer-2", independent: "layer-1" } },
+});
 
 export default function AppSideNav({
   label,
   children,
+  topContent,
+  endContent,
   selectedRoute,
   defaultExpandedKeys,
   styles,
+  surface,
+  inset,
   state,
   width,
   minWidth = 160,
@@ -50,6 +57,7 @@ export default function AppSideNav({
     externalControl && css.externalControl,
     !state.isMobile && css.sized,
     !state.isMobile && currentWidth !== undefined && css.fixedWidth,
+    endContent && css.hasEndSection,
   ].filter(Boolean).join(" ");
   const panel = (
     <SideNavPanel
@@ -64,12 +72,13 @@ export default function AppSideNav({
       }}
       UNSAFE_className={panelClass ? `${panelClass} ` : undefined}
     >
+      {topContent}
       <SideNav<object>
         aria-label={label}
         selectedRoute={selectedRoute}
         defaultExpandedKeys={defaultExpandedKeys}
       >
-        {children ?? <></>}
+        {endContent ? <>{children as ReactNode}{endContent}</> : children ?? <></>}
       </SideNav>
     </SideNavPanel>
   );
@@ -80,6 +89,8 @@ export default function AppSideNav({
         label={label}
         isOpen={state.mobileOpen}
         onOpenChange={state.onMobileOpenChange}
+        surface={surface}
+        inset={inset}
       >
         {panel}
       </SideNavOverlay>
@@ -93,7 +104,13 @@ export default function AppSideNav({
   } as CSSProperties;
 
   return (
-    <div ref={desktopRef} className={css.desktop} style={dimensions} hidden={full && state.isCollapsed}>
+    <div
+      ref={desktopRef}
+      data-app-side-nav=""
+      className={[css.desktop, inset && css.inset, surface && desktopSurface({ surface })].filter(Boolean).join(" ")}
+      style={dimensions}
+      hidden={full && state.isCollapsed}
+    >
       {panel}
       {canResize && currentWidth !== undefined && (
         <ResizeHandle

@@ -75,6 +75,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-063 | [Navbar Utility Popovers](DD-063-navbar-utility-popovers.md) | Feature | Approved |
 | DD-064 | [App Frame Route Layouts](DD-064-app-frame-route-layouts.md) | System | Superseded |
 | DD-065 | [App Frame Layout Variants](DD-065-app-frame-layout-variants.md) | System | Approved |
+| DD-066 | [AppSideNav Surfaces](DD-066-app-side-nav-surfaces.md) | System | Approved |
 
 ## Keyword Index
 
