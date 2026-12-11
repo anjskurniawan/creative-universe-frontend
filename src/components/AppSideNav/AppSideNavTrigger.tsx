@@ -9,25 +9,26 @@ interface AppSideNavTriggerProps {
 }
 
 export default function AppSideNavTrigger({ state }: AppSideNavTriggerProps) {
-  if (state.stateControl !== "hamburger") return null;
+  const { stateControl, isMobile, mobileOpen, isCollapsed, minimizedStyle, triggerRef, onMobileOpenChange, onCollapsedChange } = state;
+  if (stateControl !== "hamburger") return null;
 
-  const expanded = state.isMobile ? state.mobileOpen : !state.isCollapsed;
-  const label = state.isMobile
+  const expanded = isMobile ? mobileOpen : !isCollapsed;
+  const label = isMobile
     ? (expanded ? "Close side navigation" : "Open side navigation")
-    : state.minimizedStyle === "full"
+    : minimizedStyle === "full"
       ? (expanded ? "Hide side navigation" : "Show side navigation")
       : (expanded ? "Hide menu labels" : "Show menu labels");
 
   return (
     <ActionButton
-      ref={state.triggerRef}
+      ref={triggerRef}
       isQuiet
       aria-label={label}
       aria-expanded={expanded}
-      aria-haspopup={state.isMobile ? "dialog" : undefined}
+      aria-haspopup={isMobile ? "dialog" : undefined}
       onPress={() => {
-        if (state.isMobile) state.onMobileOpenChange(!state.mobileOpen);
-        else state.onCollapsedChange(!state.isCollapsed);
+        if (isMobile) onMobileOpenChange(!mobileOpen);
+        else onCollapsedChange(!isCollapsed);
       }}
     >
       <MenuHamburger />

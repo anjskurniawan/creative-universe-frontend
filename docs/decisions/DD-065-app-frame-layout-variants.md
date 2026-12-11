@@ -2,7 +2,7 @@
 
 Date: 2026-12-11
 Status: Approved
-Implementation: Pending (documentation-only decision update)
+Implementation: Implemented
 
 ## Decision
 
@@ -27,7 +27,9 @@ A small explicit component API makes App Frame usage predictable, reusable, and 
 
 ## Implementation status
 
-At approval, the source still uses AppShell and separate Header only / Header + Side route groups from DD-064. The target API is approved but not yet implemented. This decision update changes documentation only; implementation and validation are a separate task.
+`Layout` is exported from `src/components/Layout/`. Home, Account, Notifications, personal Attention detail, and `/playground/layout` explicitly use `header-only`. `/playground/layout/header-side` uses `header-side` and remains the only consumer of that variant. Both previews are colocated and keep their content empty. The former App Frame route groups are removed.
+
+The Navbar is scoped to each page frame and can remount on client navigation. Shared state remains in the root providers. Header only preserves document or feature-owned scrolling; Header + Side bounds the frame to the viewport and scrolls the Content Area independently. Messages and the dedicated SideNav playground keep their existing shell behavior.
 
 ## Supersedes
 

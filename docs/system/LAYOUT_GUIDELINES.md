@@ -44,7 +44,7 @@ interface LayoutProps {
 }
 ```
 
-Contoh penggunaan target:
+Contoh penggunaan:
 
 ```tsx
 <Layout variant="header-only">
@@ -63,7 +63,9 @@ Contoh penggunaan target:
 - Pertahankan URL, gate role awal Home, dan approved visual/interaction behavior. Verifikasi lifecycle Navbar, state SideNav, scroll ownership, desktop/mobile, dan accessibility saat implementasi. Jangan mengasumsikan Navbar tetap mounted antarhalaman jika Layout ditempatkan pada page.
 - Jangan mengaktifkan Side Navigation pada product routes sebelum navigation content disetujui. Pertahankan focused mobile thread dan viewport handling Messages, isolated Login/Crea AI, operational queue preview, dan playground lain di luar scope.
 
-**Status implementasi:** Approved target, pending implementation. Source code masih menggunakan AppShell dan route groups `(main)/(header-only)` serta `(main)/(header-side)` sesuai pendekatan lama. Saat ini Header only mencakup Home, Account, Notifications, dan personal Attention detail; Header + Side belum dipakai pada product routes. Preview `/playground/layout` dan `/playground/layout/header-side` masih menggunakan route layout masing-masing. Targetnya kedua preview menggunakan API Layout yang sama dengan area konten kosong. Perubahan dokumentasi ini tidak mengubah source code. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
+**Status implementasi:** Kedua variant tersedia. Home, Account, Notifications, personal Attention detail, dan `/playground/layout` memilih `header-only` di page. `header-side` dipakai hanya di `/playground/layout/header-side`. Kedua preview memiliki area konten kosong dan tidak menggunakan route group. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
+
+`header-only` tidak menambah scroll container; halaman atau fitur tetap memiliki scroll sesuai kebutuhannya. `header-side` membatasi frame ke tinggi viewport dan memberi Content Area scroll independen dari Navbar dan SideNav. Navbar dibuat sekali per frame dan dapat remount antarhalaman; state yang perlu bertahan tetap berada di shared providers.
 
 ## 3. Responsive Grid
 
@@ -154,7 +156,7 @@ Pattern dipilih berdasarkan kebutuhan halaman, bukan sebagai template wajib.
 
 | Component | Responsibility |
 |---|---|
-| Layout | Application frame composition dan explicit variant API (approved target; pending implementation, saat ini AppShell). |
+| Layout | Application frame composition dan explicit variant API. |
 | Container | Content width dan margin. |
 | Grid | Responsive columns dan gutter. |
 | GridItem | Responsive column span. |

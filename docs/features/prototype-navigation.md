@@ -33,4 +33,4 @@ Notifications, Messages, dan App Launcher memakai isi drawer mobile yang sama di
 
 Decisions: [DD-009](../decisions/DD-009-prototype-navigation.md), [DD-010](../decisions/DD-010-messages-mobile-navigation.md).
 
-Current implementation: Main App Frame route groups share AppShell. Approved target (pending implementation): one reusable Layout component with explicit `header-only` / `header-side` variants, independent of route grouping. Preserve existing URLs and focused-context exceptions. See [DD-065](../decisions/DD-065-app-frame-layout-variants.md) and the [Layout Guidelines](../system/LAYOUT_GUIDELINES.md).
+Both empty layout previews use the reusable `Layout` component with explicit `header-only` and `header-side` variants. They are colocated under `src/app/playground/layout/`. Existing URLs and focused-context exceptions are unchanged. See [DD-065](../decisions/DD-065-app-frame-layout-variants.md) and the [Layout Guidelines](../system/LAYOUT_GUIDELINES.md).
