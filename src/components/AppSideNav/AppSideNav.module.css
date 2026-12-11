@@ -84,82 +84,13 @@
   margin: 0;
 }
 
-.panel .dialog div:has(> :global(.sidebar-action-item)) {
+.hasTopContent > div:first-child {
   row-gap: 16px;
 }
 
-.panel .dialog [role="row"] [slot="icon"] > svg {
-  width: 20px !important;
-  height: 20px !important;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) [slot="icon"] {
-  width: 40px;
-  height: 40px;
-  justify-content: center;
-  margin-inline-end: 0;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) [role="gridcell"] > div:nth-child(2) {
-  flex: 1;
-  min-width: 0;
-  padding-inline: 0;
-  grid-template-columns: 0 0 auto minmax(0, 1fr) auto auto;
-}
-
-.panel .dialog [role="row"][data-level="2"] [role="gridcell"] > div:nth-child(2) {
-  grid-template-columns: 40px 0 auto minmax(0, 1fr) auto auto;
-}
-
-.panel .dialog [role="row"][data-level="3"] [role="gridcell"] > div:nth-child(2) {
-  grid-template-columns: 80px 0 auto minmax(0, 1fr) auto auto;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) a {
-  gap: 0;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
+.panel .dialog [role="row"] [data-do-not-hide]:not([slot]):not(:has(*)) {
   height: 24px !important;
   inset-inline-start: 0;
-}
-
-.panel .dialog [role="row"][data-level="2"] [data-do-not-hide]:not([slot]):not(:has(*)) {
-  inset-inline-start: 40px;
-}
-
-.panel .dialog [role="row"][data-level="3"] [data-do-not-hide]:not([slot]):not(:has(*)) {
-  inset-inline-start: 80px;
-}
-
-.panel .dialog [role="row"]:is([data-level="2"], [data-level="3"]) [slot="icon"] {
-  display: none;
-}
-
-.panel .dialog [role="row"]:is([data-level="2"], [data-level="3"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
-  visibility: hidden;
-}
-
-.panel .dialog [role="row"]:is([data-level="2"], [data-level="3"])[data-current] [data-rsp-slot="text"] {
-  font-weight: 700;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]):not([aria-expanded]) button[slot="chevron"] {
-  display: none;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"])[aria-expanded] button[slot="chevron"],
-.panel .dialog [role="row"][data-level="1"] button[aria-label="More actions"] {
-  width: 40px;
-  min-width: 40px;
-  height: 40px;
-  min-height: 40px;
-  flex: 0 0 40px;
-}
-
-.panel .dialog [role="row"] button[aria-label="More actions"] svg {
-  width: 10px !important;
-  height: 10px !important;
 }
 
 .panel .dialog .hasEndSection > div:last-child {
@@ -267,37 +198,15 @@
   padding-inline: 4px;
 }
 
-.desktop.inset > .sized > div:first-child:has(> :global(.sidebar-action-item)) {
-  row-gap: 16px;
-}
-
-.desktop.inset > .sized:not([data-side-panel-collapsed]) > div:first-child > :global(.sidebar-action-item) {
-  margin-inline-start: 12px;
-  width: calc(100% - 12px);
-}
-
-/* Non-expandable rows reserve a native chevron column; reclaim it for the action menu. */
-.sized:not([data-side-panel-collapsed]) [role="row"]:not([aria-expanded]):has(button[aria-label="More actions"]) [role="gridcell"] > button {
-  display: none;
-}
-
-.desktop.inset > .sized:not([data-side-panel-collapsed]) [role="row"] button[aria-label="More actions"] svg {
-  width: 10px !important;
-  height: 10px !important;
-  inset-inline-start: 0;
-}
-
-/* Retain native SideNav rows and states while sizing the reviewed icon and indicator. */
-.desktop.inset > .sized [role="row"] [slot="icon"] > svg {
+/* Fixed rail visual overrides remain independent from horizontal item geometry. */
+.desktop.inset > .sized [role="row"]:is([data-key^="rail-item-"], [data-key^="rail-example-"]) [slot="icon"] > svg {
   width: 20px !important;
   height: 20px !important;
   position: relative;
   inset-inline-start: 2px;
 }
 
-.desktop.inset > .sized[data-side-panel-collapsed] [role="row"] [slot="icon"] > svg {
-  width: 20px !important;
-  height: 20px !important;
+.desktop.inset > .sized[data-side-panel-collapsed] [role="row"]:is([data-key^="rail-item-"], [data-key^="rail-example-"]) [slot="icon"] > svg {
   inset-inline-start: 6px;
 }
 

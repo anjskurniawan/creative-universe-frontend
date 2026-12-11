@@ -1,0 +1,97 @@
+/* Native component geometry adapter. All numeric responsive values live in appSideNav.styles.ts.
+   SideNavItem/Content/Link do not expose styles props. Keep native slots, focus and interaction behavior.
+   Fixed rail examples are deliberately outside horizontal geometry. */
+.action {
+  width: auto;
+  min-width: 0;
+  align-self: stretch;
+  height: var(--sidebar-item-size);
+  min-height: var(--sidebar-item-size);
+  padding-inline: 0;
+  justify-content: flex-start;
+  gap: var(--sidebar-item-gap);
+  border-radius: 8px;
+}
+
+.geometry :is(.action, [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"])) [slot="icon"] {
+  width: var(--sidebar-item-size);
+  height: var(--sidebar-item-size);
+  justify-content: center;
+  margin: 0;
+}
+
+.geometry :is(.action, [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"])) [slot="icon"] > svg {
+  width: var(--sidebar-icon-size) !important;
+  height: var(--sidebar-icon-size) !important;
+}
+
+.geometry [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"]) {
+  min-height: var(--sidebar-item-size);
+}
+
+.geometry [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"]) [role="gridcell"] > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0 var(--sidebar-item-end);
+  grid-template-columns: var(--sidebar-item-start) auto auto minmax(0, 1fr) auto auto;
+}
+
+.geometry [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"]) a {
+  gap: var(--sidebar-item-gap);
+}
+
+.geometry [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"]) :is(button[slot="chevron"], button[aria-label="More actions"]) {
+  width: var(--sidebar-item-size);
+  min-width: var(--sidebar-item-size);
+  height: var(--sidebar-item-size);
+  min-height: var(--sidebar-item-size);
+  flex: 0 0 var(--sidebar-item-size);
+}
+
+.geometry [role="row"]:not([aria-expanded]) button[slot="chevron"] {
+  display: none;
+}
+
+.geometry [role="row"] button[aria-label="More actions"] svg {
+  width: 10px !important;
+  height: 10px !important;
+  inset-inline-start: 0;
+}
+
+/* Use the native expanded tree indent on desktop. Preserve the existing
+   mobile text-only nested presentation with the same shared row dimension. */
+.mobile [role="row"][data-level="2"] {
+  --sidebar-depth: var(--sidebar-item-size);
+}
+
+.mobile [role="row"][data-level="3"] {
+  --sidebar-depth: calc(2 * var(--sidebar-item-size));
+}
+
+.mobile [role="row"]:is([data-level="2"], [data-level="3"]) [role="gridcell"] > div:nth-child(2) {
+  grid-template-columns: var(--sidebar-depth) 0 auto minmax(0, 1fr) auto auto;
+}
+
+.mobile [role="row"]:is([data-level="2"], [data-level="3"]) [slot="icon"] {
+  display: none;
+}
+
+.mobile [role="row"]:is([data-level="2"], [data-level="3"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
+  visibility: hidden;
+}
+
+.mobile [role="row"]:is([data-level="2"], [data-level="3"])[data-current] [data-rsp-slot="text"] {
+  font-weight: 700;
+}
+
+.geometry[data-side-panel-collapsed] .action {
+  width: var(--sidebar-item-size);
+  min-width: var(--sidebar-item-size);
+  align-self: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.geometry[data-side-panel-collapsed] .action [data-rsp-slot="text"] {
+  display: none;
+}

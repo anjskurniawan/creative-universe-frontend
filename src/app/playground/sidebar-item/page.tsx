@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import Home from "@react-spectrum/s2/icons/Home";
 import Add from "@react-spectrum/s2/icons/Add";
 import { RouterProvider } from "react-aria-components";
-import AppSideNav, { ActionItem, RailItem, useAppSideNavState, type RailItemVariant } from "@/components/AppSideNav";
+import AppSideNav, { SidebarItem, RailItem, useAppSideNavState, type RailItemVariant } from "@/components/AppSideNav";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 function ItemSpecimen({
@@ -64,7 +64,7 @@ function ActionPreview() {
         state={{ ...state, isMobile: false, isCollapsed: true, stateControl: "hamburger" }}
         surface="header"
         inset
-        topContent={<ActionItem icon={<Add />} label="New" onPress={() => setCount(value => value + 1)} />}
+        topContent={<SidebarItem type="action" icon={<Add />} label="New" onPress={() => setCount(value => value + 1)} />}
       />
       <span role="status" className="sr-only">
         {count > 0 ? `New action previewed ${count} times.` : ""}
@@ -92,7 +92,7 @@ export default function SidebarItemPlaygroundPage() {
       </ItemSpecimen>
       <ItemSpecimen
         id="action-item"
-        name="ActionItem"
+        name="SidebarItem: Action"
         description="Use for a primary sidebar action, such as creating a new item. In a collapsed sidebar it displays only the icon; in an expanded sidebar it displays the icon and label."
       >
         <ActionPreview />
