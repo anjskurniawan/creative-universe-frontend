@@ -12,7 +12,6 @@
     --s2-scale: 1;
     --navbar-brand-color: light-dark(#000, #fff);
     background-color: var(--navbar-mobile-background);
-    border-bottom-width: 0;
   }
 
   .root > nav {

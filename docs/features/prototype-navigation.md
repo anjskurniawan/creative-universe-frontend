@@ -16,7 +16,8 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground` | Development preview index |
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Side navigation preview |
-| `/playground/app-frame` | Header + Side route layout preview |
+| `/playground/layout` | Header only layout with an empty content area |
+| `/playground/layout/header-side` | Header + Side Navigation layout with an empty content area |
 | `/playground/action-menu` | Action menu preview |
 | `/playground/picker` | Picker preview |
 | `/playground/showcase-card` | Showcase card preview |
