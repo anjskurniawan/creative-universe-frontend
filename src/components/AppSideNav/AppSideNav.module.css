@@ -66,6 +66,52 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  flex-shrink: 0;
+  margin-block-end: 12px;
+}
+
+.panel.inset .mobileHeader {
+  margin-block-start: -16px;
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+
+.mobileHeader h2 {
+  margin: 0;
+}
+
+/* Match the expanded navigation layout while retaining Spectrum's touch row height. */
+.panel .dialog button:has([data-create-label]) {
+  width: 100%;
+  justify-content: flex-start;
+  padding-inline: 12px;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+
+.panel .dialog [role="row"] [slot="icon"] > svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.panel .dialog [role="row"] [data-do-not-hide]:not([slot]):not(:has(*)) {
+  height: 24px !important;
+  inset-inline-start: 0;
+}
+
+.panel .dialog [role="row"]:not([aria-expanded]):has(button[aria-label="More actions"]) [role="gridcell"] > button {
+  display: none;
+}
+
+.panel .dialog [role="row"] button[aria-label="More actions"] svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+
 
 .overlay[data-entering] {
   animation: backdrop-in 200ms linear both;
@@ -136,6 +182,11 @@
 .triggerIcon svg {
   width: 24px;
   height: 24px;
+}
+
+.mobileTriggerIcon svg {
+  width: 28px;
+  height: 28px;
 }
 
 /* Spectrum S2 1.9.0 sets the collapsed width inline and has no public rail-size prop. */

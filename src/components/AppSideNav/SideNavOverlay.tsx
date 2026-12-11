@@ -50,6 +50,9 @@ export default function SideNavOverlay({
         className={[styles.panel, inset && styles.inset, overlaySurface({ colorScheme, surface })].filter(Boolean).join(" ")}
       >
         <Dialog aria-label={label} className={styles.dialog}>
+          <header className={styles.mobileHeader}>
+            <h2 className={style({ font: "heading-sm" })}>Navigation</h2>
+          </header>
           {children}
         </Dialog>
       </Modal>

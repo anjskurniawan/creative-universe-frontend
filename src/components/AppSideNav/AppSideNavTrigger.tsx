@@ -25,7 +25,7 @@ export default function AppSideNavTrigger({ state, alignWithInsetRail = false }:
       : (expanded ? "Hide menu labels" : "Show menu labels");
 
   return (
-    <span className={styles.triggerIcon}>
+    <span className={[styles.triggerIcon, isMobile && styles.mobileTriggerIcon].filter(Boolean).join(" ")}>
     <ActionButton
       ref={triggerRef}
       isQuiet
