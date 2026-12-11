@@ -16,6 +16,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground` | Development preview index |
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Side navigation preview |
+| `/playground/sidebar-item` | Compact sidebar item comparison: icon-only collapsed item and fixed navigation rail icon + label exploration |
 | `/playground/layout` | Header only layout with an empty content area |
 | `/playground/layout/header-side` | Header + Side Navigation layout with configuration controls and dummy navigation |
 | `/playground/action-menu` | Action menu preview |
