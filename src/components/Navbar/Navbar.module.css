@@ -4,6 +4,10 @@
     --s2-font-size-base: 14;
   }
 
+  :global(.app-frame-with-sidebar) .root {
+    background-color: var(--navbar-mobile-background);
+  }
+
   :global(.app-frame-with-sidebar) .root > nav > a:first-child {
     margin-inline-start: 2px;
   }

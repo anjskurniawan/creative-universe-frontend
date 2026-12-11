@@ -12,6 +12,9 @@ const mobilePanel = style({ width: "full" });
 const desktopSurface = style({
   backgroundColor: { surface: { header: "layer-2", independent: "layer-1" } },
 });
+const insetDesktopSurface = style({
+  backgroundColor: { surface: { header: "layer-1", independent: "layer-2" } },
+});
 
 export default function AppSideNav({
   label,
@@ -107,7 +110,7 @@ export default function AppSideNav({
     <div
       ref={desktopRef}
       data-app-side-nav=""
-      className={[css.desktop, inset && css.inset, surface && desktopSurface({ surface })].filter(Boolean).join(" ")}
+      className={[css.desktop, inset && css.inset, surface && (inset ? insetDesktopSurface({ surface }) : desktopSurface({ surface }))].filter(Boolean).join(" ")}
       style={dimensions}
       hidden={full && state.isCollapsed}
     >

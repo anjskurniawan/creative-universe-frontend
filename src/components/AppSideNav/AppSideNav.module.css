@@ -195,11 +195,11 @@
 
 /* Spectrum S2 1.9.0 sets the collapsed width inline and has no public rail-size prop. */
 .desktop.inset > .sized[data-side-panel-collapsed] {
-  width: 36px !important;
+  width: 56px !important;
 }
 
 .desktop.inset:has(> .sized[data-side-panel-collapsed]) {
-  padding: 8px;
+  padding-inline: 4px;
 }
 
 .desktop.inset > .sized > div:first-child:has(> button [data-create-label]) {
@@ -249,6 +249,12 @@
   inset-inline-start: -6px;
 }
 
+.desktop.inset > .sized[data-side-panel-collapsed] [role="row"] [slot="icon"] > svg {
+  width: 20px !important;
+  height: 20px !important;
+  inset-inline-start: 6px;
+}
+
 .desktop.inset > .sized button:has([data-create-label]) svg,
 .desktop.inset > .sized > div:last-child button svg {
   width: 24px;
@@ -261,7 +267,7 @@
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] {
-  width: 36px;
+  width: 56px;
   margin-inline: auto;
 }
 
@@ -313,7 +319,7 @@
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] > div:last-child {
-  margin-inline-start: 2px;
+  margin-inline-start: 12px;
 }
 
 /* Align the expanded native toggle with the navigation item icons. */

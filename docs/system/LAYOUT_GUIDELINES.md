@@ -48,7 +48,7 @@ Konfigurasi `sideNav` diturunkan dari public `AppSideNavProps`. `state` tidak da
 | `selectedRoute` | Tidak diatur | Pemanggil menentukan rute terpilih; `Layout` tidak membacanya dari pathname. |
 | `defaultExpandedKeys` | Tidak diatur | Key grup yang terbuka saat mount, bukan state expansion terkontrol. |
 | `styles` | Tidak diatur | Style Macro untuk panel desktop; panel mobile memakai style internal. |
-| `surface` | `header` | `header` menyamakan warna Navbar (`layer-2` desktop, `layer-1` mobile). `independent` memberi sidebar latar tersendiri (`layer-1` desktop, `layer-2` mobile). Warna item tetap native. |
+| `surface` | `header` | `header` menyamakan warna Navbar (`layer-1` desktop dan mobile). `independent` memberi sidebar latar tersendiri (`layer-2` desktop dan mobile). Warna item tetap native. |
 | `stateControl` | `panel` | Toggle pada panel atau `hamburger` pada Navbar. Mobile dan mode `full` selalu memakai hamburger. |
 | `minimizedStyle` | `partial` | `partial` mempertahankan panel dalam ukuran ringkas; `full` menyembunyikannya di desktop. |
 | `width` | Auto | Lebar awal desktop dalam piksel. Jika dihilangkan, gunakan ukuran native, atau 240 px bila `isResizable` aktif. |
@@ -98,8 +98,8 @@ export function HeaderSideExample() {
 
 - `Layout` mengatur komposisi App Frame, struktur responsif, dan koordinasi state serta trigger. `Navbar` merender trigger yang diterimanya tanpa mengelola state SideNav. `AppSideNav` tetap memiliki rendering panel dan perilaku collapse, drawer, serta resize. Jangan menduplikasi implementasinya.
 - Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout variant tambahan.
-- `header-side` memberi padding 8 px di sekitar panel desktop pada expanded dan partial collapse. Panel mobile memakai padding 16 px.
-- Pada desktop, partial collapse menggunakan item 36 × 32 px, ikon 24 px, indikator aktif 2 × 24 px di tepi item, dan tombol New 36 px.
+- `header-side` memberi padding 8 px di sekitar panel desktop expanded. Pada partial collapse, padding samping 4 px dan padding atas-bawah 8 px menghasilkan lebar sidebar 64 px. Panel mobile memakai padding 16 px.
+- Pada desktop, partial collapse menggunakan item 56 × 32 px, ikon 20 px, indikator aktif 2 × 24 px di tepi item, dan tombol New 36 px. Playground juga membandingkan tiga item berlabel dengan state aktif pada ikon.
 - Content Area tetap fleksibel melalui `children`. Page dan feature components bertanggung jawab atas konten; Container dan Grid tetap opsional.
 - Root layout Next.js `src/app/layout.tsx` tetap menangani document dan shared providers. Route layout boleh digunakan untuk kebutuhan routing atau feature yang independen, bukan sebagai pemilih App Frame variant. Jangan menambah Navbar kedua atau membuat layout component terpisah untuk setiap variant.
 - Pertahankan URL, gate role awal Home, dan approved visual/interaction behavior. Verifikasi lifecycle Navbar, state SideNav, scroll ownership, desktop/mobile, dan accessibility saat implementasi. Jangan mengasumsikan Navbar tetap mounted antarhalaman jika Layout ditempatkan pada page.

@@ -13,9 +13,12 @@ import File from "@react-spectrum/s2/icons/File";
 import Folder from "@react-spectrum/s2/icons/Folder";
 import Add from "@react-spectrum/s2/icons/Add";
 import HelpCircle from "@react-spectrum/s2/icons/HelpCircle";
+import Home from "@react-spectrum/s2/icons/Home";
+import Apps from "@react-spectrum/s2/icons/Apps";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { MinimizedStyle, SideNavSurface, StateControl } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
+import "./rail-example.css";
 
 const destinations = [
   { id: "overview", name: "Overview" },
@@ -94,6 +97,17 @@ export default function HeaderSidePlaygroundPage() {
                 {renderItem(destinations[4], true)}
               </SideNavItem>
             </SideNavSection>
+            <SideNavSection aria-label="Icon and label example">
+              <SideNavItem id="rail-example-home" href="#rail-example-home" textValue="Home">
+                <SideNavItemContent><SideNavItemLink><Home /><Text>Home</Text></SideNavItemLink></SideNavItemContent>
+              </SideNavItem>
+              <SideNavItem id="rail-example-apps" href="#rail-example-apps" textValue="Apps">
+                <SideNavItemContent><SideNavItemLink><Apps /><Text>Apps</Text></SideNavItemLink></SideNavItemContent>
+              </SideNavItem>
+              <SideNavItem id="rail-example-files" href="#rail-example-files" textValue="Files">
+                <SideNavItemContent><SideNavItemLink><Folder /><Text>Files</Text></SideNavItemLink></SideNavItemContent>
+              </SideNavItem>
+            </SideNavSection>
             <SideNavSection>
               <SideNavHeader>Examples</SideNavHeader>
               <SideNavItem id="actions" href="#actions" textValue="Item with actions">
@@ -110,13 +124,14 @@ export default function HeaderSidePlaygroundPage() {
         ) : undefined,
       }}
     >
-      <main className="flex min-h-full min-w-0 flex-col gap-6 p-4 sm:p-6">
+      <main data-playground-content-area="single" className={`me-2 min-h-full min-w-0 rounded-t-2xl p-4 sm:p-6 ${style({ backgroundColor: "base" })}`}>
+        <section aria-labelledby="content-area-heading" className="flex min-h-full flex-col gap-6">
         <header className="flex flex-col items-start gap-2">
           <Link href="/playground">UI Playground</Link>
-          <h1 className={style({ font: "heading-lg" })}>Header + Side Navigation</h1>
+          <h1 id="content-area-heading" className={style({ font: "heading-lg" })}>Header + Side Navigation</h1>
           {createPreviewCount > 0 && <p role="status">New action previewed {createPreviewCount} {createPreviewCount === 1 ? "time" : "times"}.</p>}
         </header>
-        <section aria-labelledby="configuration-heading" className="flex flex-col items-start gap-4">
+        <div role="group" aria-labelledby="configuration-heading" className="flex flex-col items-start gap-4">
           <h2 id="configuration-heading" className={style({ font: "heading-sm" })}>Configuration</h2>
           <div className="flex flex-wrap items-start gap-4">
             <Picker label="Desktop state control" value={stateControl} onChange={value => { if (value === "panel" || value === "hamburger") setStateControl(value); }}>
@@ -137,6 +152,7 @@ export default function HeaderSidePlaygroundPage() {
             <Switch isSelected={isResizable} onChange={setResizable}>Resizable</Switch>
             <Switch isSelected={dragToMinimize} onChange={setDragToMinimize}>Drag to minimize</Switch>
           </div>
+        </div>
         </section>
       </main>
     </Layout>

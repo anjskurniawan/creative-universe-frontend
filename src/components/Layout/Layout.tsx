@@ -7,6 +7,7 @@ import AppSideNav, {
   type AppSideNavProps,
 } from "@/components/AppSideNav";
 import { AppShell } from "./AppShell";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
   & Partial<Pick<AppSideNavProps, "label">>
@@ -32,7 +33,7 @@ export function Layout({ variant, children, sideNav = {} }: LayoutProps) {
       navigationTrigger={navigationTrigger}
     >
       {hasSideNav ? (
-        <div className="flex min-h-0 flex-1">
+        <div className={`flex min-h-0 flex-1 ${style({ backgroundColor: "layer-1" })}`}>
           <AppSideNav {...sideNavProps} label={label} state={sideNavState} surface={surface} inset />
           <div className="min-h-0 min-w-0 flex-1 overflow-auto">
             {children}
