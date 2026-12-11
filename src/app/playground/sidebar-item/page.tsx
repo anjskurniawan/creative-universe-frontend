@@ -2,8 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import Home from "@react-spectrum/s2/icons/Home";
+import Add from "@react-spectrum/s2/icons/Add";
 import { RouterProvider } from "react-aria-components";
-import AppSideNav, { RailItem, useAppSideNavState, type RailItemVariant } from "@/components/AppSideNav";
+import AppSideNav, { ActionItem, RailItem, useAppSideNavState, type RailItemVariant } from "@/components/AppSideNav";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 function ItemSpecimen({
@@ -52,6 +53,26 @@ function RailPreview({ variant }: { variant: RailItemVariant }) {
   );
 }
 
+function ActionPreview() {
+  const state = useAppSideNavState("hamburger", "partial");
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <AppSideNav
+        label="Action item example"
+        state={{ ...state, isMobile: false, isCollapsed: true, stateControl: "hamburger" }}
+        surface="header"
+        inset
+        topContent={<ActionItem icon={<Add />} label="New" onPress={() => setCount(value => value + 1)} />}
+      />
+      <span role="status" className="sr-only">
+        {count > 0 ? `New action previewed ${count} times.` : ""}
+      </span>
+    </>
+  );
+}
+
 export default function SidebarItemPlaygroundPage() {
   return (
     <main className="grid min-w-0 flex-1 grid-cols-1 content-start gap-4 md:grid-cols-8 md:gap-6" aria-label="Sidebar Item">
@@ -68,6 +89,13 @@ export default function SidebarItemPlaygroundPage() {
         description="Use in a fixed, non-expandable navigation rail when a persistent short label is needed to clarify the destination."
       >
         <RailPreview variant="icon-label" />
+      </ItemSpecimen>
+      <ItemSpecimen
+        id="action-item"
+        name="ActionItem"
+        description="Use for a primary sidebar action, such as creating a new item. In a collapsed sidebar it displays only the icon; in an expanded sidebar it displays the icon and label."
+      >
+        <ActionPreview />
       </ItemSpecimen>
     </main>
   );
