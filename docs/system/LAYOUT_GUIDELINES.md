@@ -26,13 +26,44 @@ Navbar memiliki tinggi 56px dan menggunakan lebar penuh.
 
 SideNav dan contextual panel dapat ditampilkan, diperkecil, atau disembunyikan sesuai kebutuhan halaman dan perangkat.
 
-### Route layouts
+### App Frame layout variants
 
-App Frame browsing context memiliki dua struktur dasar: Header only (Navbar + Content Area) dan Header + Side (Navbar + AppSideNav + Content Area). Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout tambahan. Content Area tetap fleksibel.
+App Frame browsing context memiliki dua struktur dasar. Gunakan satu reusable component `Layout` pada `src/components/Layout/Layout.tsx` sebagai single source of truth. Pemilihan struktur dilakukan secara eksplisit melalui public API, bukan berdasarkan pathname atau route group.
 
-Gunakan Next.js route groups `(main)/(header-only)` dan `(main)/(header-side)` untuk menentukan struktur tanpa mengubah URL. Keduanya menggunakan AppShell yang sama; layout Header + Side memiliki state dan trigger AppSideNav. Root layout tetap memiliki shared providers. Page dan feature components dalam route group hanya mengomposisi konten. Jangan menambah Navbar kedua atau menentukan varian berdasarkan pathname.
+| Variant | Structure |
+| --- | --- |
+| `header-only` | Navbar + Content Area |
+| `header-side` | Navbar + AppSideNav + Content Area |
 
-Pada tahap ini Header only mencakup Home, Account, Notifications, dan personal Attention detail. Gate role awal Home tetap berlaku. Layout Header + Side belum dipakai oleh product routes. `/playground/layout` menampilkan Header only dan `/playground/layout/header-side` menampilkan Header + Side. Kedua preview memakai layout dari route group masing-masing dengan area konten kosong. Messages mempertahankan focused mobile thread dan viewport handling pada AppShell miliknya; Login, Crea AI, operational queue preview, dan playground lain tidak berubah. Navbar tetap mounted selama navigasi dalam satu route group; berpindah antarvarian dapat remount Navbar. Lihat [DD-064](../decisions/DD-064-app-frame-route-layouts.md).
+Kontrak dasar yang disetujui:
+
+```tsx
+interface LayoutProps {
+  variant: "header-only" | "header-side";
+  children: ReactNode;
+}
+```
+
+Contoh penggunaan target:
+
+```tsx
+<Layout variant="header-only">
+  <HomeContent />
+</Layout>
+
+<Layout variant="header-side">
+  <WorkspaceContent />
+</Layout>
+```
+
+- Layout mengatur App Frame composition, responsive structure, dan koordinasi state/trigger AppSideNav. Navbar dan AppSideNav tetap reusable; jangan menduplikasi implementasinya.
+- Expanded, partial/full minimize, dan mobile overlay adalah state/behavior Side Navigation, bukan layout variant tambahan.
+- Content Area tetap fleksibel melalui `children`. Page dan feature components bertanggung jawab atas konten; Container dan Grid tetap opsional.
+- Root layout Next.js `src/app/layout.tsx` tetap menangani document dan shared providers. Route layout boleh digunakan untuk kebutuhan routing atau feature yang independen, bukan sebagai pemilih App Frame variant. Jangan menambah Navbar kedua atau membuat layout component terpisah untuk setiap variant.
+- Pertahankan URL, gate role awal Home, dan approved visual/interaction behavior. Verifikasi lifecycle Navbar, state SideNav, scroll ownership, desktop/mobile, dan accessibility saat implementasi. Jangan mengasumsikan Navbar tetap mounted antarhalaman jika Layout ditempatkan pada page.
+- Jangan mengaktifkan Side Navigation pada product routes sebelum navigation content disetujui. Pertahankan focused mobile thread dan viewport handling Messages, isolated Login/Crea AI, operational queue preview, dan playground lain di luar scope.
+
+**Status implementasi:** Approved target, pending implementation. Source code masih menggunakan AppShell dan route groups `(main)/(header-only)` serta `(main)/(header-side)` sesuai pendekatan lama. Saat ini Header only mencakup Home, Account, Notifications, dan personal Attention detail; Header + Side belum dipakai pada product routes. Preview `/playground/layout` dan `/playground/layout/header-side` masih menggunakan route layout masing-masing. Targetnya kedua preview menggunakan API Layout yang sama dengan area konten kosong. Perubahan dokumentasi ini tidak mengubah source code. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
 
 ## 3. Responsive Grid
 
@@ -123,7 +154,7 @@ Pattern dipilih berdasarkan kebutuhan halaman, bukan sebagai template wajib.
 
 | Component | Responsibility |
 |---|---|
-| AppShell | Application frame composition. |
+| Layout | Application frame composition dan explicit variant API (approved target; pending implementation, saat ini AppShell). |
 | Container | Content width dan margin. |
 | Grid | Responsive columns dan gutter. |
 | GridItem | Responsive column span. |

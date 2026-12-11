@@ -1,0 +1,42 @@
+# DD-065: App Frame Layout Variants
+
+Date: 2026-12-11
+Status: Approved
+Implementation: Pending (documentation-only decision update)
+
+## Decision
+
+Treat App Frame as one reusable design-system component, `Layout`, with a single source of implementation at `src/components/Layout/Layout.tsx`. Select the structure explicitly through its typed public `variant` prop, not by pathname, route-group membership, or a separate layout component per variant.
+
+The two supported variants are:
+
+| Variant | Structure |
+| --- | --- |
+| `header-only` | Navbar + Content Area |
+| `header-side` | Navbar + AppSideNav + Content Area |
+
+The required base API is `variant: "header-only" | "header-side"` and `children: ReactNode`. Pages or their composition entry points explicitly select the variant and provide flexible content through children. Both variants reuse the existing Navbar and, where applicable, AppSideNav. Layout owns App Frame composition and coordination of Side Navigation state and trigger; AppSideNav retains its own interaction behavior. Expanded, minimized (partial/full), and mobile overlay are Side Navigation behavior, not additional layout variants.
+
+Keep the native Next.js root `src/app/layout.tsx` responsible for the document and shared providers. Route layouts may still serve independent routing or feature needs, but must not be the mechanism for selecting App Frame variants or duplicate the shared frame implementation.
+
+Preserve existing route URLs, initial Home role selection, approved responsive and accessible behavior, and the existing focused Messages, Login, Crea AI and other out-of-scope contexts. Do not introduce Side Navigation to product routes whose navigation content has not been approved. Preserve a single Navbar per frame. During implementation, verify Navbar lifecycle, Side Navigation state, scroll ownership, and desktop/mobile behavior; do not assume persistence is guaranteed by a page-level wrapper.
+
+## Rationale
+
+A small explicit component API makes App Frame usage predictable, reusable, and independent of route organization. Content remains flexible, and the shared Navbar and AppSideNav remain reusable without duplication or unnecessary abstraction.
+
+## Implementation status
+
+At approval, the source still uses AppShell and separate Header only / Header + Side route groups from DD-064. The target API is approved but not yet implemented. This decision update changes documentation only; implementation and validation are a separate task.
+
+## Supersedes
+
+- [DD-064: App Frame Route Layouts](DD-064-app-frame-route-layouts.md)
+
+## References
+
+- [Layout Guidelines](../system/LAYOUT_GUIDELINES.md)
+- [Component Registry](../system/COMPONENT_REGISTRY.md)
+- [DD-026](DD-026-crea-ai-isolated-sub-app.md)
+- [DD-057](DD-057-navbar-navigation-trigger.md)
+- [DD-058](DD-058-app-side-nav-mobile-overlay.md)

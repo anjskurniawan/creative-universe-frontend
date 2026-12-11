@@ -73,7 +73,8 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-061 | [AppSideNav Width and Resizing](DD-061-app-side-nav-width-resizing.md) | System | Approved |
 | DD-062 | [AppSideNav Drag to Minimize](DD-062-app-side-nav-drag-to-minimize.md) | System | Approved |
 | DD-063 | [Navbar Utility Popovers](DD-063-navbar-utility-popovers.md) | Feature | Approved |
-| DD-064 | [App Frame Route Layouts](DD-064-app-frame-route-layouts.md) | System | Approved |
+| DD-064 | [App Frame Route Layouts](DD-064-app-frame-route-layouts.md) | System | Superseded |
+| DD-065 | [App Frame Layout Variants](DD-065-app-frame-layout-variants.md) | System | Approved |
 
 ## Keyword Index
 

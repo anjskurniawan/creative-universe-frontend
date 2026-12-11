@@ -1,7 +1,10 @@
 # DD-064: App Frame Route Layouts
 
 Date: 2026-12-10
-Status: Approved
+Status: Superseded
+Superseded by: [DD-065](DD-065-app-frame-layout-variants.md) (2026-12-11)
+
+This record preserves the previous approved approach. It is no longer the implementation target.
 
 ## Decision
 
