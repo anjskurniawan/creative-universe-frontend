@@ -54,12 +54,12 @@ export default function HeaderSidePlaygroundPage() {
   const [dragToMinimize, setDragToMinimize] = useState(false);
   const [createPreviewCount, setCreatePreviewCount] = useState(0);
 
-  function renderItem({ id, name }: typeof destinations[number], nested = false) {
+  function renderItem({ id, name }: typeof destinations[number]) {
     const href = `#${id}`;
     return (
       <SideNavItem key={id} id={id} href={href} textValue={name}>
         <SideNavItemContent>
-          <SideNavItemLink>{!nested && <File />}<Text>{name}</Text></SideNavItemLink>
+          <SideNavItemLink><File /><Text>{name}</Text></SideNavItemLink>
         </SideNavItemContent>
       </SideNavItem>
     );
@@ -90,11 +90,22 @@ export default function HeaderSidePlaygroundPage() {
               {renderItem(destinations[0])}
               <SideNavItem id="projects" textValue="Projects">
                 <SideNavItemContent><Folder /><Text>Projects</Text></SideNavItemContent>
-                {destinations.slice(1, 3).map(item => renderItem(item, true))}
+                <SideNavItem id="active" textValue="Active projects">
+                  <SideNavItemContent><Folder /><Text>Active projects</Text></SideNavItemContent>
+                  <SideNavItem id="project-detail" href="#project-detail" textValue="Project detail">
+                    <SideNavItemContent><SideNavItemLink><File /><Text>Project detail</Text></SideNavItemLink></SideNavItemContent>
+                  </SideNavItem>
+                  <SideNavItem id="project-notes" href="#project-notes" textValue="Project notes">
+                    <SideNavItemContent><SideNavItemLink><Text>Project notes</Text></SideNavItemLink></SideNavItemContent>
+                  </SideNavItem>
+                </SideNavItem>
+                <SideNavItem id="archive" href="#archive" textValue="Archive">
+                  <SideNavItemContent><SideNavItemLink><Text>Archive</Text></SideNavItemLink></SideNavItemContent>
+                </SideNavItem>
               </SideNavItem>
               <SideNavItem id="library" href="#library" textValue="Library">
                 <SideNavItemContent><SideNavItemLink><Folder /><Text>Library</Text></SideNavItemLink></SideNavItemContent>
-                {renderItem(destinations[4], true)}
+                {renderItem(destinations[4])}
               </SideNavItem>
             </SideNavSection>
             <SideNavSection>
