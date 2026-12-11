@@ -212,13 +212,32 @@
 
 .sized[data-side-panel-collapsed] button:has([data-create-label]) {
   align-self: center;
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
-  min-height: 36px;
-  flex: 0 0 36px;
-  border-radius: 50%;
+  width: 56px;
+  min-width: 56px;
+  height: 32px;
+  min-height: 32px;
+  flex: 0 0 32px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+  border-radius: 4px;
+  background: transparent;
   margin-block-end: 0 !important;
+}
+
+.sized[data-side-panel-collapsed] button:has([data-create-label]) [slot="icon"] {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 8px;
+  background: #3b63fb;
+  --iconPrimary: #fff;
+}
+
+.desktop.inset > .sized[data-side-panel-collapsed] button:has([data-create-label]) svg {
+  width: 20px;
+  height: 20px;
 }
 
 .sized:not([data-side-panel-collapsed]) button:has([data-create-label]) {
@@ -328,8 +347,8 @@
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] > div:last-child button svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 .sized:not(.fixedWidth):not([data-side-panel-collapsed]) {

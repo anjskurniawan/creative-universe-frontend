@@ -97,17 +97,6 @@ export default function HeaderSidePlaygroundPage() {
                 {renderItem(destinations[4], true)}
               </SideNavItem>
             </SideNavSection>
-            <SideNavSection aria-label="Icon and label example">
-              <SideNavItem id="rail-example-home" href="#rail-example-home" textValue="Home">
-                <SideNavItemContent><SideNavItemLink><Home /><Text>Home</Text></SideNavItemLink></SideNavItemContent>
-              </SideNavItem>
-              <SideNavItem id="rail-example-apps" href="#rail-example-apps" textValue="Apps">
-                <SideNavItemContent><SideNavItemLink><Apps /><Text>Apps</Text></SideNavItemLink></SideNavItemContent>
-              </SideNavItem>
-              <SideNavItem id="rail-example-files" href="#rail-example-files" textValue="Files">
-                <SideNavItemContent><SideNavItemLink><Folder /><Text>Files</Text></SideNavItemLink></SideNavItemContent>
-              </SideNavItem>
-            </SideNavSection>
             <SideNavSection>
               <SideNavHeader>Examples</SideNavHeader>
               <SideNavItem id="actions" href="#actions" textValue="Item with actions">
@@ -118,6 +107,18 @@ export default function HeaderSidePlaygroundPage() {
               </SideNavItem>
               <SideNavItem id="disabled" href="#disabled" textValue="Unavailable" isDisabled>
                 <SideNavItemContent><SideNavItemLink><File /><Text>Unavailable</Text></SideNavItemLink></SideNavItemContent>
+              </SideNavItem>
+            </SideNavSection>
+            <SideNavSection>
+              <SideNavHeader>Icon and label example</SideNavHeader>
+              <SideNavItem id="rail-example-home" href="#rail-example-home" textValue="Home">
+                <SideNavItemContent><SideNavItemLink><Home /><Text>Home</Text></SideNavItemLink></SideNavItemContent>
+              </SideNavItem>
+              <SideNavItem id="rail-example-apps" href="#rail-example-apps" textValue="Apps">
+                <SideNavItemContent><SideNavItemLink><Apps /><Text>Apps</Text></SideNavItemLink></SideNavItemContent>
+              </SideNavItem>
+              <SideNavItem id="rail-example-files" href="#rail-example-files" textValue="Files">
+                <SideNavItemContent><SideNavItemLink><Folder /><Text>Files</Text></SideNavItemLink></SideNavItemContent>
               </SideNavItem>
             </SideNavSection>
           </>
