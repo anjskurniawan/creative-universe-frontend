@@ -7,6 +7,7 @@ import { Button } from "@react-spectrum/s2/Button";
 import { ActionMenu, MenuItem } from "@react-spectrum/s2/ActionMenu";
 import { Link } from "@react-spectrum/s2/Link";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
+import { SegmentedControl, SegmentedControlItem } from "@react-spectrum/s2/SegmentedControl";
 import { SideNavHeader, SideNavItem, SideNavItemContent, SideNavItemLink, SideNavSection, Text } from "@react-spectrum/s2/SideNav";
 import { Switch } from "@react-spectrum/s2/Switch";
 import File from "@react-spectrum/s2/icons/File";
@@ -19,6 +20,9 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { MinimizedStyle, SideNavSurface, StateControl } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import "./rail-example.css";
+import contentStyles from "./content-area-preview.module.css";
+
+type ContentLayout = "single" | "vertical";
 
 const destinations = [
   { id: "overview", name: "Overview" },
@@ -53,6 +57,7 @@ export default function HeaderSidePlaygroundPage() {
   const [isResizable, setResizable] = useState(false);
   const [dragToMinimize, setDragToMinimize] = useState(false);
   const [createPreviewCount, setCreatePreviewCount] = useState(0);
+  const [contentLayout, setContentLayout] = useState<ContentLayout>("single");
 
   function renderItem({ id, name }: typeof destinations[number]) {
     const href = `#${id}`;
@@ -136,8 +141,8 @@ export default function HeaderSidePlaygroundPage() {
         ) : undefined,
       }}
     >
-      <main data-playground-content-area="single" className={`me-2 min-h-full min-w-0 rounded-t-2xl p-4 sm:p-6 ${style({ backgroundColor: "base" })}`}>
-        <section aria-labelledby="content-area-heading" className="flex min-h-full flex-col gap-6">
+      <main data-playground-content-area={contentLayout} className={contentStyles.layout}>
+        <section aria-labelledby="content-area-heading" className={`${contentStyles.section} ${contentStyles.primary} ${style({ backgroundColor: "base" })}`}>
         <header className="flex flex-col items-start gap-2">
           <Link href="/playground">UI Playground</Link>
           <h1 id="content-area-heading" className={style({ font: "heading-lg" })}>Header + Side Navigation</h1>
@@ -145,6 +150,14 @@ export default function HeaderSidePlaygroundPage() {
         </header>
         <div role="group" aria-labelledby="configuration-heading" className="flex flex-col items-start gap-4">
           <h2 id="configuration-heading" className={style({ font: "heading-sm" })}>Configuration</h2>
+          <div className={contentStyles.layoutControl}>
+            <SegmentedControl aria-label="Content area layout" selectedKey={contentLayout} onSelectionChange={key => {
+              if (key === "single" || key === "vertical") setContentLayout(key);
+            }}>
+              <SegmentedControlItem id="single">Single</SegmentedControlItem>
+              <SegmentedControlItem id="vertical">Vertical</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
           <div className="flex flex-wrap items-start gap-4">
             <Picker label="Desktop state control" value={stateControl} onChange={value => { if (value === "panel" || value === "hamburger") setStateControl(value); }}>
               <PickerItem id="panel">Panel toggle</PickerItem>
@@ -166,6 +179,7 @@ export default function HeaderSidePlaygroundPage() {
           </div>
         </div>
         </section>
+        {contentLayout !== "single" && <section aria-label="Content area 2" className={`${contentStyles.section} ${style({ backgroundColor: "base" })}`} />}
       </main>
     </Layout>
   );

@@ -1,0 +1,42 @@
+.layout {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  min-height: 100%;
+  margin-inline-end: 8px;
+}
+
+.layout[data-playground-content-area="vertical"] {
+  gap: 16px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.section {
+  min-width: 0;
+  min-height: 200px;
+  border-radius: 16px 16px 0 0;
+  box-shadow: inset 0 0 0 2px #a13dca;
+}
+
+.primary {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.layoutControl {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 767px) {
+  .layout[data-playground-content-area="vertical"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .primary {
+    padding: 16px;
+  }
+}
