@@ -24,7 +24,7 @@ Kategori registry bukan struktur folder wajib.
 | [PromptContext](../../src/components/PromptContext/) | Shared role-based prompt context, native completions, and suggestions. Public helpers: getPromptConfig, commands, contextToken, createSuggestionValue, renderCompletions; public types: PromptContext, PromptSuggestion. | PromptSuggestions |
 | [AttentionDisclosure](../../src/components/AttentionDisclosure/) | Expand-collapse attention section; optional static presentation via `isCollapsible`. | AttentionDisclosure |
 | [ShowcaseCards](../../src/components/ShowcaseCards/) | Reusable showcase cards. | FullImageCard, ApplicationCard, ProfileCard, ScheduleCard, AnnouncementCard, DashboardCard, ModularMetricCard, EditorialMetricCard |
-| [Auth](../../src/components/Auth/) | Shared editorial artwork and information footer for Login and Onboarding views. | Artwork, Footer |
+| [Auth](../../src/components/Auth/) | Shared authentication content composition. AuthContent owns the responsive grid, Artwork, Footer, and a children slot for feature-owned content. | AuthContent, Artwork, Footer |
 
 ## 3. Navigation
 
@@ -46,8 +46,8 @@ Kategori registry bukan struktur folder wajib.
 |---|---|---|
 | [CreaAI](../../src/components/CreaAI/) | Isolated AI sub-app shell, module navigation and local prototype conversations. | CreaAIPage |
 | [Home](../../src/components/Home/) | Role-based Home composition, modular workspace sections, compact showcase dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
-| [Login](../../src/components/Login/) | Authentication interface prototype; the route selects the `content-only` frame. Login composes its private `Form` with shared `Artwork` and `Footer` from Auth. | Login |
-| [Onboarding](../../src/components/Onboarding/) | Prototype of the two-step first-login flow and Creative approval waiting view. The `/onboarding` and `/onboarding/status` routes select the `content-only` frame. Onboarding and OnboardingStatus compose shared Auth Artwork and Footer with their private Form and Status respectively; Form owns step state, input validation and submission, Status owns the approval waiting content. No backend integration. | Onboarding, OnboardingStatus |
+| [Login](../../src/components/Login/) | Authentication interface prototype; the route selects the `content-only` frame. Login passes its private `Form` to `AuthContent`. | Login |
+| [Onboarding](../../src/components/Onboarding/) | Prototype of the two-step first-login flow and Creative approval waiting view. The `/onboarding` and `/onboarding/status` routes select the `content-only` frame. Onboarding and OnboardingStatus pass their private Form and Status respectively to AuthContent; Form owns step state, input validation and submission, Status owns the approval waiting content. No backend integration. | Onboarding, OnboardingStatus |
 | [Support](../../src/components/Support/) | Frontend prototype for help search, issue reports, and a local ticket list and detail view. | Support |
 | [Dashboard](../../src/components/Dashboard/) | Role-oriented Management and Admin dashboard previews with shared layout, navigation, and fixture-based filters. | Dashboard |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |

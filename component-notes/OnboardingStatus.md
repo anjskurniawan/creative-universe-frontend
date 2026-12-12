@@ -15,9 +15,8 @@ Komposisi halaman menunggu persetujuan akses pada `/onboarding/status`.
 ## Relationships
 
 - [Layout](Layout.md): App Frame dengan variant `content-only`.
-- [Artwork](Artwork.md): artwork editorial dari modul Auth.
+- [AuthContent](AuthContent.md): komposisi konten autentikasi.
 - [Status](Onboarding.Status.md): informasi persetujuan akses.
-- [Footer](Footer.md): informasi pendukung dari modul Auth.
 
 ## Implementation
 

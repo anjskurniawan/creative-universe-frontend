@@ -10,6 +10,7 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [Navbar](Navbar.md)
 - [AppSideNav](AppSideNav.md)
 - [Login](Login.md)
+- [AuthContent](AuthContent.md)
 - [Artwork](Artwork.md)
 - [Form (Login)](Login.Form.md)
 - [Onboarding](Onboarding.md)

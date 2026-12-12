@@ -14,8 +14,7 @@ Informasi pendukung untuk halaman autentikasi.
 
 ## Relationships
 
-- [Login](Login.md): komposisi utama.
-- [Onboarding](Onboarding.md) dan [OnboardingStatus](OnboardingStatus.md): menggunakan footer yang sama.
+- [AuthContent](AuthContent.md): mengomposisi footer untuk halaman autentikasi.
 
 ## Design & behavior
 

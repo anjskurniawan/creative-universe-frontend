@@ -14,8 +14,7 @@ Artwork editorial Creative Universe beserta caption.
 
 ## Relationships
 
-- [Login](Login.md): komposisi utama.
-- [Onboarding](Onboarding.md) dan [OnboardingStatus](OnboardingStatus.md): menggunakan artwork yang sama.
+- [AuthContent](AuthContent.md): mengomposisi artwork untuk halaman autentikasi.
 
 ## Design & behavior
 

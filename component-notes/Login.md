@@ -15,9 +15,8 @@ Komposisi antarmuka autentikasi pada `/login`.
 ## Relationships
 
 - [Layout](Layout.md): App Frame dengan variant `content-only`.
-- [Artwork](Artwork.md): artwork editorial dari modul Auth.
+- [AuthContent](AuthContent.md): komposisi konten autentikasi.
 - [Form](Login.Form.md): form autentikasi.
-- [Footer](Footer.md): informasi pendukung dari modul Auth.
 
 ## Implementation
 
