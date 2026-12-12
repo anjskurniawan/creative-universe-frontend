@@ -10,7 +10,7 @@ Fixed navigation rail is non-expandable and distinct from the collapsed state of
 
 ## Scope
 
-Implement RailItem and display exactly two specimens in /playground/sidebar-item, one per presentation variant, with usage descriptions. Do not add a state gallery. Do not modify the existing Header + Side playground or roll out the item to product routes. Fixed navigation rail composition, its mobile behavior, and integration with existing AppSideNav remain outside this change.
+Implement RailItem and display two specimens in /playground/sidebar-item, one per presentation variant, with usage descriptions. In the Header + Side playground, the existing Home, Apps, and Files collapsed-only examples also use RailItem with the icon-label variant. This playground comparison does not establish fixed rail behavior for product routes or mobile.
 
 The visual baseline is the compact rail example in the Header + Side playground. Reuse the native SideNavItem, SideNavItemContent, SideNavItemLink and Text composition and the existing collapsed rail styling. Selection is owned by the parent SideNav selectedRoute. The narrow styling overrides retain the same native DOM dependency as the source playground; verify them on Spectrum upgrades. Further visual and interaction verification remains pending.
 

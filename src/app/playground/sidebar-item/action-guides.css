@@ -1,0 +1,36 @@
+/* Guides apply only to the ActionItem playground previews. */
+:is(#action-item, #action-item-expanded) [data-app-side-nav] div:has(> [role="treegrid"][data-empty]) {
+  display: none;
+}
+
+:is(#action-item, #action-item-expanded) [data-app-side-nav] {
+  outline: 1px solid #d98500;
+  outline-offset: -1px;
+}
+
+#action-item [data-app-side-nav] {
+  box-shadow: inset 0 0 0 4px rgb(255 194 89 / 55%);
+}
+
+#action-item-expanded [data-app-side-nav] {
+  box-shadow: inset 4px 0 rgb(255 194 89 / 55%), inset -16px 0 rgb(255 194 89 / 55%), inset 0 16px rgb(255 194 89 / 55%), inset 0 -16px rgb(255 194 89 / 55%);
+}
+
+:is(#action-item, #action-item-expanded) button[aria-label="New"],
+body:has([data-mobile-action-guide]) [data-app-side-nav] button[aria-label="New"] {
+  background-image: linear-gradient(rgb(100 180 255 / 24%), rgb(100 180 255 / 24%));
+  outline: 1px dashed #2580bc;
+  outline-offset: -1px;
+}
+
+:is(#action-item, #action-item-expanded) button[aria-label="New"] [slot="icon"],
+body:has([data-mobile-action-guide]) [data-app-side-nav] button[aria-label="New"] [slot="icon"] {
+  outline: 1px solid #cf3983;
+  outline-offset: -1px;
+}
+
+:is(#action-item, #action-item-expanded) button[aria-label="New"] [data-rsp-slot="text"],
+body:has([data-mobile-action-guide]) [data-app-side-nav] button[aria-label="New"] [data-rsp-slot="text"] {
+  outline: 1px solid #3e9856;
+  outline-offset: -1px;
+}

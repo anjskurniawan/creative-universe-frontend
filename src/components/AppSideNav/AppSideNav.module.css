@@ -220,6 +220,11 @@
   inset-inline-start: 0;
 }
 
+/* Align the top-level navigation indicator with the leading icon area. */
+.desktop.inset > .sized [role="row"][data-level="1"]:not([data-key^="rail-item-"]) [data-do-not-hide]:not([slot]):not(:has(*)):first-child {
+  inset-inline-start: 12px;
+}
+
 .desktop.inset > .sized[data-side-panel-collapsed] [role="row"][data-key] {
   width: 56px;
   margin-inline: auto;
