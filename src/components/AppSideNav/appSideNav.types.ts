@@ -1,6 +1,7 @@
 import type { ComponentProps, ComponentRef, ReactNode, RefObject } from "react";
 import type { ActionButton } from "@react-spectrum/s2/ActionButton";
 import type { SideNavPanel, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
+import type { RailItemVariant } from "./RailItem";
 
 export type StateControl = "panel" | "hamburger";
 export type MinimizedStyle = "partial" | "full";
@@ -18,6 +19,11 @@ export interface AppSideNavState {
 }
 
 export interface AppSideNavProps {
+  /** Fixed rail is a desktop-only, non-expandable navigation presentation. */
+  mode?: "sidebar" | "fixed";
+  railVariant?: RailItemVariant;
+  /** Show temporary geometry guides for component inspection. */
+  debugGuides?: boolean;
   state: AppSideNavState;
   label: string;
   children?: SideNavProps<object>["children"];

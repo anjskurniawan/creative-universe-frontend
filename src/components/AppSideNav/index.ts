@@ -8,3 +8,5 @@ export { ActionItem } from "./ActionItem";
 export type { ActionItemProps } from "./ActionItem";
 export { NavigationItem } from "./NavigationItem";
 export type { NavigationItemProps } from "./NavigationItem";
+export { SideNavSectionDivider } from "./SideNavSectionDivider";
+export type { SideNavSectionDividerProps } from "./SideNavSectionDivider";

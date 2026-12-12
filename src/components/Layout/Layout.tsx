@@ -7,6 +7,7 @@ import AppSideNav, {
   type AppSideNavProps,
 } from "@/components/AppSideNav";
 import { AppShell } from "./AppShell";
+import { ContentArea, type ContentAreaLayout } from "./ContentArea";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
@@ -14,18 +15,19 @@ type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
   & Partial<Pick<AppSideNavProps["state"], "stateControl" | "minimizedStyle">>
   & { state?: never };
 
-type LayoutProps = { children: ReactNode } & (
+type LayoutProps = { children: ReactNode; contentLayout?: ContentAreaLayout; secondaryContent?: ReactNode; contentGuides?: boolean } & (
   | { variant: "header-only"; sideNav?: never }
   | { variant: "header-side"; sideNav?: LayoutSideNavProps }
 );
 
-export function Layout({ variant, children, sideNav = {} }: LayoutProps) {
+export function Layout({ variant, children, sideNav = {}, contentLayout, secondaryContent, contentGuides }: LayoutProps) {
   const hasSideNav = variant === "header-side";
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
   const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
   const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
     ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail />
     : undefined;
+  const content = contentLayout ? <ContentArea layout={contentLayout} secondaryContent={secondaryContent} debugGuides={contentGuides} edgeToEdge={!hasSideNav}>{children}</ContentArea> : children;
 
   return (
     <AppShell
@@ -36,10 +38,10 @@ export function Layout({ variant, children, sideNav = {} }: LayoutProps) {
         <div className={`flex min-h-0 flex-1 ${style({ backgroundColor: "layer-1" })}`}>
           <AppSideNav {...sideNavProps} label={label} state={sideNavState} surface={surface} inset />
           <div className="min-h-0 min-w-0 flex-1 overflow-auto">
-            {children}
+            {content}
           </div>
         </div>
-      ) : children}
+      ) : content}
     </AppShell>
   );
 }

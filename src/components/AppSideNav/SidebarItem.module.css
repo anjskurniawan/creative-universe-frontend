@@ -1,8 +1,12 @@
 /* Native component geometry adapter. All numeric responsive values live in appSideNav.styles.ts.
    SideNavItem/Content/Link do not expose styles props. Keep native slots, focus and interaction behavior.
    Fixed rail examples are deliberately outside horizontal geometry. */
+.geometry [role="row"][data-has-child-items]:not([data-href]):not([data-disabled]) {
+  cursor: pointer;
+}
+
 .action {
-  width: auto;
+  width: calc(100% - var(--sidebar-item-start) - var(--sidebar-item-end));
   min-width: 0;
   align-self: stretch;
   height: var(--sidebar-item-size);
@@ -11,6 +15,11 @@
   justify-content: flex-start;
   gap: var(--sidebar-item-gap);
   border-radius: 8px;
+  transition: width 200ms cubic-bezier(.45, 0, .4, 1), background-color 150ms cubic-bezier(.45, 0, .4, 1), color 150ms cubic-bezier(.45, 0, .4, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
 }
 
 .geometry :is(.action, [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"])) [slot="icon"] {
@@ -38,6 +47,22 @@
 
 .geometry [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"]) a {
   gap: var(--sidebar-item-gap);
+}
+
+/* Keep top-level labels mounted so they fade as the panel changes width. */
+.geometry:not(.mobile) [role="row"][data-level="1"]:not([data-key^="rail-item-"]) [data-rsp-slot="text"],
+.geometry:not(.mobile) > div:first-child > .action [data-rsp-slot="text"] {
+  display: block !important;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.geometry:not(.mobile)[data-side-panel-collapsed] [role="row"][data-level="1"]:not([data-key^="rail-item-"]) [data-rsp-slot="text"],
+.geometry:not(.mobile)[data-side-panel-collapsed] > div:first-child > .action [data-rsp-slot="text"] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .geometry [role="row"][data-key]:not([data-key^="rail-item-"], [data-key^="rail-example-"]) :is(button[slot="chevron"], button[aria-label="More actions"]) {
@@ -114,6 +139,16 @@
   min-width: var(--sidebar-item-size);
   align-self: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Keep the action anchored to the leading icon column during panel resizing. */
+.geometry[data-side-panel-collapsed] > div:first-child > .action {
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.geometry > div:first-child > .action [slot="icon"] {
   flex-shrink: 0;
 }
 

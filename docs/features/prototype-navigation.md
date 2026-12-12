@@ -15,8 +15,8 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/operational-attention/[id]` | Temporary operational queue detail |
 | `/playground` | Development preview index |
 | `/playground/navbar` | Global navigation preview |
-| `/playground/sidenav` | Side navigation preview |
-| `/playground/sidebar-item` | Sidebar item catalog: two RailItem specimens (icon-only and icon-label) and one SidebarItem action specimen with usage descriptions |
+| `/playground/sidenav` | Expandable sidebar and reusable desktop fixed rail comparison (icon-label and icon-only) with optional color guides |
+| `/playground/sidebar-item` | Sidebar item catalog with RailItem, ActionItem, and NavigationItem specimens |
 | `/playground/layout` | Header only layout with an empty content area |
 | `/playground/layout/header-side` | Header + Side Navigation layout with configuration controls and dummy navigation |
 | `/playground/action-menu` | Action menu preview |

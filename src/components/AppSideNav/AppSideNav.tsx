@@ -9,6 +9,7 @@ import ResizeHandle from "./ResizeHandle";
 import css from "./AppSideNav.module.css";
 import itemCss from "./SidebarItem.module.css";
 import { sidebarGeometry } from "./appSideNav.styles";
+import { RailVariantContext } from "./RailVariantContext";
 
 const mobilePanel = style({ width: "full" });
 const desktopSurface = style({
@@ -20,6 +21,9 @@ const insetDesktopSurface = style({
 
 export default function AppSideNav({
   label,
+  mode = "sidebar",
+  railVariant = "icon-only",
+  debugGuides = false,
   children,
   topContent,
   endContent,
@@ -43,9 +47,11 @@ export default function AppSideNav({
   const initialWidth = width !== undefined && Number.isFinite(width) ? width : undefined;
   const expandedWidth = resizedWidth ?? initialWidth ?? (isResizable ? 240 : undefined);
   const currentWidth = expandedWidth === undefined ? undefined : clampWidth(expandedWidth);
-  const full = !state.isMobile && state.minimizedStyle === "full";
-  const externalControl = !state.isMobile && state.stateControl === "hamburger";
-  const canResize = !state.isMobile && !state.isCollapsed && isResizable && maximum > minimum;
+  const fixedRail = mode === "fixed" && !state.isMobile;
+  const collapsed = fixedRail || state.isCollapsed;
+  const full = !fixedRail && !state.isMobile && state.minimizedStyle === "full";
+  const externalControl = fixedRail || (!state.isMobile && state.stateControl === "hamburger");
+  const canResize = !fixedRail && !state.isMobile && !state.isCollapsed && isResizable && maximum > minimum;
   function minimizeFromDrag(previousWidth: number) {
     // Move focus off the handle before minimizing removes it.
     if (externalControl) {
@@ -62,7 +68,7 @@ export default function AppSideNav({
     itemCss.geometry,
     topContent && css.hasTopContent,
     state.isMobile && itemCss.mobile,
-    sidebarGeometry({ isCollapsed: !state.isMobile && !full && state.isCollapsed }),
+    sidebarGeometry({ isCollapsed: !state.isMobile && !full && collapsed }),
     externalControl && css.externalControl,
     !state.isMobile && css.sized,
     !state.isMobile && currentWidth !== undefined && css.fixedWidth,
@@ -71,7 +77,7 @@ export default function AppSideNav({
   const panel = (
     <SideNavPanel
       styles={state.isMobile ? mobilePanel : styles}
-      isCollapsed={state.isMobile || full ? false : state.isCollapsed}
+      isCollapsed={state.isMobile || full ? false : collapsed}
       onCollapsedChange={collapsed => {
         if (state.isMobile) {
           if (collapsed) state.onMobileOpenChange(false);
@@ -81,7 +87,8 @@ export default function AppSideNav({
       }}
       UNSAFE_className={panelClass ? `${panelClass} ` : undefined}
     >
-      {topContent}
+      {fixedRail && topContent ? <div className={css.fixedRailAction} data-fixed-rail-action="">{topContent}</div> : topContent}
+      <RailVariantContext.Provider value={fixedRail ? railVariant : undefined}>
       <SideNav<object>
         aria-label={label}
         selectedRoute={selectedRoute}
@@ -89,6 +96,7 @@ export default function AppSideNav({
       >
         {endContent ? <>{children as ReactNode}{endContent}</> : children ?? <></>}
       </SideNav>
+      </RailVariantContext.Provider>
     </SideNavPanel>
   );
 
@@ -100,6 +108,7 @@ export default function AppSideNav({
         onOpenChange={state.onMobileOpenChange}
         surface={surface}
         inset={inset}
+        debugGuides={debugGuides}
       >
         {panel}
       </SideNavOverlay>
@@ -116,7 +125,9 @@ export default function AppSideNav({
     <div
       ref={desktopRef}
       data-app-side-nav=""
-      className={[css.desktop, inset && css.inset, surface && (inset ? insetDesktopSurface({ surface }) : desktopSurface({ surface }))].filter(Boolean).join(" ")}
+      data-panel-collapsed={collapsed ? "" : undefined}
+      data-fixed-rail-variant={fixedRail ? railVariant : undefined}
+      className={[css.desktop, (inset || fixedRail) && css.inset, fixedRail && css.fixedRail, debugGuides && css.debugGuides, surface && (inset ? insetDesktopSurface({ surface }) : desktopSurface({ surface }))].filter(Boolean).join(" ")}
       style={dimensions}
       hidden={full && state.isCollapsed}
     >

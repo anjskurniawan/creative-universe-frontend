@@ -23,6 +23,7 @@ interface SideNavOverlayProps {
   onOpenChange: (open: boolean) => void;
   surface?: SideNavSurface;
   inset?: boolean;
+  debugGuides?: boolean;
   children: ReactNode;
 }
 
@@ -32,6 +33,7 @@ export default function SideNavOverlay({
   onOpenChange,
   surface = "independent",
   inset,
+  debugGuides,
   children,
 }: SideNavOverlayProps) {
   const { isDarkMode } = useTheme();
@@ -47,7 +49,7 @@ export default function SideNavOverlay({
       <Modal
         data-app-side-nav=""
         data-color-scheme={colorScheme}
-        className={[styles.panel, inset && styles.inset, overlaySurface({ colorScheme, surface })].filter(Boolean).join(" ")}
+        className={[styles.panel, inset && styles.inset, debugGuides && styles.debugGuides, overlaySurface({ colorScheme, surface })].filter(Boolean).join(" ")}
       >
         <Dialog aria-label={label} className={styles.dialog}>
           <header className={styles.mobileHeader}>

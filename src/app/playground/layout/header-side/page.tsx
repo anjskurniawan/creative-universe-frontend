@@ -53,6 +53,7 @@ export default function HeaderSidePlaygroundPage() {
   const [surface, setSurface] = useState<SideNavSurface>("header");
   const currentRoute = useSyncExternalStore(subscribeToHash, getCurrentRoute, getDefaultRoute);
   const [showItems, setShowItems] = useState(true);
+  const [showSideNav, setShowSideNav] = useState(true);
   const [isResizable, setResizable] = useState(false);
   const [dragToMinimize, setDragToMinimize] = useState(false);
   const [createPreviewCount, setCreatePreviewCount] = useState(0);
@@ -67,8 +68,10 @@ export default function HeaderSidePlaygroundPage() {
 
   const layout = (
     <Layout
-      variant="header-side"
-      sideNav={{
+      contentLayout={contentLayout}
+      secondaryContent={<></>}
+      contentGuides
+      {...(showSideNav ? { variant: "header-side" as const, sideNav: {
         stateControl,
         minimizedStyle,
         surface,
@@ -116,10 +119,8 @@ export default function HeaderSidePlaygroundPage() {
             </SideNavSection>
           </>
         ) : undefined,
-      }}
+      }} : { variant: "header-only" as const })}
     >
-      <main data-playground-content-area={contentLayout} className={contentStyles.layout}>
-        <section aria-labelledby="content-area-heading" className={`${contentStyles.section} ${contentStyles.primary} ${style({ backgroundColor: "base" })}`}>
         <header className="flex flex-col items-start gap-2">
           <Link href="/playground">UI Playground</Link>
           <h1 id="content-area-heading" className={style({ font: "heading-lg" })}>Header + Side Navigation</h1>
@@ -150,14 +151,12 @@ export default function HeaderSidePlaygroundPage() {
             </Picker>
           </div>
           <div className="flex flex-wrap gap-4">
+            <Switch isSelected={showSideNav} onChange={setShowSideNav}>Show sidebar</Switch>
             <Switch isSelected={showItems} onChange={setShowItems}>Show dummy items</Switch>
             <Switch isSelected={isResizable} onChange={setResizable}>Resizable</Switch>
             <Switch isSelected={dragToMinimize} onChange={setDragToMinimize}>Drag to minimize</Switch>
           </div>
         </div>
-        </section>
-        {contentLayout !== "single" && <section aria-label="Content area 2" className={`${contentStyles.section} ${style({ backgroundColor: "base" })}`} />}
-      </main>
     </Layout>
   );
 
