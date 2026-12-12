@@ -19,7 +19,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 
 ## Design & behavior
 
-Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell yang sama. Content merupakan region utama; Navbar dan AppSideNav mengikuti variant. Pada `content-only`, tinggi konten mengikuti kebutuhan halaman dengan document scrolling. Content dapat dikomposisi melalui ContentArea.
+Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell yang sama. Content merupakan region utama; Navbar dan AppSideNav mengikuti variant.
 
 ## Implementation
 
