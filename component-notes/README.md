@@ -14,6 +14,8 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [Form (Login)](Login.Form.md)
 - [Onboarding](Onboarding.md)
 - [Form (Onboarding)](Onboarding.Form.md)
+- [OnboardingStatus](OnboardingStatus.md)
+- [Status (Onboarding)](Onboarding.Status.md)
 - [Footer](Footer.md)
 
 ## How to use

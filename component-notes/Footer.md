@@ -15,7 +15,7 @@ Informasi pendukung untuk halaman autentikasi.
 ## Relationships
 
 - [Login](Login.md): komposisi utama.
-- [Onboarding](Onboarding.md) dan [OnboardingStatus](../src/components/Onboarding/OnboardingStatus.tsx): menggunakan footer yang sama.
+- [Onboarding](Onboarding.md) dan [OnboardingStatus](OnboardingStatus.md): menggunakan footer yang sama.
 
 ## Design & behavior
 

@@ -15,7 +15,7 @@ Artwork editorial Creative Universe beserta caption.
 ## Relationships
 
 - [Login](Login.md): komposisi utama.
-- [Onboarding](Onboarding.md) dan [OnboardingStatus](../src/components/Onboarding/OnboardingStatus.tsx): menggunakan artwork yang sama.
+- [Onboarding](Onboarding.md) dan [OnboardingStatus](OnboardingStatus.md): menggunakan artwork yang sama.
 
 ## Design & behavior
 
