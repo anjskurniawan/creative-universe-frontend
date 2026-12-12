@@ -36,4 +36,4 @@ Aktual menurut registry: sidebar dan fixed rail; desktop collapse dan mobile ove
 - [Component Guidelines](../docs/system/COMPONENT_GUIDELINES.md)
 - [Spectrum](https://spectrum.adobe.com/)
 
-[Component Second Brain](README.md)
+[Component Notes](README.md)

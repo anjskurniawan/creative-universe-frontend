@@ -1,4 +1,4 @@
-# Component Second Brain
+# Component Notes
 
 Status: Draft
 
@@ -12,6 +12,8 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 
 ## How to use
 
+Untuk melanjutkan workflow melalui AI agent atau secara manual, mulai dari [WORKFLOW.md](WORKFLOW.md).
+
 1. Salin [Component.template.md](Component.template.md) menjadi `ComponentName.md`, sesuai nama komponen aktual atau nama usulan yang eksplisit.
 2. Simpan seluruh note langsung di folder ini. Jangan buat subfolder atau menduplikasi note.
 3. Gunakan relative Markdown links, misalnya `[Layout](Layout.md)`, untuk relasi bermakna. Tambahkan backlink pada note terkait bila relevan.
@@ -23,6 +25,6 @@ Buka folder ini sebagai vault Obsidian untuk graph antarnote, atau buka melalui 
 
 ## Authority
 
-Second Brain bukan sumber keputusan formal atau pengganti [Component Registry](../docs/system/COMPONENT_REGISTRY.md). Ikuti [Component Guidelines](../docs/system/COMPONENT_GUIDELINES.md), [Project Context](../docs/PROJECT_CONTEXT.md), [AGENTS](../AGENTS.md), dan [Decision Index](../docs/decisions/README.md). Source code adalah referensi implementasi aktual. Setelah suatu keputusan disetujui, dokumentasikan di lokasi formal yang sesuai, lalu tautkan dari note. Jangan menyimpan salinan kontrak API, token, atau kode yang mudah berubah.
+Component Notes bukan sumber keputusan formal atau pengganti [Component Registry](../docs/system/COMPONENT_REGISTRY.md). Ikuti [Component Guidelines](../docs/system/COMPONENT_GUIDELINES.md), [Project Context](../docs/PROJECT_CONTEXT.md), [AGENTS](../AGENTS.md), dan [Decision Index](../docs/decisions/README.md). Source code adalah referensi implementasi aktual. Setelah suatu keputusan disetujui, dokumentasikan di lokasi formal yang sesuai, lalu tautkan dari note. Jangan menyimpan salinan kontrak API, token, atau kode yang mudah berubah.
 
 Repository ini bersifat publik. Jangan masukkan data rahasia perusahaan atau kredensial.

@@ -41,4 +41,4 @@ Aktual: header-only dan header-side. Content dapat dikomposisi melalui ContentAr
 
 - [ ] Validasi usulan content-only sebelum mengubah implementasi.
 
-[Component Second Brain](README.md)
+[Component Notes](README.md)

@@ -35,4 +35,4 @@ Untuk Approved, tautkan decision record formal yang relevan. -->
 ## References
 <!-- Link ke sumber Spectrum, guidelines, atau referensi desain yang relevan. -->
 
-[Component Second Brain](README.md)
+[Component Notes](README.md)

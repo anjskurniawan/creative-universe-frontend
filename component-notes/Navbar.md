@@ -32,4 +32,4 @@ Global navigation dan utility actions. Reference implementation untuk kualitas o
 
 - [Component Guidelines: Reference Implementation](../docs/system/COMPONENT_GUIDELINES.md#8-reference-implementation)
 
-[Component Second Brain](README.md)
+[Component Notes](README.md)
