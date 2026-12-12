@@ -9,8 +9,8 @@ import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { departments } from "@/providers/prototypeAccount";
 import { normalizeWhatsApp } from "@/components/Account/profileValidation";
-import LoginArtwork from "@/components/Login/LoginArtwork";
-import LoginFooter from "@/components/Login/LoginFooter";
+import Artwork from "@/components/Login/Artwork";
+import Footer from "@/components/Login/Footer";
 
 const fullWidth = style({ width: "full" });
 const title = style({ font: "title-lg", fontWeight: "bold", color: "gray-900" });
@@ -50,7 +50,7 @@ export default function Onboarding() {
   return <div lang="id" className={`flex min-h-dvh flex-1 flex-col ${style({ backgroundColor: "base" })}`}>
     <main className="flex flex-1 items-center justify-center px-6 py-8 xl:px-8">
       <div className="mx-auto grid w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[minmax(0,584px)_minmax(0,440px)] lg:justify-center lg:gap-16 xl:gap-24">
-        <LoginArtwork />
+        <Artwork />
         <section aria-labelledby="onboarding-title" className="mx-auto w-full max-w-[400px] py-4 sm:py-6">
           <header className="flex flex-col items-center gap-3 text-center">
             <Image src="/login/crea.svg" alt="Creative Universe" width={24} height={26} unoptimized />
@@ -71,6 +71,6 @@ export default function Onboarding() {
         </section>
       </div>
     </main>
-    <LoginFooter />
+    <Footer />
   </div>;
 }

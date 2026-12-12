@@ -9,7 +9,7 @@ import PasswordStep from "./PasswordStep";
 import LoginSupport from "./LoginSupport";
 import { useLoginForm } from "./useLoginForm";
 
-export default function LoginForm() {
+export default function Form() {
   const {
     isPassword,
     username,

@@ -16,6 +16,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 
 - [Navbar](Navbar.md): header yang dikomposisi melalui AppShell.
 - [AppSideNav](AppSideNav.md): navigasi side pada variant header-side; Layout mengoordinasikan state dan trigger.
+- [Login](Login.md): konten route dengan variant `content-only`.
 
 ## Design & behavior
 
