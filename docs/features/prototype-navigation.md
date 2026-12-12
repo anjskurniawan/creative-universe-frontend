@@ -20,6 +20,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Expandable sidebar and reusable desktop fixed rail comparison (icon-label and icon-only) with optional color guides |
 | `/playground/sidebar-item` | Sidebar item catalog with RailItem, ActionItem, and NavigationItem specimens |
+| `/playground/shared-ui-patterns` | Reference inventory of candidate shared UI composition patterns for Main App view finalization; not an implementation or approval of new components |
 | `/playground/layout` | Header only layout with an empty content area |
 | `/playground/layout/header-side` | Header + Side Navigation layout with configuration controls and dummy navigation |
 | `/playground/action-menu` | Action menu preview |
