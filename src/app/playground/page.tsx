@@ -9,6 +9,7 @@ const pages = [
   { label: "Navbar", href: "/playground/navbar" },
   { label: "SideNav", href: "/playground/sidenav" },
   { label: "Sidebar Item", href: "/playground/sidebar-item" },
+  { label: "Shared UI Patterns", href: "/playground/shared-ui-patterns" },
   { label: "Layout: Header Only", href: "/playground/layout" },
   { label: "Layout: Header + Side Navigation", href: "/playground/layout/header-side" },
   { label: "Action Menu", href: "/playground/action-menu" },
