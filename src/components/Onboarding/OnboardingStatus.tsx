@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { LinkButton } from "@react-spectrum/s2/LinkButton";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import Artwork from "@/components/Login/Artwork";
-import Footer from "@/components/Login/Footer";
+import { Artwork, Footer } from "@/components/Auth";
 
 export default function OnboardingStatus() {
   return <div lang="id" className={`flex min-h-dvh flex-1 flex-col ${style({ backgroundColor: "base" })}`}>

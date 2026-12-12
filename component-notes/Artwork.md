@@ -3,7 +3,7 @@ type: component
 status: draft
 tags:
   - component
-  - login
+  - auth
 ---
 
 # Artwork
@@ -23,6 +23,7 @@ Ditampilkan mulai breakpoint `lg`.
 
 ## Implementation
 
-- [Source](../src/components/Login/Artwork.tsx)
+- [Source](../src/components/Auth/Artwork.tsx)
+- [Public entry point](../src/components/Auth/index.ts)
 
 [Component Notes](README.md)

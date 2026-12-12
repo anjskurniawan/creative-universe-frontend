@@ -3,7 +3,7 @@ type: component
 status: draft
 tags:
   - component
-  - login
+  - auth
 ---
 
 # Footer
@@ -23,6 +23,7 @@ Item informasi membuka dialog sesuai konten yang dipilih.
 
 ## Implementation
 
-- [Source](../src/components/Login/Footer/Footer.tsx)
+- [Source](../src/components/Auth/Footer/Footer.tsx)
+- [Public entry point](../src/components/Auth/index.ts)
 
 [Component Notes](README.md)

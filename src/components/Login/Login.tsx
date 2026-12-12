@@ -1,7 +1,5 @@
+import { Artwork, Footer } from "@/components/Auth";
 import Form from "./Form";
-import Footer from "./Footer";
-
-import Artwork from "./Artwork";
 
 export default function Login() {
   return (

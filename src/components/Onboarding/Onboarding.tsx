@@ -9,8 +9,7 @@ import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { departments } from "@/providers/prototypeAccount";
 import { normalizeWhatsApp } from "@/components/Account/profileValidation";
-import Artwork from "@/components/Login/Artwork";
-import Footer from "@/components/Login/Footer";
+import { Artwork, Footer } from "@/components/Auth";
 
 const fullWidth = style({ width: "full" });
 const title = style({ font: "title-lg", fontWeight: "bold", color: "gray-900" });
