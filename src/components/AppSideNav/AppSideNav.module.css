@@ -84,112 +84,13 @@
   margin: 0;
 }
 
-/* Match the expanded navigation layout while retaining Spectrum's touch row height. */
-.panel .dialog button:has([data-create-label]) {
-  width: 100%;
-  min-height: 40px;
-  justify-content: flex-start;
-  padding-inline: 0;
-  gap: 0;
-  margin-block-end: 16px;
-  background: transparent;
-  color: #fff;
+.hasTopContent > div:first-child {
+  row-gap: 16px;
 }
 
-.panel .dialog button:has([data-create-label]) [slot="icon"] {
-  width: 40px;
-  height: 40px;
-  justify-content: center;
-  margin: 0;
-  border-radius: 8px 0 0 8px;
-  background: #3b63fb;
-  --iconPrimary: #fff;
-}
-
-.panel .dialog button:has([data-create-label]) [data-create-label] {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  height: 40px;
-  text-align: start;
-  border-start-end-radius: 8px;
-  border-end-end-radius: 8px;
-  background: #3b63fb;
-}
-
-.panel .dialog button:has([data-create-label]) svg,
-.panel .dialog [role="row"] [slot="icon"] > svg {
-  width: 20px !important;
-  height: 20px !important;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) [slot="icon"] {
-  width: 40px;
-  height: 40px;
-  justify-content: center;
-  margin-inline-end: 0;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) [role="gridcell"] > div:nth-child(2) {
-  flex: 1;
-  min-width: 0;
-  padding-inline: 0;
-  grid-template-columns: 0 0 auto minmax(0, 1fr) auto auto;
-}
-
-.panel .dialog [role="row"][data-level="2"] [role="gridcell"] > div:nth-child(2) {
-  grid-template-columns: 40px 0 auto minmax(0, 1fr) auto auto;
-}
-
-.panel .dialog [role="row"][data-level="3"] [role="gridcell"] > div:nth-child(2) {
-  grid-template-columns: 80px 0 auto minmax(0, 1fr) auto auto;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) a {
-  gap: 0;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
+.panel .dialog [role="row"] [data-do-not-hide]:not([slot]):not(:has(*)) {
   height: 24px !important;
   inset-inline-start: 0;
-}
-
-.panel .dialog [role="row"][data-level="2"] [data-do-not-hide]:not([slot]):not(:has(*)) {
-  inset-inline-start: 40px;
-}
-
-.panel .dialog [role="row"][data-level="3"] [data-do-not-hide]:not([slot]):not(:has(*)) {
-  inset-inline-start: 80px;
-}
-
-.panel .dialog [role="row"]:is([data-level="2"], [data-level="3"]) [slot="icon"] {
-  display: none;
-}
-
-.panel .dialog [role="row"]:is([data-level="2"], [data-level="3"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
-  visibility: hidden;
-}
-
-.panel .dialog [role="row"]:is([data-level="2"], [data-level="3"])[data-current] [data-rsp-slot="text"] {
-  font-weight: 700;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"]):not([aria-expanded]) button[slot="chevron"] {
-  display: none;
-}
-
-.panel .dialog [role="row"]:is([data-level="1"], [data-level="2"], [data-level="3"])[aria-expanded] button[slot="chevron"],
-.panel .dialog [role="row"][data-level="1"] button[aria-label="More actions"] {
-  width: 40px;
-  min-width: 40px;
-  height: 40px;
-  min-height: 40px;
-  flex: 0 0 40px;
-}
-
-.panel .dialog [role="row"] button[aria-label="More actions"] svg {
-  width: 10px !important;
-  height: 10px !important;
 }
 
 .panel .dialog .hasEndSection > div:last-child {
@@ -297,106 +198,18 @@
   padding-inline: 4px;
 }
 
-.desktop.inset > .sized > div:first-child:has(> button [data-create-label]) {
-  row-gap: 16px;
-}
-
-.sized[data-side-panel-collapsed] [data-create-label] {
-  display: none;
-}
-
-.sized[data-side-panel-collapsed] button:has([data-create-label]) {
-  align-self: center;
-  width: 56px;
-  min-width: 56px;
-  height: 32px;
-  min-height: 32px;
-  flex: 0 0 32px;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0;
-  gap: 0;
-  border-radius: 4px;
-  background: transparent;
-  margin-block-end: 0 !important;
-}
-
-.sized[data-side-panel-collapsed] button:has([data-create-label]) [slot="icon"] {
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-  border-radius: 8px;
-  background: #3b63fb;
-  --iconPrimary: #fff;
-}
-
-.desktop.inset > .sized[data-side-panel-collapsed] button:has([data-create-label]) svg {
-  width: 20px;
-  height: 20px;
-}
-
-.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) {
-  width: 100%;
-  height: 32px;
-  min-height: 32px;
-  justify-content: flex-start;
-  padding-inline: 12px 0;
-  gap: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: #fff;
-  margin-block-end: 0;
-}
-
-.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) [slot="icon"] {
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-  margin: 0;
-  border-radius: 8px 0 0 8px;
-  background: #3b63fb;
-  --iconPrimary: #fff;
-}
-
-.sized:not([data-side-panel-collapsed]) button:has([data-create-label]) [data-create-label] {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  height: 32px;
-  text-align: start;
-  font-size: 14px;
-  font-weight: 400;
-  border-start-end-radius: 8px;
-  border-end-end-radius: 8px;
-  background: #3b63fb;
-}
-
-/* Non-expandable rows reserve a native chevron column; reclaim it for the action menu. */
-.sized:not([data-side-panel-collapsed]) [role="row"]:not([aria-expanded]):has(button[aria-label="More actions"]) [role="gridcell"] > button {
-  display: none;
-}
-
-.desktop.inset > .sized:not([data-side-panel-collapsed]) [role="row"] button[aria-label="More actions"] svg {
-  width: 10px !important;
-  height: 10px !important;
-  inset-inline-start: 0;
-}
-
-/* Retain native SideNav rows and states while sizing the reviewed icon and indicator. */
-.desktop.inset > .sized [role="row"] [slot="icon"] > svg {
+/* Fixed rail visual overrides remain independent from horizontal item geometry. */
+.desktop.inset > .sized [role="row"]:is([data-key^="rail-item-"], [data-key^="rail-example-"]) [slot="icon"] > svg {
   width: 20px !important;
   height: 20px !important;
   position: relative;
   inset-inline-start: 2px;
 }
 
-.desktop.inset > .sized[data-side-panel-collapsed] [role="row"] [slot="icon"] > svg {
-  width: 20px !important;
-  height: 20px !important;
+.desktop.inset > .sized[data-side-panel-collapsed] [role="row"]:is([data-key^="rail-item-"], [data-key^="rail-example-"]) [slot="icon"] > svg {
   inset-inline-start: 6px;
 }
 
-.desktop.inset > .sized button:has([data-create-label]) svg,
 .desktop.inset > .sized > div:last-child button svg {
   width: 20px;
   height: 20px;

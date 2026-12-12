@@ -7,6 +7,8 @@ import type { AppSideNavProps } from "./appSideNav.types";
 import SideNavOverlay from "./SideNavOverlay";
 import ResizeHandle from "./ResizeHandle";
 import css from "./AppSideNav.module.css";
+import itemCss from "./SidebarItem.module.css";
+import { sidebarGeometry } from "./appSideNav.styles";
 
 const mobilePanel = style({ width: "full" });
 const desktopSurface = style({
@@ -57,6 +59,10 @@ export default function AppSideNav({
   }
 
   const panelClass = [
+    itemCss.geometry,
+    topContent && css.hasTopContent,
+    state.isMobile && itemCss.mobile,
+    sidebarGeometry({ isCollapsed: !state.isMobile && !full && state.isCollapsed }),
     externalControl && css.externalControl,
     !state.isMobile && css.sized,
     !state.isMobile && currentWidth !== undefined && css.fixedWidth,

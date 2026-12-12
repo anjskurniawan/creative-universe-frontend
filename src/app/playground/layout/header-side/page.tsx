@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { RouterProvider } from "react-aria-components";
-import { Button } from "@react-spectrum/s2/Button";
 import { ActionMenu, MenuItem } from "@react-spectrum/s2/ActionMenu";
 import { Link } from "@react-spectrum/s2/Link";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
@@ -17,7 +16,7 @@ import HelpCircle from "@react-spectrum/s2/icons/HelpCircle";
 import Home from "@react-spectrum/s2/icons/Home";
 import Apps from "@react-spectrum/s2/icons/Apps";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import type { MinimizedStyle, SideNavSurface, StateControl } from "@/components/AppSideNav";
+import { SidebarItem, type MinimizedStyle, type SideNavSurface, type StateControl } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import "./rail-example.css";
 import contentStyles from "./content-area-preview.module.css";
@@ -62,11 +61,7 @@ export default function HeaderSidePlaygroundPage() {
   function renderItem({ id, name }: typeof destinations[number]) {
     const href = `#${id}`;
     return (
-      <SideNavItem key={id} id={id} href={href} textValue={name}>
-        <SideNavItemContent>
-          <SideNavItemLink><File /><Text>{name}</Text></SideNavItemLink>
-        </SideNavItemContent>
-      </SideNavItem>
+      <SidebarItem key={id} id={id} href={href} icon={<File />} label={name} />
     );
   }
 
@@ -81,49 +76,37 @@ export default function HeaderSidePlaygroundPage() {
         minWidth: 200,
         isResizable,
         dragToMinimize,
-        topContent: <Button variant="accent" aria-label="New" onPress={() => setCreatePreviewCount(count => count + 1)}><Add /><span data-create-label>New</span></Button>,
+        topContent: <SidebarItem type="action" icon={<Add />} label="New" onPress={() => setCreatePreviewCount(count => count + 1)} />,
         endContent: showItems ? (
           <SideNavSection aria-label="Support">
-            <SideNavItem id="help" href="#help" textValue="Help">
-              <SideNavItemContent><SideNavItemLink><HelpCircle /><Text>Help</Text></SideNavItemLink></SideNavItemContent>
-            </SideNavItem>
+            <SidebarItem id="help" href="#help" icon={<HelpCircle />} label="Help" />
           </SideNavSection>
         ) : undefined,
         children: showItems ? (
           <>
             <SideNavSection aria-label="Navigation">
               {renderItem(destinations[0])}
-              <SideNavItem id="projects" textValue="Projects">
-                <SideNavItemContent><Folder /><Text>Projects</Text></SideNavItemContent>
-                <SideNavItem id="active" textValue="Active projects">
-                  <SideNavItemContent><Folder /><Text>Active projects</Text></SideNavItemContent>
-                  <SideNavItem id="project-detail" href="#project-detail" textValue="Project detail">
-                    <SideNavItemContent><SideNavItemLink><File /><Text>Project detail</Text></SideNavItemLink></SideNavItemContent>
-                  </SideNavItem>
-                  <SideNavItem id="project-notes" href="#project-notes" textValue="Project notes">
-                    <SideNavItemContent><SideNavItemLink><Text>Project notes</Text></SideNavItemLink></SideNavItemContent>
-                  </SideNavItem>
-                </SideNavItem>
-                <SideNavItem id="archive" href="#archive" textValue="Archive">
-                  <SideNavItemContent><SideNavItemLink><Text>Archive</Text></SideNavItemLink></SideNavItemContent>
-                </SideNavItem>
-              </SideNavItem>
-              <SideNavItem id="library" href="#library" textValue="Library">
-                <SideNavItemContent><SideNavItemLink><Folder /><Text>Library</Text></SideNavItemLink></SideNavItemContent>
+              <SidebarItem id="projects" icon={<Folder />} label="Projects">
+                <SidebarItem id="active" icon={<Folder />} label="Active projects">
+                  <SidebarItem id="project-detail" href="#project-detail" icon={<File />} label="Project detail" />
+                  <SidebarItem id="project-notes" href="#project-notes" label="Project notes" />
+                </SidebarItem>
+                <SidebarItem id="archive" href="#archive" label="Archive" />
+              </SidebarItem>
+              <SidebarItem id="library" href="#library" icon={<Folder />} label="Library">
                 {renderItem(destinations[4])}
-              </SideNavItem>
+              </SidebarItem>
             </SideNavSection>
             <SideNavSection>
               <SideNavHeader>Examples</SideNavHeader>
-              <SideNavItem id="actions" href="#actions" textValue="Item with actions">
-                <SideNavItemContent>
-                  <SideNavItemLink><File /><Text>Item with actions</Text></SideNavItemLink>
-                  <ActionMenu><MenuItem id="example">Example action</MenuItem></ActionMenu>
-                </SideNavItemContent>
-              </SideNavItem>
-              <SideNavItem id="disabled" href="#disabled" textValue="Unavailable" isDisabled>
-                <SideNavItemContent><SideNavItemLink><File /><Text>Unavailable</Text></SideNavItemLink></SideNavItemContent>
-              </SideNavItem>
+              <SidebarItem
+                id="actions"
+                href="#actions"
+                icon={<File />}
+                label="Item with actions"
+                trailing={<ActionMenu><MenuItem id="example">Example action</MenuItem></ActionMenu>}
+              />
+              <SidebarItem id="disabled" href="#disabled" icon={<File />} label="Unavailable" isDisabled />
             </SideNavSection>
             <SideNavSection>
               <SideNavHeader>Icon and label example</SideNavHeader>
