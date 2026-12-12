@@ -7,6 +7,7 @@ import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { Panel } from "@/components/Auth";
 import { departments } from "@/providers/prototypeAccount";
 import { normalizeWhatsApp } from "@/components/Account/profileValidation";
 
@@ -46,7 +47,7 @@ export default function Form() {
   }
 
   return (
-    <section aria-labelledby="onboarding-title" className="mx-auto w-full max-w-[400px] py-4 sm:py-6">
+    <Panel labelledBy="onboarding-title">
       <header className="flex flex-col items-center gap-3 text-center">
         <Image src="/login/crea.svg" alt="Creative Universe" width={24} height={26} unoptimized />
         <p className={`mt-3 ${text}`}>Langkah {step === "name" ? "1" : "2"} dari 2</p>
@@ -63,6 +64,6 @@ export default function Form() {
         <Button type="submit" variant="primary" fillStyle="fill" styles={style({ width: "full", marginTop: 8 })}>{step === "name" ? "Berikutnya" : "Lanjutkan"}</Button>
         {step === "details" && <Button variant="secondary" fillStyle="outline" onPress={() => setStep("name")} styles={fullWidth}>Kembali</Button>}
       </form>
-    </section>
+    </Panel>
   );
 }

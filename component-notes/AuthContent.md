@@ -15,6 +15,7 @@ Komposisi konten bersama untuk halaman autentikasi. Memusatkan grid, spacing, al
 ## Relationships
 
 - [Artwork](Artwork.md): artwork editorial.
+- [Panel](Auth.Panel.md): pembungkus internal konten Form dan Status pada children slot.
 - [Footer](Footer.md): informasi pendukung.
 - [Login](Login.md), [Onboarding](Onboarding.md), dan [OnboardingStatus](OnboardingStatus.md): consumer dengan konten spesifik melalui children.
 

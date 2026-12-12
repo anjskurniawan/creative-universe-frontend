@@ -14,6 +14,7 @@ Form autentikasi pada Login.
 
 ## Relationships
 
+- [Panel](Auth.Panel.md): shared pembungkus konten.
 - [Login](Login.md): parent component.
 - [Form (Onboarding)](Onboarding.Form.md): kandidat konsolidasi shared Form.
 

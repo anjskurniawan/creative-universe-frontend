@@ -14,6 +14,7 @@ Form pengisian profil awal pada Onboarding.
 
 ## Relationships
 
+- [Panel](Auth.Panel.md): shared pembungkus konten.
 - [Onboarding](Onboarding.md): parent component.
 - [Form (Login)](Login.Form.md): kandidat konsolidasi shared Form.
 

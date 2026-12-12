@@ -14,6 +14,7 @@ Informasi permohonan akses Creative yang menunggu persetujuan.
 
 ## Relationships
 
+- [Panel](Auth.Panel.md): shared pembungkus konten.
 - [OnboardingStatus](OnboardingStatus.md): parent component.
 
 ## Design & behavior
