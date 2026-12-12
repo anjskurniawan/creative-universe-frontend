@@ -22,7 +22,7 @@ export default function MyProfile() {
   const firstName = account.name.trim().split(/\s+/)[0];
 
   return (
-    <main lang="id" className={`w-full flex-1 ${styles.overview}`}>
+    <div lang="id" className={`w-full flex-1 ${styles.overview}`}>
       <header className="text-center">
         <div className={styles.hero}>
           <h1 className={`wrap-anywhere ${styles.welcome}`}>
@@ -71,6 +71,6 @@ export default function MyProfile() {
           <AccountOverview account={account} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

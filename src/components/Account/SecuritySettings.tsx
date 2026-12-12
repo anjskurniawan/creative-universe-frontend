@@ -1,22 +1,27 @@
 import { useRouter } from "next/navigation";
 import { AlertDialog } from "@react-spectrum/s2/AlertDialog";
-import { Badge } from "@react-spectrum/s2/Badge";
 import { Button } from "@react-spectrum/s2/Button";
 import { DialogTrigger } from "@react-spectrum/s2/Dialog";
-import { Divider } from "@react-spectrum/s2/Divider";
-import { ToastQueue } from "@react-spectrum/s2/Toast";
+import DeviceAll from "@react-spectrum/s2/icons/DeviceAll";
+import DeviceDesktop from "@react-spectrum/s2/icons/DeviceDesktop";
 import DeviceLaptop from "@react-spectrum/s2/icons/DeviceLaptop";
 import DevicePhone from "@react-spectrum/s2/icons/DevicePhone";
+import { ToastQueue } from "@react-spectrum/s2/Toast";
+import { InformationTable } from "@/components/InformationTable";
+import { InformationList } from "@/components/InformationList";
+import { SettingsSection } from "@/components/SettingsSection";
 import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
 import type { DeviceSession } from "@/providers/prototypeAccount";
 import PasswordEditor from "./PasswordEditor";
-import { mutedText, rowTitle, sectionTitle, surface } from "./account.styles";
+import { mutedText } from "./account.styles";
+import css from "./SecuritySettings.module.css";
 
-const dateTime = new Intl.DateTimeFormat("id-ID", {
+const dateTime = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeStyle: "short",
   timeZone: "Asia/Jakarta",
 });
+const sessionDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "Asia/Jakarta" });
 
 const loginHistory = [
   { at: "2026-12-10T02:10:00Z", device: "MacBook Pro", success: true },
@@ -28,31 +33,21 @@ function DateStamp({ value }: { value: string }) {
   return <time dateTime={value}>{dateTime.format(new Date(value))} WIB</time>;
 }
 
-function DeviceRow({ device, onEnd }: { device: DeviceSession; onEnd: () => void }) {
-  const Icon = device.kind === "mobile" ? DevicePhone : DeviceLaptop;
+function DeviceLabel({ name, detail, kind }: { name: string | null; detail?: string; kind?: DeviceSession["kind"] }) {
+  const Icon = !name ? DeviceAll : kind === "mobile" || /iphone|android|phone/i.test(name) ? DevicePhone : /macbook|laptop|notebook/i.test(name) ? DeviceLaptop : DeviceDesktop;
+  return <span className={css.deviceLabel}><Icon aria-hidden="true" /><span>{detail ? `${detail}, ${name}` : name ?? "Unknown device"}</span></span>;
+}
 
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 py-3">
-      <div className="flex min-w-0 items-start gap-3">
-        <div className="flex shrink-0 pt-1"><Icon aria-hidden="true" /></div>
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <p className={rowTitle}>{device.device}</p>
-            {device.current && <Badge variant="informative">Sesi saat ini</Badge>}
-          </div>
-          <p className={mutedText}>{device.browser}</p>
-          <p className={mutedText}>Aktif <DateStamp value={device.activeAt} /></p>
-        </div>
-      </div>
-      {!device.current && (
+function DeviceAction({ device, onEnd }: { device: DeviceSession; onEnd: () => void }) {
+  return device.current ? <span className={css.currentSession}>Current session</span> : (
+        <div className={css.actionButton}>
         <DialogTrigger>
-          <Button variant="secondary" fillStyle="outline" aria-label={`Akhiri sesi ${device.device}`}>Akhiri sesi</Button>
-          <AlertDialog title="Akhiri sesi perangkat?" variant="destructive" cancelLabel="Batal" primaryActionLabel="Akhiri sesi" autoFocusButton="cancel" onPrimaryAction={onEnd}>
-            Untuk mengakses portal lagi di {device.device}, Anda perlu masuk kembali.
+          <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} aria-label={`End session ${device.device}`}>End session</Button>
+          <AlertDialog title="End device session?" variant="destructive" cancelLabel="Cancel" primaryActionLabel="End session" autoFocusButton="cancel" onPrimaryAction={onEnd}>
+            You will need to sign in again to access the portal on {device.device}.
           </AlertDialog>
         </DialogTrigger>
-      )}
-    </div>
+        </div>
   );
 }
 
@@ -61,67 +56,57 @@ export default function SecuritySettings() {
   const router = useRouter();
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
-      <section aria-labelledby="password-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="password-title" className={sectionTitle}>Kata sandi</h2>
-            <p className={`mt-1 ${mutedText}`}>
-              {account.source === "Doran" ? "Perubahan kata sandi dilakukan melalui sistem Doran." : "Kelola kata sandi untuk akun Admin lokal."}
-            </p>
-          </div>
-          {account.source === "Lokal" && <PasswordEditor onChange={changePassword} />}
+    <div className="flex flex-col gap-10">
+      <SettingsSection title="Password" description={account.source === "Doran" ? "Change your password through Doran." : "Manage the password for your local Admin account."}>
+        <div className={css.tableContainer}>
+          <InformationList label="Password" items={[{
+            id: "password",
+            label: "Current password",
+            value: <span aria-label="Password hidden">••••••••••••</span>,
+            action: <div className={css.actionButton}>{account.source === "Lokal" ? <PasswordEditor onChange={changePassword} /> : <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} isDisabled>Change</Button>}</div>,
+          }]} />
         </div>
-      </section>
+      </SettingsSection>
 
-      <section aria-labelledby="devices-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-        <h2 id="devices-title" className={sectionTitle}>Sesi perangkat</h2>
-        <p className={`mt-1 ${mutedText}`}>{account.devices.length} dari 4 perangkat aktif</p>
-        {account.devices.length ? (
-          <>
-            <ul className="mb-4 mt-2 list-none p-0">
-              {account.devices.map((device, index) => (
-                <li key={device.id}>
-                  {index > 0 && <Divider size="S" />}
-                  <DeviceRow device={device} onEnd={() => {
-                    updateAccount({ devices: account.devices.filter(item => item.id !== device.id) });
-                    ToastQueue.positive("Sesi perangkat diakhiri.");
-                  }} />
-                </li>
-              ))}
-            </ul>
+      <SettingsSection title="Active sessions" description="The devices and browsers signed in to your account are listed below. End any session you do not recognize." action={account.devices.length > 0 ? (
             <DialogTrigger>
-              <Button variant="negative" fillStyle="outline">Keluar dari semua perangkat</Button>
-              <AlertDialog title="Keluar dari semua perangkat?" variant="destructive" cancelLabel="Batal" primaryActionLabel="Keluar" autoFocusButton="cancel"
+              <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton}>End all sessions</Button>
+              <AlertDialog title="Sign out of all devices?" variant="destructive" cancelLabel="Cancel" primaryActionLabel="Sign out" autoFocusButton="cancel"
                 onPrimaryAction={() => {
                   updateAccount({ devices: [] });
                   router.replace("/login");
                 }}>
-                Semua sesi Creative Universe akan diakhiri, termasuk perangkat yang sedang Anda gunakan.
+                All Creative Universe sessions will end, including this device.
               </AlertDialog>
             </DialogTrigger>
-          </>
-        ) : <p className={`mt-4 ${mutedText}`}>Tidak ada sesi perangkat yang aktif.</p>}
-      </section>
+          ) : undefined}>
+        {account.devices.length ? (
+            <div>
+              <InformationTable label="Active sessions" showGroupLabels={false} groups={[
+                { label: "Item", columns: [{ id: "device", label: "Device" }] },
+                { label: "Details", columns: [{ id: "date", label: "Date" }, { id: "location", label: "Location" }] },
+                { label: "Action", columns: [{ id: "action", label: "Action", isAction: true }] },
+              ]} rows={account.devices.map(device => ({ id: device.id, cells: {
+                device: <DeviceLabel name={device.device} detail={device.browser} kind={device.kind} />,
+                date: <time dateTime={device.activeAt}>{sessionDate.format(new Date(device.activeAt))}</time>,
+                location: "Not available",
+                action: <DeviceAction device={device} onEnd={() => {
+                  updateAccount({ devices: account.devices.filter(item => item.id !== device.id) });
+                  ToastQueue.positive("Device session ended.");
+                }} />,
+              } }))} />
+            </div>
+        ) : <p className={`mt-4 ${mutedText}`}>No active device sessions.</p>}
+      </SettingsSection>
 
-      <section aria-labelledby="history-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-        <h2 id="history-title" className={sectionTitle}>Riwayat login</h2>
-        <p className={`mt-1 ${mutedText}`}>Aktivitas akun Anda selama 90 hari terakhir.</p>
-        <ul className="mt-2 list-none p-0">
-          {loginHistory.map((event, index) => (
-            <li key={event.at}>
-              {index > 0 && <Divider size="S" />}
-              <div className="flex flex-wrap items-center justify-between gap-2 py-3">
-                <div>
-                  <p className={rowTitle}>{event.device ?? "Perangkat tidak diketahui"}</p>
-                  <p className={mutedText}>{account.source} · <DateStamp value={event.at} /></p>
-                </div>
-                <Badge variant={event.success ? "positive" : "negative"}>{event.success ? "Berhasil" : "Gagal"}</Badge>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SettingsSection title="Sign-in history" description="Your account activity over the last 90 days.">
+        <InformationTable label="Sign-in history" columns={[
+          { id: "device", label: "Device" }, { id: "date", label: "Date" }, { id: "status", label: "Status" },
+        ]} rows={loginHistory.map(event => ({ id: event.at, cells: {
+          device: <DeviceLabel name={event.device} />, date: <DateStamp value={event.at} />,
+          status: <span className={css.currentSession}>{event.success ? "Successful" : "Failed"}</span>,
+        } }))} />
+      </SettingsSection>
     </div>
   );
 }

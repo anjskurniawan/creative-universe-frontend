@@ -1,0 +1,38 @@
+.container { min-width: 0; overflow-x: auto; }
+.table { width: 100%; min-width: 700px; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; }
+.itemColumn { width: 320px; }
+.actionColumn { width: 164px; }
+.table .hiddenHeader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.table th { padding: 1px 16px; color: #6e6e6e; font-size: 12px; font-weight: 400; line-height: 18px; letter-spacing: 0.8px; text-align: left; text-transform: uppercase; }
+.table button { line-height: 18.2px; }
+.table td { padding: 24px 0 24px 16px; vertical-align: middle; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.table td { overflow-wrap: anywhere; }
+.table td[data-action] > div { display: flex; justify-content: flex-end; }
+.table th:first-child, .table td:first-child { padding-left: 32px; }
+.table th:last-child, .table td:last-child { padding-right: 32px; white-space: nowrap; }
+.table th[data-align="center"], .table td[data-align="center"] { text-align: center; padding-left: 0; padding-right: 0; }
+.table thead tr:nth-child(2) th:first-child { padding-left: 16px; }
+.table thead tr:nth-child(2) th:last-child { padding-right: 16px; }
+.grouped thead tr:first-child th { padding-top: 4px; vertical-align: top; }
+.grouped thead tr:nth-child(2) th { padding-top: 4px; padding-bottom: 8px; }
+.table td:first-child { border-left: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.table td:last-child { border-right: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.table tr:last-child td { border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.table tr:first-child td:first-child { border-top-left-radius: 4px; }
+.table tr:first-child td:last-child { border-top-right-radius: 4px; }
+.table tr:last-child td:first-child { border-bottom-left-radius: 4px; }
+.table tr:last-child td:last-child { border-bottom-right-radius: 4px; }
+@media (max-width: 639px) {
+  .table { min-width: 0; }
+  .table, .table tbody, .table tr, .table td { display: block; }
+  .table colgroup { display: none; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tr { padding: 16px 20px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+  .table tr + tr { border-top: 0; }
+  .table td, .table td:first-child, .table td:last-child { padding: 4px 0; border: 0; white-space: normal; }
+  .table td[data-align="center"] { text-align: start; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
+  .table td[data-action]::before { content: none; }
+  .table td[data-action] > div { justify-content: flex-start; }
+}

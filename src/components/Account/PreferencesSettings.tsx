@@ -1,31 +1,48 @@
+import { useState } from "react";
+import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
+import { EditDialog } from "@/components/EditDialog";
+import { InformationList } from "@/components/InformationList";
+import { SettingsSection } from "@/components/SettingsSection";
 import { useTheme } from "@/providers/ThemeProvider";
-import { fieldWidth, mutedText, sectionTitle, surface } from "./account.styles";
+import { fieldWidth } from "./account.styles";
+import css from "./PreferencesSettings.module.css";
 
 export default function PreferencesSettings() {
   const { preference, setPreference } = useTheme();
+  const [draft, setDraft] = useState(preference);
+  const [isOpen, setOpen] = useState(false);
+  const themeLabel = { auto: "Auto", light: "Light", dark: "Dark" };
 
   return (
-    <section aria-labelledby="preferences-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-      <h2 id="preferences-title" className={sectionTitle}>Tampilan portal</h2>
-      <p className={`mt-1 ${mutedText}`}>Pilih tema untuk tampilan Creative Universe.</p>
-      <div className="mt-5 grid max-w-xl gap-5 sm:grid-cols-2">
-        <Picker label="Tema" description="Auto mengikuti pengaturan perangkat." selectedKey={preference} styles={fieldWidth}
-          onSelectionChange={key => {
-            if ((key === "auto" || key === "dark" || key === "light") && key !== preference) {
-              setPreference(key);
-              ToastQueue.positive("Tema disimpan.");
-            }
-          }}>
-          <PickerItem id="auto">Auto</PickerItem>
-          <PickerItem id="light">Terang</PickerItem>
-          <PickerItem id="dark">Gelap</PickerItem>
-        </Picker>
-        <Picker label="Bahasa" description="Bahasa yang tersedia untuk pengaturan akun." selectedKey="id" styles={fieldWidth}>
-          <PickerItem id="id">Bahasa Indonesia</PickerItem>
-        </Picker>
+    <SettingsSection title="Portal appearance" description="Manage your theme and language preferences for account settings.">
+      <div className={css.listContainer}>
+        <InformationList label="Portal appearance" items={[
+          {
+            id: "theme", label: "Theme", value: themeLabel[preference],
+            action: <div className={css.action}><EditDialog
+              title="Change theme"
+              trigger={<Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} aria-label="Change theme">Change</Button>}
+              isOpen={isOpen}
+              onOpenChange={open => { setOpen(open); setDraft(preference); }}
+              isSaveDisabled={draft === preference}
+              onSave={() => { setPreference(draft); setOpen(false); ToastQueue.positive("Theme saved."); }}
+            >
+              <Picker label="Theme" description="Auto follows your device settings." selectedKey={draft} styles={fieldWidth}
+                onSelectionChange={key => { if (key === "auto" || key === "light" || key === "dark") setDraft(key); }}>
+                <PickerItem id="auto">Auto</PickerItem>
+                <PickerItem id="light">Light</PickerItem>
+                <PickerItem id="dark">Dark</PickerItem>
+              </Picker>
+            </EditDialog></div>,
+          },
+          {
+            id: "language", label: "Language", value: "English",
+            action: <div className={css.action}><Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} aria-label="Change language" isDisabled>Change</Button></div>,
+          },
+        ]} />
       </div>
-    </section>
+    </SettingsSection>
   );
 }

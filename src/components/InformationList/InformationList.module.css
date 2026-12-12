@@ -1,0 +1,12 @@
+.list { min-width: 700px; margin: 0; padding: 0; list-style: none; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius: 4px; }
+.item + .item { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.row { display: grid; grid-template-columns: 319px minmax(0, 1fr) 223px; align-items: center; }
+.label, .value, .action { min-width: 0; padding: 24px 0 24px 16px; overflow-wrap: anywhere; }
+.label { padding-left: 31px; }
+.action { padding-right: 31px; }
+@media (max-width: 639px) {
+  .list { min-width: 0; }
+  .row { grid-template-columns: minmax(0, 1fr); padding: 16px 20px; }
+  .label, .value, .action { padding: 4px 0; }
+  .action > div { justify-content: flex-start; margin-left: 0; }
+}

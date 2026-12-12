@@ -10,12 +10,15 @@ export interface ContentAreaProps {
   secondaryContent?: ReactNode;
   debugGuides?: boolean;
   edgeToEdge?: boolean;
+  background?: "base" | "layer-1";
 }
 
-export function ContentArea({ children, layout = "single", secondaryContent, debugGuides = false, edgeToEdge = false }: ContentAreaProps) {
+const backgroundStyle = style({ backgroundColor: { surface: { base: "base", "layer-1": "layer-1" } } });
+
+export function ContentArea({ children, layout = "single", secondaryContent, debugGuides = false, edgeToEdge = false, background = "base" }: ContentAreaProps) {
   return (
     <main className={[css.layout, edgeToEdge && css.edgeToEdge].filter(Boolean).join(" ")} data-content-layout={layout}>
-      <section className={[css.section, css.primary, debugGuides && css.guide, style({ backgroundColor: "base" })].filter(Boolean).join(" ")}>
+      <section className={[css.section, css.primary, debugGuides && css.guide, backgroundStyle({ surface: background })].filter(Boolean).join(" ")}>
         {children}
       </section>
       {layout === "vertical" && secondaryContent != null && (

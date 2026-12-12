@@ -1,0 +1,6 @@
+.tableContainer { overflow-x: auto; }
+.currentSession { font-style: italic; color: #464646; }
+.actionButton { display: flex; justify-content: flex-end; }
+.deviceLabel { display: inline-flex; align-items: center; gap: 12px; }
+.deviceLabel svg { flex: none; }
+.outlineButton { border: 2px solid currentColor !important; background: transparent !important; line-height: 18.2px; }

@@ -6,9 +6,10 @@ import { Button } from "@react-spectrum/s2/Button";
 import { DialogTrigger } from "@react-spectrum/s2/Dialog";
 import { InlineAlert, Content, Heading } from "@react-spectrum/s2/InlineAlert";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
-import Camera from "@react-spectrum/s2/icons/Camera";
 import { getAccountAvatar } from "@/providers/prototypeAccount";
-import { mutedText, sectionTitle, surface } from "./account.styles";
+import { InformationListRow } from "@/components/InformationList";
+import { mutedText } from "./account.styles";
+import css from "./ProfileSettings.module.css";
 
 const photoTypes = ["image/jpeg", "image/png", "image/webp"];
 
@@ -38,7 +39,7 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
 
     setError("");
     if (!photoTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
-      setError("Pilih foto JPEG, PNG, atau WebP dengan ukuran maksimal 5 MiB.");
+      setError("Choose a JPEG, PNG, or WebP photo up to 5 MiB.");
       return;
     }
 
@@ -50,7 +51,7 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
       await image.decode();
       setPreview(data);
     } catch {
-      setError("Foto tidak dapat dibuka. Coba pilih file lain.");
+      setError("This photo could not be opened. Try another file.");
     } finally {
       setReading(false);
     }
@@ -60,45 +61,32 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
     onSave(value);
     setPreview(null);
     setError("");
-    ToastQueue.positive(value ? "Foto profil disimpan." : "Foto profil dihapus.");
+    ToastQueue.positive(value ? "Profile photo saved." : "Profile photo removed.");
   }
 
   return (
-    <section aria-labelledby="photo-title" className={`border border-solid p-5 md:p-6 ${surface}`}>
-      <h2 id="photo-title" className={sectionTitle}>Foto profil</h2>
-      <div className="mt-4 flex flex-wrap items-center gap-4 md:gap-5">
-        <Avatar src={getAccountAvatar(name, preview ?? source)} size={64} alt={preview ? "Pratinjau foto profil" : ""} />
-        <div className="flex min-w-0 flex-col gap-2">
-          <p className={mutedText}>{preview ? "Pratinjau foto baru" : "JPEG, PNG, atau WebP · Maksimal 5 MiB"}</p>
-          <div className="flex flex-wrap gap-2">
-            <FileTrigger acceptedFileTypes={photoTypes} onSelect={selectPhoto}>
-              <Button variant="secondary" fillStyle="outline" isPending={isReading}><Camera /><span>Pilih foto</span></Button>
-            </FileTrigger>
+    <InformationListRow label="Profile photo" value={<>
+        <Avatar src={getAccountAvatar(name, preview ?? source)} size={64} alt={preview ? "Profile photo preview" : ""} />
+          {preview && <p className={mutedText}>New photo preview</p>}
+      {error && <div className="mt-4"><InlineAlert variant="negative"><Heading>Photo could not be used</Heading><Content>{error}</Content></InlineAlert></div>}
+    </>} action={<div className={css.photoActions}>
             {source && !preview && (
               <DialogTrigger>
-                <Button variant="secondary" isDisabled={isReading}>Hapus foto</Button>
-                <AlertDialog title="Hapus foto profil?" variant="destructive" cancelLabel="Batal" primaryActionLabel="Hapus foto" autoFocusButton="cancel" onPrimaryAction={() => savePhoto(null)}>
-                  Avatar akan kembali menampilkan inisial nama Anda.
+                <Button variant="secondary" fillStyle="outline" UNSAFE_className={`${css.photoButton} ${css.removeButton}`} isDisabled={isReading}>Remove</Button>
+                <AlertDialog title="Remove profile photo?" variant="destructive" cancelLabel="Cancel" primaryActionLabel="Remove photo" autoFocusButton="cancel" onPrimaryAction={() => savePhoto(null)}>
+                  Your avatar will show your initials again.
                 </AlertDialog>
               </DialogTrigger>
             )}
+            <FileTrigger acceptedFileTypes={photoTypes} onSelect={selectPhoto}>
+              <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.photoButton} isPending={isReading}>{source ? "Change" : "Add photo"}</Button>
+            </FileTrigger>
             {preview && (
               <>
-                <Button variant="secondary" isDisabled={isReading} onPress={() => { setPreview(null); setError(""); }}>Batal</Button>
-                <Button variant="accent" isDisabled={isReading} onPress={() => savePhoto(preview)}>Simpan foto</Button>
+                <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.photoButton} isDisabled={isReading} onPress={() => { setPreview(null); setError(""); }}>Cancel</Button>
+                <Button variant="accent" isDisabled={isReading} onPress={() => savePhoto(preview)}>Save photo</Button>
               </>
             )}
-          </div>
-        </div>
-      </div>
-      {error && (
-        <div className="mt-4">
-          <InlineAlert variant="negative">
-            <Heading>Foto belum dapat dipakai</Heading>
-            <Content>{error}</Content>
-          </InlineAlert>
-        </div>
-      )}
-    </section>
+          </div>} />
   );
 }

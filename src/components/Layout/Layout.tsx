@@ -15,19 +15,19 @@ type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
   & Partial<Pick<AppSideNavProps["state"], "stateControl" | "minimizedStyle">>
   & { state?: never };
 
-type LayoutProps = { children: ReactNode; contentLayout?: ContentAreaLayout; secondaryContent?: ReactNode; contentGuides?: boolean } & (
+type LayoutProps = { children: ReactNode; contentLayout?: ContentAreaLayout; secondaryContent?: ReactNode; contentGuides?: boolean; contentBackground?: "base" | "layer-1" } & (
   | { variant: "header-only"; sideNav?: never }
   | { variant: "header-side"; sideNav?: LayoutSideNavProps }
 );
 
-export function Layout({ variant, children, sideNav = {}, contentLayout, secondaryContent, contentGuides }: LayoutProps) {
+export function Layout({ variant, children, sideNav = {}, contentLayout, secondaryContent, contentGuides, contentBackground }: LayoutProps) {
   const hasSideNav = variant === "header-side";
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
   const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
   const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
     ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail />
     : undefined;
-  const content = contentLayout ? <ContentArea layout={contentLayout} secondaryContent={secondaryContent} debugGuides={contentGuides} edgeToEdge={!hasSideNav}>{children}</ContentArea> : children;
+  const content = contentLayout ? <ContentArea layout={contentLayout} secondaryContent={secondaryContent} debugGuides={contentGuides} edgeToEdge={!hasSideNav} background={contentBackground}>{children}</ContentArea> : children;
 
   return (
     <AppShell
