@@ -4,9 +4,9 @@ import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Link } from "@react-spectrum/s2/Link";
 import { LinkButton } from "@react-spectrum/s2/LinkButton";
 import { getAccountAvatar, type PrototypeAccount } from "@/providers/prototypeAccount";
-import styles from "./ProfileSummary.module.css";
+import styles from "./Summary.module.css";
 
-export default function ProfileSummary({ account, className = "" }: { account: PrototypeAccount; className?: string }) {
+export default function Summary({ account, className = "" }: { account: PrototypeAccount; className?: string }) {
   return (
     <aside aria-labelledby="profile-name" className={`${styles.profileSummary} ${className}`.trim()}>
       <div className={styles.profileIdentity}>

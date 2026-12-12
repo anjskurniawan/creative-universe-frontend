@@ -8,7 +8,7 @@ import MagicWand from "@react-spectrum/s2/icons/MagicWand";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { PrototypeAccount } from "@/providers/prototypeAccount";
 import AccountDetails from "./AccountDetails";
-import styles from "./AccountOverview.module.css";
+import styles from "./Overview.module.css";
 
 const panel = style({ backgroundColor: "layer-2", borderRadius: "lg", padding: 24 });
 
@@ -25,7 +25,7 @@ const appLinks = [
   { label: "Notifikasi", href: "/notifications", Icon: Bell },
 ];
 
-export default function AccountOverview({ account }: { account: PrototypeAccount }) {
+export default function Overview({ account }: { account: PrototypeAccount }) {
   // My Profile currently displays active account fixtures.
   const accountStatus = "Aktif";
 

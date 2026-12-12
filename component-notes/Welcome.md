@@ -6,7 +6,7 @@ tags:
   - account
 ---
 
-# Hero
+# Welcome
 
 ## Overview
 
@@ -14,11 +14,11 @@ Sapaan berdasarkan nama pengguna dan aksi navigasi detail akun serta pengaturan.
 
 ## Relationships
 
-- [MyProfile](MyProfile.md): parent component.
+- [Profile](Profile.md): parent component.
 
 ## Implementation
 
-- [Source](../src/components/Account/Hero.tsx)
-- [Styles](../src/components/Account/Hero.module.css)
+- [Source](../src/components/Account/Welcome.tsx)
+- [Styles](../src/components/Account/Welcome.module.css)
 
 [Component Notes](README.md)

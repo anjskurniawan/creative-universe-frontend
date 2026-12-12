@@ -4,9 +4,9 @@ import { LinkButton, Text } from "@react-spectrum/s2/LinkButton";
 import Settings from "@react-spectrum/s2/icons/Settings";
 import InfoCircle from "@react-spectrum/s2/icons/InfoCircle";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import styles from "./Hero.module.css";
+import styles from "./Welcome.module.css";
 
-export default function Hero({ name }: { name: string }) {
+export default function Welcome({ name }: { name: string }) {
   const actionSize = useMobileViewport() ? "M" : "L";
   const firstName = name.trim().split(/\s+/)[0];
 
