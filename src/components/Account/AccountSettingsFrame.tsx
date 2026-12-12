@@ -24,7 +24,7 @@ export default function AccountSettingsFrame() {
         <NavigationItem id="preferences" href="/account/settings?section=preferences" icon={<Settings />} label="Preferences" />
       </>,
     }}>
-      <div lang="en" className="w-full">
+      <div lang="en" className="w-full px-4 md:px-6">
         <AccountSettings section={section} />
       </div>
     </Layout>

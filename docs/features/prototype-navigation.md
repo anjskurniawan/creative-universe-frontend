@@ -8,6 +8,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/login` | Login interface simulation |
 | `/account` | My Profile, read-only identity and account information |
 | `/account/settings` | Profile editing, division, security, device sessions, and preferences |
+| `/support` | Help guides, issue report, and local ticket preview |
 | `/crea-ai` | Isolated Crea AI sub-app without Global Navbar (local prototype state) |
 | `/messages` | Messages workspace and conversation selection |
 | `/notifications` | Notifications |

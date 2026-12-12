@@ -94,7 +94,7 @@ export function HeaderSideExample() {
 }
 ```
 
-`Layout` menerima `contentLayout="single" | "vertical"`, `secondaryContent`, dan `contentGuides` opsional untuk menggunakan `ContentArea`. Tanpa `contentLayout`, children tetap dirender seperti sebelumnya. Vertical menggunakan rasio 2:1 dan gap 8 px pada desktop; mobile hanya menampilkan primary. Dalam `header-only`, Content Area desktop menyentuh tepi tanpa margin kanan atau sudut rounded. `ContentArea` juga dapat digunakan langsung dengan default single.
+`Layout` menerima `contentLayout="single" | "vertical"`, `secondaryContent`, dan `contentGuides` opsional untuk menggunakan `ContentArea`. Tanpa `contentLayout`, children tetap dirender seperti sebelumnya. Vertical menggunakan rasio 2:1 dan gap 8 px pada desktop; mobile hanya menampilkan primary. Content Area tidak memberi padding bawaan; halaman mengatur padding kontennya sendiri. Dalam `header-only`, Content Area desktop menyentuh tepi tanpa margin kanan atau sudut rounded. `ContentArea` juga dapat digunakan langsung dengan default single.
 
 ### Component ownership
 

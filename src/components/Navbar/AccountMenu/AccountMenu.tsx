@@ -30,8 +30,7 @@ const AccountContent = dynamic(() => import("./AccountContent"), {
   loading: () => <div role="status" className="p-4">Loading account…</div>,
 });
 
-const prototypeFeedback: Record<Exclude<AccountAction, "switch-role" | "profile" | "settings">, string> = {
-  help: "Help and support are not connected in this prototype.",
+const prototypeFeedback: Record<Exclude<AccountAction, "switch-role" | "profile" | "settings" | "help">, string> = {
   "sign-out": "Sign out is not available in this prototype. Your session is unchanged.",
 };
 
@@ -72,8 +71,8 @@ export default function AccountMenu({
       onAccountAction(key);
       return;
     }
-    if (key === "profile" || key === "settings") {
-      router.push(key === "profile" ? "/account" : "/account/settings");
+    if (key === "profile" || key === "settings" || key === "help") {
+      router.push(key === "profile" ? "/account" : key === "settings" ? "/account/settings" : "/support");
       return;
     }
     ToastQueue.info(prototypeFeedback[key], { timeout: 5000 });

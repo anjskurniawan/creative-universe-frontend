@@ -20,11 +20,11 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 24px;
+  padding: 0;
 }
 
 .guide { position: relative; box-shadow: inset 0 0 0 2px #a13dca; }
-.guide::after { content: ""; position: absolute; inset: 24px; border: 1px dashed #007bff; pointer-events: none; z-index: 10; }
+.guide::after { content: ""; position: absolute; inset: 0; border: 1px dashed #007bff; pointer-events: none; z-index: 10; }
 
 .edgeToEdge { flex: 1; margin-inline-end: 0; }
 .edgeToEdge .section { border-radius: 0; }
@@ -34,6 +34,4 @@
   .layout[data-content-layout="vertical"] { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .secondary { display: none; }
   .section { border-radius: 0; }
-  .primary { padding: 16px; }
-  .guide::after { inset: 16px; }
 }
