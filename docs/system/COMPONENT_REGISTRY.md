@@ -47,7 +47,7 @@ Kategori registry bukan struktur folder wajib.
 | [CreaAI](../../src/components/CreaAI/) | Isolated AI sub-app shell, module navigation and local prototype conversations. | CreaAIPage |
 | [Home](../../src/components/Home/) | Role-based Home composition, modular workspace sections, compact showcase dan attention detail. Public attention data: `allAttentionItems`; role type: `HomeRole`. | Home, AttentionDetail |
 | [Login](../../src/components/Login/) | Authentication interface prototype; the route selects the `content-only` frame. Login composes its private `Form` with shared `Artwork` and `Footer` from Auth. | Login |
-| [Onboarding](../../src/components/Onboarding/) | Prototype of the two-step first-login flow and Creative approval waiting view. Onboarding composes shared Auth Artwork and Footer with its private Form; Form owns step state, input validation and submission. No backend integration. | Onboarding, OnboardingStatus |
+| [Onboarding](../../src/components/Onboarding/) | Prototype of the two-step first-login flow and Creative approval waiting view. The `/onboarding` route selects the `content-only` frame. Onboarding composes shared Auth Artwork and Footer with its private Form; Form owns step state, input validation and submission. No backend integration. | Onboarding, OnboardingStatus |
 | [Support](../../src/components/Support/) | Frontend prototype for help search, issue reports, and a local ticket list and detail view. | Support |
 | [Dashboard](../../src/components/Dashboard/) | Role-oriented Management and Admin dashboard previews with shared layout, navigation, and fixture-based filters. | Dashboard |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |

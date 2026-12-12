@@ -16,7 +16,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 
 - [Navbar](Navbar.md): header yang dikomposisi melalui AppShell.
 - [AppSideNav](AppSideNav.md): navigasi side pada variant header-side; Layout mengoordinasikan state dan trigger.
-- [Login](Login.md): konten route dengan variant `content-only`.
+- [Login](Login.md) dan [Onboarding](Onboarding.md): konten route dengan variant `content-only`.
 
 ## Design & behavior
 
@@ -41,6 +41,6 @@ Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell ya
 
 - [x] Tambahkan `content-only` pada shared Layout dan AppShell.
 - [ ] Validasi lint, TypeScript, production build, serta behavior desktop/mobile.
-- [x] Terapkan `content-only` pada [/login](../src/app/login/page.tsx).
+- [x] Terapkan `content-only` pada [/login](../src/app/login/page.tsx) dan [/onboarding](../src/app/onboarding/page.tsx).
 
 [Component Notes](README.md)

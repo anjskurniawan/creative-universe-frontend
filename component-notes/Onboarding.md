@@ -14,6 +14,7 @@ Komposisi antarmuka pengisian profil awal pada `/onboarding`.
 
 ## Relationships
 
+- [Layout](Layout.md): App Frame dengan variant `content-only`.
 - [Artwork](Artwork.md): artwork editorial dari modul Auth.
 - [Form](Onboarding.Form.md): form pengisian profil awal.
 - [Footer](Footer.md): informasi pendukung dari modul Auth.
