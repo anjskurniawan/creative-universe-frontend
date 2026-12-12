@@ -16,16 +16,18 @@ type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
   & { state?: never };
 
 type LayoutProps = { children: ReactNode; contentLayout?: ContentAreaLayout; secondaryContent?: ReactNode; contentGuides?: boolean; contentBackground?: "base" | "layer-1" } & (
-  | { variant: "header-only"; sideNav?: never }
+  | { variant: "content-only" | "header-only"; sideNav?: never }
   | { variant: "header-side"; sideNav?: LayoutSideNavProps }
 );
 
 export function Layout({ variant, children, sideNav = {}, contentLayout, secondaryContent, contentGuides, contentBackground }: LayoutProps) {
+  const hasNavbar = variant !== "content-only";
   const hasSideNav = variant === "header-side";
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
   const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
   const closeMobileNavigation = sideNavState.onMobileOpenChange;
   useEffect(() => {
+    if (!hasNavbar) return;
     function closeOnHashChange() { closeMobileNavigation(false); }
     function closeOnAnchor(event: MouseEvent) {
       if (event.target instanceof Element && event.target.closest('[data-app-side-nav] a[href^="#"]')) {
@@ -35,7 +37,7 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
     window.addEventListener("hashchange", closeOnHashChange);
     window.addEventListener("click", closeOnAnchor, true);
     return () => { window.removeEventListener("hashchange", closeOnHashChange); window.removeEventListener("click", closeOnAnchor, true); };
-  }, [closeMobileNavigation]);
+  }, [closeMobileNavigation, hasNavbar]);
   const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
     ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail />
     : undefined;
@@ -45,6 +47,7 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
     <AppShell
       className={hasSideNav ? "h-dvh max-h-dvh overflow-hidden app-frame-with-sidebar" : undefined}
       navigationTrigger={navigationTrigger}
+      hideNavbar={!hasNavbar}
     >
       {hasSideNav ? (
         <div className={`flex min-h-0 flex-1 ${style({ backgroundColor: "layer-1" })}`}>

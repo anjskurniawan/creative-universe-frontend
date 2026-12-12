@@ -3,19 +3,20 @@
 Date: 2026-12-11
 Status: Approved
 Implementation: Implemented
+Extended by: [DD-068: Content Only Layout](DD-068-content-only-layout.md) (2026-12-13). The two original variants below remain valid; DD-068 adds a third variant without changing their behavior.
 
 ## Decision
 
 Treat App Frame as one reusable design-system component, `Layout`, with a single source of implementation at `src/components/Layout/Layout.tsx`. Select the structure explicitly through its typed public `variant` prop, not by pathname, route-group membership, or a separate layout component per variant.
 
-The two supported variants are:
+The two original variants are:
 
 | Variant | Structure |
 | --- | --- |
 | `header-only` | Navbar + Content Area |
 | `header-side` | Navbar + AppSideNav + Content Area |
 
-The required base API is `variant: "header-only" | "header-side"` and `children: ReactNode`. Pages or their composition entry points explicitly select the variant and provide flexible content through children. Both variants reuse the existing Navbar and, where applicable, AppSideNav. Layout owns App Frame composition and coordination of Side Navigation state and trigger; AppSideNav retains its own interaction behavior. Expanded, minimized (partial/full), and mobile overlay are Side Navigation behavior, not additional layout variants.
+The original base API is `variant: "header-only" | "header-side"` and `children: ReactNode`. Pages or their composition entry points explicitly select the variant and provide flexible content through children. Both variants reuse the existing Navbar and, where applicable, AppSideNav. Layout owns App Frame composition and coordination of Side Navigation state and trigger; AppSideNav retains its own interaction behavior. Expanded, minimized (partial/full), and mobile overlay are Side Navigation behavior, not additional layout variants.
 
 Keep the native Next.js root `src/app/layout.tsx` responsible for the document and shared providers. Route layouts may still serve independent routing or feature needs, but must not be the mechanism for selecting App Frame variants or duplicate the shared frame implementation.
 
@@ -29,7 +30,7 @@ A small explicit component API makes App Frame usage predictable, reusable, and 
 
 `Layout` is exported from `src/components/Layout/`. Home, My Profile (`/account`), Notifications, personal Attention detail, and `/playground/layout` explicitly use `header-only`. Account Settings (`/account/settings`), Support, Management and Admin dashboards, and `/playground/layout/header-side` use `header-side`. The colocated previews show an empty Header Only frame and an interactive Header + Side frame. The former App Frame route groups are removed.
 
-Only `header-side` accepts the optional `sideNav` prop. Its configuration and navigation content are derived from `AppSideNavProps`, with `state` excluded. `Layout.children` remains the Content Area in both variants; `sideNav.children` is the separate navigation slot. `Layout` coordinates the state and trigger, `AppSideNav` implements the panel and its interactions, and `Navbar` renders the provided trigger without owning Side Navigation state. See the [public API, defaults, and examples](../system/LAYOUT_GUIDELINES.md#public-api-layout).
+Only `header-side` accepts the optional `sideNav` prop. Its configuration and navigation content are derived from `AppSideNavProps`, with `state` excluded. `Layout.children` remains the Content Area in both original variants; `sideNav.children` is the separate navigation slot. `Layout` coordinates the state and trigger, `AppSideNav` implements the panel and its interactions, and `Navbar` renders the provided trigger without owning Side Navigation state. See the [public API, defaults, and examples](../system/LAYOUT_GUIDELINES.md#public-api-layout).
 
 The Navbar is scoped to each page frame and can remount on client navigation. Shared state remains in the root providers. Header only preserves document or feature-owned scrolling; Header + Side bounds the frame to the viewport and scrolls the Content Area independently. Messages and the dedicated SideNav playground keep their existing shell behavior.
 

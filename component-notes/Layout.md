@@ -19,7 +19,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 
 ## Design & behavior
 
-Aktual: header-only dan header-side. Content dapat dikomposisi melalui ContentArea.
+Aktual: `content-only`, `header-only`, dan `header-side`. Seluruh variant menggunakan AppShell yang sama. Content wajib; Navbar dan AppSideNav kondisional sesuai variant. `content-only` tidak merender Navbar atau AppSideNav, mempertahankan viewport dan background AppShell, serta tidak menambah scroll container. Content dapat dikomposisi melalui ContentArea.
 
 ## Implementation
 
@@ -30,15 +30,16 @@ Aktual: header-only dan header-side. Content dapat dikomposisi melalui ContentAr
 ## Decisions
 
 - Approved reference: [DD-065](../docs/decisions/DD-065-app-frame-layout-variants.md).
-- Draft: evaluasi kemungkinan content-only untuk halaman yang tidak membutuhkan header atau side. Belum menjadi kontrak yang disetujui dalam note ini.
+- Approved: [DD-068](../docs/decisions/DD-068-content-only-layout.md) menambahkan `content-only` ke API Layout tanpa membuat shell terpisah. Scope implementasi hanya penambahan variant; route Login, route lain, dan playground tidak diubah.
 
 ## Open questions
 
-- Apakah content-only dapat menggunakan fondasi yang sama tanpa merender Navbar?
-- Bagaimana menjaga API variant tetap sederhana?
+- Tidak ada pertanyaan desain terbuka untuk kontrak variant saat ini. Validasi build, TypeScript, lint, dan perilaku desktop/mobile belum dijalankan.
 
 ## Next
 
-- [ ] Validasi usulan content-only sebelum mengubah implementasi.
+- [x] Tambahkan `content-only` pada shared Layout dan AppShell.
+- [ ] Validasi lint, TypeScript, production build, serta behavior desktop/mobile.
+- [ ] Evaluasi penerapan pada Login hanya setelah instruksi Project Owner; tidak termasuk perubahan ini.
 
 [Component Notes](README.md)

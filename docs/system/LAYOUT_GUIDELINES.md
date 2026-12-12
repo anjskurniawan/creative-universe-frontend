@@ -28,16 +28,17 @@ SideNav dan contextual panel dapat ditampilkan, diperkecil, atau disembunyikan s
 
 ### App Frame layout variants
 
-App Frame browsing context memiliki dua struktur dasar. Gunakan satu reusable component `Layout` pada `src/components/Layout/Layout.tsx` sebagai single source of truth. Pemilihan struktur dilakukan secara eksplisit melalui public API, bukan berdasarkan pathname atau route group.
+App Frame memiliki tiga struktur dasar, termasuk focused context tanpa navigasi global. Gunakan satu reusable component `Layout` pada `src/components/Layout/Layout.tsx` sebagai single source of truth. Pemilihan struktur dilakukan secara eksplisit melalui public API, bukan berdasarkan pathname atau route group.
 
 | Variant | Structure |
 | --- | --- |
+| `content-only` | Content Area (tanpa Navbar dan AppSideNav) |
 | `header-only` | Navbar + Content Area |
 | `header-side` | Navbar + AppSideNav + Content Area |
 
 ### Public API Layout
 
-Impor `Layout` dari `@/components/Layout`. `variant` dan `children: ReactNode` wajib untuk kedua varian. `children` mengisi Content Area, bukan panel navigasi. `sideNav` opsional dan hanya diterima oleh `header-side`; TypeScript menolaknya pada `header-only`.
+Impor `Layout` dari `@/components/Layout`. `variant` dan `children: ReactNode` wajib untuk semua varian. `children` mengisi Content Area, bukan panel navigasi. `sideNav` opsional dan hanya diterima oleh `header-side`; TypeScript menolaknya pada `content-only` dan `header-only`.
 
 Konfigurasi `sideNav` diturunkan dari public `AppSideNavProps`. `state` tidak dapat dipasok oleh pemanggil. `stateControl` dan `minimizedStyle` adalah opsi untuk hook yang dikoordinasikan `Layout`, bukan varian App Frame tambahan.
 
@@ -94,7 +95,7 @@ export function HeaderSideExample() {
 }
 ```
 
-`Layout` menerima `contentLayout="single" | "vertical"`, `secondaryContent`, dan `contentGuides` opsional untuk menggunakan `ContentArea`. Tanpa `contentLayout`, children tetap dirender seperti sebelumnya. Vertical menggunakan rasio 2:1 dan gap 8 px pada desktop; mobile hanya menampilkan primary. Content Area tidak memberi padding bawaan; halaman mengatur padding kontennya sendiri. Dalam `header-only`, Content Area desktop menyentuh tepi tanpa margin kanan atau sudut rounded. `ContentArea` juga dapat digunakan langsung dengan default single.
+`Layout` menerima `contentLayout="single" | "vertical"`, `secondaryContent`, dan `contentGuides` opsional untuk menggunakan `ContentArea`. Tanpa `contentLayout`, children tetap dirender seperti sebelumnya. Vertical menggunakan rasio 2:1 dan gap 8 px pada desktop; mobile hanya menampilkan primary. Content Area tidak memberi padding bawaan; halaman mengatur padding kontennya sendiri. Dalam `content-only` dan `header-only`, Content Area desktop menyentuh tepi tanpa margin kanan atau sudut rounded. `ContentArea` juga dapat digunakan langsung dengan default single.
 
 ### Component ownership
 
@@ -107,9 +108,9 @@ export function HeaderSideExample() {
 - Pertahankan URL, gate role awal Home, dan approved visual/interaction behavior. Verifikasi lifecycle Navbar, state SideNav, scroll ownership, desktop/mobile, dan accessibility saat implementasi. Jangan mengasumsikan Navbar tetap mounted antarhalaman jika Layout ditempatkan pada page.
 - Jangan mengaktifkan Side Navigation pada product routes sebelum navigation content disetujui. Pertahankan focused mobile thread dan viewport handling Messages, isolated Login/Crea AI, operational queue preview, dan playground lain di luar scope.
 
-**Status implementasi:** Kedua variant tersedia. Home, Account, Notifications, personal Attention detail, dan `/playground/layout` memilih `header-only` di page. `header-side` dipakai hanya di `/playground/layout/header-side`, yang menguji prop opsional `sideNav` lewat kontrol interaktif. `header-only` tidak menerima `sideNav`. Kedua preview tidak menggunakan route group. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
+**Status implementasi:** Ketiga variant tersedia. `content-only` menggunakan AppShell tanpa Navbar atau AppSideNav; belum diterapkan pada route mana pun dan belum memiliki preview tersendiri. Home, Account, Notifications, personal Attention detail, dan `/playground/layout` memilih `header-only` di page. `header-side` dipakai hanya di `/playground/layout/header-side`, yang menguji prop opsional `sideNav` lewat kontrol interaktif. `content-only` dan `header-only` tidak menerima `sideNav`. Kedua preview tidak menggunakan route group. Lihat [DD-065](../decisions/DD-065-app-frame-layout-variants.md) dan [DD-068](../decisions/DD-068-content-only-layout.md); [DD-064](../decisions/DD-064-app-frame-route-layouts.md) bersifat historis.
 
-`header-only` tidak menambah scroll container; halaman atau fitur tetap memiliki scroll sesuai kebutuhannya. `header-side` membatasi frame ke tinggi viewport dan memberi Content Area scroll independen dari Navbar dan SideNav. Navbar dibuat sekali per frame dan dapat remount antarhalaman; state yang perlu bertahan tetap berada di shared providers.
+`content-only` dan `header-only` tidak menambah scroll container; halaman atau fitur tetap memiliki scroll sesuai kebutuhannya. `header-side` membatasi frame ke tinggi viewport dan memberi Content Area scroll independen dari Navbar dan SideNav. Navbar, jika digunakan, dibuat sekali per frame dan dapat remount antarhalaman; state yang perlu bertahan tetap berada di shared providers.
 
 ## 3. Responsive Grid
 

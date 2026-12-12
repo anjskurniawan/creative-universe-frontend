@@ -77,6 +77,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-065 | [App Frame Layout Variants](DD-065-app-frame-layout-variants.md) | System | Approved |
 | DD-066 | [AppSideNav Surfaces](DD-066-app-side-nav-surfaces.md) | System | Approved |
 | DD-067 | [Fixed Navigation Rail Items](DD-067-fixed-navigation-rail-items.md) | System | Approved |
+| DD-068 | [Content Only Layout](DD-068-content-only-layout.md) | System | Approved |
 
 ## Keyword Index
 
