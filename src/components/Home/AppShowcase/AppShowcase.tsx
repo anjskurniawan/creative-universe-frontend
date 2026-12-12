@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { Button } from "@react-spectrum/s2/Button";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -12,6 +13,7 @@ import type { CarouselApp } from "./showcase.types";
 import styles from "./AppShowcase.module.css";
 
 export default function AppShowcase({ role = "creative", defaultCard = "workflow" }: { role?: HomeRole; defaultCard?: string } = {}) {
+  const router = useRouter();
   const carouselApps = getShowcaseCards(role);
   const [preview, setPreview] = useState<CarouselApp | null>(null);
 
@@ -26,7 +28,13 @@ export default function AppShowcase({ role = "creative", defaultCard = "workflow
         showNavigation
         showActiveLabel
         autoRotate={false}
-        onExplore={(entry) => setPreview(carouselApps.find((app) => app.id === entry.id) ?? null)}
+        onExplore={(entry) => {
+          if (entry.id === "leadership-dashboard" || entry.id === "admin-dashboard") {
+            router.push(entry.id === "admin-dashboard" ? "/dashboard/admin" : "/dashboard/management");
+            return;
+          }
+          setPreview(carouselApps.find((app) => app.id === entry.id) ?? null);
+        }}
         renderCard={(entry, active, onExplore) => {
           const item = carouselApps.find((app) => app.id === entry.id);
           return item ? <ShowcaseItemCard item={item} active={active} onExplore={onExplore} /> : null;

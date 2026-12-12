@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import AppSideNav, {
   AppSideNavTrigger,
   useAppSideNavState,
@@ -24,6 +24,18 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
   const hasSideNav = variant === "header-side";
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
   const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
+  const closeMobileNavigation = sideNavState.onMobileOpenChange;
+  useEffect(() => {
+    function closeOnHashChange() { closeMobileNavigation(false); }
+    function closeOnAnchor(event: MouseEvent) {
+      if (event.target instanceof Element && event.target.closest('[data-app-side-nav] a[href^="#"]')) {
+        window.setTimeout(() => closeMobileNavigation(false), 0);
+      }
+    }
+    window.addEventListener("hashchange", closeOnHashChange);
+    window.addEventListener("click", closeOnAnchor, true);
+    return () => { window.removeEventListener("hashchange", closeOnHashChange); window.removeEventListener("click", closeOnAnchor, true); };
+  }, [closeMobileNavigation]);
   const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
     ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail />
     : undefined;

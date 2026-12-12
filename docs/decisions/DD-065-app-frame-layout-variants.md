@@ -27,7 +27,7 @@ A small explicit component API makes App Frame usage predictable, reusable, and 
 
 ## Implementation status
 
-`Layout` is exported from `src/components/Layout/`. Home, My Profile (`/account`), Notifications, personal Attention detail, and `/playground/layout` explicitly use `header-only`. Account Settings (`/account/settings`) and `/playground/layout/header-side` use `header-side`. The colocated previews show an empty Header Only frame and an interactive Header + Side frame. The former App Frame route groups are removed.
+`Layout` is exported from `src/components/Layout/`. Home, My Profile (`/account`), Notifications, personal Attention detail, and `/playground/layout` explicitly use `header-only`. Account Settings (`/account/settings`), Support, Management and Admin dashboards, and `/playground/layout/header-side` use `header-side`. The colocated previews show an empty Header Only frame and an interactive Header + Side frame. The former App Frame route groups are removed.
 
 Only `header-side` accepts the optional `sideNav` prop. Its configuration and navigation content are derived from `AppSideNavProps`, with `state` excluded. `Layout.children` remains the Content Area in both variants; `sideNav.children` is the separate navigation slot. `Layout` coordinates the state and trigger, `AppSideNav` implements the panel and its interactions, and `Navbar` renders the provided trigger without owning Side Navigation state. See the [public API, defaults, and examples](../system/LAYOUT_GUIDELINES.md#public-api-layout).
 

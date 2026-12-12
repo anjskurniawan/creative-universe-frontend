@@ -48,6 +48,7 @@ Kategori registry bukan struktur folder wajib.
 | [Login](../../src/components/Login/) | Authentication interface prototype. | Login |
 | [Onboarding](../../src/components/Onboarding/) | Prototype of the two-step first-login form and Creative approval waiting view; no backend integration. | Onboarding, OnboardingStatus |
 | [Support](../../src/components/Support/) | Frontend prototype for help search, issue reports, and a local ticket list and detail view. | Support |
+| [Dashboard](../../src/components/Dashboard/) | Role-oriented Management and Admin dashboard previews with shared layout, navigation, and fixture-based filters. | Dashboard |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |
 | [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationMenu, NotificationsPage |
 | [OperationalAttention](../../src/components/OperationalAttention/) | Operational attention dan queue preview. | OperationalAttention, OperationalQueuePreview |

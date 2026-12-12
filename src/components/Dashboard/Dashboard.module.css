@@ -1,0 +1,18 @@
+.page { padding: 32px 32px 72px; max-width: 1600px; margin: 0 auto; }
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.metric { min-width: 0; padding: 20px; border: 1px solid; border-radius: 12px; }
+.number { font-size: 30px; line-height: 1.15; font-weight: 700; margin-top: 16px; }
+.columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 24px; align-items: start; }
+.stack { min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.panel { min-width: 0; border: 1px solid; border-radius: 12px; overflow: hidden; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
+.row + .row { border-top: 1px solid; border-color: inherit; }
+.status { flex: none; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.empty { padding: 24px 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.footerNote { max-width: 800px; }
+@media (max-width: 1000px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { .page { padding: 24px 16px 56px; } .hero { align-items: flex-start; flex-direction: column; } .summary { gap: 10px; } .metric { padding: 16px; } .number { font-size: 25px; } .row { align-items: flex-start; flex-direction: column; } }

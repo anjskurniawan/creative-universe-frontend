@@ -9,6 +9,8 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/account` | My Profile, read-only identity and account information |
 | `/account/settings` | Profile editing, division, security, device sessions, and preferences |
 | `/support` | Help guides, issue report, and local ticket preview |
+| `/dashboard/management` | Management dashboard preview and Manager / SPV scope selector |
+| `/dashboard/admin` | Admin dashboard preview |
 | `/crea-ai` | Isolated Crea AI sub-app without Global Navbar (local prototype state) |
 | `/messages` | Messages workspace and conversation selection |
 | `/notifications` | Notifications |
