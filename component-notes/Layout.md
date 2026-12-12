@@ -30,7 +30,7 @@ Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell ya
 ## Decisions
 
 - Approved reference: [DD-065](../docs/decisions/DD-065-app-frame-layout-variants.md).
-- Approved: [DD-068](../docs/decisions/DD-068-content-only-layout.md) menambahkan `content-only` ke API Layout tanpa membuat shell terpisah. Scope implementasi hanya penambahan variant; route Login, route lain, dan playground tidak diubah.
+- Approved: [DD-068](../docs/decisions/DD-068-content-only-layout.md) menambahkan `content-only` ke API Layout tanpa membuat shell terpisah.
 
 ## Open questions
 
@@ -40,6 +40,6 @@ Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell ya
 
 - [x] Tambahkan `content-only` pada shared Layout dan AppShell.
 - [ ] Validasi lint, TypeScript, production build, serta behavior desktop/mobile.
-- [ ] Evaluasi penerapan pada Login hanya setelah instruksi Project Owner; tidak termasuk perubahan ini.
+- [x] Terapkan `content-only` pada [/login](../src/app/login/page.tsx).
 
 [Component Notes](README.md)
