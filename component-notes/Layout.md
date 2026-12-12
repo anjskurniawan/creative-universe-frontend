@@ -19,7 +19,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 
 ## Design & behavior
 
-Aktual: `content-only`, `header-only`, dan `header-side`. Seluruh variant menggunakan AppShell yang sama. Content wajib; Navbar dan AppSideNav kondisional sesuai variant. `content-only` hanya menentukan struktur tanpa Navbar dan AppSideNav, bukan ukuran atau scroll behavior yang wajib. Content Area fleksibel mengikuti kebutuhan halaman: konten tidak wajib memenuhi viewport dan dapat melebihi tinggi viewport dengan document scrolling. Full-viewport content bersifat opsional. AppShell saat ini memiliki tinggi minimum viewport (`min-h-dvh`), bukan fixed height; tidak menambah scroll container maupun mengunci overflow pada variant ini. Content dapat dikomposisi melalui ContentArea.
+Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell yang sama. Content merupakan region utama; Navbar dan AppSideNav mengikuti variant. Pada `content-only`, tinggi konten mengikuti kebutuhan halaman dengan document scrolling. Content dapat dikomposisi melalui ContentArea.
 
 ## Implementation
 
