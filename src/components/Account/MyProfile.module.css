@@ -2,27 +2,6 @@
   background-color: light-dark(#f8f8f8, #202020);
 }
 
-
-.hero {
-  display: grid;
-  place-items: center;
-  min-block-size: 128px;
-  padding: 24px 16px;
-  color-scheme: light;
-  background:
-    linear-gradient(to top, rgb(255 255 255 / 25%), transparent),
-    linear-gradient(105deg, #ffedcf, #fee0b7 15%, #fcc096 32%, #f8aa95 48%, #f2bdd5 65%, #d6c9fc 84%, #ebd4fe);
-}
-
-.welcome {
-  color: #141414;
-  font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf, adobe-clean-variable, adobe-clean, system-ui, sans-serif);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 32px;
-  max-inline-size: 100%;
-}
-
 .overviewGrid {
   display: grid;
   align-items: start;
@@ -32,89 +11,9 @@
   padding: 36px 16px 48px;
 }
 
-.profileSummary {
-  min-inline-size: 0;
-  color: light-dark(#222, #f5f5f5);
-  font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf, adobe-clean-variable, adobe-clean, system-ui, sans-serif);
-  font-size: 14px;
-  line-height: 21px;
-}
-
-.profileIdentity {
-  display: grid;
-  justify-items: start;
-  padding-block-end: 20px;
-}
-
-
-.profileName {
-  margin-block: 19px 16px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 26px;
-}
-
-
-
-.profileRow {
-  border-block-start: 2px solid light-dark(#d6d6d6, #505050);
-  padding-block: 17px 18px;
-}
-
-.profileRow a {
-  color: light-dark(#0057be, #8abaff);
-}
-
-.heroActions {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 24px;
-  margin-block-start: -20px;
-  padding-inline: 16px;
-}
-
-@media (width < 600px) {
-  .hero {
-    min-block-size: 160px;
-    align-items: start;
-    padding-block-start: 48px;
-  }
-
-  .heroActions {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin-block-start: -24px;
-  }
-
-  .profileSummary {
-    padding-inline: 16px;
-  }
-}
-
 @media (600px <= width < 1090px) {
   .overviewGrid {
     padding-inline: 24px;
-  }
-
-  .profileSummary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-    padding-inline: 32px;
-  }
-
-  .profileDetails {
-    min-inline-size: 0;
-    justify-self: end;
-    inline-size: min(100%, 264px);
-  }
-
-  .profileRow:first-child {
-    border-block-start: 0;
   }
 }
 
@@ -133,7 +32,6 @@
 
   .profileSummary {
     grid-area: 1 / 2;
-    max-inline-size: 264px;
   }
 
   .workspace {

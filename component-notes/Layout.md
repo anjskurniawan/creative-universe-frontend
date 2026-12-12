@@ -18,6 +18,8 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 - [AppSideNav](AppSideNav.md): navigasi side pada variant header-side; Layout mengoordinasikan state dan trigger.
 - [Login](Login.md), [Onboarding](Onboarding.md), dan [OnboardingStatus](OnboardingStatus.md): konten route dengan variant `content-only`.
 
+- [MyProfile](MyProfile.md): konten route dengan variant `header-only` dan ContentArea `single`.
+
 ## Design & behavior
 
 Aktual: `content-only`, `header-only`, dan `header-side` menggunakan AppShell yang sama. Content merupakan region utama; Navbar dan AppSideNav mengikuti variant.

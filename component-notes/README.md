@@ -19,6 +19,10 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [OnboardingStatus](OnboardingStatus.md)
 - [Status (Onboarding)](Onboarding.Status.md)
 - [Footer](Footer.md)
+- [MyProfile](MyProfile.md)
+- [Hero](Hero.md)
+- [ProfileSummary](ProfileSummary.md)
+- [AccountOverview](AccountOverview.md)
 
 ## How to use
 

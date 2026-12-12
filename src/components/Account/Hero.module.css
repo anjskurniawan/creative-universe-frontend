@@ -1,0 +1,44 @@
+.hero {
+  display: grid;
+  place-items: center;
+  min-block-size: 128px;
+  padding: 24px 16px;
+  color-scheme: light;
+  background:
+  linear-gradient(to top, rgb(255 255 255 / 25%), transparent),
+  linear-gradient(105deg, #ffedcf, #fee0b7 15%, #fcc096 32%, #f8aa95 48%, #f2bdd5 65%, #d6c9fc 84%, #ebd4fe);
+}
+
+.welcome {
+  color: #141414;
+  font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf, adobe-clean-variable, adobe-clean, system-ui, sans-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 32px;
+  max-inline-size: 100%;
+}
+
+.heroActions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-block-start: -20px;
+  padding-inline: 16px;
+}
+
+@media (width < 600px) {
+  .hero {
+    min-block-size: 160px;
+    align-items: start;
+    padding-block-start: 48px;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-block-start: -24px;
+  }
+}
